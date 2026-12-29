@@ -1,4 +1,5 @@
 import { createInstance, type i18n, type TFunction } from "i18next";
+import { brandPostProcessor } from "./brand-post-processor";
 import en from "./resources/en.json";
 import zhCN from "./resources/zh-CN.json";
 import { DEFAULT_LOCALE, type Locale } from "./locale";
@@ -10,6 +11,7 @@ function createI18n(locale: Locale): i18n {
     lng: locale,
     fallbackLng: DEFAULT_LOCALE,
     supportedLngs: [locale, DEFAULT_LOCALE],
+    postProcess: ["brand"],
     resources: {
       [locale]: { translation: RESOURCES[locale] },
       [DEFAULT_LOCALE]: { translation: RESOURCES[DEFAULT_LOCALE] },
@@ -17,7 +19,7 @@ function createI18n(locale: Locale): i18n {
     initAsync: false,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
-  });
+  }).use(brandPostProcessor);
   void instance.init();
   return instance;
 }

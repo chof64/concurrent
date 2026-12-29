@@ -61,7 +61,7 @@ describe("cli-install-path", () => {
 
 describe("CLI executable selection", () => {
   const resolveWorkspaceCli = () =>
-    createRequire(import.meta.url).resolve("@getpaseo/cli/bin/paseo");
+    createRequire(import.meta.url).resolve("@getpaseo/cli/bin/concurrent");
 
   it("uses the workspace CLI for an unpackaged Electron launcher", () => {
     expect(
@@ -79,17 +79,17 @@ describe("CLI executable selection", () => {
       resolveCliShimPath({
         platform: "linux",
         isPackaged: true,
-        executablePath: "/opt/Paseo/paseo",
+        executablePath: "/opt/Concurrent/Concurrent",
         resolveWorkspaceCli,
       }),
-    ).toBe(path.join("/opt/Paseo", "resources", "bin", "paseo"));
+    ).toBe(path.join("/opt/Concurrent", "resources", "bin", "concurrent"));
     expect(
       resolveCliShimPath({
         platform: "darwin",
         isPackaged: true,
-        executablePath: "/Applications/Paseo.app/Contents/MacOS/Paseo",
+        executablePath: "/Applications/Concurrent.app/Contents/MacOS/Concurrent",
         resolveWorkspaceCli,
       }),
-    ).toBe(path.join("/Applications/Paseo.app", "Contents", "Resources", "bin", "paseo"));
+    ).toBe(path.join("/Applications/Concurrent.app", "Contents", "Resources", "bin", "concurrent"));
   });
 });

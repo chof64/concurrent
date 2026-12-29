@@ -670,7 +670,7 @@ export function createLoginShellEnv(input: LoginShellEnvDependencies = {}): Logi
     },
     whenReady: () => ready,
     cancel() {
-      cancellation.abort(new Error("Paseo is quitting, so its login shell was stopped."));
+      cancellation.abort(new Error("Concurrent is quitting, so its login shell was stopped."));
     },
   };
 }

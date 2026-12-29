@@ -158,7 +158,7 @@ function LinearChrome() {
         <WindowTrafficLights />
         <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-[#8A8F9E]">
           <LinearIcon className="h-3.5 w-3.5 text-[#5E6AD2]" />
-          <span>Paseo</span>
+          <span>Concurrent</span>
           <ChevronRight className="h-3 w-3 text-[#555B6E]" aria-hidden="true" />
           <span>Core</span>
           <ChevronRight className="h-3 w-3 text-[#555B6E]" aria-hidden="true" />

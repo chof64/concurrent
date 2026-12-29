@@ -144,27 +144,82 @@ function BrandLockup({ asset, props }: { asset: ParsedLockup; props: BrandLockup
   );
 }
 
-/** Canonical Paseo butterfly mark (700x700 viewBox, stroked with currentColor). */
+function TextWordmarkLockup({
+  asset,
+  label,
+  width: baseWidth,
+  props,
+}: {
+  asset: ParsedLockup;
+  label: string;
+  width: number;
+  props: BrandLockupProps;
+}) {
+  const { size = "default", ...svgProps } = props;
+  const tighten = size === "display" ? DISPLAY_GAP_TIGHTEN_UNITS : 0;
+  const width = baseWidth - tighten;
+  const viewBox = `0 0 ${width} ${asset.height}`;
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={width}
+      height={asset.height}
+      viewBox={viewBox}
+      fill="none"
+      aria-hidden="true"
+      {...svgProps}
+    >
+      <path
+        d={asset.path}
+        stroke="currentColor"
+        strokeWidth={asset.strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text
+        x={224 - tighten}
+        y={114}
+        fill="currentColor"
+        fontFamily="var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif)"
+        fontSize={104}
+        fontWeight={600}
+        letterSpacing={-2.5}
+      >
+        {label}
+      </text>
+    </svg>
+  );
+}
+
+/** Canonical butterfly mark (700x700 viewBox, stroked with currentColor). */
 export function PaseoMark(props: React.SVGProps<SVGSVGElement>) {
   return <BrandMark asset={PASEO_MARK} props={props} />;
 }
 
-/** Canonical Paseo Hub five-petal flower mark (700x700 viewBox, stroked with currentColor). */
+/** Canonical Hub five-petal flower mark (700x700 viewBox, stroked with currentColor). */
 export function PaseoHubMark(props: React.SVGProps<SVGSVGElement>) {
   return <BrandMark asset={PASEO_HUB_MARK} props={props} />;
 }
 
-/** Canonical Paseo lockup (butterfly mark at 94% optical scale + Plus Jakarta Sans SemiBold). */
+/** Concurrent brand lockup (mark + wordmark). */
 export function PaseoLockup(props: BrandLockupProps) {
-  return <BrandLockup asset={PASEO_LOCKUP} props={props} />;
+  return <TextWordmarkLockup asset={PASEO_LOCKUP} label="Concurrent" width={820} props={props} />;
 }
 
-/** Canonical Paseo Hub lockup (flower mark + Plus Jakarta Sans SemiBold). */
+/** Concurrent Hub brand lockup (flower mark + wordmark). */
 export function PaseoHubLockup(props: BrandLockupProps) {
-  return <BrandLockup asset={PASEO_HUB_LOCKUP} props={props} />;
+  return (
+    <TextWordmarkLockup
+      asset={PASEO_HUB_LOCKUP}
+      label="Concurrent Hub"
+      width={1060}
+      props={props}
+    />
+  );
 }
 
-/** Canonical Hub lockup (flower mark + "Hub"), used where Paseo is already on screen. */
+/** Canonical Hub lockup (flower mark + "Hub"), used where Concurrent is already on screen. */
 export function HubLockup(props: BrandLockupProps) {
   return <BrandLockup asset={HUB_LOCKUP} props={props} />;
 }

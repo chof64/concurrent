@@ -30,34 +30,31 @@ describe("paseo brand assets", () => {
     expect(extractPathData(hubHtml)).toEqual(extractPathData(canonicalHub));
   });
 
-  it("renders canonical Paseo, Paseo Hub, and Hub lockups at shared 144-unit height", () => {
-    const cases = [
-      { Component: PaseoLockup, file: "lockups/paseo-white.svg", width: 580 },
-      { Component: PaseoHubLockup, file: "lockups/paseo-hub-white.svg", width: 842 },
-      { Component: HubLockup, file: "lockups/hub-white.svg", width: 461 },
-    ];
+  it("renders Concurrent, Concurrent Hub, and Hub lockups at shared 144-unit height", () => {
+    const concurrentHtml = renderToStaticMarkup(<PaseoLockup className="h-6 w-auto" />);
+    expect(concurrentHtml).toContain('viewBox="0 0 820 144"');
+    expect(concurrentHtml).toContain('height="144"');
+    expect(concurrentHtml).toContain('stroke="currentColor"');
+    expect(concurrentHtml).toContain('fill="currentColor"');
+    expect(concurrentHtml).toContain(">Concurrent<");
 
-    for (const { Component, file, width } of cases) {
-      const html = renderToStaticMarkup(<Component className="h-6 w-auto" />);
-      const canonical = readFileSync(path.join(BRAND_ROOT, file), "utf8");
+    const concurrentHubHtml = renderToStaticMarkup(<PaseoHubLockup className="h-6 w-auto" />);
+    expect(concurrentHubHtml).toContain('viewBox="0 0 1060 144"');
+    expect(concurrentHubHtml).toContain(">Concurrent Hub<");
 
-      expect(html).toContain(`viewBox="0 0 ${width} 144"`);
-      expect(html).toContain(`width="${width}"`);
-      expect(html).toContain('height="144"');
-      expect(html).toContain('stroke="currentColor"');
-      expect(html).toContain('fill="currentColor"');
-      expect(extractPathData(html)).toEqual(extractPathData(canonical));
-    }
+    const hubHtml = renderToStaticMarkup(<HubLockup className="h-6 w-auto" />);
+    const canonicalHub = readFileSync(path.join(BRAND_ROOT, "lockups/hub-white.svg"), "utf8");
+    expect(hubHtml).toContain('viewBox="0 0 461 144"');
+    expect(extractPathData(hubHtml)).toEqual(extractPathData(canonicalHub));
   });
 
-  it("tightens symbol-to-wordmark spacing for display-scale lockups while keeping canonical paths", () => {
+  it("tightens symbol-to-wordmark spacing for display-scale lockups", () => {
     const html = renderToStaticMarkup(<PaseoHubLockup size="display" className="h-12 w-auto" />);
-    const canonical = readFileSync(path.join(BRAND_ROOT, "lockups/paseo-hub-white.svg"), "utf8");
 
-    expect(html).toContain('viewBox="0 0 798 144"');
-    expect(html).toContain('width="798"');
-    expect(html).toContain('transform="translate(-44 0)"');
-    expect(extractPathData(html)).toEqual(extractPathData(canonical));
+    expect(html).toContain('viewBox="0 0 1016 144"');
+    expect(html).toContain('width="1016"');
+    expect(html).toContain('x="180"');
+    expect(html).toContain(">Concurrent Hub<");
   });
 
   it("keeps public/logo.svg and public/favicon.svg aligned with assets/brand", () => {

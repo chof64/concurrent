@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { path: "/sponsor", key: "nav.sponsor" as const },
 ] as const;
 
-const GITHUB_URL = "https://github.com/getpaseo/paseo";
+const GITHUB_URL = "https://github.com/chof64/paseo";
 
 function isNavPathActive(currentPath: string, itemPath: string): boolean {
   return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
@@ -64,7 +64,7 @@ export function SiteHeader() {
       <a
         href={localize("/")}
         onClick={closeMenu}
-        aria-label="Paseo"
+        aria-label="Concurrent"
         className="inline-flex items-center rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <PaseoLockup className="h-[20px] w-auto" />
@@ -77,7 +77,7 @@ export function SiteHeader() {
     <header className="grid grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
       <a
         href={localize("/")}
-        aria-label="Paseo"
+        aria-label="Concurrent"
         className="inline-flex shrink-0 items-center justify-self-start rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <PaseoLockup className="h-[22px] w-auto" />

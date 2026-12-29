@@ -5,6 +5,6 @@ enableCompileCache(process.env);
 const { runCli } = await import("./run.js");
 
 const exitCode = await runCli(process.argv.slice(2), {
-  nodeArgv: [process.argv[0] ?? "node", process.argv[1] ?? "paseo"],
+  nodeArgv: [process.argv[0] ?? "node", process.argv[1] ?? "concurrent"],
 });
 process.exitCode = exitCode;

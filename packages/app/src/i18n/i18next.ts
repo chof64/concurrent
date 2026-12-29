@@ -1,5 +1,6 @@
 import { createInstance, type BackendModule } from "i18next";
 import { initReactI18next } from "react-i18next";
+import { brandPostProcessor } from "./brand-post-processor";
 import { observeI18nInit } from "./init";
 import type { SupportedLocale } from "./locales";
 import { en } from "./resources/en";
@@ -36,12 +37,14 @@ const i18n = createInstance();
 observeI18nInit(
   i18n
     .use(bundledTranslations)
+    .use(brandPostProcessor)
     .use(initReactI18next)
     .init({
       compatibilityJSON: "v4",
       fallbackLng: "en",
       lng: "en",
       partialBundledLanguages: true,
+      postProcess: ["brand"],
       resources: {
         en: { translation: en },
       },

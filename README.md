@@ -1,8 +1,12 @@
 <p align="center">
-  <img src="packages/website/public/logo.svg" width="64" height="64" alt="Paseo logo">
+  <img src="packages/website/public/logo.svg" width="64" height="64" alt="Concurrent logo">
 </p>
 
-<h1 align="center">Paseo</h1>
+<h1 align="center">Concurrent</h1>
+
+<p align="center">
+  <em>A fork of <a href="https://github.com/getpaseo/paseo">Paseo</a>, tracking upstream fixes and updates.</em>
+</p>
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -12,11 +16,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/getpaseo/paseo/stargazers">
-    <img src="https://img.shields.io/github/stars/getpaseo/paseo?style=flat&logo=github" alt="GitHub stars">
+  <a href="https://github.com/chof64/paseo/stargazers">
+    <img src="https://img.shields.io/github/stars/chof64/paseo?style=flat&logo=github" alt="GitHub stars">
   </a>
-  <a href="https://github.com/getpaseo/paseo/releases">
-    <img src="https://img.shields.io/github/v/release/getpaseo/paseo?style=flat&logo=github" alt="GitHub release">
+  <a href="https://github.com/chof64/paseo/releases">
+    <img src="https://img.shields.io/github/v/release/chof64/paseo?style=flat&logo=github" alt="GitHub release">
   </a>
   <a href="https://x.com/moboudra">
     <img src="https://img.shields.io/badge/%40moboudra-555?logo=x" alt="X">
@@ -42,15 +46,15 @@
   <img src="assets/readme-screenshots/iphone.png" alt="Paseo on an iPhone: the workspace list, an agent chat, a diff, and a terminal" width="100%">
 </p>
 
-Paseo is an open source environment for working with coding agents. Start them, see what each one is doing, review their changes, and merge, all in one place.
+Concurrent is an open source environment for working with coding agents (forked from [Paseo](https://github.com/getpaseo/paseo)). Start them, see what each one is doing, review their changes, and merge, all in one place.
 
-- **Your agents and subscriptions:** Paseo runs Claude Code, Codex, Copilot, OpenCode, Pi, Cursor, Antigravity, Mistral Vibe, Muse Code, and many other agents as you installed them, with your skills and configuration. Switch providers at any time.
+- **Your agents and subscriptions:** Concurrent runs Claude Code, Codex, Copilot, OpenCode, Pi, Cursor, Antigravity, Mistral Vibe, Muse Code, and many other agents as you installed them, with your skills and configuration. Switch providers at any time.
 - **Many agents at once:** Give each task its own [workspace](https://paseo.sh/docs/workspaces) and Git worktree, so agents do not overwrite each other's work.
-- **Orchestration:** An agent in Paseo can create worktrees, start other agents, and send them messages, across providers.
+- **Orchestration:** An agent in Concurrent can create worktrees, start other agents, and send them messages, across providers.
 - **Review and merge:** Read diffs, edit files, use terminals, check your app in the built-in browser, and merge pull requests, in split panes that you arrange.
 - **Native mobile apps:** Start agents, use terminals, review changes, and merge from iOS or Android, wherever you are.
 - **Any machine:** Run agents on your laptop, a server at home, or the cloud. Connect directly, through SSH or Tailscale, or through the optional end-to-end encrypted relay.
-- **Automation:** Use the [CLI](#cli), the [TypeScript SDK](#typescript-sdk), or the [MCP server](https://paseo.sh/docs/mcp). [Paseo Hub](https://paseo.sh/docs/hub) starts agents on your machines from a GitHub issue, a Slack message, or a schedule.
+- **Automation:** Use the [CLI](#cli), the [TypeScript SDK](#typescript-sdk), or the [MCP server](https://paseo.sh/docs/mcp). [Concurrent Hub](https://paseo.sh/docs/hub) starts agents on your machines from a GitHub issue, a Slack message, or a schedule.
 - **Voice:** Dictate a task or talk it through in voice mode.
 - **Private:** No telemetry, tracking, or forced login. Your code stays on your machine.
 
@@ -82,7 +86,7 @@ Open terminals beside your agents, on the machine where the workspace runs. The 
 
 ## Plugins
 
-Your agents can change Paseo itself. Ask for a screen, a theme, or an integration, and the agent builds it as a plugin. It works on desktop, web, iOS, and Android, and installs without a restart.
+Your agents can change Concurrent itself. Ask for a screen, a theme, or an integration, and the agent builds it as a plugin. It works on desktop, web, iOS, and Android, and installs without a restart.
 
 Plugins can add:
 
@@ -90,7 +94,7 @@ Plugins can add:
 - **Agent behavior:** change configuration, environment, and MCP servers, answer permission requests, and follow up when a turn ends.
 - **Providers:** add a coding agent as a provider.
 
-To install a plugin from the registry, run `paseo plugin add owner/slug`. You can also install one from Git or a local directory.
+To install a plugin from the registry, run `concurrent plugin add owner/slug`. You can also install one from Git or a local directory.
 
 **[Browse plugins](https://paseo.sh/plugins)** · **[Plugin docs](https://paseo.sh/docs/plugins)**
 
@@ -98,7 +102,7 @@ Plugins run with access to your daemon machine and inside connected clients. Ins
 
 ## Getting Started
 
-Paseo runs a server called the daemon on the machine where your agents work. The desktop, mobile, and web apps and the CLI connect to it.
+Concurrent runs a server called the daemon on the machine where your agents work. The desktop, mobile, and web apps and the CLI connect to it.
 
 ### Prerequisites
 
@@ -160,17 +164,17 @@ Open `http://localhost:6767` after it starts. Extend the base image with the age
 Start, follow, and direct agents from the terminal or a script.
 
 ```bash
-paseo run --provider claude "implement user authentication"
+concurrent run --provider claude "implement user authentication"
 
 # choose a model and work in a new worktree
-paseo run --provider codex/gpt-5.5 --new-workspace worktree --new-branch feature-x "implement feature X"
+concurrent run --provider codex/gpt-5.5 --new-workspace worktree --new-branch feature-x "implement feature X"
 
-paseo ls                           # list running agents
-paseo attach abc123                # stream live output
-paseo send abc123 "also add tests" # follow-up task
+concurrent ls                           # list running agents
+concurrent attach abc123                # stream live output
+concurrent send abc123 "also add tests" # follow-up task
 
 # run on a remote daemon; --cwd is a path on that host
-paseo run --host workstation.local:6767 --cwd /workspace "run the full test suite"
+concurrent run --host workstation.local:6767 --cwd /workspace "run the full test suite"
 ```
 
 See the [CLI guide](https://paseo.sh/docs/cli) and the [full command reference](https://paseo.sh/docs/reference/cli).
@@ -216,14 +220,14 @@ Then use them in any agent conversation:
 
 ## Development
 
-Packages in this monorepo:
+Packages in this monorepo (internal `@getpaseo/*` workspace package names, `~/.paseo`, `paseo.json`, and `PASEO_*` env vars are intentionally preserved for clean upstream merges):
 
-- `packages/server`: Paseo daemon (agent process orchestration, WebSocket API, MCP server)
+- `packages/server`: Concurrent daemon (agent process orchestration, WebSocket API, MCP server)
 - `packages/app`: Expo client (iOS, Android, web)
-- `packages/cli`: `paseo` CLI for daemon and agent workflows
+- `packages/cli`: `concurrent` (and `paseo` alias) CLI for daemon and agent workflows
 - `packages/desktop`: Electron desktop app
 - `packages/relay`: Relay transport and encryption used by the daemon and clients
-- `packages/website`: Marketing site and documentation (`paseo.sh`)
+- `packages/website`: Marketing site and documentation
 
 Common commands:
 
