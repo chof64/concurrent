@@ -850,6 +850,48 @@ describe("ForgeService", () => {
     ]);
   });
 
+  it("retries merge with --repo when gh has no default remote repository set", async () => {
+    const noDefaultError = new GitHubCommandError({
+      args: ["pr", "merge", "42", "--squash"],
+      cwd: "/tmp/repo",
+      exitCode: 1,
+      stderr:
+        "X No default remote repository has been set. To learn more about the default repository, run: gh repo set-default --help",
+    });
+    const runner = createScriptedRunner([{ error: noDefaultError }, ""]);
+    const service = createGitHubService({
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+    });
+
+    await expect(
+      service.mergePullRequest({
+        cwd: "/tmp/repo",
+        prNumber: 42,
+        mergeMethod: "squash",
+        status: createCurrentPullRequestStatus({
+          repoOwner: "forkOwner",
+          repoName: "repo",
+          mergeable: "MERGEABLE",
+          forgeSpecific: githubStatusFacts({ mergeStateStatus: "CLEAN" }),
+        }),
+      }),
+    ).resolves.toEqual({ success: true });
+
+    expect(runner.calls).toEqual([
+      {
+        args: ["pr", "merge", "42", "--squash"],
+        cwd: "/tmp/repo",
+        envOverlay: { GH_PROMPT_DISABLED: "1" },
+      },
+      {
+        args: ["pr", "merge", "42", "--squash", "--repo", "forkOwner/repo"],
+        cwd: "/tmp/repo",
+        envOverlay: { GH_PROMPT_DISABLED: "1" },
+      },
+    ]);
+  });
+
   it("computes fast cadence for pending and slow cadence for stable PR states", () => {
     const pendingStatus = createCurrentPullRequestStatus({ checksStatus: "pending" });
     const runningCheckStatus = createCurrentPullRequestStatus({
@@ -2147,6 +2189,244 @@ describe("ForgeService", () => {
     );
 
     subscription?.unsubscribe();
+    service.dispose?.();
+  });
+
+  it("tracks a fork repository's own PR without redirecting to its parent", async () => {
+    let now = 0;
+    const parent = { owner: { login: "upstream" }, name: "widgets" };
+    const ownPr = batchPollPrNodeJson({
+      number: 3,
+      url: "https://github.com/forkowner/widgets/pull/3",
+      state: "OPEN",
+      mergedAt: null,
+      headRefName: "feat-local",
+      headRefOid: "oid-3",
+      headRepositoryOwner: { login: "forkowner" },
+    });
+    const runner = createScriptedRunner([
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([ownPr], {
+          owner: { login: "forkowner" },
+          isFork: true,
+          parent,
+        }),
+      }),
+      batchPollStatusJson({
+        t0: batchPollChecksAliasJson([
+          { __typename: "StatusContext", context: "ci", state: "SUCCESS" },
+        ]),
+      }),
+    ]);
+    const service = createGitHubService({
+      ttlMs: 0,
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      resolveRepoHost: async () => null,
+      resolveRepoSlug: async () => "forkowner/widgets",
+      now: () => now,
+    });
+    const statuses: Array<CurrentPullRequestStatus | null> = [];
+
+    const subscription = service.retainCurrentPullRequestStatusPoll?.({
+      cwd: "/ws-a",
+      headRef: "feat-local",
+      headSha: "oid-3",
+      onStatus: (status) => statuses.push(status),
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    await flushMicrotasks();
+
+    expect(runner.calls).toHaveLength(2);
+    expect(runner.calls[0]?.args[3]).toContain(
+      't0: repository(owner: "forkowner", name: "widgets")',
+    );
+    expect(runner.calls[0]?.args[3]).not.toContain('owner: "upstream"');
+    expect(statuses).toEqual([
+      expect.objectContaining({
+        number: 3,
+        repoOwner: "forkowner",
+        repoName: "widgets",
+        state: "open",
+        checksStatus: "success",
+      }),
+    ]);
+
+    subscription?.unsubscribe();
+    service.dispose?.();
+  });
+
+  it("does not pin a parent redirect when neither fork nor parent has a PR yet", async () => {
+    let now = 0;
+    const parent = { owner: { login: "upstream" }, name: "widgets" };
+    const newOwnPr = batchPollPrNodeJson({
+      number: 4,
+      url: "https://github.com/forkowner/widgets/pull/4",
+      state: "OPEN",
+      mergedAt: null,
+      headRefName: "feat-new",
+      headRefOid: "oid-4",
+      headRepositoryOwner: { login: "forkowner" },
+    });
+    const runner = createScriptedRunner([
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([], { owner: { login: "forkowner" }, isFork: true, parent }),
+      }),
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([], { defaultBranchRef: { name: "main" } }),
+        origin0: { defaultBranchRef: { name: "main" } },
+      }),
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([newOwnPr], {
+          owner: { login: "forkowner" },
+          isFork: true,
+          parent,
+        }),
+      }),
+      batchPollStatusJson({
+        t0: batchPollChecksAliasJson([]),
+      }),
+    ]);
+    const service = createGitHubService({
+      ttlMs: 0,
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      resolveRepoHost: async () => null,
+      resolveRepoSlug: async () => "forkowner/widgets",
+      now: () => now,
+    });
+    const statuses: Array<CurrentPullRequestStatus | null> = [];
+
+    const subscription = service.retainCurrentPullRequestStatusPoll?.({
+      cwd: "/ws-a",
+      headRef: "feat-new",
+      headSha: "oid-4",
+      onStatus: (status) => statuses.push(status),
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    await flushMicrotasks();
+
+    expect(statuses).toEqual([null]);
+
+    now = EXPECTED_GITHUB_SLOW_POLL_MS;
+    await vi.advanceTimersByTimeAsync(EXPECTED_GITHUB_SLOW_POLL_MS);
+    await flushMicrotasks();
+
+    expect(runner.calls[2]?.args[3]).toContain(
+      't0: repository(owner: "forkowner", name: "widgets")',
+    );
+    expect(statuses).toEqual([
+      null,
+      expect.objectContaining({ number: 4, repoOwner: "forkowner", repoName: "widgets" }),
+    ]);
+
+    subscription?.unsubscribe();
+    service.dispose?.();
+  });
+
+  it("isolates parent redirects per branch so fork PRs and upstream PRs coexist", async () => {
+    let now = 0;
+    const parent = { owner: { login: "upstream" }, name: "widgets" };
+    const upstreamPr = batchPollPrNodeJson({
+      number: 42,
+      url: "https://github.com/upstream/widgets/pull/42",
+      state: "OPEN",
+      mergedAt: null,
+      headRefName: "feat-upstream",
+      headRefOid: "oid-up",
+      headRepositoryOwner: { login: "forkowner" },
+    });
+    const localPr = batchPollPrNodeJson({
+      number: 5,
+      url: "https://github.com/forkowner/widgets/pull/5",
+      state: "OPEN",
+      mergedAt: null,
+      headRefName: "feat-local",
+      headRefOid: "oid-local",
+      headRepositoryOwner: { login: "forkowner" },
+    });
+    const runner = createScriptedRunner([
+      // Wave 1: both query forkowner/widgets; t0 misses (upstream PR), t1 hits (local PR).
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([], { owner: { login: "forkowner" }, isFork: true, parent }),
+        t1: batchPollRepositoryJson([localPr], {
+          owner: { login: "forkowner" },
+          isFork: true,
+          parent,
+        }),
+      }),
+      // Checks for local PR #5
+      batchPollStatusJson({
+        t0: batchPollChecksAliasJson([]),
+      }),
+      // Redirected query for t0 on upstream/widgets
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([upstreamPr], { defaultBranchRef: { name: "main" } }),
+        origin0: { defaultBranchRef: { name: "main" } },
+      }),
+      // Checks for upstream PR #42
+      batchPollStatusJson({
+        t0: batchPollChecksAliasJson([]),
+      }),
+      // Wave 2: t0 reuses upstream/widgets, t1 stays on forkowner/widgets
+      batchPollStatusJson({
+        t0: batchPollRepositoryJson([upstreamPr], { defaultBranchRef: { name: "main" } }),
+        origin0: { defaultBranchRef: { name: "main" } },
+        t1: batchPollRepositoryJson([localPr], {
+          owner: { login: "forkowner" },
+          isFork: true,
+          parent,
+        }),
+      }),
+      batchPollStatusJson({
+        t0: batchPollChecksAliasJson([]),
+        t1: batchPollChecksAliasJson([]),
+      }),
+    ]);
+    const service = createGitHubService({
+      ttlMs: 0,
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      resolveRepoHost: async () => null,
+      resolveRepoSlug: async () => "forkowner/widgets",
+      now: () => now,
+    });
+    const upstreamStatuses: Array<CurrentPullRequestStatus | null> = [];
+    const localStatuses: Array<CurrentPullRequestStatus | null> = [];
+
+    const subUpstream = service.retainCurrentPullRequestStatusPoll?.({
+      cwd: "/ws-up",
+      headRef: "feat-upstream",
+      headSha: "oid-up",
+      onStatus: (status) => upstreamStatuses.push(status),
+    });
+    const subLocal = service.retainCurrentPullRequestStatusPoll?.({
+      cwd: "/ws-local",
+      headRef: "feat-local",
+      headSha: "oid-local",
+      onStatus: (status) => localStatuses.push(status),
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    await flushMicrotasks();
+
+    expect(upstreamStatuses).toEqual([
+      expect.objectContaining({ number: 42, repoOwner: "upstream" }),
+    ]);
+    expect(localStatuses).toEqual([expect.objectContaining({ number: 5, repoOwner: "forkowner" })]);
+
+    now = EXPECTED_GITHUB_SLOW_POLL_MS;
+    await vi.advanceTimersByTimeAsync(EXPECTED_GITHUB_SLOW_POLL_MS);
+    await flushMicrotasks();
+
+    expect(runner.calls[4]?.args[3]).toContain(
+      't0: repository(owner: "upstream", name: "widgets")',
+    );
+    expect(runner.calls[4]?.args[3]).toContain(
+      't1: repository(owner: "forkowner", name: "widgets")',
+    );
+
+    subUpstream?.unsubscribe();
+    subLocal?.unsubscribe();
     service.dispose?.();
   });
 
@@ -4763,6 +5043,170 @@ describe("ForgeService", () => {
         headRef: "feature/missing",
       }),
     ).resolves.toBeNull();
+  });
+
+  it("resolves a fork's own PR when gh has no default remote repository set", async () => {
+    const noDefaultError = new GitHubCommandError({
+      args: ["pr", "view", "--json", CURRENT_PR_STATUS_FIELDS],
+      cwd: "/repo",
+      exitCode: 1,
+      stderr:
+        "X No default remote repository has been set. To learn more about the default repository, run: gh repo set-default --help",
+    });
+    const runner = createScriptedRunner([
+      { error: noDefaultError },
+      JSON.stringify({
+        owner: { login: "forkOwner" },
+        name: "repo",
+        parent: { owner: { login: "parentOwner" }, name: "parentRepo" },
+        defaultBranchRef: { name: "main" },
+      }),
+      JSON.stringify([{ number: 3 }]),
+      JSON.stringify({
+        number: 3,
+        url: "https://github.com/forkOwner/repo/pull/3",
+        title: "Fork self PR",
+        state: "OPEN",
+        isDraft: false,
+        baseRefName: "main",
+        headRefName: "feature/fork",
+        mergedAt: null,
+        statusCheckRollup: [],
+        reviewDecision: null,
+        headRepositoryOwner: { login: "forkOwner" },
+      }),
+    ]);
+    const service = createGitHubService({
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      resolveRepoSlug: async () => "forkOwner/repo",
+      now: () => 100,
+    });
+
+    const status = await service.getCurrentPullRequestStatus({
+      cwd: "/repo",
+      headRef: "feature/fork",
+    });
+
+    expect(status).toMatchObject({
+      number: 3,
+      repoOwner: "forkOwner",
+      repoName: "repo",
+      headRefName: "feature/fork",
+    });
+    expect(runner.calls[1]?.args).toEqual([
+      "repo",
+      "view",
+      "forkOwner/repo",
+      "--json",
+      "owner,name,parent,defaultBranchRef",
+    ]);
+    expect(runner.calls[2]?.args).toEqual(["api", `repos/forkOwner/repo/pulls?${FORK_PR_QUERY}`]);
+  });
+
+  it("falls back to the parent repo when gh has no default remote repository set and the fork has no PR", async () => {
+    const noDefaultError = new GitHubCommandError({
+      args: ["pr", "view", "--json", CURRENT_PR_STATUS_FIELDS],
+      cwd: "/repo",
+      exitCode: 1,
+      stderr:
+        "X No default remote repository has been set. To learn more about the default repository, run: gh repo set-default --help",
+    });
+    const runner = createScriptedRunner([
+      { error: noDefaultError },
+      JSON.stringify({
+        owner: { login: "forkOwner" },
+        name: "repo",
+        parent: { owner: { login: "parentOwner" }, name: "parentRepo" },
+        defaultBranchRef: { name: "main" },
+      }),
+      "[]",
+      JSON.stringify([{ number: 88 }]),
+      JSON.stringify({
+        number: 88,
+        url: "https://github.com/parentOwner/parentRepo/pull/88",
+        title: "Upstream PR",
+        state: "OPEN",
+        isDraft: false,
+        baseRefName: "main",
+        headRefName: "feature/fork",
+        mergedAt: null,
+        statusCheckRollup: [],
+        reviewDecision: null,
+        headRepositoryOwner: { login: "forkOwner" },
+      }),
+    ]);
+    const service = createGitHubService({
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      resolveRepoSlug: async () => "forkOwner/repo",
+      now: () => 100,
+    });
+
+    const status = await service.getCurrentPullRequestStatus({
+      cwd: "/repo",
+      headRef: "feature/fork",
+    });
+
+    expect(status).toMatchObject({
+      number: 88,
+      repoOwner: "parentOwner",
+      repoName: "parentRepo",
+      headRefName: "feature/fork",
+    });
+    expect(runner.calls[2]?.args).toEqual(["api", `repos/forkOwner/repo/pulls?${FORK_PR_QUERY}`]);
+    expect(runner.calls[3]?.args).toEqual([
+      "api",
+      `repos/parentOwner/parentRepo/pulls?${FORK_PR_QUERY}`,
+    ]);
+  });
+
+  it("falls back to the fork repository when the parent repository has no PR for the branch", async () => {
+    const runner = createScriptedRunner([
+      { error: noPullRequestError() },
+      JSON.stringify({
+        owner: { login: "forkOwner" },
+        name: "repo",
+        parent: { owner: { login: "parentOwner" }, name: "parentRepo" },
+      }),
+      "[]",
+      JSON.stringify([{ number: 3 }]),
+      JSON.stringify({
+        number: 3,
+        url: "https://github.com/forkOwner/repo/pull/3",
+        title: "Fork self PR",
+        state: "OPEN",
+        isDraft: false,
+        baseRefName: "main",
+        headRefName: "feature/fork",
+        mergedAt: null,
+        statusCheckRollup: [],
+        reviewDecision: null,
+        headRepositoryOwner: { login: "forkOwner" },
+      }),
+    ]);
+    const service = createGitHubService({
+      runner: runner.runner,
+      resolveGhPath: async () => "/usr/bin/gh",
+      now: () => 100,
+    });
+
+    const status = await service.getCurrentPullRequestStatus({
+      cwd: "/repo",
+      headRef: "feature/fork",
+    });
+
+    expect(status).toMatchObject({
+      number: 3,
+      repoOwner: "forkOwner",
+      repoName: "repo",
+      headRefName: "feature/fork",
+    });
+    expect(runner.calls[2]?.args).toEqual([
+      "api",
+      `repos/parentOwner/parentRepo/pulls?${FORK_PR_QUERY}`,
+    ]);
+    expect(runner.calls[3]?.args).toEqual(["api", `repos/forkOwner/repo/pulls?${FORK_PR_QUERY}`]);
   });
 
   it("measures a still-running check to now, so a pending check reports a duration too", () => {
