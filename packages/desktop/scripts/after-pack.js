@@ -168,16 +168,12 @@ exports.default = async function afterPack(context) {
 
   pruneNativeModules(context.appOutDir, platform, arch);
 
+  let smokeTarget = null;
+
   if (platform === "darwin" && process.env.PASEO_MAC_ADHOC_SIGN === "1") {
     const appPath = path.join(context.appOutDir, `${EXECUTABLE_NAME}.app`);
     adhocSignMacApp(appPath);
-    if (arch !== process.arch) {
-      console.log(
-        `Skipping packaged-app smoke: build arch ${arch} differs from host ${process.arch}.`,
-      );
-    } else {
-      await smokeUnpackedAppIfRequested(appPath);
-    }
+    smokeTarget = appPath;
   }
 
   if (platform === "linux") {
@@ -185,12 +181,16 @@ exports.default = async function afterPack(context) {
   }
 
   if (platform === "linux" || platform === "win32") {
+    smokeTarget = context.appOutDir;
+  }
+
+  if (smokeTarget !== null) {
     if (arch !== process.arch) {
       console.log(
         `Skipping packaged-app smoke: build arch ${arch} differs from host ${process.arch}.`,
       );
     } else {
-      await smokeUnpackedAppIfRequested(context.appOutDir);
+      await smokeUnpackedAppIfRequested(smokeTarget);
     }
   }
 };

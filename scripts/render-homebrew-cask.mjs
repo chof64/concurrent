@@ -4,6 +4,8 @@ import path from "node:path";
 import { isMainModule } from "./is-main-module.mjs";
 
 const SHA256_PATTERN = /^[0-9a-f]{64}$/;
+const VERSION_PATTERN = /^[0-9A-Za-z.+-]+$/;
+const TAG_PATTERN = /^[0-9A-Za-z._+-]+$/;
 
 export function extractAssetSha256(checksumsText, assetName) {
   for (const rawLine of checksumsText.split(/\r?\n/)) {
@@ -26,8 +28,11 @@ export function renderHomebrewCask({
   repo = "chof64/concurrent",
   signed = false,
 }) {
-  if (!version || typeof version !== "string") {
-    throw new Error("version is required");
+  if (!version || typeof version !== "string" || !VERSION_PATTERN.test(version)) {
+    throw new Error(`Invalid version: ${version}`);
+  }
+  if (!tag || typeof tag !== "string" || !TAG_PATTERN.test(tag)) {
+    throw new Error(`Invalid release tag: ${tag}`);
   }
   if (!SHA256_PATTERN.test(sha256)) {
     throw new Error(`Invalid sha256 digest: ${sha256}`);
@@ -60,7 +65,9 @@ export function renderHomebrewCask({
       "  postflight do",
       '    system_command "/usr/bin/xattr",',
       '                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Concurrent.app"],',
-      "                   sudo: false",
+      "                   sudo: false,",
+      "                   must_succeed: false,",
+      "                   print_stderr: false",
       "  end",
     );
   }

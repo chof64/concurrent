@@ -38,6 +38,8 @@ test("renders an unsigned arm64 Homebrew Cask with quarantine removal and concur
   assert.match(cask, /depends_on macos: ">= :ventura"/);
   assert.match(cask, /binary "#\{appdir\}\/Concurrent\.app\/Contents\/Resources\/bin\/concurrent"/);
   assert.match(cask, /com\.apple\.quarantine/);
+  assert.match(cask, /must_succeed: false/);
+  assert.match(cask, /print_stderr: false/);
 });
 
 test("omits quarantine postflight when the macOS build is signed and notarized", () => {
@@ -50,4 +52,16 @@ test("omits quarantine postflight when the macOS build is signed and notarized",
 
   assert.doesNotMatch(cask, /postflight/);
   assert.doesNotMatch(cask, /com\.apple\.quarantine/);
+});
+
+test("rejects malformed version or tag values that could break Ruby syntax", () => {
+  assert.throws(
+    () => renderHomebrewCask({ version: '0.23.2"', sha256: SAMPLE_SHA }),
+    /Invalid version/,
+  );
+  assert.throws(
+    () =>
+      renderHomebrewCask({ version: "0.23.2", tag: "v0.23.2#{system('id')}", sha256: SAMPLE_SHA }),
+    /Invalid release tag/,
+  );
 });

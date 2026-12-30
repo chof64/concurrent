@@ -683,17 +683,26 @@ jobs:
           manifests_dir="$PWD/final"
           mkdir -p "$manifests_dir"
 
+          ran_platforms=0
           expected_manifests=()
+          macos_signed="${{ needs.publish-macos.outputs.signed }}"
           if [[ "${{ needs.publish-macos.result }}" != "skipped" ]]; then
-            expected_manifests+=("${RELEASE_CHANNEL}-mac.yml")
+            ran_platforms=$((ran_platforms + 1))
+            if [[ "$macos_signed" == "true" ]]; then
+              expected_manifests+=("${RELEASE_CHANNEL}-mac.yml")
+            else
+              echo "Skipping ${RELEASE_CHANNEL}-mac.yml upload for ad-hoc signed macOS build; Squirrel.Mac auto-updates require Apple Developer ID signing."
+            fi
           fi
           if [[ "${{ needs.publish-linux.result }}" != "skipped" ]]; then
+            ran_platforms=$((ran_platforms + 1))
             expected_manifests+=("${RELEASE_CHANNEL}-linux.yml")
           fi
           if [[ "${{ needs.publish-windows.result }}" != "skipped" ]]; then
+            ran_platforms=$((ran_platforms + 1))
             expected_manifests+=("${RELEASE_CHANNEL}.yml")
           fi
-          if (( ${#expected_manifests[@]} == 0 )); then
+          if (( ran_platforms == 0 )); then
             echo "::error::No desktop platforms ran for this release"
             exit 1
           fi
@@ -719,7 +728,7 @@ jobs:
             fi
           done
 
-          if [[ "${{ needs.publish-macos.result }}" == "success" ]]; then
+          if [[ "${{ needs.publish-macos.result }}" == "success" && "$macos_signed" == "true" ]]; then
             manifest_name="${RELEASE_CHANNEL}-mac.yml"
             shopt -s nullglob
             mac_manifests=( mac-manifest-*/"${manifest_name}" )
@@ -740,17 +749,19 @@ jobs:
 
           shopt -s nullglob
           files=( "$manifests_dir"/*.yml )
-          if (( ${#files[@]} == 0 )); then
+          if (( ${#expected_manifests[@]} > 0 && ${#files[@]} == 0 )); then
             echo "::error::No manifest artifacts were available to publish"
             exit 1
           fi
-          timestamp="$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")"
-          node ../scripts/stamp-rollout.mjs --release-date "$timestamp" --rollout-hours "$ROLLOUT_HOURS" "${files[@]}"
-          node ../scripts/validate-desktop-manifests.mjs \
-            --release-date "$timestamp" \
-            --rollout-hours "$ROLLOUT_HOURS" \
-            "${files[@]}"
-          gh release upload "$release_lookup" "${files[@]}" --clobber --repo "${{ github.repository }}"
+          if (( ${#files[@]} > 0 )); then
+            timestamp="$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")"
+            node ../scripts/stamp-rollout.mjs --release-date "$timestamp" --rollout-hours "$ROLLOUT_HOURS" "${files[@]}"
+            node ../scripts/validate-desktop-manifests.mjs \
+              --release-date "$timestamp" \
+              --rollout-hours "$ROLLOUT_HOURS" \
+              "${files[@]}"
+            gh release upload "$release_lookup" "${files[@]}" --clobber --repo "${{ github.repository }}"
+          fi
 
           failed_builds=()
           [[ "${{ needs.publish-macos.result }}" =~ ^(success|skipped)$ ]] || failed_builds+=(macOS)
@@ -792,21 +803,21 @@ jobs:
         shell: bash
         run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" >> "$GITHUB_ENV"
 
-      - name: Check Homebrew tap token
+      - name: Check Homebrew tap deploy key
         id: tap_config
         if: env.IS_SMOKE_TAG != 'true' && env.IS_PRERELEASE != 'true'
         shell: bash
         env:
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
           HOMEBREW_TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO }}
         run: |
           tap_repo="${HOMEBREW_TAP_REPO:-${GITHUB_REPOSITORY_OWNER}/homebrew-tap}"
           echo "repo=$tap_repo" >> "$GITHUB_OUTPUT"
-          if [[ -n "$HOMEBREW_TAP_TOKEN" ]]; then
+          if [[ -n "$HOMEBREW_TAP_DEPLOY_KEY" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "HOMEBREW_TAP_TOKEN secret is not set; skipping push to $tap_repo. concurrent.rb is attached to the GitHub Release."
+            echo "HOMEBREW_TAP_DEPLOY_KEY secret is not set; skipping push to $tap_repo. concurrent.rb is attached to the GitHub Release."
           fi
 
       - name: Download Homebrew Cask artifact
@@ -821,7 +832,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: ${{ steps.tap_config.outputs.repo }}
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
           path: homebrew-tap
 
       - name: Commit and push Cask update
@@ -840,4 +851,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Casks/concurrent.rb
           git commit -m "chore(cask): update concurrent to $DESKTOP_VERSION"
-          git push
+          git push -u origin HEAD
