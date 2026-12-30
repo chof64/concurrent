@@ -3,6 +3,7 @@ npmRebuild: false
 appId: com.madebydev.concurrent.desktop
 productName: Concurrent
 executableName: Concurrent
+copyright: "Copyright © 2026-present Chad Fernandez (Concurrent). Portions copyright © 2025-present Mohamed Boudra and Paseo contributors."
 protocols:
   - name: Concurrent agent link
     schemes:

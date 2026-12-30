@@ -1,21 +1,54 @@
 Concurrent
 https://github.com/chof64/concurrent
+Copyright (c) 2026-present Chad Fernandez (Concurrent work and modifications)
 
-This software is a derivative work forked from Paseo
-(https://github.com/getpaseo/paseo), Copyright (c) 2025-present Mohamed Boudra,
-licensed under the Apache License, Version 2.0 (see LICENSE).
+Fork Origin & Upstream Attribution
+----------------------------------
+Concurrent is a derivative work forked from Paseo
+(https://github.com/getpaseo/paseo) at upstream commit 45e16b0b7.
+
+Pre-fork Paseo work is copyrighted by and attributed to Mohamed Boudra and
+Paseo contributors (Copyright (c) 2025-present Mohamed Boudra), licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+Selective Upstream Merges (Cherry-Picks)
+----------------------------------------
+Concurrent selectively cherry-picks specific fixes, improvements, and updates
+from upstream Paseo (https://github.com/getpaseo/paseo) rather than merging
+upstream wholesale. Upstream changes cherry-picked into Concurrent remain
+attributed to Mohamed Boudra and the Paseo contributors who authored them,
+with original git authorship and attribution notices preserved.
+
+Concurrent work and modifications—including new features, fork-specific files,
+and modifications to upstream Paseo files—are Copyright (c) 2026-present Chad
+Fernandez and licensed under the Apache License, Version 2.0.
 
 Third-party components incorporated into this repository remain licensed under
 the terms provided by their respective copyright holders.
 
-Modification notices (Apache License, Version 2.0, Section 4(b)):
+Modification Notice Convention (Apache License, Version 2.0, Section 4(b))
+--------------------------------------------------------------------------
+Upstream Paseo files modified in this fork carry a standardized header notice
+using the file format's comment syntax:
 
-Modified source, script, configuration, markup, and documentation files carry
-an inline "Modified in 2026 for Concurrent (@chof64/concurrent)" header notice.
+  // Modified in [Year] for Concurrent (@chof64/concurrent)
 
-The following modified files use formats that do not support inline comments
-(JSON manifests, lockfiles, localization data, and plain-text store metadata)
-and were modified in 2026 for Concurrent (@chof64/concurrent):
+Format equivalents:
+- JS / TS / MJS:   // Modified in [Year] for Concurrent (@chof64/concurrent)
+- Shell / YAML /
+  Docker / Ignore: # Modified in [Year] for Concurrent (@chof64/concurrent)
+- Windows Batch:   REM Modified in [Year] for Concurrent (@chof64/concurrent)
+- HTML / Markdown: <!-- Modified in [Year] for Concurrent (@chof64/concurrent) -->
+
+The notice is placed on line 1, or on line 2 immediately after a required
+line-1 directive (such as #!, # syntax=, <!doctype html>, @echo off,
+"use strict";, or // @vitest-environment).
+
+Modified Files Without Inline Comment Support
+---------------------------------------------
+The following upstream files use formats that do not support inline header
+comments (JSON manifests, lockfiles, localization JSON, and plain-text store
+metadata) and were modified in 2026 for Concurrent (@chof64/concurrent):
 
 - fastlane/metadata/android/en-US/full_description.txt
 - package-lock.json

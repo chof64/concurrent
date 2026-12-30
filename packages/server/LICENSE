@@ -1,11 +1,15 @@
-Copyright (c) 2025-present Mohamed Boudra
+Copyright (c) 2026-present Chad Fernandez (Concurrent work and modifications)
+Copyright (c) 2025-present Mohamed Boudra and Paseo contributors
+  (original upstream Paseo work and selectively cherry-picked upstream updates)
 
 Portions of this software are licensed as follows:
 
-* Third-party components incorporated into Paseo remain licensed under
+* Third-party components incorporated into this software remain licensed under
   the licenses provided by their respective copyright holders.
-* Except for those third-party components, Paseo is licensed under the
-  Apache License, Version 2.0, reproduced below.
+* Except for those third-party components, Concurrent (including original
+  upstream Paseo work, selectively cherry-picked Paseo updates, and Concurrent
+  work and modifications) is licensed under the Apache License, Version 2.0,
+  reproduced below.
 
 
                                  Apache License
