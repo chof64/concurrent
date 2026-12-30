@@ -1,262 +1,81 @@
-<p align="center">
-  <img src="packages/website/public/logo.svg" width="64" height="64" alt="Concurrent logo">
-</p>
+# Concurrent
 
-<h1 align="center">Concurrent</h1>
+An opinionated fork of [Paseo](https://github.com/getpaseo/paseo) for running and orchestrating local and remote AI coding agents, focused on simpler workflows and a leaner codebase.
 
-<p align="center">
-  <em>A fork of <a href="https://github.com/getpaseo/paseo">Paseo</a>, tracking upstream fixes and updates.</em>
-</p>
+## Direction
 
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a>
-</p>
+Concurrent builds on Paseo's core daemon, worktree isolation, and multi-provider agent runtime while steering the product toward a tighter set of opinionated workflows:
 
-<p align="center">
-  <a href="https://github.com/chof64/paseo/stargazers">
-    <img src="https://img.shields.io/github/stars/chof64/paseo?style=flat&logo=github" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/chof64/paseo/releases">
-    <img src="https://img.shields.io/github/v/release/chof64/paseo?style=flat&logo=github" alt="GitHub release">
-  </a>
-  <a href="https://x.com/moboudra">
-    <img src="https://img.shields.io/badge/%40moboudra-555?logo=x" alt="X">
-  </a>
-  <a href="https://discord.gg/jz8T2uahpH">
-    <img src="https://img.shields.io/badge/Discord-555?logo=discord" alt="Discord">
-  </a>
-  <a href="https://www.reddit.com/r/PaseoAI/">
-    <img src="https://img.shields.io/badge/Reddit-555?logo=reddit" alt="Reddit">
-  </a>
-</p>
+- **Simplified UI and frontends:** Cleaner, less cluttered surfaces focused on day-to-day agent orchestration, diffs, terminals, and review.
+- **Seamless sandbox orchestration:** First-class integration with remote and cloud sandboxes—supporting **Instabox** via SDK first, with additional sandbox providers to follow.
+- **Centralized MCP and Skills:** Configure and share MCP servers and agent skills from one place across agents, workspaces, and hosts.
 
-<p align="center">
-  <strong>The agentic development environment</strong><br>
-  Run many coding agents at once, on any machine. From your desk and from your phone.
-</p>
+## Keeping It Lean
 
-<p align="center">
-  <img src="assets/readme-screenshots/desktop.png" alt="Paseo on a Mac: workspaces grouped by status, an agent chat, a browser, a terminal, and the changes for a pull request" width="100%">
-</p>
+To stay fast, focused, and maintainable, Concurrent intentionally trims features that add complexity outside its core workflow:
 
-<p align="center">
-  <img src="assets/readme-screenshots/iphone.png" alt="Paseo on an iPhone: the workspace list, an agent chat, a diff, and a terminal" width="100%">
-</p>
+- **No plugin platform:** Removing the third-party plugin runtime and gallery in favor of cohesive, built-in capabilities.
+- **Unified tech stack (in progress):** Consolidating toward a smaller, focused frontend and runtime stack (final stack decisions TBD).
 
-Concurrent is an open source environment for working with coding agents (forked from [Paseo](https://github.com/getpaseo/paseo)). Start them, see what each one is doing, review their changes, and merge, all in one place.
+## Tracking Upstream Paseo
 
-- **Your agents and subscriptions:** Concurrent runs Claude Code, Codex, Copilot, OpenCode, Pi, Cursor, Antigravity, Mistral Vibe, Muse Code, and many other agents as you installed them, with your skills and configuration. Switch providers at any time.
-- **Many agents at once:** Give each task its own [workspace](https://paseo.sh/docs/workspaces) and Git worktree, so agents do not overwrite each other's work.
-- **Orchestration:** An agent in Concurrent can create worktrees, start other agents, and send them messages, across providers.
-- **Review and merge:** Read diffs, edit files, use terminals, check your app in the built-in browser, and merge pull requests, in split panes that you arrange.
-- **Native mobile apps:** Start agents, use terminals, review changes, and merge from iOS or Android, wherever you are.
-- **Any machine:** Run agents on your laptop, a server at home, or the cloud. Connect directly, through SSH or Tailscale, or through the optional end-to-end encrypted relay.
-- **Automation:** Use the [CLI](#cli), the [TypeScript SDK](#typescript-sdk), or the [MCP server](https://paseo.sh/docs/mcp). [Concurrent Hub](https://paseo.sh/docs/hub) starts agents on your machines from a GitHub issue, a Slack message, or a schedule.
-- **Voice:** Dictate a task or talk it through in voice mode.
-- **Private:** No telemetry, tracking, or forced login. Your code stays on your machine.
+Concurrent is designed to pull bug fixes and core improvements from [`getpaseo/paseo`](https://github.com/getpaseo/paseo) with minimal merge friction:
 
-## Sponsors
-
-<!-- Sponsors: follow the instructions in packages/website/src/data/sponsors.ts. -->
-<table>
-  <tr valign="top">
-    <td align="center" width="50%"><a href="https://hoplite.sh/?utm_source=paseo&utm_medium=readme&utm_campaign=sponsor"><picture><source media="(prefers-color-scheme: dark)" srcset="packages/website/public/sponsors/hoplite-on-dark.svg"><img src="packages/website/public/sponsors/hoplite-on-light.svg" alt="Hoplite" height="56"></picture></a><br><sub>Hoplite runs swarms of coding agents in the cloud.</sub></td>
-    <td align="center" width="50%"><a href="https://encore.dev/?utm_source=paseo&utm_medium=readme&utm_campaign=sponsor"><picture><source media="(prefers-color-scheme: dark)" srcset="packages/website/public/sponsors/encore-on-dark.svg"><img src="packages/website/public/sponsors/encore-on-light.svg" alt="Encore" height="56"></picture></a><br><sub>Encore lets AI agents ship to production safely, at scale, in your own cloud.</sub></td>
-  </tr>
-  <tr valign="top">
-    <td align="center" width="50%"><a href="https://logits.com/?utm_source=paseo&utm_medium=readme&utm_campaign=sponsor"><picture><source media="(prefers-color-scheme: dark)" srcset="packages/website/public/sponsors/logits-on-dark.svg"><img src="packages/website/public/sponsors/logits-on-light.svg" alt="Logits" height="56"></picture></a><br><sub>Logits is a neolab that trains custom models and offers optimized inference for enterprises.</sub></td>
-    <td align="center" width="50%"><a href="https://my.host/?utm_source=paseo&utm_medium=readme&utm_campaign=sponsor"><picture><source media="(prefers-color-scheme: dark)" srcset="packages/website/public/sponsors/myhost-on-dark.svg"><img src="packages/website/public/sponsors/myhost-on-light.svg" alt="my.host" height="56"></picture></a><br><sub>my.host offers fast, affordable VPS servers, ready for your AI agents via MCP.</sub></td>
-  </tr>
-  <tr valign="top">
-    <td align="center" width="50%"><a href="https://coreload.com/?utm_source=paseo&utm_medium=readme&utm_campaign=sponsor"><picture><source media="(prefers-color-scheme: dark)" srcset="packages/website/public/sponsors/coreload-on-dark.svg"><img src="packages/website/public/sponsors/coreload-on-light.svg" alt="Coreload" height="56"></picture></a><br><sub>Agent-scale CI. 2× faster & 14× cheaper than GitHub. Independently verified #1 on runnersbench.com.</sub></td>
-    <td align="center" valign="middle" width="50%"><a href="https://paseo.sh/sponsor">Become a sponsor</a></td>
-  </tr>
-</table>
-
-## Terminals
-
-Open terminals beside your agents, on the machine where the workspace runs. The same terminals are open on your phone.
-
-<p align="center">
-  <img src="assets/readme-screenshots/desktop-terminal.png" alt="Terminals in Paseo on a Mac: an editor, a test run, and a development server in split panes" width="100%">
-</p>
-
-## Plugins
-
-Your agents can change Concurrent itself. Ask for a screen, a theme, or an integration, and the agent builds it as a plugin. It works on desktop, web, iOS, and Android, and installs without a restart.
-
-Plugins can add:
-
-- **UI:** screens, sidebar items, workspace panels, Command Center items, slash commands, composer pills, attachment sources, timeline items, and themes.
-- **Agent behavior:** change configuration, environment, and MCP servers, answer permission requests, and follow up when a turn ends.
-- **Providers:** add a coding agent as a provider.
-
-To install a plugin from the registry, run `concurrent plugin add owner/slug`. You can also install one from Git or a local directory.
-
-**[Browse plugins](https://paseo.sh/plugins)** · **[Plugin docs](https://paseo.sh/docs/plugins)**
-
-Plugins run with access to your daemon machine and inside connected clients. Install only code that you trust.
-
-## Getting Started
-
-Concurrent runs a server called the daemon on the machine where your agents work. The desktop, mobile, and web apps and the CLI connect to it.
-
-### Prerequisites
-
-You need at least one agent CLI installed and configured with your credentials:
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- [Codex](https://github.com/openai/codex)
-- [GitHub Copilot](https://github.com/features/copilot/cli/)
-- [OpenCode](https://github.com/anomalyco/opencode)
-- [Pi](https://pi.dev)
-- [Antigravity](https://paseo.sh/docs/providers/antigravity)
-- [Mistral Vibe](https://paseo.sh/docs/providers/mistral-vibe)
-- [Muse Code](https://paseo.sh/docs/providers/muse-code)
-- [fx](https://paseo.sh/docs/providers/fx)
-- [Hoplite](https://paseo.sh/docs/providers/hoplite)
-
-Paseo also runs Cursor, Gemini CLI, and many other agents. See [Supported providers](https://paseo.sh/docs/providers) for the full list and setup steps.
-
-### Desktop app (recommended)
-
-Download it from [paseo.sh/download](https://paseo.sh/download) or the [GitHub releases page](https://github.com/getpaseo/paseo/releases). The app starts the daemon for you.
-
-To connect from your phone, open **Settings → your host → Pair Device**.
-
-### Server
-
-On a server, a VM, or any machine without the desktop app, install the CLI and start the daemon:
-
-```bash
-npm install -g @getpaseo/cli
-paseo
-```
-
-Paseo starts, then asks whether to enable the end-to-end encrypted relay for device pairing. If you decline, connect over SSH, Tailscale, or direct TCP.
-
-For full setup and configuration, see:
-
-- [Docs](https://paseo.sh/docs)
-- [Remote access](https://paseo.sh/docs/server/remote-access)
-- [Configuration reference](https://paseo.sh/docs/configuration)
-
-### Docker
-
-Run the Paseo daemon and self-hosted web UI in Docker:
-
-```bash
-docker run -d --name paseo \
-  -p 6767:6767 \
-  -e PASEO_PASSWORD=change-me \
-  -v "$PWD/paseo-home:/home/paseo" \
-  -v "$PWD:/workspace" \
-  ghcr.io/getpaseo/paseo:latest
-```
-
-Open `http://localhost:6767` after it starts. Extend the base image with the agent CLIs you use, then provide credentials through environment variables or the persistent `/home/paseo` volume. See the [Docker documentation](https://paseo.sh/docs/server/docker) for full setup details.
+- User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
+- Internal workspace package names (`@getpaseo/*`), protocol internals, and runtime config paths (`~/.paseo`, `paseo.json`, `PASEO_*` environment variables) are kept aligned with upstream.
 
 ## CLI
 
-Start, follow, and direct agents from the terminal or a script.
+Run, monitor, and steer coding agents from the terminal (`paseo` remains available as a compatibility alias):
 
 ```bash
 concurrent run --provider claude "implement user authentication"
 
-# choose a model and work in a new worktree
-concurrent run --provider codex/gpt-5.5 --new-workspace worktree --new-branch feature-x "implement feature X"
+# Work in an isolated git worktree on a new branch
+concurrent run --provider codex --new-workspace worktree --new-branch feature-x "implement feature X"
 
 concurrent ls                           # list running agents
-concurrent attach abc123                # stream live output
-concurrent send abc123 "also add tests" # follow-up task
-
-# run on a remote daemon; --cwd is a path on that host
-concurrent run --host workstation.local:6767 --cwd /workspace "run the full test suite"
+concurrent attach <agent-id>            # stream live output
+concurrent send <agent-id> "add tests"  # send a follow-up prompt
 ```
-
-See the [CLI guide](https://paseo.sh/docs/cli) and the [full command reference](https://paseo.sh/docs/reference/cli).
-
-## TypeScript SDK
-
-The desktop and mobile apps are clients of the same server API that is open to you. Use it from TypeScript with `@getpaseo/client`:
-
-```ts
-import { createPaseoClient } from "@getpaseo/client";
-
-const client = createPaseoClient({ url: "ws://127.0.0.1:6767/ws" });
-await client.connect();
-
-const agent = await client.agents.create({
-  config: { provider: "codex/gpt-5.5" },
-  cwd: "/Users/me/dev/storefront",
-  prompt: "Review the current diff and name the riskiest change.",
-});
-
-const result = await agent.waitForFinish();
-console.log(result.lastMessage);
-
-await client.close();
-```
-
-See the [SDK quickstart](https://paseo.sh/docs/sdk), [recipes](https://paseo.sh/docs/sdk/recipes), and [API reference](https://paseo.sh/docs/reference/sdk).
-
-## Skills
-
-[Skills](https://paseo.sh/docs/skills) teach your agents to work with other agents through Paseo.
-
-```bash
-npx skills add getpaseo/paseo
-```
-
-Then use them in any agent conversation:
-
-- `/paseo`: manage agents, workspaces, and schedules.
-- `/paseo-handoff`: transfer a task and its context to another agent. For example, plan with Claude Code, then hand off the implementation to Codex.
-- `/paseo-advisor`: get a second opinion on your current work.
-- `/paseo-committee`: get two independent analyses of a difficult problem.
 
 ## Development
 
-Packages in this monorepo (internal `@getpaseo/*` workspace package names, `~/.paseo`, `paseo.json`, and `PASEO_*` env vars are intentionally preserved for clean upstream merges):
+### Prerequisites
 
-- `packages/server`: Concurrent daemon (agent process orchestration, WebSocket API, MCP server)
-- `packages/app`: Expo client (iOS, Android, web)
-- `packages/cli`: `concurrent` (and `paseo` alias) CLI for daemon and agent workflows
-- `packages/desktop`: Electron desktop app
-- `packages/relay`: Relay transport and encryption used by the daemon and clients
-- `packages/website`: Marketing site and documentation
+- Node.js `>= 22.16.0` (managed via `mise` / `.mise.toml`)
+- At least one coding agent CLI installed and authenticated (e.g. Claude Code, Codex, OpenCode, Copilot CLI, Gemini CLI, Cursor)
 
-Common commands:
+### Monorepo Layout
+
+- `packages/server` — Daemon (agent orchestration, WebSocket API, MCP server, terminal workers)
+- `packages/app` — Client app (web, iOS, Android)
+- `packages/desktop` — Electron desktop wrapper
+- `packages/cli` — `concurrent` CLI (`@getpaseo/cli`)
+- `packages/client` & `packages/protocol` — Shared TypeScript SDK and wire protocol
+- `packages/relay` — End-to-end encrypted relay transport
+- `packages/website` — Site and docs
+
+### Common Commands
 
 ```bash
-# run all local dev services
-npm run dev
+# Install dependencies
+npm install
 
-# run individual surfaces
-npm run dev:server
-npm run dev:app
-npm run dev:desktop
-npm run dev:website
+# Run local dev services
+npm run dev              # daemon (127.0.0.1:6768)
+npm run dev:app          # client app
+npm run dev:desktop      # Electron desktop app
+npm run dev:website      # website
 
-# build the server stack
+# Build server & CLI stack
 npm run build:server
 
-# repo-wide checks
+# Typecheck & lint
 npm run typecheck
+npm run lint
 ```
 
-## Support Paseo
+## Attribution & License
 
-Paseo is an independent project used by tens of thousands of developers daily, shaped by the community and funded by the people who use it. Support the work on [GitHub Sponsors](https://github.com/sponsors/boudra). Companies can [sponsor Paseo](https://paseo.sh/sponsor#spot) monthly and have their logo shown at the top of this README and on the paseo.sh homepage and docs.
-
-## Related projects
-
-- [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay): the official distributed relay, written in Elixir
-- [paseo-vscode](https://marketplace.visualstudio.com/items?itemName=hinnes.paseo-vscode): a VS Code extension
-
-## License
-
-Apache-2.0
+Licensed under [Apache-2.0](LICENSE). Forked from [Paseo](https://github.com/getpaseo/paseo) by Mohamed Boudra and contributors.
