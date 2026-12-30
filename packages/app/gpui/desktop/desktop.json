@@ -1,8 +1,8 @@
 {
-  "identifier": "sh.paseo.gpui",
+  "identifier": "com.madebydev.concurrent.gpui",
   "icon": "../../../desktop/assets/icon.png",
   "window": {
-    "title": "Paseo",
+    "title": "Concurrent",
     "width": 1200,
     "height": 800,
     "titleBar": "hidden",
@@ -12,7 +12,7 @@
     "macos": {
       "minimumSystemVersion": "15.0",
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Paseo uses the microphone to dictate prompts and voice commands."
+        "NSMicrophoneUsageDescription": "Concurrent uses the microphone to dictate prompts and voice commands."
       }
     }
   }

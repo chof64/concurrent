@@ -16,13 +16,13 @@ function getWindowsDesktopAppCandidates(env: NodeJS.ProcessEnv = process.env): s
   };
 
   if (env.LOCALAPPDATA) {
-    addCandidate(path.win32.join(env.LOCALAPPDATA, "Programs", "Paseo", "Paseo.exe"));
+    addCandidate(path.win32.join(env.LOCALAPPDATA, "Programs", "Concurrent", "Concurrent.exe"));
   }
 
   for (const key of ["ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"] as const) {
     const programFilesDir = env[key];
     if (programFilesDir) {
-      addCandidate(path.win32.join(programFilesDir, "Paseo", "Paseo.exe"));
+      addCandidate(path.win32.join(programFilesDir, "Concurrent", "Concurrent.exe"));
     }
   }
 
@@ -44,12 +44,15 @@ export function findDesktopApp(
 
   let candidates: string[] = [];
   if (platform === "darwin") {
-    candidates = ["/Applications/Paseo.app", path.join(home, "Applications", "Paseo.app")];
+    candidates = [
+      "/Applications/Concurrent.app",
+      path.join(home, "Applications", "Concurrent.app"),
+    ];
   } else if (platform === "linux") {
     candidates = [
-      "/usr/bin/Paseo",
-      "/opt/Paseo/Paseo",
-      path.join(home, "Applications", "Paseo.AppImage"),
+      "/usr/bin/Concurrent",
+      "/opt/Concurrent/Concurrent",
+      path.join(home, "Applications", "Concurrent.AppImage"),
     ];
   } else if (platform === "win32") {
     candidates = getWindowsDesktopAppCandidates(env);
@@ -85,13 +88,15 @@ function spawnDetached(command: string, args: string[]): void {
 
 function launchDesktop(args: string[]): void {
   if (process.env.PASEO_DESKTOP_CLI === "1") {
-    throw new Error("Cannot open Paseo Desktop while running in desktop CLI passthrough mode.");
+    throw new Error(
+      "Cannot open Concurrent Desktop while running in desktop CLI passthrough mode.",
+    );
   }
 
   const desktopApp = findDesktopApp();
   if (!desktopApp) {
     throw new Error(
-      "Paseo desktop app not found. Install it from https://github.com/getpaseo/paseo/releases",
+      "Concurrent desktop app not found. Install it from https://github.com/chof64/paseo/releases",
     );
   }
 

@@ -2,7 +2,7 @@
   "name": "paseo",
   "version": "0.23.1",
   "private": true,
-  "description": "Paseo: voice-controlled development environment for local AI coding agents",
+  "description": "Concurrent: voice-controlled development environment for local AI coding agents",
   "keywords": [
     "development",
     "mcp",
@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/getpaseo/paseo.git"
+    "url": "https://github.com/chof64/paseo.git"
   },
   "workspaces": [
     "plugins",

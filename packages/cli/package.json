@@ -1,14 +1,15 @@
 {
   "name": "@getpaseo/cli",
   "version": "0.23.1",
-  "description": "Paseo CLI - control your AI coding agents from the command line",
+  "description": "Concurrent CLI - control your AI coding agents from the command line",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getpaseo/paseo.git",
+    "url": "git+https://github.com/chof64/paseo.git",
     "directory": "packages/cli"
   },
   "bin": {
+    "concurrent": "bin/concurrent",
     "paseo": "bin/paseo"
   },
   "files": [

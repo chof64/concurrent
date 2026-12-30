@@ -53,7 +53,7 @@ export interface ConnectApp {
 }
 
 const SERVER_NAME = "paseo";
-const DISPLAY_NAME = "Paseo";
+const DISPLAY_NAME = "Concurrent";
 const CODEX_TOKEN_VARIABLE = "PASEO_MCP_TOKEN";
 const TOKEN_PLACEHOLDER = "<token>";
 

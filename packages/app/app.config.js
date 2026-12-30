@@ -85,8 +85,8 @@ function resolveBuildProfile(isFdroidBuild) {
 function resolveVariant(appVariant, isAndroidNightly) {
   if (isAndroidNightly) {
     return {
-      name: "Paseo Nightly",
-      packageId: "sh.paseo.nightly",
+      name: "Concurrent Nightly",
+      packageId: "com.madebydev.concurrent.nightly",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_NIGHTLY",
         fallbackRelativePath: "./.secrets/google-services.nightly.json",
@@ -97,8 +97,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
 
   const variants = {
     production: {
-      name: "Paseo",
-      packageId: "sh.paseo",
+      name: "Concurrent",
+      packageId: "com.madebydev.concurrent",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_PROD",
         fallbackRelativePath: "./.secrets/google-services.prod.json",
@@ -109,8 +109,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
       }),
     },
     development: {
-      name: "Paseo Debug",
-      packageId: "sh.paseo.debug",
+      name: "Concurrent Debug",
+      packageId: "com.madebydev.concurrent.debug",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_DEBUG",
         fallbackRelativePath: "./.secrets/google-services.debug.json",
@@ -152,7 +152,7 @@ module.exports = ({ config } = {}) => {
     version: appConfigVersion.version,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: "paseo",
+    scheme: ["concurrent", "paseo"],
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
