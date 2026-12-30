@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Brand assets
 
 Canonical marks, lockups, and wordmark font for **Paseo** and **Paseo Hub**. These are the source assets for the icons across the app, desktop client, website, docs, and Hub.

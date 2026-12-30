@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { basename, resolve } from "node:path";
 import type pino from "pino";
 import type { JsonValue } from "@getpaseo/protocol/agent-types";

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import englishChangelog from "../../../CHANGELOG.md?raw";
 import { DEFAULT_LOCALE, type Locale, localizePath } from "~/i18n";
 

@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Release
 
 All workspaces share one version and release together. Normal PRs merge into `main` at any time; each release builds in a short-lived release workspace.

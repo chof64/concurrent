@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Nested } from "../../../../../plugin-examples/sidebar-views/client/nested";
 import { lightTheme } from "@/styles/theme";
 import { toPluginTheme } from "../theme";

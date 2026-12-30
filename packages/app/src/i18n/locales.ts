@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export type SupportedLocale = "en";
 export type AppLanguage = "system" | SupportedLocale;
 

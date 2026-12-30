@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { isNightlyVersion } from "@getpaseo/protocol/release-track";
 
 const GITHUB_RELEASES_BASE = "https://github.com/getpaseo/paseo/releases";

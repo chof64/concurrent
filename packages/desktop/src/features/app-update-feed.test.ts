@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Runs electron-updater's real GitHub provider against a fake GitHub that
 // publishes Stable releases and per-Nightly `v<version>` prereleases (pruned
 // down to the newest 5 with tag deletion) the way the release workflows do.

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { createServer, type ServerResponse } from "node:http";
 import type { PluginRegistryIndex } from "@getpaseo/protocol/plugin-registry";

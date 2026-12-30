@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useHostQuery } from "@/data/host-query";
 import type { TFunction } from "i18next";

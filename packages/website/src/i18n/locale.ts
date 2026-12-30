@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * The site's languages and how a language shows in a URL. English pages keep their unprefixed
  * paths.

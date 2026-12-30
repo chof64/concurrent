@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Replays the GitHub events a Nightly produces through every GitHub Actions and
 // EAS workflow trigger, and checks the same filters still start a Stable
 // release. Workflows are parsed with Ruby's Psych, so CI runs this without

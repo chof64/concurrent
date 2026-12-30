@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { promises as fs } from "node:fs";
 import { app } from "electron";
 import log from "electron-log/main";

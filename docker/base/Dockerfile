@@ -1,4 +1,5 @@
 # syntax=docker/dockerfile:1
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 
 ARG NODE_IMAGE=node:22-trixie-slim@sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298
 # Build the workspace packages once, on the build host. The output is plain JS and is
@@ -51,7 +52,7 @@ RUN set -eux; \
     mkdir -p /opt/paseo; \
     node scripts/trace-daemon.mjs > daemon-files.txt; \
     grep -v '^$' daemon-files.txt | tar --no-recursion -T - -cf - | tar -xf - -C /opt/paseo; \
-    cp package.json /opt/paseo/; \
+    cp package.json LICENSE NOTICE /opt/paseo/; \
     cp -r packages/server/dist/server/web-ui /opt/paseo/packages/server/dist/server/
 
 FROM ${NODE_IMAGE}

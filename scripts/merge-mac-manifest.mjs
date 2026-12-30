@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import fs from "node:fs";
 import { dump, load } from "js-yaml";
 import { isMainModule } from "./is-main-module.mjs";

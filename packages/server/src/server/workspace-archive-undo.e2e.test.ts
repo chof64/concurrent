@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonClient } from "./test-utils/daemon-client.js";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import { execFileSync } from "node:child_process";

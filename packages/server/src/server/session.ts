@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // New session subsystems live under `session/<domain>/`, not in this file.
 import {
   findCheckoutWorkspace,

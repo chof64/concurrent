@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 const fs = require("node:fs");
 const path = require("node:path");
 const pkg = require("./package.json");

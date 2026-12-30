@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonRpcError } from "@getpaseo/client";
 import { describeDaemonRpcError } from "@getpaseo/client/internal/daemon-client";
 import { RELAY_ROUTE_ID_PATTERN } from "@getpaseo/protocol/connection-offer";

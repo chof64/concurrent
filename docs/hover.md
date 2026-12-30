@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Hover
 
 Track hover on an outer plain `View` with `onPointerEnter`/`onPointerLeave`. Put press handling on a separate inner `Pressable` without `onHoverIn`/`onHoverOut`.

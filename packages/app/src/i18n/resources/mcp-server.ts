@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /** Settings → MCP Server, the "Connect an app" sheet, and the sign-in approval prompt. */
 const en = {
   title: "MCP Server",

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DesktopWindowBridge, DesktopWindowChromeMode } from "@/desktop/host";
 import { desktopWindowChromeHost as defaultWindowChromeHost } from "@/desktop/window-chrome-host.noop";

@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # CLAUDE.md
 
 Paseo monitors and controls local AI coding agents from mobile, web, desktop, and CLI.
@@ -14,6 +16,7 @@ Paseo monitors and controls local AI coding agents from mobile, web, desktop, an
 - **Protocol:** keep wire compatibility both ways, gate features on `server_info.features.*`, tag shims `COMPAT(name)`. Read [docs/protocol-compatibility.md](docs/protocol-compatibility.md) before touching `packages/protocol`.
 - **Routing:** read [docs/expo-router.md](docs/expo-router.md) before changing routes, startup restore, or workspace selection.
 - **Daemon logs:** `$PASEO_HOME/daemon.log`.
+- **Modification notices (Apache-2.0 §4(b)):** When modifying an upstream Paseo file (or copying and editing one), add `Modified in [Year] for Concurrent (@chof64/concurrent)` at line 1 using the file's comment syntax (or line 2 immediately after a required line-1 directive such as `#!`, `# syntax=`, `<!doctype html>`, `@echo off`, `"use strict";`, or `// @vitest-environment`). For formats that do not support inline comments (e.g. JSON, plain text), list the file in [NOTICE](NOTICE). See [NOTICE](NOTICE) for format equivalents and upstream cherry-pick attribution rules.
 
 ## Platform gating and hover
 

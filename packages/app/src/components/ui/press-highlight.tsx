@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { forwardRef } from "react";
 import { Pressable, type View } from "react-native";
 import { usePressFill } from "./press-highlight.fill";

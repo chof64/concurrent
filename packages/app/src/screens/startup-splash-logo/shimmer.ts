@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { hexColorWithAlpha } from "@/utils/color";
 
 export const DESKTOP_SPLASH_LOGO_SIZE = 96;

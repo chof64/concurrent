@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Canonical Paseo and Paseo Hub brand marks and lockups, sourced directly from
 // `assets/brand/` (see `assets/brand/README.md`).
 

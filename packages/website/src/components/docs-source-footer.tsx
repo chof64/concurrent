@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Doc } from "~/docs";

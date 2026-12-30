@@ -69,6 +69,7 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
   try {
     writeFileSync(path.join(fixtureRoot, "package.json"), JSON.stringify({ version: "0.23.2" }));
     writeFileSync(path.join(fixtureRoot, "LICENSE"), "Apache-2.0\n");
+    writeFileSync(path.join(fixtureRoot, "NOTICE"), "Concurrent\n");
 
     for (const pkg of STAGED_PACKAGES) {
       const pkgRoot = path.join(fixtureRoot, pkg.dir);
@@ -79,6 +80,7 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
           name: pkg.internal,
           version: "0.23.1",
           license: "Apache-2.0",
+          files: ["dist"],
           dependencies: pkg.slug === "cli" ? { "@getpaseo/server": "0.23.1" } : {},
         }),
       );
@@ -111,6 +113,14 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
 
     const cliJs = readFileSync(path.join(outDir, "cli/dist/index.js"), "utf8");
     assert.equal(cliJs, 'export const ref = "@chof64/concurrent-server";\n');
+
+    for (const pkg of STAGED_PACKAGES) {
+      assert.equal(readFileSync(path.join(outDir, pkg.slug, "NOTICE"), "utf8"), "Concurrent\n");
+      const stagedPkg = JSON.parse(
+        readFileSync(path.join(outDir, pkg.slug, "package.json"), "utf8"),
+      );
+      assert.ok(stagedPkg.files.includes("NOTICE"), `${pkg.published} should pack NOTICE`);
+    }
 
     // Web UI files are copied intact without rewriting.
     const webUiHtml = readFileSync(

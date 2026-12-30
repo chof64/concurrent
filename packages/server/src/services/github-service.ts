@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { LRUCache } from "lru-cache";
 import type { ChangeRequestSource } from "./change-request-source.js";
 import {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { getGlobalCliOptions, selectSubcommandWithCommander } from "../../utils/command-options.js";
 import { resolveCliVersion } from "../../version.js";

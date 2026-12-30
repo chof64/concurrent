@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Image } from "expo-image";
 import { Platform, View, type StyleProp, type ViewStyle } from "react-native";

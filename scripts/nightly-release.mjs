@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // The Nightly release record and the decisions the Nightly workflow makes from
 // it. Each Nightly publishes to its own `v<version>` GitHub prerelease carrying
 // Electron desktop, Android APK, and `nightly.json`.

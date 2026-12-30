@@ -87,7 +87,10 @@ export function rewriteInternalPackageNames(text) {
   return text.replace(INTERNAL_SPECIFIER_PATTERN, (_, name) => `${PUBLISH_SCOPE_PREFIX}${name}`);
 }
 
-export function rewriteStagedManifest(manifest, { dir, published, version, repoUrl }) {
+export function rewriteStagedManifest(
+  manifest,
+  { dir, published, version, repoUrl, includeNotice = false },
+) {
   const next = structuredClone(manifest);
   next.name = published;
   next.version = version;
@@ -121,6 +124,10 @@ export function rewriteStagedManifest(manifest, { dir, published, version, repoU
 
   if (published === "@chof64/concurrent-cli") {
     next.bin = { concurrent: "bin/concurrent" };
+  }
+
+  if (includeNotice && Array.isArray(next.files) && !next.files.includes("NOTICE")) {
+    next.files = [...next.files, "NOTICE"];
   }
 
   return next;
@@ -192,6 +199,8 @@ export function stageNpmPackages({
   mkdirSync(outDir, { recursive: true });
 
   const rootLicensePath = path.join(repoRoot, "LICENSE");
+  const rootNoticePath = path.join(repoRoot, "NOTICE");
+  const hasRootNotice = existsSync(rootNoticePath);
   const manifestEntries = [];
 
   for (const pkg of STAGED_PACKAGES) {
@@ -229,12 +238,17 @@ export function stageNpmPackages({
       cpSync(rootLicensePath, path.join(destRoot, "LICENSE"));
     }
 
+    if (hasRootNotice) {
+      cpSync(rootNoticePath, path.join(destRoot, "NOTICE"));
+    }
+
     const rawManifest = JSON.parse(readFileSync(path.join(srcRoot, "package.json"), "utf8"));
     const stagedManifest = rewriteStagedManifest(rawManifest, {
       dir: pkg.dir,
       published: pkg.published,
       version: resolvedVersion,
       repoUrl,
+      includeNotice: hasRootNotice,
     });
     writeFileSync(
       path.join(destRoot, "package.json"),

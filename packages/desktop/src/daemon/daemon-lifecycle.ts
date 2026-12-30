@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /** Runs one app session's daemon starts and stops, one at a time. */
 export interface DaemonLifecycle<Status> {
   /** Joins the start in flight, or begins one after earlier stops finish. */

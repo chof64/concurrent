@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 set -eu
 
 SCRIPT_PATH=$0

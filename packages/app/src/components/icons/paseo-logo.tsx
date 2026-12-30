@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";

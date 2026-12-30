@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Concurrent
 
 An opinionated fork of [Paseo](https://github.com/getpaseo/paseo) for running and orchestrating local and remote AI coding agents, focused on simpler workflows and a leaner codebase.
@@ -20,7 +22,9 @@ To stay fast, focused, and maintainable, Concurrent intentionally trims features
 
 ## Tracking Upstream Paseo
 
-Concurrent is designed to pull bug fixes and core improvements from [`getpaseo/paseo`](https://github.com/getpaseo/paseo) with minimal merge friction:
+Concurrent selectively cherry-picks bug fixes and core improvements from [`getpaseo/paseo`](https://github.com/getpaseo/paseo) rather than merging upstream wholesale. All cherry-picked upstream changes are attributed to Mohamed Boudra and the Paseo contributors who authored them.
+
+To keep selective upstream merges low-friction:
 
 - User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
 - Internal workspace package names (`@getpaseo/*`), protocol internals, and runtime config paths (`~/.paseo`, `paseo.json`, `PASEO_*` environment variables) are kept aligned with upstream.
@@ -79,4 +83,6 @@ npm run lint
 
 ## Attribution & License
 
-Licensed under [Apache-2.0](LICENSE). Forked from [Paseo](https://github.com/getpaseo/paseo) by Mohamed Boudra and contributors.
+Concurrent work and modifications are Copyright (c) 2026-present Chad Fernandez. Concurrent is forked from [Paseo](https://github.com/getpaseo/paseo); pre-fork Paseo work and any selectively cherry-picked upstream updates are Copyright (c) 2025-present Mohamed Boudra and attributed to Mohamed Boudra and the Paseo contributors who authored them.
+
+Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for full attribution, selective upstream cherry-pick policy, modification notice conventions, and modified files that do not support inline header comments.

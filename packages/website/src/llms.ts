@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { getAlternativePages } from "~/data/alternative-pages";
 import { AGENT_PAGES, getAgentPage } from "~/data/agent-pages";
 import { type Doc, getDocsInSidebarOrder } from "~/docs";

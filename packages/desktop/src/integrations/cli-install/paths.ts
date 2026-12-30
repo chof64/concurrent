@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { createRequire } from "node:module";
 import { resolveCliShimPath } from "./path.js";
