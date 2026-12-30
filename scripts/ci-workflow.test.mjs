@@ -1358,12 +1358,12 @@ test("desktop attestation runs after release asset upload", () => {
   }
 });
 
-test("npm release offers a main-only manual dry-run", () => {
+test("npm release offers a main or stable-tag manual run and release.yml dispatches it", () => {
   const workflow = readFileSync(new URL(".github/workflows/npm-release.yml", repoRoot), "utf8");
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(
     workflow,
-    /if: github\.event_name == 'workflow_dispatch'[\s\S]*?REF: \${{ github\.ref }}[\s\S]*?run: test "\$REF" = refs\/heads\/main/,
+    /if: github\.event_name == 'workflow_dispatch'[\s\S]*?refs\/heads\/main[\s\S]*?refs\/tags\/v\*/,
   );
   assert.match(workflow, /dry_run:[\s\S]*?default: true/);
   assert.match(workflow, /id-token: write/);
@@ -1372,6 +1372,15 @@ test("npm release offers a main-only manual dry-run", () => {
   const actions = [...workflow.matchAll(/uses:\s*([^\s#]+)/g)];
   assert.ok(actions.length > 0);
   for (const [, action] of actions) assert.match(action, /@[a-f0-9]{40}$/);
+
+  const releaseWorkflow = readFileSync(new URL(".github/workflows/release.yml", repoRoot), "utf8");
+  assert.match(releaseWorkflow, /workflow_dispatch:/);
+  assert.match(releaseWorkflow, /gh workflow run desktop-release\.yml/);
+  assert.match(releaseWorkflow, /gh workflow run npm-release\.yml/);
+  assert.match(releaseWorkflow, /gh workflow run release-notes-sync\.yml/);
+  for (const [, action] of releaseWorkflow.matchAll(/uses:\s*([^\s#]+)/g)) {
+    assert.match(action, /@[a-f0-9]{40}$/);
+  }
 });
 
 test("nightly workflow pins actions and wires plan and publish jobs", () => {
