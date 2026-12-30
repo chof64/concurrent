@@ -1,14 +1,11 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
-import { existsSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join, resolve as resolvePath } from "node:path";
+import { dirname, resolve as resolvePath } from "node:path";
 import { readProductEnv } from "../server/product-env.js";
 
 // Where the Concurrent CLI lives, for the PATH entry every terminal gets. Kept apart from
 // terminal.ts so the daemon can resolve it without loading node-pty.
-
-const require = createRequire(import.meta.url);
-const CONCURRENT_CLI_BIN_ENTRY = "@chof64/concurrent-cli/bin/concurrent";
+// Launchers that ship the CLI (@chof64/concurrent-cli, @chof64/concurrent-desktop) pass
+// CONCURRENT_CLI; @chof64/concurrent-server does not depend on @chof64/concurrent-cli.
 
 export function resolveExternalProcessPath(filePath: string): string {
   return filePath.replace(/\.asar(?=[/\\]|$)/, ".asar.unpacked");
@@ -21,67 +18,5 @@ export function resolvePaseoCliBinDir(): string | null {
 
 export function resolvePaseoCliExecutablePath(): string | null {
   const configuredCli = readProductEnv(process.env, "CLI")?.trim();
-  if (configuredCli) {
-    return resolvePath(configuredCli);
-  }
-
-  const cliEntrypoint = resolvePaseoCliBinEntrypoint();
-  if (!cliEntrypoint) {
-    return null;
-  }
-
-  const externalCliEntrypoint = resolveExternalProcessPath(cliEntrypoint);
-  const npmBinDir = findNpmBinDir(dirname(externalCliEntrypoint));
-  if (npmBinDir) {
-    const shim = resolvePaseoCliShim(npmBinDir);
-    if (shim) {
-      return shim;
-    }
-  }
-
-  return externalCliEntrypoint;
-}
-
-function resolvePaseoCliBinEntrypoint(): string | null {
-  try {
-    return require.resolve(CONCURRENT_CLI_BIN_ENTRY);
-  } catch {
-    return null;
-  }
-}
-
-function findNpmBinDir(startPath: string): string | null {
-  let current = startPath;
-  while (true) {
-    const candidate = join(current, "node_modules", ".bin");
-    if (hasPaseoCliShim(candidate)) {
-      return candidate;
-    }
-
-    const parent = dirname(current);
-    if (parent === current) {
-      return null;
-    }
-    current = parent;
-  }
-}
-
-function hasPaseoCliShim(binDir: string): boolean {
-  return resolvePaseoCliShim(binDir) !== null;
-}
-
-function resolvePaseoCliShim(binDir: string): string | null {
-  for (const name of paseoCliShimNames()) {
-    const candidate = join(binDir, name);
-    if (existsSync(candidate)) {
-      return candidate;
-    }
-  }
-  return null;
-}
-
-function paseoCliShimNames(): string[] {
-  return process.platform === "win32"
-    ? ["concurrent.cmd", "concurrent.exe", "concurrent"]
-    : ["concurrent"];
+  return configuredCli ? resolvePath(configuredCli) : null;
 }

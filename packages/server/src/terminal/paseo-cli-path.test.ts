@@ -1,10 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { resolve } from "node:path";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { resolvePaseoCliBinDir, resolvePaseoCliExecutablePath } from "./paseo-cli-path.js";
 
 const CONCURRENT_CLI = "CONCURRENT_CLI";
-
 const savedEnv = { ...process.env };
 
 afterEach(() => {
@@ -13,27 +12,24 @@ afterEach(() => {
   delete process.env.PASEO_CLI;
 });
 
-describe("resolvePaseoCliExecutablePath", () => {
-  it("honors the Concurrent CLI override and ignores the Paseo spelling", () => {
-    process.env[CONCURRENT_CLI] = "/tmp/concurrent-cli";
+describe("paseo-cli-path", () => {
+  it("resolves executable and bin dir from CONCURRENT_CLI and ignores PASEO_CLI", () => {
+    const cliPath = path.join(path.sep, "opt", "concurrent", "bin", "concurrent");
+    process.env[CONCURRENT_CLI] = `  ${cliPath}  `;
     process.env.PASEO_CLI = "/tmp/paseo-cli";
 
-    expect(resolvePaseoCliExecutablePath()).toBe(resolve("/tmp/concurrent-cli"));
+    expect(resolvePaseoCliExecutablePath()).toBe(path.resolve(cliPath));
+    expect(resolvePaseoCliBinDir()).toBe(path.dirname(path.resolve(cliPath)));
   });
 
-  it("treats an empty override as unset", () => {
-    process.env[CONCURRENT_CLI] = "";
-    process.env.PASEO_CLI = "/tmp/paseo-cli";
-
-    expect(resolvePaseoCliExecutablePath()).not.toBe(resolve("/tmp/paseo-cli"));
-  });
-
-  it("resolves the workspace CLI when no override is set", () => {
+  it("returns null when CONCURRENT_CLI is unset or blank without resolving @chof64/concurrent-cli", () => {
     delete process.env[CONCURRENT_CLI];
+    process.env.PASEO_CLI = "/tmp/paseo-cli";
+    expect(resolvePaseoCliExecutablePath()).toBeNull();
+    expect(resolvePaseoCliBinDir()).toBeNull();
 
-    const executable = resolvePaseoCliExecutablePath();
-    expect(executable).not.toBeNull();
-    expect(executable!).toMatch(/concurrent(\.cmd|\.exe)?$/);
-    expect(resolvePaseoCliBinDir()).not.toBeNull();
+    process.env[CONCURRENT_CLI] = "   ";
+    expect(resolvePaseoCliExecutablePath()).toBeNull();
+    expect(resolvePaseoCliBinDir()).toBeNull();
   });
 });
