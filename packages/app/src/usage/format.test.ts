@@ -58,67 +58,22 @@ describe("formatShortAmount", () => {
     expect(formatShortAmount(1_234_567, "tokens", "en")).toBe("1.2M");
   });
 
-  it("writes the amount in the app's language, not the device's", async () => {
-    await i18n.changeLanguage("fr");
-    expect(formatShortAmount(12.5, "usd").replace(/\s/g, " ")).toBe("12,50 $US");
-    expect(formatAmount(12345, "credits").replace(/\s/g, " ")).toBe("12 345");
-  });
-
-  it("localizes usage timing without patching the global clock", async () => {
+  it("formats usage timing without patching the global clock", () => {
     const twoHoursFromNow = new Date(NOW + 2 * 60 * 60 * 1000).toISOString();
     const threeDaysAgo = new Date(NOW - 3 * 24 * 60 * 60 * 1000).toISOString();
 
     expect(formatPct(7, "en")).toBe("7%");
     expect(formatResetLabel(twoHoursFromNow, false, NOW)).toBe("resets in 2h");
-
-    await i18n.changeLanguage("ja");
-    expect(formatResetLabel(twoHoursFromNow, false, NOW)).toBe("2時間後にリセット");
-    expect(formatAgo(threeDaysAgo, NOW)).toBe("3日前");
+    expect(formatAgo(threeDaysAgo, NOW)).toBe("3d ago");
   });
 
   it("formats percentages with locale-specific spacing", () => {
     expect(formatPct(42, "fr")).toBe("42\u00a0%");
   });
 
-  it("formats relative-time counts with the active locale", async () => {
-    await i18n.changeLanguage("fr");
-    const days = 1_234;
-    const daysFromNow = new Date(NOW + days * 24 * 60 * 60 * 1000).toISOString();
-    const daysAgo = new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString();
-
-    expect(formatResetLabel(daysFromNow, false, NOW)).toBe("se réinitialise dans 1\u202f234 j");
-    expect(formatAgo(daysAgo, NOW)).toBe("il y a 1\u202f234 j");
-  });
-
-  it("selects Arabic plural forms for relative durations", async () => {
-    await i18n.changeLanguage("ar");
-    const twoHoursFromNow = new Date(NOW + 2 * 60 * 60 * 1000).toISOString();
-    const twoDaysAgo = new Date(NOW - 2 * 24 * 60 * 60 * 1000).toISOString();
-
-    expect(formatResetLabel(twoHoursFromNow, false, NOW)).toBe("تتم إعادة التعيين خلال ساعتين");
-    expect(formatAgo(twoDaysAgo, NOW)).toBe("قبل يومين");
-  });
-
   it("uses locale-aware compact notation for token balances", () => {
     expect(formatAmount(1_234, "tokens", "en")).toBe("1.2K");
     expect(formatAmount(1_234, "tokens", "ar")).toBe("1.2\u00a0ألف");
-  });
-
-  it("localizes known provider-usage labels and preserves provider-specific labels", async () => {
-    await i18n.changeLanguage("ko");
-
-    expect(formatProviderUsageLabel("session", "Session")).toBe("세션");
-    expect(formatProviderUsageLabel("five_hour", "Session")).toBe("세션");
-    expect(formatProviderUsageLabel("five_hour", "5-hour limit")).toBe("5-hour limit");
-    expect(formatProviderUsageLabel("monthly", "Monthly")).toBe("월간");
-    expect(formatProviderUsageLabel("code_review:weekly", "Code review · Weekly")).toBe(
-      "코드 검토 · 주간",
-    );
-    expect(formatProviderUsageLabel("code_review:five_hour", "Code review · 5-hour")).toBe(
-      "코드 검토 · 5-hour",
-    );
-    expect(formatProviderUsageLabel("credits", "Credits")).toBe("크레딧");
-    expect(formatProviderUsageLabel("custom_limit", "Custom limit")).toBe("Custom limit");
   });
 });
 
@@ -201,19 +156,6 @@ describe("exact quota times", () => {
     expect(runsOut(2026, 10, 5, 15, 30)).toMatch(/^runs out Thu, Nov 5, (3:30 PM|15:30)$/);
   });
 
-  it("uses the app language for the exhaustion label and weekday", async () => {
-    await i18n.changeLanguage("ja");
-    const time = new Date(2026, 9, 30, 15, 30).toISOString();
-    expect(formatRunsOutLabel(time, now)?.replace(/\s/g, " ")).toMatch(
-      /^金 (?:3:30 PM|15:30)に上限に到達$/,
-    );
-  });
-
-  it("names the weekday in the app language", async () => {
-    await i18n.changeLanguage("fr");
-    expect(at(2026, 9, 31, 15, 0)).toMatch(/^sam\.? /);
-  });
-
   it("says nothing for a time that has passed", () => {
     expect(formatResetTime(new Date(now - 1).toISOString(), now)).toBeNull();
     expect(formatResetTime(null, now)).toBeNull();
@@ -230,24 +172,6 @@ it("retained reset times that have passed do not claim the quota is resetting", 
 it("says that a usage window percentage is consumed", () => {
   expect(formatDisplayPct(70, "used")).toBe("70% used");
   expect(formatDisplayPct(30, "remaining")).toBe("30% left");
-});
-it("translates the usage refresh control into Japanese", async () => {
-  try {
-    await i18n.changeLanguage("ja");
-    expect(i18n.t("providerUsage.refresh")).toBe("更新");
-  } finally {
-    await i18n.changeLanguage("en");
-  }
-});
-
-it("translates the neighboring usage percentage settings", async () => {
-  try {
-    await i18n.changeLanguage("ja");
-    expect(i18n.t("providerUsage.displayUsed")).toBe("使用済み");
-    expect(i18n.t("providerUsage.displayRemaining")).toBe("残り");
-  } finally {
-    await i18n.changeLanguage("en");
-  }
 });
 
 it("preserves provider-defined labels even when their IDs match a standard period", () => {

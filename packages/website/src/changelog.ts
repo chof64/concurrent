@@ -1,5 +1,4 @@
 import englishChangelog from "../../../CHANGELOG.md?raw";
-import chineseChangelog from "../../../CHANGELOG.zh-CN.md?raw";
 import { DEFAULT_LOCALE, type Locale, localizePath } from "~/i18n";
 
 export interface ChangelogRelease {
@@ -97,24 +96,6 @@ function joinWithoutBlankEdges(lines: string[]): string {
   return lines.slice(start, end).join("\n");
 }
 
-/**
- * The English releases, each replaced by its translation when one exists. A translation counts
- * only when it carries the same version and date as the English entry, so a stale translation never
- * stands in for newer notes. A release without a current translation is shown whole in English, and
- * a translation whose English entry was renamed or removed, such as a promoted beta, is dropped:
- * a release never waits on its translation.
- */
-export function localizeReleases(
-  english: readonly ChangelogRelease[],
-  translated: readonly ChangelogRelease[],
-): ChangelogRelease[] {
-  const byVersion = new Map(translated.map((release) => [release.version, release]));
-  return english.map((release) => {
-    const translation = byVersion.get(release.version);
-    return translation?.date === release.date ? translation : release;
-  });
-}
-
 function groupChangelogReleases(releases: ChangelogRelease[]): ChangelogReleaseGroup[] {
   const groups: ChangelogReleaseGroup[] = [];
 
@@ -135,9 +116,6 @@ const englishReleases = parseChangelog(englishChangelog, DEFAULT_LOCALE);
 
 const releaseGroups: Record<Locale, ChangelogReleaseGroup[]> = {
   en: groupChangelogReleases(englishReleases),
-  "zh-CN": groupChangelogReleases(
-    localizeReleases(englishReleases, parseChangelog(chineseChangelog, "zh-CN")),
-  ),
 };
 
 export function getChangelogReleaseGroups(locale: Locale): ChangelogReleaseGroup[] {

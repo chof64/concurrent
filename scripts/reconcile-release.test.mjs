@@ -115,10 +115,6 @@ test("reconcileRelease updates changelogs, F-Droid files, and versions only when
   try {
     writeFileSync(path.join(dir, "CHANGELOG.md"), MAIN_CHANGELOG_WITH_BETA);
     writeFileSync(
-      path.join(dir, "CHANGELOG.zh-CN.md"),
-      "# Changelog\n\n## 0.17.0-beta.1 - 2026-11-19\n\n- 旧内容\n\n## 0.16.2 - 2026-11-18\n\n- 0.16.2\n",
-    );
-    writeFileSync(
       path.join(dir, "package.json"),
       `${JSON.stringify({ name: "paseo", version: "0.17.0-beta.1" }, null, 2)}\n`,
     );
@@ -127,10 +123,6 @@ test("reconcileRelease updates changelogs, F-Droid files, and versions only when
       [
         "CHANGELOG.md",
         "# Changelog\n\n## 0.16.3 - 2026-11-20\n\n### Fixed\n\n- Hotfix ([#103](https://github.com/getpaseo/paseo/pull/103))\n\n## 0.16.2 - 2026-11-18\n",
-      ],
-      [
-        "CHANGELOG.zh-CN.md",
-        "# Changelog\n\n## 0.16.3 - 2026-11-20\n\n### 修复\n\n- 热修复 ([#103](https://github.com/getpaseo/paseo/pull/103))\n\n## 0.16.2 - 2026-11-18\n",
       ],
       ["fastlane/metadata/android/en-US/changelogs/160031.txt", "Hotfix notes\n"],
       ["fastlane/metadata/android/en-US/changelogs/160032.txt", "Hotfix notes\n"],
@@ -179,10 +171,6 @@ test("reconcileRelease updates changelogs, F-Droid files, and versions only when
       "CHANGELOG.md",
       "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- **Shipped:** Ready. ([#105](https://github.com/getpaseo/paseo/pull/105))\n",
     );
-    tagFiles.set(
-      "CHANGELOG.zh-CN.md",
-      "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- **已发布**：就绪。([#105](https://github.com/getpaseo/paseo/pull/105))\n",
-    );
     tagFiles.set("fastlane/metadata/android/en-US/changelogs/170001.txt", "0.17.0 notes\n");
 
     const promoResult = reconcileRelease(
@@ -225,10 +213,6 @@ test("reconcileRelease retries version sync and lockfile install when a prior ru
   const dir = mkdtempSync(path.join(tmpdir(), "reconcile-retry-"));
   try {
     writeFileSync(path.join(dir, "CHANGELOG.md"), MAIN_CHANGELOG_WITH_BETA);
-    writeFileSync(
-      path.join(dir, "CHANGELOG.zh-CN.md"),
-      "# Changelog\n\n## 0.17.0-beta.1 - 2026-11-19\n\n- 旧内容\n",
-    );
     // Simulate a previous reconcile attempt where package.json was bumped to 0.17.0-beta.2
     // before `npm run release:prepare` failed, leaving package-lock.json at 0.17.0-beta.1.
     writeFileSync(
@@ -242,7 +226,6 @@ test("reconcileRelease retries version sync and lockfile install when a prior ru
 
     const tagFiles = new Map([
       ["CHANGELOG.md", "# Changelog\n\n## 0.17.0-beta.2 - 2026-11-21\n\n- Beta 2\n"],
-      ["CHANGELOG.zh-CN.md", "# Changelog\n\n## 0.17.0-beta.2 - 2026-11-21\n\n- Beta 2\n"],
     ]);
 
     const ranCommands = [];
@@ -310,10 +293,6 @@ function makeRefDeps(dir, refFiles, calls = {}) {
 function writeMainCheckout(dir) {
   writeFileSync(path.join(dir, "CHANGELOG.md"), MAIN_CHANGELOG_WITH_BETA);
   writeFileSync(
-    path.join(dir, "CHANGELOG.zh-CN.md"),
-    "# Changelog\n\n## 0.17.0-beta.1 - 2026-11-19\n\n- 旧内容\n",
-  );
-  writeFileSync(
     path.join(dir, "package.json"),
     `${JSON.stringify({ name: "paseo", version: "0.17.0-beta.1" }, null, 2)}\n`,
   );
@@ -326,7 +305,6 @@ test("reconcileRelease reads a beta release branch ref without any tag", () => {
     const refFiles = new Map([
       ["package.json", `${JSON.stringify({ name: "paseo", version: "0.17.0-beta.2" })}\n`],
       ["CHANGELOG.md", "# Changelog\n\n## 0.17.0-beta.2 - 2026-11-21\n\n- Beta 2\n"],
-      ["CHANGELOG.zh-CN.md", "# Changelog\n\n## 0.17.0-beta.2 - 2026-11-21\n\n- 测试版 2\n"],
     ]);
     const calls = {};
 
@@ -360,7 +338,6 @@ test("reconcileRelease reads a stable release branch ref including F-Droid chang
     const refFiles = new Map([
       ["package.json", `${JSON.stringify({ name: "paseo", version: "0.17.0" })}\n`],
       ["CHANGELOG.md", "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- Stable\n"],
-      ["CHANGELOG.zh-CN.md", "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- 稳定版\n"],
       ["fastlane/metadata/android/en-US/changelogs/170002.txt", "Stable notes\n"],
     ]);
     const calls = {};

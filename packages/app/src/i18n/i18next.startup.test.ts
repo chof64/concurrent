@@ -6,8 +6,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 let bundle: string;
 
-// Exercise the bundled entry in fresh processes so the test runner's module cache
-// cannot hide eager evaluation. The probe only records resource module execution.
+// Exercise the bundled entry in a fresh process so the test runner's module cache
+// cannot hide startup behavior.
 beforeAll(async () => {
   const result = await build({
     entryPoints: [path.join(import.meta.dirname, "i18next.ts")],
@@ -34,83 +34,31 @@ beforeAll(async () => {
   bundle = result.outputFiles[0].text;
 });
 
-function runStartupProbe(actions = "") {
+function runStartupProbe() {
   return JSON.parse(
     execFileSync(process.execPath, ["-"], {
       cwd: path.resolve(import.meta.dirname, "../.."),
       encoding: "utf8",
       input: `globalThis.evaluatedLocales = [];
          (function () { ${bundle} })();
-         const { i18n, loadLocale } = module.exports;
-         (async () => {
-           ${actions}
-           console.log(JSON.stringify({
-             evaluated: globalThis.evaluatedLocales,
-             registered: Object.keys(i18n.store.data),
-             language: i18n.language,
-             cancel: i18n.t("common.actions.cancel"),
-             fallback: i18n.t("startupProbeOnlyInEnglish"),
-           }));
-         })();`,
+         const { i18n } = module.exports;
+         console.log(JSON.stringify({
+           evaluated: globalThis.evaluatedLocales,
+           registered: Object.keys(i18n.store.data),
+           language: i18n.language,
+           cancel: i18n.t("common.actions.cancel"),
+         }));`,
     }),
   );
 }
 
 describe("bundled translation startup", () => {
-  it("evaluates and registers only English before a language is selected", () => {
-    expect(runStartupProbe()).toMatchObject({
+  it("evaluates and registers English on startup", () => {
+    expect(runStartupProbe()).toEqual({
       evaluated: ["en"],
       registered: ["en"],
       language: "en",
       cancel: "Cancel",
-    });
-  });
-
-  it("keeps the current language until the selected locale has loaded", () => {
-    const result = runStartupProbe(`
-      const pending = i18n.changeLanguage("ja");
-      globalThis.duringLoad = i18n.language;
-      await pending;
-      if (globalThis.duringLoad !== "en") throw new Error("Language changed before locale loaded");
-    `);
-    expect(result).toMatchObject({ language: "ja", cancel: "キャンセル" });
-  });
-
-  it("loads a locale ahead of selecting it, then selects it without a second read", () => {
-    const result = runStartupProbe(`
-      await loadLocale("ja");
-      if (i18n.language !== "en") throw new Error("Downloading a locale changed the language");
-      await i18n.changeLanguage("ja");
-    `);
-    expect(result).toMatchObject({
-      evaluated: ["en", "ja"],
-      language: "ja",
-      cancel: "キャンセル",
-    });
-  });
-
-  it.each([
-    ["ar", "يلغي"],
-    ["es", "Cancelar"],
-    ["fr", "Annuler"],
-    ["ja", "キャンセル"],
-    ["ko", "취소"],
-    ["pt-BR", "Cancelar"],
-    ["ru", "Отмена"],
-    ["zh-CN", "取消"],
-  ])("loads %s on selection and reuses it", (locale, cancel) => {
-    const result = runStartupProbe(`
-      i18n.addResource("en", "translation", "startupProbeOnlyInEnglish", "English fallback");
-      await i18n.changeLanguage(${JSON.stringify(locale)});
-      await i18n.changeLanguage("en");
-      await i18n.changeLanguage(${JSON.stringify(locale)});
-    `);
-    expect(result).toEqual({
-      evaluated: ["en", locale],
-      registered: ["en", locale],
-      language: locale,
-      cancel,
-      fallback: "English fallback",
     });
   });
 });

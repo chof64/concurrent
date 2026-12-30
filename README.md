@@ -14,6 +14,7 @@ Concurrent builds on Paseo's core daemon, worktree isolation, and multi-provider
 
 To stay fast, focused, and maintainable, Concurrent intentionally trims features that add complexity outside its core workflow:
 
+- **English-only for now:** No multi-language UI, docs, or changelog translations while the product and UI surface are actively evolving. The `i18next` key layer stays in place so localization can be re-enabled later without rewriting components.
 - **No plugin platform:** Removing the third-party plugin runtime and gallery in favor of cohesive, built-in capabilities.
 - **Unified tech stack (in progress):** Consolidating toward a smaller, focused frontend and runtime stack (final stack decisions TBD).
 

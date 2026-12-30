@@ -99,31 +99,6 @@ describe("plugin card thumbnails", () => {
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('decoding="async"');
   });
-
-  it("renders localized card thumbnails on non-English pages while keeping English default on /", async () => {
-    const zhSource = "https://cdn.jsdelivr.net/npm/paseo-example@1.2.3/preview-zh-CN.png";
-    const localized: Plugin = {
-      ...plugin,
-      translations: { "zh-CN": { media: [zhSource] } },
-    };
-    const enHtml = await renderOnPage(createElement(PluginCard, { plugin: localized }), "/");
-    expect(enHtml).toContain(`/plugins/thumb/592/${encodeURIComponent(source)}?`);
-    expect(enHtml).not.toContain(encodeURIComponent(zhSource));
-
-    const zhHtml = await renderOnPage(createElement(PluginCard, { plugin: localized }), "/zh-CN");
-    expect(zhHtml).toContain(`/plugins/thumb/592/${encodeURIComponent(zhSource)}?`);
-    expect(zhHtml).not.toContain(encodeURIComponent(source));
-
-    const videoOnlyLocalized: Plugin = {
-      ...plugin,
-      translations: { "zh-CN": { media: [video] } },
-    };
-    const fallbackHtml = await renderOnPage(
-      createElement(PluginCard, { plugin: videoOnlyLocalized }),
-      "/zh-CN",
-    );
-    expect(fallbackHtml).toContain(`/plugins/thumb/592/${encodeURIComponent(source)}?`);
-  });
 });
 
 function thumbnailRequest(
