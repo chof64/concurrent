@@ -602,7 +602,6 @@ class CreateAgentTestClient implements AgentClient {
 }
 
 interface WorkspaceSessionOptions {
-  appVersion?: string | null;
   onMessage?: (message: SessionOutboundMessage) => void;
   onMessageToSource?: SessionOptions["onMessageToSource"];
   onWorkspaceRecovered?: SessionOptions["onWorkspaceRecovered"];
@@ -724,7 +723,6 @@ function createSessionForWorkspaceTests(options: WorkspaceSessionOptions = {}): 
       clientId: "test-client",
       permissions: OWNER_PERMISSIONS,
       scope: options.scope,
-      appVersion: options.appVersion ?? null,
       onMessage: options.onMessage ?? vi.fn(),
       onMessageToSource: options.onMessageToSource,
       onWorkspaceRecovered: options.onWorkspaceRecovered,
@@ -1079,7 +1077,6 @@ test("create_agent_request keeps requested child cwd when grouped under an exist
         clientId: "test-client",
         serverId: "test-server",
         permissions: OWNER_PERMISSIONS,
-        appVersion: null,
         onMessage: (message) => emitted.push(message),
         logger: asSessionLogger(logger),
         downloadTokenStore: asDownloadTokenStore(),
@@ -1237,7 +1234,6 @@ test("create_agent_request launches from an exact subdirectory in a created work
       ...createTestProjectConfigResources(),
       clientId: "test-client",
       permissions: OWNER_PERMISSIONS,
-      appVersion: null,
       onMessage: (message) => emitted.push(message),
       logger: asSessionLogger(logger),
       downloadTokenStore: asDownloadTokenStore(),
@@ -1376,7 +1372,6 @@ test("create_agent_request does not title an existing workspace from the agent p
         ...createTestProjectConfigResources(),
         clientId: "test-client",
         permissions: OWNER_PERMISSIONS,
-        appVersion: null,
         onMessage: vi.fn(),
         logger: asSessionLogger(logger),
         downloadTokenStore: asDownloadTokenStore(),
@@ -1509,7 +1504,6 @@ test("create_agent_request does not publish the pre-prompt snapshot after the pr
         ...createTestProjectConfigResources(),
         clientId: "test-client",
         permissions: OWNER_PERMISSIONS,
-        appVersion: null,
         onMessage: (message) => {
           if (message.type === "agent_update") agentUpdates.push(message.payload);
         },
@@ -1617,7 +1611,6 @@ test("unsupported persisted agents are excluded from active lists but preserved 
   };
 
   const session = createSessionForWorkspaceTests({
-    appVersion: "0.1.45",
     onMessage: (message) => {
       if (isSessionOutboundMessage(message)) emitted.push(message);
     },
@@ -1644,7 +1637,6 @@ test("unsupported persisted agents are excluded from active lists but preserved 
     [],
   );
 
-  session.updateClientCapabilities({ [CLIENT_CAPS.allProviders]: true });
   await session.handleMessage({
     type: "fetch_agent_history_request",
     requestId: "req-unsupported-history",
@@ -2146,7 +2138,6 @@ test("workspace mark unread selects a finished cross-workspace child with scoped
       throw new Error("No live agents");
     },
     projectStored: (record) => projectTestStoredAgent(record, { validProviders: ["codex"] }),
-    isProviderVisible: () => true,
     registeredProviders: () => ["codex"],
   });
   session.listAgentPayloads = (filter) =>
@@ -6814,7 +6805,6 @@ test("workspace recovery stays accepted when git observer warming fails", async 
     },
   });
   const session = createSessionForWorkspaceTests({
-    appVersion: "0.1.105",
     workspaceGitService,
     onMessage: (message) => {
       if (isSessionOutboundMessage(message)) emitted.push(message);
@@ -7069,7 +7059,6 @@ test("refresh_agent_request leaves workspace archival independent when its direc
 test("refresh_agent_request does not recreate or unarchive a deleted worktree", async () => {
   const emitted: SessionOutboundMessage[] = [];
   const session = createSessionForWorkspaceTests({
-    appVersion: "0.1.105",
     onMessage: (message) => {
       if (isSessionOutboundMessage(message)) emitted.push(message);
     },

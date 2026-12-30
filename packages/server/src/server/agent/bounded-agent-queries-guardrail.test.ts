@@ -274,7 +274,6 @@ describe("Bounded agent queries permanent regression guardrails", () => {
       },
       projectStored: (record, providers) =>
         projectTestStoredAgent(record, { validProviders: providers }),
-      isProviderVisible: () => true,
       registeredProviders: () => ["codex"],
     });
 

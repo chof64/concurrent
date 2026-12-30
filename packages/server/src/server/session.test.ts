@@ -8562,7 +8562,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_agents_request",
         requestId: "sub-agents",
@@ -8968,7 +8967,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_agents_request",
         requestId: "sub-all",
@@ -9159,7 +9157,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_agents_request",
         requestId: "sub-active-only",
@@ -9303,7 +9300,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_agents_request",
         requestId: "sub-all",
@@ -9461,7 +9457,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_agents_request",
         requestId: "sub-all",
@@ -9627,7 +9622,6 @@ describe("session agent_update and agent_stream ordering", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
       await session.handleMessage({
         type: "fetch_workspaces_request",
         requestId: "sub-ws",
@@ -9755,8 +9749,6 @@ describe("session snapshot lastSettledTurnId round-trip", () => {
     });
 
     try {
-      session.updateClientCapabilities({ all_providers: true });
-
       const cases: Array<{ label: string; agentId: string; expected: string | null }> = [
         { label: "stored-settled", agentId: storedSettled.id, expected: "turn-stored-7" },
         { label: "stored-unsettled", agentId: storedUnsettled.id, expected: null },

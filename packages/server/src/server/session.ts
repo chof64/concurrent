@@ -618,7 +618,6 @@ export interface SessionOptions {
   pluginId?: string;
   permissions: readonly DaemonPermission[];
   scope?: SessionScope;
-  appVersion?: string | null;
   clientCapabilities?: Record<string, unknown> | null;
   onMessage: (msg: SessionOutboundMessage) => void;
   onMessageToSource?: (source: object, msg: SessionOutboundMessage) => void | Promise<void>;
@@ -979,7 +978,6 @@ export class Session {
   private readonly getAccessCallerContext: SessionOptions["getAccessCallerContext"];
   private readonly getAuditOrigin: SessionOptions["getAuditOrigin"];
   private readonly getPluginRpcCaller: SessionOptions["getPluginRpcCaller"];
-  private appVersion: string | null;
   private clientCapabilities: ReadonlySet<ClientCapability>;
   private readonly sessionId: string;
   private readonly onMessage: (msg: SessionOutboundMessage) => void;
@@ -1042,7 +1040,6 @@ export class Session {
     object,
     {
       capabilities: ReadonlySet<ClientCapability>;
-      appVersion: string | null;
       activity: ClientActivity | null;
       pushToken: string | null;
     }
@@ -1108,7 +1105,6 @@ export class Session {
     const {
       clientId,
       permissions,
-      appVersion,
       clientCapabilities,
       onMessage,
       onMessageToSource,
@@ -1175,7 +1171,6 @@ export class Session {
     this.getAuditOrigin = options.getAuditOrigin;
     this.getPluginRpcCaller = options.getPluginRpcCaller;
 
-    this.appVersion = appVersion ?? null;
     this.clientCapabilities = parseClientCapabilities(clientCapabilities);
     this.sessionId = uuidv4();
     this.hostSourceId = hostSource(options);
@@ -1469,7 +1464,6 @@ export class Session {
     this.providerCatalogSession = new ProviderCatalogSession({
       host: {
         emit: (msg) => this.emit(msg),
-        isProviderVisibleToClient: () => true,
         supportsCustomModeIcons: () => this.supports(CLIENT_CAPS.customModeIcons),
         supportsCompactProviderSnapshots: () => this.supports(CLIENT_CAPS.compactProviderSnapshots),
         publishSnapshot: (project) => {
@@ -1630,7 +1624,6 @@ export class Session {
         this.buildProjectPlacementForWorkspaceId(workspaceId),
       projectLive: (agent) => this.buildAgentPayload(agent),
       projectStored: (record, providers) => this.buildStoredAgentPayload(record, providers),
-      isProviderVisible: () => true,
       registeredProviders: () => this.providerSnapshotManager.listRegisteredProviderIds(),
     });
     this.agentUpdates = createAgentUpdatesService({
@@ -1651,7 +1644,6 @@ export class Session {
         }
         return this.buildStoredAgentPayload(stored);
       },
-      isProviderVisibleToClient: () => true,
       buildProjectPlacementForWorkspaceId: (workspaceId) =>
         this.buildProjectPlacementForWorkspaceId(workspaceId),
       resolveWorkspacePlacement: (workspaceId) => this.resolveWorkspacePlacementEntry(workspaceId),
@@ -1734,7 +1726,6 @@ export class Session {
         this.agentDirectory.workspaceLastUserMessageTimes(workspaceIds),
       listProviderSubagentActivity: async () => this.agentManager.listProviderSubagentActivity(),
       listTerminalActivityContributions: () => this.listTerminalActivityContributions(),
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace, nameOptions) =>
         this.resolveWorkspaceDescriptorName(workspace, nameOptions),
       resolveWorkspaceBranch: (workspace) =>
@@ -1801,23 +1792,12 @@ export class Session {
     this.sessionLogger.trace({}, "agent.session.lifecycle.created");
   }
 
-  updateAppVersion(appVersion: string | null): void {
-    if (appVersion && appVersion !== this.appVersion) {
-      this.appVersion = appVersion;
-    }
-  }
-
-  updateClientCapabilities(
-    capabilities: Record<string, unknown> | null,
-    source?: object,
-    appVersion = this.appVersion,
-  ): void {
+  updateClientCapabilities(capabilities: Record<string, unknown> | null, source?: object): void {
     this.clientCapabilities = parseClientCapabilities(capabilities);
     if (source) {
       this.delivery.attach(source, capabilities?.[CLIENT_CAPS.ownedSubscriptions] === true);
       this.clientSources.set(source, {
         capabilities: this.clientCapabilities,
-        appVersion,
         activity: this.clientSources.get(source)?.activity ?? null,
         pushToken: this.clientSources.get(source)?.pushToken ?? null,
       });
@@ -2204,7 +2184,6 @@ export class Session {
       // COMPAT(ownedSubscriptions): added in v0.8.0, remove socketless legacy session adapter after 2027-03-09.
       metadata = {
         capabilities: this.clientCapabilities,
-        appVersion: this.appVersion,
         activity: null,
         pushToken: null,
       };
@@ -7952,7 +7931,6 @@ export class Session {
       if (owner) {
         this.agentUpdates.beginSubscription({
           subscriptionId: owner.id,
-          isProviderVisible: () => true,
           filter: request.filter,
           backgroundVisibility,
           syncEnabled: Boolean(request.sync),

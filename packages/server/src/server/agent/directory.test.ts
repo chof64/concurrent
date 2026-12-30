@@ -90,7 +90,6 @@ beforeEach(async () => {
       projected.push(record.id);
       return projectTestStoredAgent(record, { validProviders: providers });
     },
-    isProviderVisible: () => true,
     registeredProviders: () => registeredProviders,
   });
 });
@@ -348,7 +347,6 @@ async function withAgentQueryDirectory(run: (directory: AgentDirectory) => Promi
       },
       projectStored: (record) =>
         projectTestStoredAgent(record, { validProviders: ["codex", "claude"] }),
-      isProviderVisible: () => true,
       registeredProviders: () => ["codex", "claude"],
     });
 
@@ -506,7 +504,6 @@ test("queryAgents defaults to updated_at desc with cursor pagination without que
         throw new Error("No live agents");
       },
       projectStored: (record) => projectTestStoredAgent(record, { validProviders: ["codex"] }),
-      isProviderVisible: () => true,
       registeredProviders: () => ["codex", "claude"],
     });
 
@@ -580,7 +577,7 @@ async function seedHistory() {
     const every = (n: number) => index % n === 1;
     return {
       id: `agent-${String((index * 769) % 1200).padStart(4, "0")}`,
-      provider: pick([every(31), "uninstalled"], [every(37), "hidden-provider"]) ?? "codex",
+      provider: pick([every(31), "uninstalled"]) ?? "codex",
       cwd: home,
       workspaceId: every(17) ? undefined : (pick([every(11), "hidden"]) ?? "open"),
       title: every(4) ? null : `Task ${index % 9}`,
@@ -603,8 +600,6 @@ async function seedHistory() {
   const live = [0, 4, 500, 506, 507, 1199].map((index) => records[index]!);
   return { records, live };
 }
-
-const isHistoryProviderVisible = (provider: string) => provider !== "hidden-provider";
 
 async function historyDirectory(input: {
   live: StoredAgentRecord[];
@@ -631,7 +626,6 @@ async function historyDirectory(input: {
       projectTestStoredAgent(byId.get(agent.id)!, { validProviders: registeredProviders }),
     projectStored: (record, providers) =>
       projectTestStoredAgent(record, { validProviders: providers }),
-    isProviderVisible: isHistoryProviderVisible,
     registeredProviders: () => registeredProviders,
   });
 }
@@ -694,7 +688,6 @@ test("queryAgentHistory lists what sorting the whole directory lists, from any c
     const candidateSnapshots = (
       await Promise.all(
         combinedRecords.map(async (record) => {
-          if (!isHistoryProviderVisible(record.provider)) return null;
           if (!includeArchived && record.archivedAt) return null;
           if (filter.workspaceId && record.workspaceId !== filter.workspaceId) return null;
           if (!(await history.includes(record, filter.includeBackground))) return null;

@@ -35,17 +35,12 @@ const LEGACY_MODE_ICONS = new Set<string>([
 
 /**
  * The collaborators a provider-catalog request reaches that are NOT part of the
- * provider domain. Two are CLIENT-COMPAT predicates the Session shell owns because
- * agent-lifecycle shares the visibility gate: both read client state (appVersion /
- * capabilities) LIVE, mutated post-construction via updateAppVersion /
- * updateClientCapabilities. The two agent-control reads expose provider availability
- * and draft features the AgentManager owns.
+ * provider domain. Client capability predicates live on the Session shell and are
+ * read live as capabilities update via `updateClientCapabilities`. The agent-control
+ * reads expose provider availability and draft features the AgentManager owns.
  */
 export interface ProviderCatalogSessionHost {
   emit(msg: SessionOutboundMessage): void;
-  // COMPAT(providersSnapshot): visibility gating for older clients lives on the shell
-  // (agent-lifecycle shares it). Reads appVersion live.
-  isProviderVisibleToClient(provider: string): boolean;
   // COMPAT(customModeIcons): reads clientCapabilities live.
   supportsCustomModeIcons(): boolean;
   supportsCompactProviderSnapshots(): boolean;
@@ -67,9 +62,7 @@ export interface ProviderCatalogSessionOptions {
 /**
  * A client's provider catalog surface: model / mode / feature listing, the providers
  * snapshot push + pull, and provider diagnostics. The snapshot PUSH (start) and
- * every PULL handler gate visibility and downgrade mode icons through the SAME predicates,
- * so an older client sees one consistent provider set across both paths — the COMPAT
- * invariant the shell could only enforce by code proximity before this carve.
+ * every PULL handler downgrade mode icons through the same capability predicates.
  */
 export class ProviderCatalogSession {
   private readonly host: ProviderCatalogSessionHost;
@@ -91,18 +84,15 @@ export class ProviderCatalogSession {
     if (this.unsubscribeSnapshotEvents) return;
     const handleProviderSnapshotChange = (transition: ProviderSnapshotTransition) => {
       this.host.publishSnapshot(() => {
-        const previous = this.visibleSnapshot(transition.previous);
-        const current = this.visibleSnapshot(transition.current);
+        const { previous, current } = transition;
         // This projection runs only for a live observing consumer. Invalidation is use
         // even if another invalidation arrived while the public snapshot was already loading.
-        const invalidated = transition.invalidatedProviders?.filter((provider) =>
-          this.host.isProviderVisibleToClient(provider),
-        );
+        const invalidated = transition.invalidatedProviders;
         if (invalidated?.length)
           void this.providerSnapshotManager
             .warmUpSnapshotForCwd({
               cwd: isGlobalProviderSnapshotKey(current.cwd) ? undefined : current.cwd,
-              providers: invalidated,
+              providers: [...invalidated],
             })
             .catch((error) =>
               this.logger.error({ err: error }, "Failed to load observed provider snapshot"),
@@ -135,16 +125,6 @@ export class ProviderCatalogSession {
     return modes.map((mode) =>
       mode.icon && !LEGACY_MODE_ICONS.has(mode.icon) ? { ...mode, icon: "ShieldCheck" } : mode,
     );
-  }
-
-  private visibleSnapshot(snapshot: ProviderSnapshot): ProviderSnapshot {
-    // COMPAT(providersSnapshot): use the shell's current visibility policy for both sides.
-    return {
-      ...snapshot,
-      records: snapshot.records.filter(({ entry }) =>
-        this.host.isProviderVisibleToClient(entry.provider),
-      ),
-    };
   }
 
   private snapshotPayload(
@@ -450,9 +430,7 @@ export class ProviderCatalogSession {
   ): Promise<void> {
     const fetchedAt = new Date().toISOString();
     try {
-      const providers = (await this.host.listProviderAvailability()).filter((provider) =>
-        this.host.isProviderVisibleToClient(provider.provider),
-      );
+      const providers = await this.host.listProviderAvailability();
       this.host.emit({
         type: "list_available_providers_response",
         payload: {
@@ -480,7 +458,7 @@ export class ProviderCatalogSession {
     msg: Extract<SessionInboundMessage, { type: "get_providers_snapshot_request" }>,
   ): Promise<void> {
     const cwd = msg.cwd?.trim() ? resolveSnapshotCwd(expandTilde(msg.cwd)) : undefined;
-    const snapshot = this.visibleSnapshot(this.providerSnapshotManager.getSnapshot(cwd));
+    const snapshot = this.providerSnapshotManager.getSnapshot(cwd);
     this.host.emit({
       type: "get_providers_snapshot_response",
       payload: {

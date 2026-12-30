@@ -111,7 +111,6 @@ class WorkspaceStatus {
     },
     listProviderSubagentActivity: async () => this.providerSubagents,
     listTerminalActivityContributions: async () => this.terminals,
-    isProviderVisibleToClient: () => true,
     resolveWorkspaceName: (workspace) => resolveWorkspaceDisplayName(workspace),
     buildWorkspaceDescriptor: async ({ workspace }) => ({
       id: workspace.workspaceId,
@@ -867,7 +866,6 @@ describe("WorkspaceDirectory empty projects", () => {
       workspaceLastUserMessageTimes: async () => new Map(),
       listProviderSubagentActivity: async () => [],
       listTerminalActivityContributions: async () => [],
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace) => resolveWorkspaceDisplayName(workspace),
       buildWorkspaceDescriptor: async ({ workspace }) => ({
         id: workspace.workspaceId,
@@ -1059,7 +1057,6 @@ describe("WorkspaceDirectory empty projects", () => {
       },
       listProviderSubagentActivity: async () => [],
       listTerminalActivityContributions: async () => [],
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace) => resolveWorkspaceDisplayName(workspace),
       buildWorkspaceDescriptor: async ({ workspace }) => {
         builtWorkspaceIds.push(workspace.workspaceId);
@@ -1228,7 +1225,6 @@ test("Git observation targets exclude archived records without hydrating app des
     listTerminalActivityContributions: unexpectedHydration,
     resolveWorkspaceName: (w) => resolveWorkspaceDisplayName(w),
     buildWorkspaceDescriptor: unexpectedHydration,
-    isProviderVisibleToClient: () => true,
   });
   expect(await directory.listObservationTargets()).toEqual([
     {
@@ -1320,7 +1316,6 @@ test("listObservationTargets orders non-background, pinned, and most recently up
     listTerminalActivityContributions: unexpectedHydration,
     resolveWorkspaceName: (w) => resolveWorkspaceDisplayName(w),
     buildWorkspaceDescriptor: unexpectedHydration,
-    isProviderVisibleToClient: () => true,
   });
 
   expect((await directory.listObservationTargets()).map((target) => target.id)).toEqual([
@@ -1402,7 +1397,6 @@ test("prompt recency reads archived records without projecting agents or exposin
       },
       projectLive: unexpectedProjection,
       projectStored: unexpectedProjection,
-      isProviderVisible: () => false,
       registeredProviders: () => [],
     });
     expect(await directory.workspaceLastUserMessageTimes()).toEqual(
@@ -1483,7 +1477,6 @@ test("scoped descriptor builds allocate independently of archived history", asyn
         throw new Error("Unexpected live projection");
       },
       projectStored: (record) => projectTestStoredAgent(record, { validProviders: ["codex"] }),
-      isProviderVisible: () => true,
       registeredProviders: () => ["codex"],
     });
     const directory = new WorkspaceDirectory({
@@ -1508,7 +1501,6 @@ test("scoped descriptor builds allocate independently of archived history", asyn
         agents.workspaceLastUserMessageTimes(workspaceIds),
       listProviderSubagentActivity: async () => [],
       listTerminalActivityContributions: async () => [],
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace) => resolveWorkspaceDisplayName(workspace),
       buildWorkspaceDescriptor: async ({ workspace }) => ({
         id: workspace.workspaceId,
@@ -1600,7 +1592,6 @@ describe("WorkspaceDirectory.queryWorkspaces and getWorkspace", () => {
       },
       listProviderSubagentActivity: async () => [],
       listTerminalActivityContributions: async () => [],
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace) =>
         workspace.title ??
         input.liveBranchByWorkspaceId?.get(workspace.workspaceId) ??

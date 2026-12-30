@@ -36,7 +36,6 @@ interface AgentUpdatesSubscriptionState {
   syncEnabled: boolean;
   filter?: AgentUpdatesFilter;
   backgroundVisibility: BackgroundVisibility;
-  isProviderVisible: (provider: string) => boolean;
   isBootstrapping: boolean;
   pendingUpdatesByAgentId: Map<string, PendingAgentUpdate>;
   /**
@@ -51,7 +50,6 @@ interface AgentUpdatesSubscriptionState {
 export interface AgentUpdatesService {
   beginSubscription(input: {
     subscriptionId: string;
-    isProviderVisible?: (provider: string) => boolean;
     emit?: (message: SessionOutboundMessage) => void;
     filter?: AgentUpdatesFilter;
     backgroundVisibility?: BackgroundVisibility;
@@ -93,7 +91,6 @@ export interface AgentUpdatesServiceDeps {
   enrichAgentPayload(payload: AgentSnapshotPayload): Promise<AgentSnapshotPayload>;
   /** Resolve current live/stored payload when publishing a stored snapshot inside `liveAgentUpdateTails`. */
   resolveLatestAgentPayload(agentId: string): Promise<AgentSnapshotPayload | null>;
-  isProviderVisibleToClient(provider: string): boolean;
   buildProjectPlacementForWorkspaceId(workspaceId: string): Promise<ProjectPlacementPayload | null>;
   resolveWorkspacePlacement?(workspaceId: string): Promise<{
     project: ProjectPlacementPayload | null;
@@ -261,7 +258,6 @@ export function createAgentUpdatesService(deps: AgentUpdatesServiceDeps): AgentU
   function emitLiveUpdate(sub: AgentUpdatesSubscriptionState, update: PendingAgentUpdate): void {
     if (subscriptions.get(sub.subscriptionId) !== sub) return;
     if (update.kind === "upsert") {
-      if (!sub.isProviderVisible(update.agent.provider)) return;
       sub.includedAgentIds?.add(update.agent.id);
       const payload = sequence(sub, update, update.agent, update.project, update.agent.id);
       sub.emit({ type: "agent_update", payload });
@@ -290,9 +286,6 @@ export function createAgentUpdatesService(deps: AgentUpdatesServiceDeps): AgentU
 
   function bufferOrEmit(sub: AgentUpdatesSubscriptionState, update: PendingAgentUpdate): void {
     if (subscriptions.get(sub.subscriptionId) !== sub) return;
-    if (update.kind === "upsert" && !sub.isProviderVisible(update.agent.provider)) {
-      return;
-    }
     if (sub.isBootstrapping) {
       sub.pendingUpdatesByAgentId.set(agentUpdateTargetId(update), update);
       return;
@@ -302,7 +295,6 @@ export function createAgentUpdatesService(deps: AgentUpdatesServiceDeps): AgentU
 
   function beginSubscription(input: {
     subscriptionId: string;
-    isProviderVisible?: (provider: string) => boolean;
     emit?: (message: SessionOutboundMessage) => void;
     filter?: AgentUpdatesFilter;
     backgroundVisibility?: BackgroundVisibility;
@@ -313,7 +305,6 @@ export function createAgentUpdatesService(deps: AgentUpdatesServiceDeps): AgentU
       backgroundVisibility: input.backgroundVisibility ?? false,
       emit: input.emit ?? deps.emit,
       syncEnabled: input.syncEnabled ?? false,
-      isProviderVisible: input.isProviderVisible ?? deps.isProviderVisibleToClient,
       isBootstrapping: true,
       pendingUpdatesByAgentId: new Map(),
       includedAgentIds: new Set(),
@@ -392,7 +383,6 @@ export function createAgentUpdatesService(deps: AgentUpdatesServiceDeps): AgentU
       observers.some(
         (sub, index) =>
           backgroundVisible[index] &&
-          sub.isProviderVisible(payload.provider) &&
           matchesAgentUpdatesFilter({
             agent: payload,
             project: resolved.project,

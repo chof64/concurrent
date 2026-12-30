@@ -20,7 +20,6 @@ import { expandProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-cod
 type SnapshotChangeHandler = (transition: ProviderSnapshotTransition) => void;
 
 interface MakeOptions {
-  visibleProviders?: Set<string>;
   supportsCustomModeIcons?: boolean;
   supportsCompactProviderSnapshots?: boolean;
   snapshot?: Partial<ProviderSnapshotManager>;
@@ -55,7 +54,6 @@ function observeManager(
     logger: pino({ level: "silent" }),
     host: {
       emit: (message) => emitted.push(message),
-      isProviderVisibleToClient: () => true,
       supportsCustomModeIcons: () => true,
       supportsCompactProviderSnapshots: () => true,
       supportsProviderSnapshotReferences: () => true,
@@ -72,7 +70,6 @@ function observeManager(
 }
 
 function makeSubsystem(options: MakeOptions = {}) {
-  const visible = options.visibleProviders ?? new Set(["codex"]);
   let changeHandler: SnapshotChangeHandler | null = null;
   const providerSnapshotManager = createStub<ProviderSnapshotManager>({
     on: (_event: string, handler: SnapshotChangeHandler) => {
@@ -82,7 +79,6 @@ function makeSubsystem(options: MakeOptions = {}) {
     ...options.snapshot,
   });
   const { session: subsystem, emitted } = observeManager(providerSnapshotManager, {
-    isProviderVisibleToClient: (provider) => visible.has(provider),
     supportsCustomModeIcons: () => options.supportsCustomModeIcons ?? false,
     supportsCompactProviderSnapshots: () => options.supportsCompactProviderSnapshots ?? false,
     supportsProviderSnapshotReferences: () => false,
@@ -99,9 +95,8 @@ function makeSubsystem(options: MakeOptions = {}) {
 }
 
 describe("ProviderCatalogSession", () => {
-  it("PUSH gates invisible providers and downgrades unknown mode icons for legacy clients", () => {
+  it("PUSH downgrades unknown mode icons for legacy clients", () => {
     const { subsystem, emitted, pushSnapshotChange } = makeSubsystem({
-      visibleProviders: new Set(["codex"]),
       supportsCustomModeIcons: false,
     });
 
@@ -109,16 +104,15 @@ describe("ProviderCatalogSession", () => {
     pushSnapshotChange(createProviderSnapshot(makeEntries()));
 
     const push = findByType(emitted, "providers_snapshot_update");
-    expect(push?.payload.entries.map((entry) => entry.provider)).toEqual(["codex"]);
+    expect(push?.payload.entries.map((entry) => entry.provider)).toEqual(["codex", "claude"]);
     expect(push?.payload.entries[0]?.modes).toEqual([
       { id: "default", label: "Default", icon: "ShieldCheck" },
       { id: "safe", label: "Safe", icon: "ShieldCheck" },
     ]);
   });
 
-  it("PUSH and PULL produce identical visible, downgraded entries for one client", async () => {
+  it("PUSH and PULL produce identical downgraded entries for one client", async () => {
     const { subsystem, emitted, pushSnapshotChange } = makeSubsystem({
-      visibleProviders: new Set(["codex"]),
       supportsCustomModeIcons: false,
       snapshot: { getSnapshot: () => createProviderSnapshot(makeEntries()) },
     });
@@ -164,7 +158,7 @@ describe("ProviderCatalogSession", () => {
     const push = findByType(emitted, "providers_snapshot_update");
     expect(push?.payload.entries).toEqual([]);
     expect(push?.payload.snapshotHash).toEqual(expect.any(String));
-    expect(expandProviderSnapshot(push!.payload.compactSnapshot!)).toEqual([makeEntries()[0]]);
+    expect(expandProviderSnapshot(push!.payload.compactSnapshot!)).toEqual(makeEntries());
   });
 
   it("preserves custom mode icons when the client supports them", async () => {
@@ -605,12 +599,6 @@ it.each([false, true])(
         host: { supportsProviderSnapshotReferences: () => references },
         snapshot: { getSnapshot: () => snapshot },
       }),
-      makeSubsystem({
-        supportsCompactProviderSnapshots: true,
-        visibleProviders: new Set(["codex", "claude"]),
-        host: { supportsProviderSnapshotReferences: () => references },
-        snapshot: { getSnapshot: () => snapshot },
-      }),
     ];
     const read = async (client: ReturnType<typeof makeSubsystem>, ifNoneMatch?: string) => {
       client.emitted.length = 0;
@@ -624,24 +612,15 @@ it.each([false, true])(
     const views = await Promise.all(clients.map((client) => read(client)));
     expect(views[0]!.snapshotHash).toBe(views[1]!.snapshotHash);
     expect(views[0]!.compactSnapshot).toEqual(views[1]!.compactSnapshot);
-    expect(new Set(views.map((view) => view.snapshotHash)).size).toBe(3);
+    expect(new Set(views.map((view) => view.snapshotHash)).size).toBe(2);
     expect(expandProviderSnapshot(views[0]!.compactSnapshot!)[0]!.modes![0]!.icon).toBe(
       "ShieldCheck",
     );
     expect(expandProviderSnapshot(views[2]!.compactSnapshot!)[0]!.modes![0]!.icon).toBe("Sparkles");
-    expect(
-      expandProviderSnapshot(views[3]!.compactSnapshot!).map((entry) => entry.provider),
-    ).toEqual(["codex", "claude"]);
     expect(views[0]!.compactSnapshot!.entries[0]!.fetchedAt).toBe(
       references ? undefined : entries[0]!.fetchedAt,
     );
 
-    // Hidden provider changes do not invalidate the visible result.
-    snapshot = createProviderSnapshot([
-      entries[0]!,
-      { ...entries[1]!, status: "error", error: "hidden" },
-    ]);
-    expect((await read(clients[0]!, views[0]!.snapshotHash)).notModified).toBe(true);
     // Same content hash, new embedded timestamp: only reference views can reuse the body.
     snapshot = createProviderSnapshot([
       { ...entries[0]!, fetchedAt: "2026-09-06T10:01:00.000Z" },
@@ -656,7 +635,7 @@ it.each([false, true])(
     expect(fresh.fetchedAt?.codex).toBe(references ? "2026-09-06T10:01:00.000Z" : undefined);
 
     snapshot = { ...snapshot, records: snapshot.records.toReversed() };
-    expect((await read(clients[3]!)).snapshotHash).not.toBe(views[3]!.snapshotHash);
+    expect((await read(clients[0]!)).snapshotHash).not.toBe(views[0]!.snapshotHash);
   },
 );
 
@@ -693,14 +672,14 @@ it("reference capability alone preserves full legacy responses and does not alia
   expect(views[0]!.entries).toEqual(
     findByType(clients[0]!.emitted, "providers_snapshot_update")!.payload.entries,
   );
-  expect(views[0]!.entries).toHaveLength(1);
+  expect(views[0]!.entries).toHaveLength(2);
   expect(views[1]!.snapshotHash).not.toBe(views[2]!.snapshotHash);
   expect(expandProviderSnapshot(views[1]!.compactSnapshot!)).toEqual(views[0]!.entries);
   expect(expandProviderSnapshot(views[2]!.compactSnapshot!)).toEqual(views[0]!.entries);
 });
 
 it.each(["full", "embedded", "references"])(
-  "suppresses hidden-only transitions but publishes visible freshness for %s clients",
+  "publishes freshness updates for %s clients",
   (format) => {
     const before = createProviderSnapshot([
       {
@@ -712,22 +691,18 @@ it.each(["full", "embedded", "references"])(
       },
       { provider: "claude", status: "loading", enabled: true },
     ]);
-    const hidden = createProviderSnapshot([
-      before.records[0]!.entry,
-      { provider: "claude", status: "error", enabled: true, error: "hidden" },
-    ]);
     const fresh = createProviderSnapshot([
       { ...before.records[0]!.entry, fetchedAt: "2026-09-06T10:01:00.000Z" },
-      hidden.records[1]!.entry,
+      before.records[1]!.entry,
     ]);
     const client = makeSubsystem({
       supportsCompactProviderSnapshots: format !== "full",
       host: { supportsProviderSnapshotReferences: () => format === "references" },
     });
     client.subsystem.start();
-    client.pushSnapshotChange(hidden, before);
+    client.pushSnapshotChange(before, before);
     expect(client.emitted).toEqual([]);
-    client.pushSnapshotChange(fresh, hidden);
+    client.pushSnapshotChange(fresh, before);
     const update = findByType(client.emitted, "providers_snapshot_update")!.payload;
     expect(client.emitted).toHaveLength(1);
     const representedFreshness =
@@ -818,83 +793,5 @@ it("answers a new directory with a hash the client holds and transfers a body on
   } finally {
     session.dispose();
     manager.destroy();
-  }
-});
-
-it("sends a reader the recovery when a hidden provider changed in the same window", async () => {
-  const { ProviderSnapshotManager: Manager } =
-    await import("../../agent/provider-snapshot-manager.js");
-  vi.useFakeTimers();
-  let codexKeyFails = false;
-  const manager = new Manager({
-    logger: pino({ level: "silent" }),
-    providerOverrides: onlyEnabledProviders(["codex", "claude", "copilot"]),
-    extraClients: {
-      codex: {
-        ...idleClient,
-        provider: "codex",
-        async getCatalogCacheKey() {
-          if (codexKeyFails) throw new Error("key unavailable");
-          return "host";
-        },
-      },
-      claude: {
-        ...idleClient,
-        provider: "claude",
-        fetchCatalog: () =>
-          new Promise((resolve) => setTimeout(() => resolve({ models: [], modes: [] }), 100)),
-      },
-      // Never settles, so no awaited load publishes ahead of the window.
-      copilot: { ...idleClient, provider: "copilot", fetchCatalog: () => new Promise(() => {}) },
-    },
-  });
-  const inline = {
-    supportsCompactProviderSnapshots: () => false,
-    supportsProviderSnapshotReferences: () => false,
-  };
-  const { session, emitted } = observeManager(manager, {
-    ...inline,
-    isProviderVisibleToClient: (provider) => provider === "codex",
-  });
-  // Sees every provider, to show what one publication carried.
-  const unfiltered = observeManager(manager, inline);
-  const cwd = "/tmp/hidden-provider-window";
-  const statusIn = (
-    messages: SessionOutboundMessage[],
-    provider: string,
-    type: "providers_snapshot_update" | "get_providers_snapshot_response",
-  ) => findByType(messages, type)?.payload.entries.find((e) => e.provider === provider)?.status;
-  try {
-    session.start();
-    unfiltered.session.start();
-    void manager.warmUpSnapshotForCwd({ cwd });
-    await vi.advanceTimersByTimeAsync(25);
-    expect(statusIn(emitted, "codex", "providers_snapshot_update")).toBe("ready");
-    expect(statusIn(unfiltered.emitted, "claude", "providers_snapshot_update")).toBe("loading");
-    unfiltered.emitted.length = 0;
-
-    // The hidden claude settles and opens a window, then codex fails inside it.
-    await vi.advanceTimersByTimeAsync(80);
-    codexKeyFails = true;
-    void manager.warmUpSnapshotForCwd({ cwd });
-    await vi.advanceTimersByTimeAsync(0);
-    codexKeyFails = false;
-    expect(unfiltered.emitted).toEqual([]);
-    await session.handleGetProvidersSnapshotRequest({
-      type: "get_providers_snapshot_request",
-      requestId: "during-failure",
-      cwd,
-    });
-    expect(statusIn(emitted, "codex", "get_providers_snapshot_response")).toBe("error");
-    // Both changes were still pending, and the read published them together.
-    expect(statusIn(unfiltered.emitted, "claude", "providers_snapshot_update")).toBe("ready");
-    expect(statusIn(unfiltered.emitted, "codex", "providers_snapshot_update")).toBe("error");
-
-    emitted.length = 0;
-    await vi.advanceTimersByTimeAsync(25);
-    expect(statusIn(emitted, "codex", "providers_snapshot_update")).toBe("ready");
-  } finally {
-    manager.destroy();
-    vi.useRealTimers();
   }
 });
