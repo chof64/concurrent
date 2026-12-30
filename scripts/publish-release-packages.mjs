@@ -27,38 +27,39 @@ const VIEW_ATTEMPTS = 3;
 
 function usageAndExit(code = 1) {
   process.stderr.write(
-    "Usage: node scripts/publish-release-packages.mjs [--nightly] [--dry-run] [--tag <tag>] [--otp <code>]\n",
+    "Usage: node scripts/publish-release-packages.mjs [--nightly] [--dry-run] [--tag <tag>] [--from-dir <dir>] [--otp <code>]\n",
   );
   process.exit(code);
 }
 
+const BOOLEAN_FLAGS = {
+  "--beta": "beta",
+  "--nightly": "nightly",
+  "--dry-run": "dryRun",
+  "--prepare-canary": "prepareCanary",
+};
+
+const VALUE_FLAGS = {
+  "--tag": { key: "tag", requireNonEmpty: true },
+  "--from-dir": { key: "fromDir", requireNonEmpty: true },
+  "--otp": { key: "otp", requireNonEmpty: true },
+  "--canary-suffix": { key: "canarySuffix", requireNonEmpty: false },
+  "--package": { key: "package", requireNonEmpty: false },
+};
+
 function parseArgs(argv) {
-  const args = { beta: false, nightly: false, dryRun: false, otp: "", tag: "" };
+  const args = { beta: false, nightly: false, dryRun: false, otp: "", tag: "", fromDir: "" };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--beta") {
-      args.beta = true;
-    } else if (arg === "--nightly") {
-      args.nightly = true;
-    } else if (arg === "--dry-run") {
-      args.dryRun = true;
-    } else if (arg === "--tag") {
-      args.tag = argv[++index] ?? "";
-      if (!args.tag) usageAndExit(1);
-    } else if (arg === "--canary-suffix" || arg === "--package") {
-      const value = argv[++index];
-      if (value === undefined) usageAndExit(1);
-      args[arg === "--package" ? "package" : "canarySuffix"] = value;
-    } else if (arg === "--prepare-canary") {
-      args.prepareCanary = true;
-    } else if (arg === "--otp") {
-      args.otp = argv[index + 1] ?? "";
-      if (!args.otp) {
-        usageAndExit(1);
-      }
-      index += 1;
-    } else if (arg === "--help" || arg === "-h") {
+    if (arg === "--help" || arg === "-h") {
       usageAndExit(0);
+    } else if (arg in BOOLEAN_FLAGS) {
+      args[BOOLEAN_FLAGS[arg]] = true;
+    } else if (arg in VALUE_FLAGS) {
+      const value = argv[++index];
+      const spec = VALUE_FLAGS[arg];
+      if (value === undefined || (spec.requireNonEmpty && !value)) usageAndExit(1);
+      args[spec.key] = value;
     } else {
       usageAndExit(1);
     }
@@ -210,11 +211,13 @@ async function verifyVisibility(packages, version, dryRun, deps) {
 }
 
 async function publishOnePackage(
-  pkg,
+  target,
   version,
   { distTag, dryRun, otp },
   { runNpm, sleep, checkVersion, writeStdout, writeStderr },
 ) {
+  const pkg = typeof target === "string" ? target : target.name;
+  const packageDir = typeof target === "string" ? null : target.dir;
   const canary = distTag === "canary";
   const spec = `${pkg}@${version}`;
   if (!dryRun && (await isPackageVersionPublished(pkg, version, { checkVersion, sleep }))) {
@@ -223,7 +226,9 @@ async function publishOnePackage(
     return;
   }
 
-  const args = ["publish", `--workspace=${pkg}`, "--access", "public"];
+  const args = packageDir
+    ? ["publish", packageDir, "--access", "public"]
+    : ["publish", `--workspace=${pkg}`, "--access", "public"];
   if (distTag !== "latest") {
     args.push("--tag", distTag);
   }
@@ -264,9 +269,28 @@ async function publishOnePackage(
   }
 }
 
+function loadPublishTargets(fromDir) {
+  if (!fromDir) {
+    return {
+      version: null,
+      targets: PUBLISH_WORKSPACES.map((name) => ({ name, internal: name, dir: null })),
+    };
+  }
+  const resolvedDir = path.resolve(fromDir);
+  const manifest = JSON.parse(readFileSync(path.join(resolvedDir, "manifest.json"), "utf8"));
+  return {
+    version: manifest.version,
+    targets: manifest.packages.map((entry) => ({
+      name: entry.name,
+      internal: entry.internal,
+      dir: path.join(resolvedDir, entry.dir),
+    })),
+  };
+}
+
 /** A retry of an older prerelease must not move its dist-tag backward. */
-async function assertDistTagNotSuperseded(version, distTag, { runNpm, sleep }) {
-  for (const pkg of PUBLISH_WORKSPACES) {
+async function assertDistTagNotSuperseded(version, distTag, { runNpm, sleep }, packageNames) {
+  for (const pkg of packageNames) {
     let result;
     for (let attempt = 1; attempt <= VIEW_ATTEMPTS; attempt += 1) {
       result = runNpm(["view", pkg, "dist-tags", "--json"]);
@@ -326,7 +350,7 @@ export function prepareCanary(suffix, target, directory = rootDir) {
   }
 }
 
-async function publishCanary(options, version, { dryRun, otp }, deps) {
+async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
   validateCanary(options.canarySuffix, options.package);
   if (
     options.beta ||
@@ -335,29 +359,50 @@ async function publishCanary(options, version, { dryRun, otp }, deps) {
   ) {
     throw new Error("Canary version or options do not match the requested canary.");
   }
-  const packages = options.package === "all" ? PUBLISH_WORKSPACES : [options.package];
-  for (const pkg of packages) {
-    await publishOnePackage(pkg, version, { distTag: "canary", dryRun, otp }, deps);
+  const selected =
+    options.package === "all"
+      ? targets
+      : targets.filter(
+          (target) => target.name === options.package || target.internal === options.package,
+        );
+  for (const target of selected) {
+    await publishOnePackage(
+      target.dir ? target : target.name,
+      version,
+      { distTag: "canary", dryRun, otp },
+      deps,
+    );
   }
-  await verifyVisibility(packages, version, dryRun, deps);
+  await verifyVisibility(
+    selected.map((target) => target.name),
+    version,
+    dryRun,
+    deps,
+  );
 }
 
 /**
  * Nightlies publish every workspace under the `nightly` dist-tag only, so
- * `npm install -g @getpaseo/cli` keeps resolving Stable.
+ * `npm install -g @chof64/concurrent-cli` keeps resolving Stable.
  */
-async function publishNightly(version, { dryRun, otp, tag, beta }, deps) {
+async function publishNightly(version, { dryRun, otp, tag, beta }, deps, targets) {
   if (beta || tag) {
     throw new Error("A nightly publish takes neither --beta nor --tag.");
   }
   if (!parseReleaseVersion(version).isNightly) {
     throw new Error(`Refusing to publish ${version} with --nightly. Expected a nightly version.`);
   }
-  if (!dryRun) await assertDistTagNotSuperseded(version, "nightly", deps);
-  for (const pkg of PUBLISH_WORKSPACES) {
-    await publishOnePackage(pkg, version, { distTag: "nightly", dryRun, otp }, deps);
+  const packageNames = targets.map((target) => target.name);
+  if (!dryRun) await assertDistTagNotSuperseded(version, "nightly", deps, packageNames);
+  for (const target of targets) {
+    await publishOnePackage(
+      target.dir ? target : target.name,
+      version,
+      { distTag: "nightly", dryRun, otp },
+      deps,
+    );
   }
-  await verifyVisibility(PUBLISH_WORKSPACES, version, dryRun, deps);
+  await verifyVisibility(packageNames, version, dryRun, deps);
 }
 
 function validatePublishOptions(options) {
@@ -398,23 +443,41 @@ export async function publishReleasePackages(options = {}, deps = {}) {
   };
   const dryRun = Boolean(options.dryRun);
   const otp = typeof options.otp === "string" ? options.otp.trim() : "";
+  const staged = loadPublishTargets(options.fromDir);
   const version =
-    options.version ?? JSON.parse(readFileSync(path.join(rootDir, "package.json"), "utf8")).version;
+    options.version ??
+    staged.version ??
+    JSON.parse(readFileSync(path.join(rootDir, "package.json"), "utf8")).version;
 
   if (options.canarySuffix !== undefined) {
-    return publishCanary(options, version, { dryRun, otp }, runtime);
+    return publishCanary(options, version, { dryRun, otp }, runtime, staged.targets);
   }
 
   if (options.nightly) {
-    return publishNightly(version, { dryRun, otp, tag: options.tag, beta: options.beta }, runtime);
+    return publishNightly(
+      version,
+      { dryRun, otp, tag: options.tag, beta: options.beta },
+      runtime,
+      staged.targets,
+    );
   }
 
   assertStableRelease(version, options);
 
-  for (const pkg of PUBLISH_WORKSPACES) {
-    await publishOnePackage(pkg, version, { distTag: "latest", dryRun, otp }, runtime);
+  for (const target of staged.targets) {
+    await publishOnePackage(
+      target.dir ? target : target.name,
+      version,
+      { distTag: "latest", dryRun, otp },
+      runtime,
+    );
   }
-  await verifyVisibility(PUBLISH_WORKSPACES, version, dryRun, runtime);
+  await verifyVisibility(
+    staged.targets.map((target) => target.name),
+    version,
+    dryRun,
+    runtime,
+  );
 }
 
 if (isMainModule(import.meta.url)) {

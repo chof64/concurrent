@@ -3,6 +3,10 @@ name: NPM Release
 run-name: ${{ inputs.nightly_version && format('NPM Nightly {0}', inputs.nightly_version) || github.event_name == 'workflow_dispatch' && 'NPM Canary' || format('NPM Release {0}', github.ref_name) }}
 
 on:
+  push:
+    tags:
+      - "v*"
+      - "!v*-nightly.*"
   workflow_dispatch:
     inputs:
       package:
@@ -72,6 +76,11 @@ jobs:
         run: npm install --global npm@11.21.0
       - name: Install dependencies
         run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - name: Stamp release version from tag
+        if: github.event_name == 'push'
+        run: npm pkg set version="${GITHUB_REF_NAME#v}" && npm run version:sync-internal
       - name: Stamp Nightly version
         if: env.NIGHTLY_VERSION != ''
         run: npm pkg set version="$NIGHTLY_VERSION" && npm run version:sync-internal
@@ -81,14 +90,37 @@ jobs:
           CANARY_SUFFIX: ${{ inputs.canary_suffix }}
           PACKAGE: ${{ inputs.package }}
         run: node scripts/publish-release-packages.mjs --prepare-canary --canary-suffix "${CANARY_SUFFIX:-canary.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT}" --package "$PACKAGE"
-      - name: Build packages
-        run: npm run build:server
+      - name: Build packages and daemon web UI
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          set -euo pipefail
+          npm run build:app-deps
+          npm run build:server
+          npm run build:daemon-web-ui
+      - name: Stage @chof64/concurrent-* packages
+        run: node scripts/stage-npm-packages.mjs --out "$RUNNER_TEMP/npm-stage" --require-web-ui
+      - name: Configure npm authentication
+        shell: bash
+        env:
+          NPM_PUBLISH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$NPM_PUBLISH_TOKEN" ]]; then
+            npmrc="$RUNNER_TEMP/.npmrc"
+            umask 077
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_PUBLISH_TOKEN" > "$npmrc"
+            echo "NPM_CONFIG_USERCONFIG=$npmrc" >> "$GITHUB_ENV"
+            echo "Using NPM_TOKEN secret for npm publish."
+          else
+            echo "NPM_TOKEN secret not set; relying on npm OIDC trusted publishing."
+          fi
       - name: Publish Nightly packages
         if: env.NIGHTLY_VERSION != ''
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=(--nightly)
+          args=(--nightly --from-dir "$RUNNER_TEMP/npm-stage")
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
           node scripts/publish-release-packages.mjs "${args[@]}"
       - name: Publish canary packages
@@ -98,9 +130,9 @@ jobs:
           PACKAGE: ${{ inputs.package }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=(--canary-suffix "${CANARY_SUFFIX:-canary.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT}" --package "$PACKAGE" --tag canary)
+          args=(--canary-suffix "${CANARY_SUFFIX:-canary.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT}" --package "$PACKAGE" --tag canary --from-dir "$RUNNER_TEMP/npm-stage")
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
           node scripts/publish-release-packages.mjs "${args[@]}"
       - name: Publish packages
         if: github.event_name == 'push'
-        run: node scripts/publish-release-packages.mjs --tag "$GITHUB_REF_NAME"
+        run: node scripts/publish-release-packages.mjs --tag "$GITHUB_REF_NAME" --from-dir "$RUNNER_TEMP/npm-stage"

@@ -146,6 +146,7 @@ const NIGHTLY_VERSION = "0.21.8-nightly.20261218.1";
 const NIGHTLY_TAG = nightlyReleaseTag(NIGHTLY_VERSION);
 const ACTIVE_TAG_PUBLISHERS = [
   ".github/workflows/desktop-release.yml",
+  ".github/workflows/npm-release.yml",
   ".github/workflows/release-notes-sync.yml",
   "packages/app/.eas/workflows/release-mobile.yml",
 ];
@@ -427,11 +428,12 @@ test("a Nightly npm dispatch runs the publish job", () => {
   assert.deepEqual(runningJobs(path, { github, inputs }), ["publish"]);
 });
 
-test("a Stable tag starts only the enabled macOS release workflows", () => {
+test("a Stable tag starts only the enabled macOS and npm release workflows", () => {
   const tag = "v0.21.4";
   assert.deepEqual(startedWorkflows({ name: "push", tag }), ACTIVE_TAG_PUBLISHERS);
 
   const github = { event_name: "push", ref: `refs/tags/${tag}`, ref_name: tag };
+  assert.deepEqual(runningJobs(".github/workflows/npm-release.yml", { github }), ["publish"]);
   assert.deepEqual(
     runningJobs(".github/workflows/desktop-release.yml", {
       github,
@@ -452,7 +454,6 @@ test("a Stable tag starts only the enabled macOS release workflows", () => {
     "deploy-app.yml",
     "deploy-website.yml",
     "docker.yml",
-    "npm-release.yml",
   ]) {
     assert.deepEqual(startedWorkflows({ name: "workflow_dispatch", workflow }), [
       `.github/workflows/${workflow}`,
