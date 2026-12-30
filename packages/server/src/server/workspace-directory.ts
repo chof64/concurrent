@@ -132,7 +132,7 @@ export interface WorkspaceDirectoryDeps {
   listAgentPayloads(workspaceIds?: Iterable<string>): Promise<AgentSnapshotPayload[]>;
   archivedAgentUpdates(
     workspaceIds: readonly string[],
-  ): Promise<readonly { workspaceId: string; provider: string; updatedAt: string }[]>;
+  ): Promise<readonly { workspaceId: string; updatedAt: string }[]>;
   workspaceLastUserMessageTimes(
     workspaceIds?: Iterable<string>,
   ): Promise<ReadonlyMap<string, string>>;
@@ -140,7 +140,6 @@ export interface WorkspaceDirectoryDeps {
   listTerminalActivityContributions(): Promise<
     Array<{ cwd: string; workspaceId?: string; activity: TerminalActivity | null }>
   >;
-  isProviderVisibleToClient(provider: string): boolean;
   resolveWorkspaceName(
     workspace: PersistedWorkspaceRecord,
     options: { includeGitData: boolean },
@@ -646,12 +645,7 @@ export class WorkspaceDirectory {
     ]);
 
     // Background agents report to their creator; they never move the workspace's status.
-    const activeAgents = agents.filter(
-      (agent) =>
-        !agent.archivedAt &&
-        !agent.background &&
-        this.deps.isProviderVisibleToClient(agent.provider),
-    );
+    const activeAgents = agents.filter((agent) => !agent.archivedAt && !agent.background);
     const activeAgentsById = new Map(activeAgents.map((agent) => [agent.id, agent] as const));
     const resolveRoot = createWorkspaceRootResolver((id) => activeAgentsById.get(id));
     const statusHolders = new Map<string, WorkspaceStatusHolder>(
@@ -717,10 +711,7 @@ export class WorkspaceDirectory {
       );
     const archivedUpdates = new Map<string, string>();
     if (emptyIds.length) {
-      for (const { workspaceId, provider, updatedAt } of await this.deps.archivedAgentUpdates(
-        emptyIds,
-      )) {
-        if (!this.deps.isProviderVisibleToClient(provider)) continue;
+      for (const { workspaceId, updatedAt } of await this.deps.archivedAgentUpdates(emptyIds)) {
         const latest = maxValidIsoTimestamp(archivedUpdates.get(workspaceId) ?? null, updatedAt);
         if (latest) archivedUpdates.set(workspaceId, latest);
       }

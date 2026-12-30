@@ -106,7 +106,6 @@ function buildHarness(includesWorkspace?: AgentUpdatesServiceDeps["includesWorks
   const payloadById = new Map<string, AgentSnapshotPayload>();
   const queuedPayloadBuilds: Promise<AgentSnapshotPayload>[] = [];
   const projectByWorkspaceId = new Map<string, ProjectPlacementPayload | null>();
-  let providerVisible: (provider: string) => boolean = () => true;
   let buildAgentPayloadError: Error | null = null;
   let enrichProjectedPayload = false;
   let resolveLatestAgentPayloadOverride:
@@ -147,7 +146,6 @@ function buildHarness(includesWorkspace?: AgentUpdatesServiceDeps["includesWorks
       }
       return payload;
     },
-    isProviderVisibleToClient: (provider) => providerVisible(provider),
     buildProjectPlacementForWorkspaceId: async (workspaceId) =>
       projectByWorkspaceId.get(workspaceId) ?? null,
     emitWorkspaceUpdateForWorkspaceId: async (workspaceId) => {
@@ -185,9 +183,6 @@ function buildHarness(includesWorkspace?: AgentUpdatesServiceDeps["includesWorks
         projectByWorkspaceId.set(payload.workspaceId, project);
       }
       return payload;
-    },
-    setProviderVisible(fn: (provider: string) => boolean) {
-      providerVisible = fn;
     },
     useProjectedPayload() {
       enrichProjectedPayload = true;
@@ -476,20 +471,6 @@ describe("forwardLiveAgent", () => {
     expect(h.workspaceUpdates).toEqual(["ws-1"]);
   });
 
-  test("drops an upsert whose provider is not visible to the client", async () => {
-    const h = buildHarness();
-    h.service.beginSubscription({ subscriptionId: "sub", filter: {} });
-    h.service.flushBootstrapped("sub");
-    h.setProviderVisible(() => false);
-    h.register(makeAgentPayload({ id: "a", workspaceId: "ws-1", provider: "pi" }));
-
-    await h.service.forwardLiveAgent(h.managed("a"));
-
-    expect(h.agentUpdates()).toEqual([]);
-    // The workspace-update tail still fires regardless of visibility.
-    expect(h.workspaceUpdates).toEqual(["ws-1"]);
-  });
-
   test("swallows and logs a build error without throwing", async () => {
     const h = buildHarness();
     h.service.beginSubscription({ subscriptionId: "sub", filter: {} });
@@ -650,18 +631,6 @@ describe("bootstrap buffering", () => {
       snapshotUpdatedAtByAgentId: new Map([["a", Date.parse("2030-01-01T00:00:00.000Z")]]),
     });
     expect(h.agentUpdates()).toEqual([{ kind: "remove", agentId: "a" }]);
-  });
-
-  test("does not buffer an upsert for a provider that is not visible", async () => {
-    const h = buildHarness();
-    h.service.beginSubscription({ subscriptionId: "sub", filter: {} });
-    h.setProviderVisible(() => false);
-    h.register(makeAgentPayload({ id: "a", workspaceId: "ws-1", provider: "pi" }));
-
-    await h.service.forwardLiveAgent(h.managed("a"));
-    h.service.flushBootstrapped("sub");
-
-    expect(h.agentUpdates()).toEqual([]);
   });
 });
 
@@ -960,7 +929,6 @@ test("keeps projectless agents matching workspace title or branch in live query 
     emit: (message) => emitted.push(message),
     enrichAgentPayload: async (value) => value,
     resolveLatestAgentPayload: async () => payload,
-    isProviderVisibleToClient: () => true,
     buildProjectPlacementForWorkspaceId: async () => null,
     resolveWorkspacePlacement: async (workspaceId) =>
       workspaceId === projectlessWorkspace.workspaceId

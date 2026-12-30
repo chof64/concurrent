@@ -873,15 +873,11 @@ describe("AgentStorage bounded SQLite queries & SCHEMA_V3", () => {
       "r-win-unicode-sibling",
     ]);
 
-    // allowedProviders, excludedProviders, excludeIds
+    // allowedProviders, excludeIds
     expect(await queryIds({ archived: "include", allowedProviders: [] })).toEqual([]);
     expect(
       await queryIds({ archived: "include", allowedProviders: ["claude", "opencode"] }),
     ).toEqual(["r-posix-child", "r-win-root"]);
-    expect(await queryIds({ archived: "include", excludedProviders: ["codex"] })).toEqual([
-      "r-posix-child",
-      "r-win-root",
-    ]);
     expect(
       await queryIds({ archived: "include", workspaceIds: ["ws-1"], excludeIds: ["r-posix-root"] }),
     ).toEqual(["r-posix-child"]);

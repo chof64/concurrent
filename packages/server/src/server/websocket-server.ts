@@ -803,7 +803,6 @@ interface SocketSessionOptions {
   beforeAccessInvitationCreate?: SessionOptions["beforeAccessInvitationCreate"];
   sourceId?: string;
   clientId: string;
-  appVersion: string | null;
   clientCapabilities: Record<string, unknown> | null;
   permissions: readonly DaemonPermission[];
   connectionLogger: pino.Logger;
@@ -2344,7 +2343,6 @@ export class VoiceAssistantWebSocketServer {
       pluginId: lifecycle.kind === "ephemeral-plugin" ? lifecycle.pluginId : undefined,
       accountId: admission.accountId,
       clientId,
-      appVersion,
       clientCapabilities,
       permissions: admission.permissions,
       sourceId:
@@ -2489,7 +2487,7 @@ export class VoiceAssistantWebSocketServer {
               : {}),
           }
         : { ...base, lifecycle: "reconnectable", externalDisconnectCleanupTimeout: null };
-    session.updateClientCapabilities(clientCapabilities, ws, appVersion);
+    session.updateClientCapabilities(clientCapabilities, ws);
     return connection;
   }
 
@@ -2515,7 +2513,6 @@ export class VoiceAssistantWebSocketServer {
       clientId: options.clientId,
       pluginId: options.pluginId,
       principalId: options.principalId,
-      appVersion: options.appVersion,
       clientCapabilities: options.clientCapabilities,
       permissions: options.permissions,
       onMessage: options.onMessage,
@@ -3543,13 +3540,12 @@ export class VoiceAssistantWebSocketServer {
     const newAppVersion = message.appVersion ?? null;
     if (newAppVersion && newAppVersion !== existing.appVersion) {
       existing.appVersion = newAppVersion;
-      existing.session.updateAppVersion(newAppVersion);
     }
     const newClientCapabilities = message.capabilities ?? null;
     // COMPAT(selectiveAgentTimeline): added in v0.1.106. Every capable resumed
     // hello resets membership before server_info so stale retained-session
     // state cannot leak. Remove after 2027-01-12.
-    existing.session.updateClientCapabilities(newClientCapabilities, ws, newAppVersion);
+    existing.session.updateClientCapabilities(newClientCapabilities, ws);
     if (
       JSON.stringify(existing.clientCapabilities ?? null) !==
       JSON.stringify(newClientCapabilities ?? null)

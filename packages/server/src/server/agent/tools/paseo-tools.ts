@@ -1865,7 +1865,6 @@ function createToolCatalog(
           projectLiveAgentSnapshot({ agentManager, agentStorage, logger: childLogger }, agent),
         projectStored: (record, registeredProviders) =>
           agentProjector.projectStored(record, { registeredProviders }),
-        isProviderVisible: () => true,
         registeredProviders: () => providerSnapshotManager.listRegisteredProviderIds(),
       });
     }
@@ -1919,7 +1918,6 @@ function createToolCatalog(
           return item;
         });
       },
-      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace, nameOptions) =>
         resolveWorkspaceDescriptorName({
           workspace,

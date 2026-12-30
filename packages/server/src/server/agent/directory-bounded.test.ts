@@ -106,7 +106,6 @@ interface OracleFixture {
   liveSnapshots: Map<string, AgentSnapshotPayload>;
   busyMeta: Map<string, { backgroundWork?: { count: number }; waitingOn?: number }>;
   registeredProviders: readonly string[];
-  isProviderVisible: (provider: string) => boolean;
   placementOf: (workspaceId: string | undefined) => ProjectPlacementPayload | null;
   oracleQuery: (input: QueryAgentsInput & { historySearch?: string }) => {
     ids: string[];
@@ -135,7 +134,6 @@ function pickSeedAttentionReason(
 
 function pickSeedProvider(i: number): string {
   if (i % 31 === 0) return "uninstalled";
-  if (i % 37 === 0) return "hidden-provider";
   return i % 2 === 0 ? "codex" : "claude";
 }
 
@@ -498,7 +496,6 @@ async function createOracleFixture(options?: { totalAgents?: number }): Promise<
   }
 
   const registeredProviders = ["codex", "claude"] as const;
-  const isProviderVisible = (provider: string) => provider !== "hidden-provider";
 
   const storedRecords = new Map<string, StoredAgentRecord>();
   for (let i = 0; i < totalAgents; i++) {
@@ -654,7 +651,6 @@ async function createOracleFixture(options?: { totalAgents?: number }): Promise<
         ...(busy?.waitingOn !== undefined ? { waitingOn: busy.waitingOn } : {}),
       });
     },
-    isProviderVisible,
     registeredProviders: () => registeredProviders,
   });
 
@@ -665,10 +661,10 @@ async function createOracleFixture(options?: { totalAgents?: number }): Promise<
     for (const [id, record] of storedRecords) {
       if (liveSnapshots.has(id)) {
         const live = liveSnapshots.get(id)!;
-        if (!live.internal && isProviderVisible(live.provider)) snapshots.push(live);
+        if (!live.internal) snapshots.push(live);
         continue;
       }
-      if (record.internal || !record.workspaceId || !isProviderVisible(record.provider)) continue;
+      if (record.internal || !record.workspaceId) continue;
       if (!includeUnavailable && !isStoredAgentProviderAvailable(record, registeredProviders)) {
         continue;
       }
@@ -736,7 +732,6 @@ async function createOracleFixture(options?: { totalAgents?: number }): Promise<
     liveSnapshots,
     busyMeta,
     registeredProviders,
-    isProviderVisible,
     placementOf,
     oracleQuery,
     cleanup: async () => {
@@ -986,7 +981,7 @@ describe("AgentDirectory bounded SQLite query parity & invariants (1,120-agent f
         pageSize: 17,
       },
       {
-        label: "includeUnavailablePersisted=true with hidden-provider filtered out",
+        label: "includeUnavailablePersisted=true includes uninstalled persisted providers",
         input: {
           includeArchived: true,
           includeUnavailablePersisted: true,

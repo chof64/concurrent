@@ -745,7 +745,6 @@ export class AgentDirectory {
         record: StoredAgentRecord,
         providers: ReadonlySet<string>,
       ): AgentSnapshotPayload;
-      isProviderVisible(provider: string): boolean;
       registeredProviders(): readonly string[];
     },
   ) {}
@@ -831,14 +830,14 @@ export class AgentDirectory {
     const listing = { liveIds, providers, includeUnavailable: filter?.includeUnavailablePersisted };
     const projectedLive = (
       await Promise.all(selectedLive.filter(matches).map((agent) => this.deps.projectLive(agent)))
-    ).filter((agent) => matches(agent) && this.deps.isProviderVisible(agent.provider));
+    ).filter(matches);
     const stored = records
       .filter((record) => matches(record) && this.listsStored(record, listing))
       .map((record) => this.deps.projectStored(record, providers));
     return [...projectedLive, ...stored];
   }
 
-  /** A stored agent is listed unless it is live, hidden, or left without its provider. */
+  /** A stored agent is listed unless it is live or left without its provider. */
   private listsStored(
     agent: Pick<StoredAgentRecord, "id" | "provider">,
     listing: {
@@ -849,7 +848,6 @@ export class AgentDirectory {
   ): boolean {
     return (
       !listing.liveIds.has(agent.id) &&
-      this.deps.isProviderVisible(agent.provider) &&
       (listing.includeUnavailable || isStoredAgentProviderAvailable(agent, listing.providers))
     );
   }
@@ -1183,20 +1181,13 @@ export class AgentDirectory {
     filter: NormalizedBoundedFilter,
     workspaceScope: Exclude<ResolvedWorkspaceScope, { kind: "empty" }>,
     excludeIds: readonly string[],
-  ): { filter: AgentQueryFilter; checkProviderVisibleInJs: boolean } {
-    const registered = this.deps.registeredProviders();
-    let allowedProviders: string[] | undefined;
-    let excludedProviders: string[] | undefined;
-    let checkProviderVisibleInJs = false;
-    if (filter.includeUnavailablePersisted) {
-      excludedProviders = registered.filter((provider) => !this.deps.isProviderVisible(provider));
-      checkProviderVisibleInJs = true;
-    } else {
-      allowedProviders = registered.filter((provider) => this.deps.isProviderVisible(provider));
-    }
+  ): AgentQueryFilter {
+    const allowedProviders = filter.includeUnavailablePersisted
+      ? undefined
+      : this.deps.registeredProviders();
 
     const win32DrivePrefix = filter.cwd ? resolveWin32DrivePrefix() : undefined;
-    const sqlFilter: AgentQueryFilter = {
+    return {
       ...workspaceScopeSqlFilter(workspaceScope),
       archived: filter.archived,
       excludeBackgroundAgents: workspaceScope.excludeBackgroundAgents,
@@ -1219,10 +1210,8 @@ export class AgentDirectory {
         ? { thinkingOptionId: filter.thinkingOptionId }
         : {}),
       ...(allowedProviders !== undefined ? { allowedProviders } : {}),
-      ...(excludedProviders?.length ? { excludedProviders } : {}),
       ...(excludeIds.length > 0 ? { excludeIds } : {}),
     };
-    return { filter: sqlFilter, checkProviderVisibleInJs };
   }
 
   private async buildOverlay(
@@ -1235,9 +1224,7 @@ export class AgentDirectory {
     const liveIds = new Set(allLive.map((agent) => agent.id));
     const overlayExcludeIds = Array.from(liveIds);
 
-    const eligibleLive = allLive.filter(
-      (agent) => !agent.internal && this.deps.isProviderVisible(agent.provider),
-    );
+    const eligibleLive = allLive.filter((agent) => !agent.internal);
     const liveSnapshots = await Promise.all(
       eligibleLive.map((agent) => this.deps.projectLive(agent)),
     );
@@ -1258,7 +1245,6 @@ export class AgentDirectory {
         for (const record of busyRecords.values()) {
           if (record.internal || record.archivedAt) continue;
           overlayExcludeIds.push(record.id);
-          if (!this.deps.isProviderVisible(record.provider)) continue;
           if (
             !filter.includeUnavailablePersisted &&
             !isStoredAgentProviderAvailable(record, providers)
@@ -1289,7 +1275,6 @@ export class AgentDirectory {
     workspaceScope: Exclude<ResolvedWorkspaceScope, { kind: "empty" }>,
   ): boolean {
     if (snapshot.internal) return false;
-    if (!this.deps.isProviderVisible(snapshot.provider)) return false;
     if (snapshot.background && workspaceScope.excludeBackgroundAgents) return false;
 
     if (filter.archived === "exclude" && snapshot.archivedAt) return false;
@@ -1334,11 +1319,7 @@ export class AgentDirectory {
         )
       : [...params.overlay];
 
-    const { filter: sqlFilter, checkProviderVisibleInJs } = this.toSqlFilter(
-      filter,
-      workspaceScope,
-      overlayExcludeIds,
-    );
+    const sqlFilter = this.toSqlFilter(filter, workspaceScope, overlayExcludeIds);
 
     let currentAfter = after;
     let batchSize = Math.min(MAX_AGENT_QUERY_LIMIT, Math.max(1, Math.trunc(params.firstBatchSize)));
@@ -1351,13 +1332,7 @@ export class AgentDirectory {
         limit: batchSize,
       });
 
-      const storedItems: OrderedDirectoryItem[] = [];
-      for (const row of batch.rows) {
-        if (checkProviderVisibleInJs && !this.deps.isProviderVisible(row.provider)) {
-          continue;
-        }
-        storedItems.push(toStoredDirectoryItem(row));
-      }
+      const storedItems = batch.rows.map(toStoredDirectoryItem);
 
       let dueOverlay: OrderedDirectoryItem[];
       if (batch.endPosition === null) {
@@ -1886,21 +1861,7 @@ export class AgentDirectory {
     overlayExcludeIds: readonly string[],
   ): Promise<number> {
     const { filter, workspaceScope, workspaceValidator } = ctx;
-    const { filter: sqlFilter, checkProviderVisibleInJs } = this.toSqlFilter(
-      filter,
-      workspaceScope,
-      overlayExcludeIds,
-    );
-
-    // When `includeUnavailablePersisted` is set alongside `totalCount`, `isProviderVisible` may
-    // exclude unregistered providers that SQL cannot enumerate, so count via the shared slim stream.
-    if (checkProviderVisibleInJs) {
-      return this.countEligibleStream(ctx, {
-        order: { kind: "sort", specs: [{ key: "updated_at", direction: "desc" }] },
-        overlay,
-        overlayExcludeIds,
-      });
-    }
+    const sqlFilter = this.toSqlFilter(filter, workspaceScope, overlayExcludeIds);
 
     const countsByWorkspace = await this.deps.storage.countByWorkspace(sqlFilter);
 
