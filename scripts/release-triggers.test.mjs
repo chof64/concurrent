@@ -147,7 +147,6 @@ const NIGHTLY_TAG = nightlyReleaseTag(NIGHTLY_VERSION);
 const ACTIVE_TAG_PUBLISHERS = [
   ".github/workflows/desktop-release.yml",
   ".github/workflows/npm-release.yml",
-  ".github/workflows/release-notes-sync.yml",
   "packages/app/.eas/workflows/release-mobile.yml",
 ];
 
@@ -442,6 +441,7 @@ test("a Stable tag starts only the enabled macOS and npm release workflows", () 
     "deploy-app.yml",
     "deploy-website.yml",
     "docker.yml",
+    "release-notes-sync.yml",
   ]) {
     assert.deepEqual(startedWorkflows({ name: "workflow_dispatch", workflow }), [
       `.github/workflows/${workflow}`,
@@ -454,5 +454,5 @@ test("release-ios-beta.yml is retired and a Beta tag launches no desktop, npm, o
   assert.equal(workflows.has("packages/app/.eas/workflows/release-ios-beta.yml"), false);
   const tag = "v0.21.4-beta.1";
   const started = startedWorkflows({ name: "push", tag });
-  assert.deepEqual(started, [".github/workflows/release-notes-sync.yml"]);
+  assert.deepEqual(started, []);
 });

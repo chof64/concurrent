@@ -1377,7 +1377,6 @@ test("npm release offers a main or stable-tag manual run and release.yml dispatc
   assert.match(releaseWorkflow, /workflow_dispatch:/);
   assert.match(releaseWorkflow, /gh workflow run desktop-release\.yml/);
   assert.match(releaseWorkflow, /gh workflow run npm-release\.yml/);
-  assert.match(releaseWorkflow, /gh workflow run release-notes-sync\.yml/);
   for (const [, action] of releaseWorkflow.matchAll(/uses:\s*([^\s#]+)/g)) {
     assert.match(action, /@[a-f0-9]{40}$/);
   }

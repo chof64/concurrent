@@ -12,6 +12,11 @@ on:
           - patch
           - minor
           - major
+      notes:
+        description: Optional release notes (leave empty to auto-generate from merged PRs)
+        type: string
+        required: false
+        default: ""
       dry_run:
         description: Preview the next version without committing, tagging, or publishing
         type: boolean
@@ -73,7 +78,7 @@ jobs:
             echo "- **Bump:** \`${{ inputs.bump }}\`"
             echo "- **Version:** \`${{ steps.version.outputs.current }}\` → \`${{ steps.version.outputs.next }}\`"
             echo "- **Tag:** \`${{ steps.version.outputs.tag }}\`"
-            echo "- **Would trigger:** Desktop Release (macOS arm64 + Homebrew Cask), NPM Release (\`@chof64/concurrent-*\`), Release Notes Sync"
+            echo "- **Would trigger:** Desktop Release (macOS arm64 + Homebrew Cask), NPM Release (\`@chof64/concurrent-*\`)"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Bump version, commit, and push tag
@@ -94,6 +99,35 @@ jobs:
           git tag "$RELEASE_TAG"
           git push --atomic origin HEAD:main "refs/tags/${RELEASE_TAG}"
 
+      - name: Create draft GitHub release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_NOTES: ${{ inputs.notes }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if node scripts/github-release.mjs --repo "$REPO" --tag "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists, skipping creation."
+            exit 0
+          fi
+          create_args=(
+            release create "$RELEASE_TAG"
+            --repo "$REPO"
+            --title "Concurrent $RELEASE_TAG"
+            --draft
+          )
+          if [[ -n "$RELEASE_NOTES" ]]; then
+            notes_file="$(mktemp)"
+            trap 'rm -f "$notes_file"' EXIT
+            printf '%s\n' "$RELEASE_NOTES" > "$notes_file"
+            create_args+=(--notes-file "$notes_file")
+          else
+            create_args+=(--generate-notes)
+          fi
+          gh "${create_args[@]}"
+
       - name: Dispatch distribution workflows
         if: ${{ !inputs.dry_run }}
         env:
@@ -112,11 +146,6 @@ jobs:
             --repo "$REPO" \
             --ref "refs/tags/${RELEASE_TAG}" \
             -f dry_run=false
-          gh workflow run release-notes-sync.yml \
-            --repo "$REPO" \
-            --ref "refs/tags/${RELEASE_TAG}" \
-            -f tag="$RELEASE_TAG" \
-            -f create_if_missing=true
 
       - name: Write release summary
         if: ${{ !inputs.dry_run }}
@@ -128,5 +157,4 @@ jobs:
             echo "- **Dispatched workflows:**"
             echo "  - Desktop Release (macOS arm64 DMG/ZIP + GitHub Release + \`chof64/homebrew-tap\`)"
             echo "  - NPM Release (\`@chof64/concurrent-{highlight,relay,protocol,client,plugin,server,cli}\`)"
-            echo "  - Release Notes Sync"
           } >> "$GITHUB_STEP_SUMMARY"
