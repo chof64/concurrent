@@ -195,7 +195,7 @@ export function reconcileRelease(options, deps = {}) {
   const version = tag ? tag.slice(1) : JSON.parse(readRefFile(ref, "package.json")).version;
   const parsed = parseReleaseVersion(version);
 
-  for (const changelogFile of ["CHANGELOG.md", "CHANGELOG.zh-CN.md"]) {
+  for (const changelogFile of ["CHANGELOG.md"]) {
     const targetPath = path.join(cwd, changelogFile);
     const mainContent = readFileSync(targetPath, "utf8");
     const refContent = readRefFile(ref, changelogFile);

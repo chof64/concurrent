@@ -70,18 +70,6 @@ describe("resolveUsageView", () => {
     ).toEqual({ kind: "unavailable", message: "Connect to Laptop to see usage" });
   });
 
-  it("localizes unavailable host messages while retaining the host name", async () => {
-    await i18n.changeLanguage("ko");
-    expect(
-      resolveUsageView({
-        hostLabel: "Laptop",
-        isConnected: false,
-        supportsUsage: false,
-        query: undefined,
-      }),
-    ).toEqual({ kind: "unavailable", message: "Laptop에 연결하여 제공업체 사용량을 확인하세요" });
-  });
-
   it("moves from loading to ready to error", () => {
     const base = { hostLabel: "Laptop", isConnected: true, supportsUsage: true };
     expect(resolveUsageView({ ...base, query: undefined })).toEqual({ kind: "loading" });

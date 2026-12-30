@@ -344,19 +344,14 @@ describe("buildStatusShortcutIndex", () => {
 });
 
 describe("getStatusBucketLabel", () => {
-  it("reads in the active app language", async () => {
-    await i18n.changeLanguage("fr");
-    try {
-      expect(STATUS_BUCKET_ORDER.map((bucket) => getStatusBucketLabel(bucket, i18n.t))).toEqual([
-        "Attend une réponse",
-        "Échec",
-        "À relire",
-        "En cours",
-        "En attente",
-        "Terminé",
-      ]);
-    } finally {
-      await i18n.changeLanguage("en");
-    }
+  it("returns the English label for every status bucket", () => {
+    expect(STATUS_BUCKET_ORDER.map((bucket) => getStatusBucketLabel(bucket, i18n.t))).toEqual([
+      "Needs input",
+      "Failed",
+      "Ready to review",
+      "Working",
+      "Waiting",
+      "Done",
+    ]);
   });
 });

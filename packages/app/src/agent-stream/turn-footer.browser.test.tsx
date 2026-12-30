@@ -81,12 +81,6 @@ it.each([
     timing: { completedAt: FRIDAY_NIGHT, durationMs: 26_000 },
     duration: "Worked for 26s",
   },
-  // CJK glyphs make the shorter string paint wider in every font.
-  {
-    language: "ja",
-    timing: { completedAt: FRIDAY_NIGHT, durationMs: 59 * 60_000 + 58_000 },
-    duration: "作業時間 59m 58s",
-  },
 ])("keeps both timing labels on one line when the chat has room ($language)", async (input) => {
   await i18n.changeLanguage(input.language);
 

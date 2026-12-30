@@ -94,10 +94,6 @@ test("reads one product's docs at a time, deep-links collapsible reference entri
     await expect(page).toHaveURL(/\/docs\/reference\/cli\?source=guide#paseo-run$/);
     await expect(page.locator("details#paseo-run")).toHaveAttribute("open", "");
 
-    await openDoc(page, "/zh-CN/docs/cli#running-agents");
-    await expect(page).toHaveURL(/\/zh-CN\/docs\/reference\/cli#paseo-run$/);
-    await expect(page.locator("details#paseo-run")).toHaveAttribute("open", "");
-
     await openDoc(page, "/docs/browser-tools#interacting");
     await expect(page).toHaveURL(/\/docs\/reference\/mcp#browser-tools$/);
   });
@@ -138,16 +134,6 @@ test("reads one product's docs at a time, deep-links collapsible reference entri
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menu")).toHaveCount(0);
     await expect(more).toBeFocused();
-  });
-
-  await test.step("keeps the product when the language changes", async () => {
-    await page.getByRole("button", { name: "Language: English" }).click();
-    await page.getByRole("menuitemradio", { name: /简体中文/ }).click();
-
-    await expect(page).toHaveURL(/\/zh-CN\/docs\/hub\/triggers\/webhooks$/);
-    await expect(productSwitcher(page)).toHaveAccessibleName("产品：Hub");
-    await expect(page.getByRole("main").getByRole("paragraph").first()).toHaveText("Hub/触发器");
-    await expect(page.getByRole("button", { name: "复制页面" })).toBeVisible();
   });
 });
 

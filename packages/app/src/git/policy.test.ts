@@ -1125,29 +1125,6 @@ describe("git-actions-policy", () => {
     ]);
   });
 
-  it("uses the active language for policy-owned action labels and unavailable messages", async () => {
-    await i18n.changeLanguage("zh-CN");
-    const actions = buildGitActions(
-      createInput({
-        hasRemote: true,
-        behindOfOrigin: 1,
-        isOnBaseBranch: false,
-        aheadCount: 0,
-      }),
-    );
-
-    expect(actions.primary).toMatchObject({
-      id: "pull",
-      label: "拉取",
-      pendingLabel: "正在拉取...",
-      successLabel: "已拉取",
-    });
-    expect(actions.secondary.find((entry) => entry.id === "create-pr")).toMatchObject({
-      label: "创建 PR",
-      unavailableMessage: "此分支还没有新的提交。",
-    });
-  });
-
   it.each([
     ["draft", { pullRequestIsDraft: true }],
     ["merged", { pullRequestIsMerged: true }],

@@ -1,6 +1,5 @@
 import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import { afterEach, describe, expect, it } from "vitest";
-import { i18n } from "@/i18n/i18next";
+import { describe, expect, it } from "vitest";
 import {
   formatHeartbeatRunTime,
   isPastHeartbeatRunTime,
@@ -153,19 +152,13 @@ describe("formatHeartbeatRunTime", () => {
   const tomorrow = new Date(2026, 11, 9, 8, 0);
   const nextMonth = new Date(2027, 0, 5, 8, 0);
 
-  afterEach(async () => {
-    await i18n.changeLanguage("en");
-  });
-
   it("shows only the time for a run later today", () => {
     expect(formatHeartbeatRunTime(new Date(2026, 11, 8, 16, 30), now)).not.toMatch(/\d{4}/);
     expect(formatHeartbeatRunTime(new Date(2026, 11, 8, 16, 30), now)).toMatch(/30/);
   });
 
-  it("adds the weekday within a week and the date after that, in the app's language", async () => {
-    await i18n.changeLanguage("fr");
-
-    expect(formatHeartbeatRunTime(tomorrow, now)).toContain("mer.");
-    expect(formatHeartbeatRunTime(nextMonth, now)).toContain("5 janv.");
+  it("adds the weekday within a week and the date after that", () => {
+    expect(formatHeartbeatRunTime(tomorrow, now)).toContain("Wed");
+    expect(formatHeartbeatRunTime(nextMonth, now)).toContain("Jan 5");
   });
 });

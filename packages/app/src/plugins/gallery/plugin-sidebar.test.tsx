@@ -4,18 +4,16 @@ import { I18nextProvider, initReactI18next } from "react-i18next";
 import { describe, expect, it } from "vitest";
 import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
 import { en } from "@/i18n/resources/en";
-import { zhCN } from "@/i18n/resources/zh-CN";
 import { DetailsCard } from "./plugin-sidebar";
 
-function makeTranslator(locale: "en" | "zh-CN") {
+function makeTranslator() {
   const instance = createInstance();
   void instance.use(initReactI18next).init({
     compatibilityJSON: "v4",
-    lng: locale,
+    lng: "en",
     fallbackLng: "en",
     resources: {
       en: { translation: en },
-      "zh-CN": { translation: zhCN },
     },
     initAsync: false,
     interpolation: { escapeValue: false },
@@ -42,9 +40,9 @@ function makeListing(requirements?: PluginListing["requirements"]): PluginListin
   };
 }
 
-function renderDetails(listing: PluginListing, locale: "en" | "zh-CN" = "en"): string {
+function renderDetails(listing: PluginListing): string {
   return renderToStaticMarkup(
-    <I18nextProvider i18n={makeTranslator(locale)}>
+    <I18nextProvider i18n={makeTranslator()}>
       <DetailsCard listing={listing} />
     </I18nextProvider>,
   );
@@ -59,16 +57,11 @@ describe("DetailsCard requirements", () => {
   });
 
   it("displays requirements.app alongside requirements.paseo when present", () => {
-    const enHtml = renderDetails(makeListing({ paseo: ">=0.18.2", app: ">=0.12.0" }), "en");
+    const enHtml = renderDetails(makeListing({ paseo: ">=0.18.2", app: ">=0.12.0" }));
     expect(enHtml).toContain("Compatibility");
     expect(enHtml).toContain("Paseo &gt;=0.18.2");
     expect(enHtml).toContain("App compatibility");
     expect(enHtml).toContain("Paseo &gt;=0.12.0");
-
-    const zhHtml = renderDetails(makeListing({ paseo: ">=0.18.2", app: ">=0.12.0" }), "zh-CN");
-    expect(zhHtml).toContain("兼容性");
-    expect(zhHtml).toContain("应用兼容性");
-    expect(zhHtml).toContain("Paseo &gt;=0.12.0");
   });
 
   it("displays requirements.app even when requirements.paseo is absent", () => {
