@@ -168,7 +168,6 @@ export interface AgentQueryFilter {
   /** `undefined` = unfiltered; `null` = explicitly no effective thinking option. */
   thinkingOptionId?: string | null;
   allowedProviders?: readonly string[];
-  excludedProviders?: readonly string[];
   excludeIds?: readonly string[];
 }
 
@@ -604,10 +603,6 @@ function appendSetFilterConditions(
     conditions.push("provider IN (SELECT value FROM json_each(?))");
     params.push(JSON.stringify(filter.allowedProviders));
   }
-  if (filter.excludedProviders?.length) {
-    conditions.push("provider NOT IN (SELECT value FROM json_each(?))");
-    params.push(JSON.stringify(filter.excludedProviders));
-  }
   if (filter.excludeIds?.length) {
     conditions.push("id NOT IN (SELECT value FROM json_each(?))");
     params.push(JSON.stringify(filter.excludeIds));
@@ -914,12 +909,12 @@ export class AgentStorageTable {
   /** Each workspace's latest prompt, not counting internal or background agents. */
   readArchivedAgentUpdates(workspaceIds: readonly string[]) {
     return this.database.read((sql) =>
-      sql.all<{ workspaceId: string; provider: string; updatedAt: string }>(
-        `SELECT workspace_id AS workspaceId, provider, MAX(updated_at) AS updatedAt
+      sql.all<{ workspaceId: string; updatedAt: string }>(
+        `SELECT workspace_id AS workspaceId, MAX(updated_at) AS updatedAt
          FROM agents
          WHERE workspace_id IN (SELECT value FROM json_each(?))
            AND archived_at IS NOT NULL AND internal = 0 AND background = 0
-         GROUP BY workspace_id, provider`,
+         GROUP BY workspace_id`,
         JSON.stringify(workspaceIds),
       ),
     );

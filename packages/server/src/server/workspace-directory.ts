@@ -132,7 +132,7 @@ export interface WorkspaceDirectoryDeps {
   listAgentPayloads(workspaceIds?: Iterable<string>): Promise<AgentSnapshotPayload[]>;
   archivedAgentUpdates(
     workspaceIds: readonly string[],
-  ): Promise<readonly { workspaceId: string; provider: string; updatedAt: string }[]>;
+  ): Promise<readonly { workspaceId: string; updatedAt: string }[]>;
   workspaceLastUserMessageTimes(
     workspaceIds?: Iterable<string>,
   ): Promise<ReadonlyMap<string, string>>;
