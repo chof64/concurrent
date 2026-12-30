@@ -80,10 +80,9 @@ describe("expo-glass-effect platform isolation", () => {
     );
     expect(GLASS_IMPORT_PATTERN.test('require("expo-glass-effect")')).toBe(true);
 
-    const sourceFiles = [
-      ...walkSourceFiles(path.join(APP_ROOT, "src")),
-      ...walkSourceFiles(path.join(APP_ROOT, "gpui")),
-    ].filter((file) => !file.endsWith(".test.ts") && !file.endsWith(".test.tsx"));
+    const sourceFiles = walkSourceFiles(path.join(APP_ROOT, "src")).filter(
+      (file) => !file.endsWith(".test.ts") && !file.endsWith(".test.tsx"),
+    );
 
     const glassImporters = sourceFiles.filter((file) =>
       GLASS_IMPORT_PATTERN.test(fs.readFileSync(file, "utf8")),

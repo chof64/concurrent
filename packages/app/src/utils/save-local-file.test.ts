@@ -1,7 +1,4 @@
-import fs, { promises } from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   resolveLocalTargetFile,
@@ -9,16 +6,6 @@ import {
   writeLocalFile,
   type LocalTargetFile,
 } from "@/utils/save-local-file";
-import { createFileSystem } from "../../gpui/adapters/file-system-ops";
-import { fileUriToPath } from "../../gpui/adapters/file-uri";
-
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
-});
 
 describe("saveLocalFile", () => {
   it("assembles multi-chunk parts directly into a Blob on web and Electron without touching native APIs", async () => {
@@ -150,43 +137,5 @@ describe("saveLocalFile", () => {
       write: () => {},
     }));
     expect(resolved.uri).toBe("file:///cache/bad_name (2).wav");
-  });
-
-  it("writes a multi-part file through the GPUI file-system adapter and hands its cache URI to sharing", async () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "paseo-local-save-gpui-"));
-    tempDirs.push(root);
-    const { Directory, File, Paths } = createFileSystem({
-      fs,
-      promises,
-      paths: { appCache: path.join(root, "cache"), appData: path.join(root, "data") },
-    });
-
-    const parts = [new Uint8Array([1, 2, 3]), new Uint8Array([4]), new Uint8Array([5, 6])];
-    const fileName = "dictation-2026-01-05-090407.wav";
-    const sharedCalls: Array<{ uri: string; mimeType?: string; dialogTitle: string }> = [];
-
-    await saveLocalFile(
-      { parts, fileName, mimeType: "audio/wav" },
-      {
-        isWeb: false,
-        resolveTargetFile: (name) =>
-          resolveLocalTargetFile(
-            name,
-            (safeName) => new File(new Directory(Paths.cache), safeName),
-          ),
-        isSharingAvailable: async () => true,
-        shareFile: async (uri, options) => {
-          sharedCalls.push({ uri, ...options });
-        },
-      },
-    );
-
-    expect(sharedCalls).toHaveLength(1);
-    expect(sharedCalls[0].mimeType).toBe("audio/wav");
-    expect(sharedCalls[0].dialogTitle).toBe(`Share ${fileName}`);
-
-    const writtenPath = fileUriToPath(sharedCalls[0].uri);
-    expect(path.basename(writtenPath)).toBe(fileName);
-    expect([...fs.readFileSync(writtenPath)]).toEqual([1, 2, 3, 4, 5, 6]);
   });
 });

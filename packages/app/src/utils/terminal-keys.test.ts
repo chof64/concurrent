@@ -11,7 +11,24 @@ import {
   resolvePendingModifierDataInput,
   shouldInterceptDomTerminalKey,
 } from "./terminal-keys";
-import macEditingKeys from "../../../paseo-ghostty-terminal/fixtures/mac-editing-keys.json";
+
+const MAC_EDITING_KEYS: ReadonlyArray<{ chord: string; sends: string | null }> = [
+  { chord: "cmd-left", sends: "\u0001" },
+  { chord: "cmd-right", sends: "\u0005" },
+  { chord: "cmd-backspace", sends: "\u0015" },
+  { chord: "alt-left", sends: "\u001bb" },
+  { chord: "alt-right", sends: "\u001bf" },
+  { chord: "left", sends: null },
+  { chord: "right", sends: null },
+  { chord: "cmd-up", sends: null },
+  { chord: "alt-down", sends: null },
+  { chord: "alt-backspace", sends: null },
+  { chord: "cmd-shift-right", sends: null },
+  { chord: "ctrl-cmd-right", sends: null },
+  { chord: "alt-cmd-right", sends: null },
+  { chord: "alt-shift-left", sends: null },
+  { chord: "ctrl-alt-left", sends: null },
+];
 
 const IPAD_UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15";
@@ -390,8 +407,7 @@ function keyEvent(chord: string) {
 }
 
 describe("resolveMacTerminalEditingShortcut", () => {
-  // The cases the GPUI terminal is held to as well.
-  it.each(macEditingKeys)("$chord", ({ chord, sends }) => {
+  it.each(MAC_EDITING_KEYS)("$chord", ({ chord, sends }) => {
     expect(resolveMacTerminalEditingShortcut(keyEvent(chord))).toBe(sends);
   });
 });

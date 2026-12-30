@@ -1,11 +1,8 @@
 import { StyleSheet } from "react-native-unistyles";
-import { getInitialThemeResolution } from "./initial-theme";
-import type { REGISTERED_THEMES } from "./theme";
-
-const { themes, unistylesSettings } = getInitialThemeResolution();
+import { REGISTERED_THEMES } from "./theme";
 
 StyleSheet.configure({
-  themes,
+  themes: REGISTERED_THEMES,
   breakpoints: {
     xs: 0,
     sm: 576,
@@ -13,7 +10,7 @@ StyleSheet.configure({
     lg: 992,
     xl: 1200,
   },
-  settings: unistylesSettings,
+  settings: { adaptiveThemes: true },
 });
 
 // Type augmentation for TypeScript

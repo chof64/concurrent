@@ -5,7 +5,6 @@ import {
   createPointerCapabilitiesSource,
   type PointerCapabilities,
 } from "./pointer-capabilities";
-import { usePointerCapabilities as gpuiPointerCapabilities } from "./pointer-capabilities.gpui";
 
 function browserPointer(queries: Record<string, boolean>): PointerCapabilities {
   const matchMedia = (query: string) =>
@@ -34,12 +33,10 @@ const touchLaptop = browserPointer({
   "(any-pointer: coarse)": true,
   "(pointer: coarse)": false,
 });
-const gpuiDesktop = gpuiPointerCapabilities();
 const nativeTouch = createNativePointerCapabilitiesSource().getSnapshot();
 
 describe("hover-revealed controls per target", () => {
-  it("hides them until hover on GPUI and desktop web", () => {
-    expect(resolveRevealsWithoutHover(gpuiDesktop, false)).toBe(false);
+  it("hides them until hover on desktop web", () => {
     expect(resolveRevealsWithoutHover(desktopBrowser, false)).toBe(false);
   });
 
@@ -49,7 +46,6 @@ describe("hover-revealed controls per target", () => {
   });
 
   it("pins them in the compact layout whatever the pointer", () => {
-    expect(resolveRevealsWithoutHover(gpuiDesktop, true)).toBe(true);
     expect(resolveRevealsWithoutHover(desktopBrowser, true)).toBe(true);
   });
 

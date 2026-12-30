@@ -1,8 +1,6 @@
-import { type ReactNode, type ToggleEvent, useCallback, useEffect, useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronDown, Zap } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
-import { DISCORD_URL } from "~/community";
 import { CodeBlock } from "~/components/code-block";
 import {
   AndroidIcon,
@@ -15,7 +13,6 @@ import {
 } from "~/downloads";
 import { useLocale, useLocalizePath } from "~/i18n";
 import {
-  NATIVE_DESKTOP_ISSUE_URL,
   NIGHTLY_ISSUE_URL,
   nightlyChangesUrl,
   nightlyDownloadUrls,
@@ -109,8 +106,6 @@ export function NightlyDownloadContent({ nightly }: { nightly: NightlyRelease })
         </div>
       </section>
 
-      <NativeDesktopSection nightly={nightly} />
-
       {/* Mobile */}
       <section className="rounded-xl border border-border bg-card/40 p-6 md:p-8 mb-6">
         <div className="flex items-center justify-between mb-8">
@@ -170,90 +165,6 @@ export function NightlyDownloadContent({ nightly }: { nightly: NightlyRelease })
         </div>
       </section>
     </>
-  );
-}
-
-const NATIVE_DESKTOP_HASH = "native";
-
-/**
- * The experimental GPUI desktop app, folded until asked for. Stable and Nightly both offer the
- * newest Nightly build, because Nightly is the only channel that builds it.
- */
-export function NativeDesktopSection({ nightly }: { nightly: NightlyRelease }) {
-  const { t } = useTranslation();
-  const locale = useLocale();
-  const isLinkedTo = useLocation({ select: (location) => location.hash === NATIVE_DESKTOP_HASH });
-  const [open, setOpen] = useState(false);
-  const handleToggle = useCallback(
-    (event: ToggleEvent<HTMLDetailsElement>) => setOpen(event.currentTarget.open),
-    [],
-  );
-  // The server never sees the hash, so a shared /download#native link opens the section here.
-  useEffect(() => {
-    if (isLinkedTo) setOpen(true);
-  }, [isLinkedTo]);
-
-  const { gpuiMacAppleSilicon, gpuiLinuxX64 } = nightlyDownloadUrls(nightly);
-  if (!gpuiMacAppleSilicon && !gpuiLinuxX64) return null;
-
-  return (
-    <details
-      id={NATIVE_DESKTOP_HASH}
-      open={open}
-      onToggle={handleToggle}
-      className="group mb-6 scroll-mt-6 rounded-xl border border-border bg-card/40"
-    >
-      <summary className="flex cursor-pointer list-none items-start gap-4 rounded-xl p-6 transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-ring md:p-8 [&::-webkit-details-marker]:hidden">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
-          <Zap aria-hidden="true" className="size-5 fill-current" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-semibold break-keep">{t("download.nativeDesktop")}</h2>
-          <p className="text-sm text-muted-foreground mt-1">
-            {t("download.nativeDesktopDescription")}
-          </p>
-        </div>
-        <ChevronDown
-          aria-hidden="true"
-          className="mt-1.5 h-5 w-5 shrink-0 text-muted-foreground transition-[rotate] group-open:rotate-180"
-        />
-      </summary>
-
-      <div className="px-6 pb-6 md:px-8 md:pb-8">
-        <div className="divide-y divide-border">
-          {gpuiMacAppleSilicon && (
-            <PlatformRow icon={AppleIcon} label="macOS" version={nightly.gpuiMacos}>
-              <div className="flex flex-col items-start gap-2 sm:items-end">
-                <DownloadPill
-                  href={thanksPageHref(gpuiMacAppleSilicon, locale)}
-                  label="Apple Silicon"
-                />
-                <span className="text-xs text-muted-foreground">
-                  {t("download.nativeMacRequirement")}
-                </span>
-              </div>
-            </PlatformRow>
-          )}
-          {gpuiLinuxX64 && (
-            <PlatformRow icon={LinuxIcon} label="Linux" version={nightly.gpuiLinux}>
-              <div className="flex flex-col items-start gap-2 sm:items-end">
-                <DownloadPill href={thanksPageHref(gpuiLinuxX64, locale)} label="x64 tar.gz" />
-                <span className="text-xs text-muted-foreground">
-                  {t("download.nativeLinuxRequirement")}
-                </span>
-              </div>
-            </PlatformRow>
-          )}
-        </div>
-        <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5 text-sm text-muted-foreground md:flex-row md:items-baseline md:justify-between md:gap-8">
-          <p>{t("download.nativeSetup")}</p>
-          <p className="flex shrink-0 flex-wrap gap-x-4 gap-y-1">
-            <NoticeLink href={NATIVE_DESKTOP_ISSUE_URL}>{t("download.reportIssue")}</NoticeLink>
-            <NoticeLink href={DISCORD_URL}>{t("download.discussOnDiscord")}</NoticeLink>
-          </p>
-        </div>
-      </div>
-    </details>
   );
 }
 

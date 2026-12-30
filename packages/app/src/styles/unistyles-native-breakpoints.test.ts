@@ -8,7 +8,7 @@ import { resolveDensity } from "./density";
 const SOURCE_ROOT = path.resolve(__dirname, "..");
 const BREAKPOINT_KEYS = new Set(["xs", "sm", "md", "lg", "xl"]);
 const NON_NATIVE_SUFFIX =
-  /\.(?:web|electron|gpui|test|spec|generated)\.[^.]+$|\.test\.tsx?$|\.spec\.tsx?$/;
+  /\.(?:web|electron|test|spec|generated)\.[^.]+$|\.test\.tsx?$|\.spec\.tsx?$/;
 
 function listNativeSourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

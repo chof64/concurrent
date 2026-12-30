@@ -11,7 +11,6 @@ import {
   useDesktopSettings,
 } from "@/desktop/settings/desktop-settings";
 import { isElectronRuntime } from "@/desktop/host";
-import { getInitialAppSettings } from "./initial-settings";
 import {
   APP_SETTINGS_KEY,
   DEFAULT_APP_SETTINGS,
@@ -149,14 +148,13 @@ type SettingsSelector<TSelected> = (settings: Settings) => TSelected;
 
 export function useAppSettings(): UseAppSettingsReturn {
   const queryClient = useQueryClient();
-  const initialSettings = getInitialAppSettings();
   const queryOptions = useMemo(
     () =>
       createAppSettingsQueryOptions({
-        initialSettings,
+        initialSettings: null,
         queryFn: ({ signal }) => loadAppSettingsFromStorage(undefined, { signal }),
       }),
-    [initialSettings],
+    [],
   );
   const { data, isPending, error } = useLocalQuery(queryOptions);
 

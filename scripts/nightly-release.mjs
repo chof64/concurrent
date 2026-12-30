@@ -1,6 +1,6 @@
 // The Nightly release record and the decisions the Nightly workflow makes from
 // it. Each Nightly publishes to its own `v<version>` GitHub prerelease carrying
-// Electron desktop, GPUI NATIVE-EXPERIMENTAL, Android APK, and `nightly.json`.
+// Electron desktop, Android APK, and `nightly.json`.
 // The workflow only moves files; this module decides versions, notes, retry
 // targets, and release pruning.
 import { execFileSync } from "node:child_process";
@@ -24,13 +24,7 @@ export const RELEASES_JQ_FILTER =
 export const REQUIRED_DESKTOP_PLATFORMS = ["macos", "windows", "linux"];
 export const CORE_NIGHTLY_PLATFORMS = ["macos", "windows", "linux", "npm"];
 export const MOBILE_NIGHTLY_PLATFORMS = ["android", "ios"];
-export const GPUI_NIGHTLY_PLATFORMS = ["gpui-macos", "gpui-linux"];
-export const NIGHTLY_PLATFORMS = [
-  ...CORE_NIGHTLY_PLATFORMS,
-  ...MOBILE_NIGHTLY_PLATFORMS,
-  ...GPUI_NIGHTLY_PLATFORMS,
-];
-export const GPUI_EXPERIMENTAL_PREFIX = "Paseo-GPUI-NATIVE-EXPERIMENTAL";
+export const NIGHTLY_PLATFORMS = [...CORE_NIGHTLY_PLATFORMS, ...MOBILE_NIGHTLY_PLATFORMS];
 export const DESKTOP_PLATFORM_ARTIFACTS = {
   macos: ["desktop-macos-arm64", "desktop-macos-x64"],
   windows: ["desktop-windows"],
@@ -44,19 +38,6 @@ export const TESTFLIGHT_CHANGELOG_MAX_LENGTH = 4000;
 const STATE_SCHEMA_VERSION = 1;
 const PULL_REQUEST_SUBJECT = /^(?<title>.+?) \(#(?<number>\d+)\)$/;
 const RELEASE_CHORE_SUBJECT = /^chore\(release\)/;
-
-/** Exact GPUI NATIVE-EXPERIMENTAL release asset filenames for a Nightly version. */
-export function gpuiNightlyAssetNames(version) {
-  const parsed = parseReleaseVersion(String(version ?? "").trim());
-  if (!parsed.isNightly) {
-    throw new Error(`${version} is not a Nightly version.`);
-  }
-  return {
-    macos: `${GPUI_EXPERIMENTAL_PREFIX}-macOS-arm64-${parsed.version}.dmg`,
-    linux: `${GPUI_EXPERIMENTAL_PREFIX}-Linux-x64-${parsed.version}.tar.gz`,
-    checksums: `${GPUI_EXPERIMENTAL_PREFIX}-SHA256SUMS-${parsed.version}.txt`,
-  };
-}
 
 export function emptyNightlyState() {
   return { schemaVersion: STATE_SCHEMA_VERSION, nightlies: [] };
@@ -685,30 +666,6 @@ function renderCollapsedChanges(title, pullRequests, repository) {
   ];
 }
 
-function renderGpuiSection(entry) {
-  const targets = [];
-  if (entry.platforms["gpui-macos"]) {
-    targets.push("macOS 15+ (Apple Silicon)");
-  }
-  if (entry.platforms["gpui-linux"]) {
-    targets.push("Linux x64 (Vulkan)");
-  }
-  if (targets.length === 0) {
-    return [];
-  }
-
-  return [
-    "",
-    "### Experimental native desktop preview (GPUI)",
-    "",
-    `The \`${GPUI_EXPERIMENTAL_PREFIX}\` files in **Assets** are an early native preview for testers on ${targets.join(" and ")}.`,
-    "",
-    "- Features may be missing or broken.",
-    "- Updates must be downloaded manually.",
-    "- Requires a running Paseo daemon. Connect with a direct address or a pairing link, because QR scanning is not available yet.",
-  ];
-}
-
 /**
  * The per-Nightly GitHub prerelease body. Pass `version` to render notes for a
  * specific Nightly (including a preview during `plan`); omit to render the
@@ -729,7 +686,6 @@ export function renderNightlyNotes(state, { repository, version }) {
     "",
     `- **iOS:** [TestFlight](${TESTFLIGHT_JOIN_URL})`,
     "- **CLI:** `npm install -g @getpaseo/cli@nightly`",
-    ...renderGpuiSection(entry),
   ];
 
   lines.push("", "## Changes");
@@ -898,11 +854,7 @@ export function findReleaseByTag(releases, tag) {
   return releases.find((release) => release.draft === true && release.tag_name === tag) ?? null;
 }
 
-const GITHUB_HOSTED_PLATFORMS = new Set([
-  ...REQUIRED_DESKTOP_PLATFORMS,
-  "android",
-  ...GPUI_NIGHTLY_PLATFORMS,
-]);
+const GITHUB_HOSTED_PLATFORMS = new Set([...REQUIRED_DESKTOP_PLATFORMS, "android"]);
 
 /**
  * Reconciles `nightly.json` against live GitHub release draft status so a

@@ -168,21 +168,6 @@ function InitialDrawDistanceExpansion({
   return null;
 }
 
-export function scheduleListPlacedCommit(
-  initialEndPinMode: InitialEndPinMode,
-  afterPaint: AfterPaintScheduler,
-  onPlaced: () => void,
-): (() => void) | null {
-  if (initialEndPinMode === "synchronous") {
-    // Synchronous initial end-pinning (GPUI) has no native anchor swap between `"initial"` and
-    // `"following"`, so release `isListPlaced` (and `useNativeSplashHold`) without waiting on
-    // `afterPaint`.
-    onPlaced();
-    return null;
-  }
-  return afterPaint.schedule(onPlaced);
-}
-
 export function resolveNativeReplacementIndex(
   previousAnchorKey: string | null | undefined,
   rowIndexById: ReadonlyMap<string, number>,
@@ -877,9 +862,7 @@ function NativeStreamViewport(
   const handleListPlaced = useStableEvent(() => {
     isListPlacedRef.current = true;
     cancelPlacedCommitRef.current?.();
-    cancelPlacedCommitRef.current = scheduleListPlacedCommit(initialEndPinMode, afterPaint, () =>
-      setIsListPlaced(true),
-    );
+    cancelPlacedCommitRef.current = afterPaint.schedule(() => setIsListPlaced(true));
     const metrics = streamViewportMetricsRef.current;
     // LegendList records the authoritative settled offset before firing `onReady`; read it
     // directly when native initial end-pinning settles without an `onScroll` event.

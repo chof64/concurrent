@@ -44,10 +44,8 @@ export type EndPinMode = "off" | "initial" | "following";
  * How the native scroll view places the initial end-anchored frame:
  * - `"none"`: JS scrolls to the end after layout (iOS, web).
  * - `"native"`: the scroll view pins to the end on layout, before LegendList settles (Android).
- * - `"synchronous"`: the scroll view pins to the end synchronously before Frame 1 paints, so
- *   cached history can render visible on Commit 1 (GPUI).
  */
-export type InitialEndPinMode = "none" | "native" | "synchronous";
+export type InitialEndPinMode = "none" | "native";
 
 export interface EndPinnedScrollViewProps extends ScrollViewProps {
   endPinMode: EndPinMode;

@@ -38,7 +38,6 @@ const SYNC_ROW_STYLE = { height: 220 };
 let LegendList: typeof import("@legendapp/list/react-native").LegendList;
 let EndPinnedScrollView: typeof import("./native-end-pin").EndPinnedScrollView;
 let createNativeStreamStrategy: typeof import("./strategy-native").createNativeStreamStrategy;
-let scheduleListPlacedCommit: typeof import("./strategy-native").scheduleListPlacedCommit;
 
 const originalFabricManager = (globalThis as { nativeFabricUIManager?: unknown })
   .nativeFabricUIManager;
@@ -124,7 +123,6 @@ beforeAll(async () => {
   EndPinnedScrollView = pinMod.EndPinnedScrollView;
   const strategyMod = await import("./strategy-native");
   createNativeStreamStrategy = strategyMod.createNativeStreamStrategy;
-  scheduleListPlacedCommit = strategyMod.scheduleListPlacedCommit;
 });
 
 afterAll(() => {
@@ -539,7 +537,7 @@ describe("Fabric list_ready at first commit", () => {
   }
 
   function renderNativeViewportForMode(options: {
-    mode: "synchronous" | "native";
+    mode: "native";
     afterPaint: ReturnType<typeof createManualAfterPaintScheduler>;
     onVisibility: (visible: boolean) => void;
     agentId: string;
@@ -618,46 +616,6 @@ describe("Fabric list_ready at first commit", () => {
     };
   }
 
-  it("transitions isListPlaced synchronously on Commit 1 without scheduling afterPaint when initialEndPinMode is synchronous", async () => {
-    const restore = gateAnimationFramesAndObserver();
-    const order: string[] = [];
-    const disconnectAnchorObserver = observeFollowingAnchor(order);
-    try {
-      const afterPaint = createManualAfterPaintScheduler();
-      const visibilityEvents: boolean[] = [];
-
-      // Run outside `act` so React defers passive effects, matching real scheduling.
-      Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: false });
-      root.render(
-        renderNativeViewportForMode({
-          mode: "synchronous",
-          afterPaint,
-          onVisibility: (visible) => {
-            visibilityEvents.push(visible);
-            if (visible) order.push("list ready");
-          },
-          agentId: "agent-fabric-sync",
-          ...createOrderProbeCallbacks(order),
-        }),
-      );
-
-      await expect.poll(() => order).toContain("effects");
-      await expect.poll(() => order).toContain("following");
-
-      expect(visibilityEvents.at(-1)).toBe(true);
-      expect(afterPaint.scheduledCount()).toBe(0);
-      // Commit 1's post-commit microtask fires `list ready` strictly ahead of passive effects and
-      // calls `setIsListPlaced(true)` without scheduling `afterPaint`; React commits the
-      // `following` anchor in the immediate follow-up task with zero animation frames executed.
-      expect(order).toEqual(["commit", "list ready", "task end", "effects", "following"]);
-      expect(host.querySelector("#paseo-end-pin")).not.toBeNull();
-      expect(host.querySelector("#paseo-initial-end-pin")).toBeNull();
-    } finally {
-      disconnectAnchorObserver();
-      restore();
-    }
-  });
-
   it("keeps the afterPaint path unchanged on Commit 1 when initialEndPinMode is native", async () => {
     const restore = gateAnimationFramesAndObserver();
     const order: string[] = [];
@@ -700,36 +658,6 @@ describe("Fabric list_ready at first commit", () => {
     } finally {
       disconnectAnchorObserver();
       restore();
-    }
-  });
-
-  it("invokes onPlaced synchronously before returning in synchronous mode and defers via afterPaint otherwise", () => {
-    const syncAfterPaint = createManualAfterPaintScheduler();
-    const syncPlaced = vi.fn();
-    const syncCancel = scheduleListPlacedCommit("synchronous", syncAfterPaint, syncPlaced);
-
-    expect(syncPlaced).toHaveBeenCalledTimes(1);
-    expect(syncCancel).toBeNull();
-    expect(syncAfterPaint.scheduledCount()).toBe(0);
-
-    for (const mode of ["native", "none"] as const) {
-      const deferredAfterPaint = createManualAfterPaintScheduler();
-      const deferredPlaced = vi.fn();
-      const cancel = scheduleListPlacedCommit(mode, deferredAfterPaint, deferredPlaced);
-
-      expect(deferredPlaced, mode).toHaveBeenCalledTimes(0);
-      expect(deferredAfterPaint.scheduledCount(), mode).toBe(1);
-      expect(cancel, mode).not.toBeNull();
-
-      deferredAfterPaint.run();
-      expect(deferredPlaced, mode).toHaveBeenCalledTimes(1);
-      expect(deferredAfterPaint.scheduledCount(), mode).toBe(0);
-
-      const cancelledPlaced = vi.fn();
-      const cancelPending = scheduleListPlacedCommit(mode, deferredAfterPaint, cancelledPlaced);
-      cancelPending?.();
-      deferredAfterPaint.run();
-      expect(cancelledPlaced, mode).toHaveBeenCalledTimes(0);
     }
   });
 });

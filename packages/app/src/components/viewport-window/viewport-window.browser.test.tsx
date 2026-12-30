@@ -2,8 +2,6 @@ import React, { act, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RetainedPanelActivity } from "@/components/retained-panel";
-import * as gpuiHost from "./index.gpui";
 import * as webHost from "./index.web";
 
 const VIEWPORT = { width: 200, height: 200 };
@@ -25,7 +23,6 @@ type ViewportWindowHost = typeof webHost;
 
 const HOSTS: ReadonlyArray<{ name: string; host: ViewportWindowHost }> = [
   { name: "web", host: webHost },
-  { name: "gpui", host: gpuiHost },
 ];
 
 let root: Root;
@@ -303,54 +300,5 @@ describe.each(HOSTS)("ViewportWindow ($name)", ({ host }) => {
       </ViewportWindowCell>,
     );
     expect(byId("item-alone")).not.toBeNull();
-  });
-});
-
-describe("ViewportWindow (gpui retained panel activity)", () => {
-  function RetainedList({ active, heldId = null }: { active: boolean; heldId?: number | null }) {
-    const scrollRef = useRef<ScrollView>(null);
-    return (
-      <RetainedPanelActivity active={active}>
-        <View style={VIEWPORT}>
-          <gpuiHost.ViewportWindow scrollRef={scrollRef}>
-            {({ scrollProps }) => (
-              <ScrollView ref={scrollRef} style={VIEWPORT} testID="scroll" {...scrollProps}>
-                {ITEM_IDS.map((id) => (
-                  <gpuiHost.ViewportWindowCell key={id} estimatedHeight={ITEM_HEIGHT}>
-                    <RetainedItem id={`item-${id}`} held={heldId === id} />
-                  </gpuiHost.ViewportWindowCell>
-                ))}
-              </ScrollView>
-            )}
-          </gpuiHost.ViewportWindow>
-        </View>
-      </RetainedPanelActivity>
-    );
-  }
-
-  function RetainedItem({ id, held }: { id: string; held: boolean }) {
-    gpuiHost.useViewportWindowHold(held);
-    return (
-      <Pressable style={ITEM_STYLE} testID={id}>
-        <Text>{id}</Text>
-      </Pressable>
-    );
-  }
-
-  it("unmounts non-held cells when the retained panel goes inactive and restores them when active", async () => {
-    render(<RetainedList active heldId={0} />);
-    act(() => {
-      scroller().scrollTop = 20 * ITEM_HEIGHT;
-    });
-    await expect.poll(() => byId("item-21")).not.toBeNull();
-    expect(byId("item-0")).not.toBeNull();
-
-    render(<RetainedList active={false} heldId={0} />);
-    expect(byId("item-21")).toBeNull();
-    expect(byId("item-0")).not.toBeNull();
-
-    render(<RetainedList active heldId={0} />);
-    expect(byId("item-21")).not.toBeNull();
-    expect(scroller().scrollTop).toBe(20 * ITEM_HEIGHT);
   });
 });

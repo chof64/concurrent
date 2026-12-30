@@ -29,7 +29,6 @@ Register composer Return on every iOS device (only physical keys trigger `UIKeyC
 - Consume overlay-owned key-downs through key-up so closing a modal on Escape does not close a second layer.
 - Terminal arrows stay claimed while the terminal input (`nativeID`) has focus to stop DPAD focus search while preserving IME composition spans.
 
-## Overlay Layers & GPUI
+## Overlay Layers
 
 - Capture a global overlay's layer in state for its opening lifetime. React Compiler can discard memo caches, letting an open modal rise above its own children and create competing focus traps.
-- GPUI uses the `every-shortcut` claim policy so native views that read all keys (terminals) leave bound shortcuts unclaimed.

@@ -156,15 +156,11 @@ export function buildViewportSnapshotFromWeb(input: {
   fontScale: number;
   safeArea: EdgeInsets;
   chromeObstruction?: ViewportChromeObstruction | null;
-  zeroTopInset?: boolean;
 }): ViewportSnapshot {
-  const safeArea =
-    input.zeroTopInset && input.safeArea.top !== 0 ? { ...input.safeArea, top: 0 } : input.safeArea;
-
   return {
     width: input.width,
     height: input.height,
-    safeArea,
+    safeArea: input.safeArea,
     topBand: null,
     divisions: EMPTY_RECTS,
     verticalBarEdge: "none",

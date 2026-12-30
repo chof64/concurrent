@@ -3,12 +3,6 @@ import {
   createNativePointerCapabilitiesSource,
   createPointerCapabilitiesSource,
 } from "./pointer-capabilities";
-import {
-  hasFinePointer as hasGpuiFinePointer,
-  hasTouchPrimaryPointer as hasGpuiTouchPrimaryPointer,
-  useIsTouchPrimaryPointer as useGpuiIsTouchPrimaryPointer,
-  usePointerCapabilities as useGpuiPointerCapabilities,
-} from "./pointer-capabilities.gpui";
 
 class FakeMediaQueryList {
   private readonly listeners = new Set<() => void>();
@@ -149,12 +143,5 @@ describe("pointer capabilities per target", () => {
     display.queries.touchPrimaryPointer.setMatches(true);
 
     expect(seen).toEqual([true, false]);
-  });
-
-  it("reports fine pointer without touch screen on GPUI", () => {
-    expect(useGpuiPointerCapabilities()).toEqual({ finePointer: true, touchScreen: false });
-    expect(hasGpuiFinePointer()).toBe(true);
-    expect(hasGpuiTouchPrimaryPointer()).toBe(false);
-    expect(useGpuiIsTouchPrimaryPointer()).toBe(false);
   });
 });
