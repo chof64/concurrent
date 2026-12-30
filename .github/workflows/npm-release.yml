@@ -1,37 +1,17 @@
 name: NPM Release
-# The Nightly workflow finds the publication it dispatched by this name.
-run-name: ${{ inputs.nightly_version && format('NPM Nightly {0}', inputs.nightly_version) || github.event_name == 'workflow_dispatch' && 'NPM Canary' || format('NPM Release {0}', github.ref_name) }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'NPM Release (manual)' || format('NPM Release {0}', github.ref_name) }}
 
 on:
   push:
     tags:
       - "v*"
-      - "!v*-nightly.*"
+      - "!v*-*"
   workflow_dispatch:
     inputs:
-      package:
-        description: Package to publish
-        type: choice
-        default: "@getpaseo/highlight"
-        options:
-          - "@getpaseo/highlight"
-          - all
-      canary_suffix:
-        description: "Canary suffix (default: canary.<run_id>.<run_attempt>)"
-        type: string
-        required: false
       dry_run:
         description: Preview publication without publishing
         type: boolean
-        default: false
-      nightly_version:
-        description: Set by the Nightly workflow. Publishes this Nightly under the nightly dist-tag instead of a canary.
-        type: string
-        required: false
-      nightly_commit:
-        description: Set by the Nightly workflow. The commit the Nightly is built from.
-        type: string
-        required: false
+        default: true
 
 concurrency:
   group: npm-release
@@ -43,31 +23,16 @@ permissions:
 
 jobs:
   publish:
-    # npm receives Stable and Nightly releases only. Beta tags still exist for
-    # iOS TestFlight and must not publish here.
-    if: github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-')
     runs-on: ubuntu-latest
-    env:
-      NIGHTLY_VERSION: ${{ inputs.nightly_version }}
     steps:
       - name: Require main for manual runs
         if: github.event_name == 'workflow_dispatch'
         env:
           REF: ${{ github.ref }}
         run: test "$REF" = refs/heads/main
-      # npm provenance names this run's commit, so a Nightly publishes only that commit.
-      - name: Require the Nightly commit to be this run's commit
-        if: env.NIGHTLY_VERSION != ''
-        env:
-          NIGHTLY_COMMIT: ${{ inputs.nightly_commit }}
-        run: |
-          if [ "$NIGHTLY_COMMIT" != "$GITHUB_SHA" ]; then
-            echo "::error::This run is at $GITHUB_SHA but the Nightly is $NIGHTLY_COMMIT. main has moved, so the next Nightly will include this commit."
-            exit 1
-          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.nightly_commit || github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22.20.0"
@@ -81,21 +46,11 @@ jobs:
       - name: Stamp release version from tag
         if: github.event_name == 'push'
         run: npm pkg set version="${GITHUB_REF_NAME#v}" && npm run version:sync-internal
-      - name: Stamp Nightly version
-        if: env.NIGHTLY_VERSION != ''
-        run: npm pkg set version="$NIGHTLY_VERSION" && npm run version:sync-internal
-      - name: Stamp canary versions
-        if: github.event_name == 'workflow_dispatch' && env.NIGHTLY_VERSION == ''
-        env:
-          CANARY_SUFFIX: ${{ inputs.canary_suffix }}
-          PACKAGE: ${{ inputs.package }}
-        run: node scripts/publish-release-packages.mjs --prepare-canary --canary-suffix "${CANARY_SUFFIX:-canary.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT}" --package "$PACKAGE"
       - name: Build packages and daemon web UI
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
           set -euo pipefail
-          npm run build:app-deps
           npm run build:server
           npm run build:daemon-web-ui
       - name: Stage @chof64/concurrent-* packages
@@ -115,24 +70,17 @@ jobs:
           else
             echo "NPM_TOKEN secret not set; relying on npm OIDC trusted publishing."
           fi
-      - name: Publish Nightly packages
-        if: env.NIGHTLY_VERSION != ''
-        env:
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          args=(--nightly --from-dir "$RUNNER_TEMP/npm-stage")
-          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
-          node scripts/publish-release-packages.mjs "${args[@]}"
-      - name: Publish canary packages
-        if: github.event_name == 'workflow_dispatch' && env.NIGHTLY_VERSION == ''
-        env:
-          CANARY_SUFFIX: ${{ inputs.canary_suffix }}
-          PACKAGE: ${{ inputs.package }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          args=(--canary-suffix "${CANARY_SUFFIX:-canary.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT}" --package "$PACKAGE" --tag canary --from-dir "$RUNNER_TEMP/npm-stage")
-          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
-          node scripts/publish-release-packages.mjs "${args[@]}"
       - name: Publish packages
-        if: github.event_name == 'push'
-        run: node scripts/publish-release-packages.mjs --tag "$GITHUB_REF_NAME" --from-dir "$RUNNER_TEMP/npm-stage"
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--from-dir "$RUNNER_TEMP/npm-stage")
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            args+=(--tag "$GITHUB_REF_NAME")
+          elif [[ "$DRY_RUN" != "false" ]]; then
+            args+=(--dry-run)
+          fi
+          node scripts/publish-release-packages.mjs "${args[@]}"

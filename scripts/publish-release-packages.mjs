@@ -362,9 +362,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
   const selected =
     options.package === "all"
       ? targets
-      : targets.filter(
-          (target) => target.name === options.package || target.internal === options.package,
-        );
+      : targets.filter((target) => target.internal === options.package);
   for (const target of selected) {
     await publishOnePackage(
       target.dir ? target : target.name,

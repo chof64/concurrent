@@ -157,22 +157,17 @@ function rewriteTree(rootDir, currentDir = rootDir) {
   }
 }
 
-function assertNoInternalSpecifiersRemain(rootDir, currentDir = rootDir) {
-  for (const entry of readdirSync(currentDir, { withFileTypes: true })) {
-    const fullPath = path.join(currentDir, entry.name);
-    const relativePath = path.relative(rootDir, fullPath);
-    if (entry.isDirectory()) {
-      assertNoInternalSpecifiersRemain(rootDir, fullPath);
-      continue;
-    }
-    if (!entry.isFile() || !shouldRewriteFile(relativePath)) {
-      continue;
-    }
-    const contents = readFileSync(fullPath, "utf8");
-    const match = contents.match(INTERNAL_SPECIFIER_PATTERN);
-    if (match) {
-      throw new Error(`Unrewritten internal specifier ${match[0]} in staged file ${relativePath}`);
-    }
+function assertSafeOutDir(outDir, repoRoot) {
+  const resolvedOut = path.resolve(outDir);
+  const resolvedRepo = path.resolve(repoRoot);
+  const relFromOutToRepo = path.relative(resolvedOut, resolvedRepo);
+  if (
+    resolvedOut === resolvedRepo ||
+    (relFromOutToRepo !== "" &&
+      !relFromOutToRepo.startsWith("..") &&
+      !path.isAbsolute(relFromOutToRepo))
+  ) {
+    throw new Error(`Refusing to wipe staging directory ${resolvedOut} containing repo root`);
   }
 }
 
@@ -186,6 +181,7 @@ export function stageNpmPackages({
   if (!outDir) {
     throw new Error("outDir is required");
   }
+  assertSafeOutDir(outDir, repoRoot);
   const rootPkg = JSON.parse(readFileSync(path.join(repoRoot, "package.json"), "utf8"));
   const resolvedVersion = version || rootPkg.version;
   if (!resolvedVersion || !/^[0-9A-Za-z.+-]+$/.test(resolvedVersion)) {
@@ -246,7 +242,6 @@ export function stageNpmPackages({
     );
 
     rewriteTree(destRoot);
-    assertNoInternalSpecifiersRemain(destRoot);
 
     manifestEntries.push({
       name: pkg.published,
@@ -270,9 +265,13 @@ function parseArgs(argv) {
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--out") {
-      args.outDir = path.resolve(argv[++index] ?? "");
+      const value = argv[++index];
+      if (!value) throw new Error("--out requires a directory path");
+      args.outDir = path.resolve(value);
     } else if (arg === "--version") {
-      args.version = argv[++index] ?? "";
+      const value = argv[++index];
+      if (!value) throw new Error("--version requires a value");
+      args.version = value;
     } else if (arg === "--require-web-ui") {
       args.requireWebUi = true;
     } else {

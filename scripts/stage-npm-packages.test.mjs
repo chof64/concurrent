@@ -122,3 +122,22 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
     rmSync(fixtureRoot, { recursive: true, force: true });
   }
 });
+
+test("refuses to wipe the repo root or a parent directory as outDir", () => {
+  const fixtureRoot = mkdtempSync(path.join(os.tmpdir(), "concurrent-stage-guard-"));
+  const nestedRepo = path.join(fixtureRoot, "repo");
+  mkdirSync(nestedRepo, { recursive: true });
+  writeFileSync(path.join(nestedRepo, "package.json"), JSON.stringify({ version: "0.23.2" }));
+  try {
+    assert.throws(
+      () => stageNpmPackages({ repoRoot: nestedRepo, outDir: nestedRepo, version: "0.23.2" }),
+      /Refusing to wipe staging directory/,
+    );
+    assert.throws(
+      () => stageNpmPackages({ repoRoot: nestedRepo, outDir: fixtureRoot, version: "0.23.2" }),
+      /Refusing to wipe staging directory/,
+    );
+  } finally {
+    rmSync(fixtureRoot, { recursive: true, force: true });
+  }
+});
