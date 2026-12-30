@@ -1,6 +1,6 @@
 import type { AppReleaseChannel } from "./app-update-types.js";
 
-const REPOSITORY = { owner: "getpaseo", repo: "paseo" } as const;
+const REPOSITORY = { owner: "chof64", repo: "concurrent" } as const;
 
 /**
  * Configures an electron-updater instance for `releaseChannel`.

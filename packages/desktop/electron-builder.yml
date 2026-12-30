@@ -39,7 +39,7 @@ extraResources:
 publish:
   provider: github
   owner: chof64
-  repo: paseo
+  repo: concurrent
 mac:
   artifactName: "Concurrent-${version}-${arch}.${ext}"
   minimumSystemVersion: "13.0.0"

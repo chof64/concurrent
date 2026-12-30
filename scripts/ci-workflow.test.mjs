@@ -516,21 +516,17 @@ test("Docker checks build every published platform on a native runner without pu
   assert.match(publish, /push: true/);
 });
 
-test("Docker packaging runs on main", () => {
+test("Docker packaging is gated to manual runs while focusing on macOS releases", () => {
   const docker = readFileSync(dockerWorkflowPath, "utf8");
   const dockerTrigger = docker.split("jobs:", 1)[0];
-  assert.match(dockerTrigger, /push:\s*\n\s+branches: \[main\]/);
+  assert.match(dockerTrigger, /^\s+workflow_dispatch:/m);
+  assert.doesNotMatch(dockerTrigger, /\bpush:/);
   assert.doesNotMatch(dockerTrigger, /pull_request/);
   assert.doesNotMatch(docker, /dorny\/paths-filter/);
   assert.match(
     docker,
     /group: docker-\$\{\{ github\.workflow \}\}-\$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.publish == 'true' && format\('publish-\{0\}', inputs\.paseo_version \|\| github\.run_id\) \|\| github\.ref \}\}/,
     "manual Docker release retries use their own concurrency group so main pushes never cancel them",
-  );
-  assert.equal(
-    cancelsInProgress(dockerWorkflowPath, { ref: "refs/tags/v1.0.0" }),
-    false,
-    "tag publishes finish",
   );
   const dispatch = (publish) =>
     cancelsInProgress(dockerWorkflowPath, {
@@ -1206,15 +1202,16 @@ test("workflows avoid retired macOS 14 runners", () => {
   }
 });
 
-test("macOS jobs use latest runners while preserving release architectures", () => {
+test("macOS jobs use latest runners for Apple Silicon releases", () => {
   assert.match(
     jobBlocks(readFileSync(ciWorkflowPath, "utf8")).get("server-tests-macos").join("\n"),
     /^    runs-on: macos-latest$/m,
   );
   const release = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   assert.match(release, /runner: macos-latest\n\s+electron_arch: arm64/);
-  // GitHub has no standard macos-latest-intel alias; use the newest Intel image.
-  assert.match(release, /runner: macos-26-intel\n\s+electron_arch: x64/);
+  assert.match(release, /PASEO_MAC_ADHOC_SIGN=1/);
+  assert.match(release, /scripts\/render-homebrew-cask\.mjs/);
+  assert.match(release, /^  update-homebrew-cask:/m);
 });
 
 test("GitHub Actions are pinned to full commit SHAs", () => {
@@ -1227,16 +1224,20 @@ test("GitHub Actions are pinned to full commit SHAs", () => {
   }
 });
 
-test("npm release uses pinned actions and OIDC without credentials or cache", () => {
+test("npm release uses pinned actions, stages @chof64/concurrent-* packages, and supports OIDC or NPM_TOKEN", () => {
   const workflow = readFileSync(new URL(".github/workflows/npm-release.yml", repoRoot), "utf8");
-  assert.match(workflow, /tags:\s*\n\s*- ["']v\*["']/);
+  assert.match(workflow, /tags:\s*\n\s*- ["']v\*["']\s*\n\s*- ["']!v\*-\*["']/);
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /runs-on: ubuntu-latest/);
   assert.match(workflow, /package-manager-cache: false/);
-  assert.doesNotMatch(workflow, /NPM_TOKEN|NODE_AUTH_TOKEN|registry-url:|cache: ["']npm/);
+  assert.doesNotMatch(workflow, /NODE_AUTH_TOKEN|registry-url:|cache: ["']npm/);
   assert.match(workflow, /npm@11\.21\.0/);
-  assert.match(workflow, /publish-release-packages\.mjs --tag "\$GITHUB_REF_NAME"/);
+  assert.match(
+    workflow,
+    /stage-npm-packages\.mjs --out "\$RUNNER_TEMP\/npm-stage" --require-web-ui/,
+  );
+  assert.match(workflow, /publish-release-packages\.mjs "\$\{args\[@\]\}"/);
   for (const line of workflow.match(/^\s*-?\s*uses:.*$/gm))
     assert.match(line, /@[a-f0-9]{40}\s+# /);
 });
@@ -1357,23 +1358,28 @@ test("desktop attestation runs after release asset upload", () => {
   }
 });
 
-test("npm release offers a main-only canary with trusted publishing", () => {
+test("npm release offers a main or stable-tag manual run and release.yml dispatches it", () => {
   const workflow = readFileSync(new URL(".github/workflows/npm-release.yml", repoRoot), "utf8");
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(
     workflow,
-    /if: github\.event_name == 'workflow_dispatch'[\s\S]*?REF: \${{ github\.ref }}[\s\S]*?run: test "\$REF" = refs\/heads\/main/,
+    /if: github\.event_name == 'workflow_dispatch'[\s\S]*?refs\/heads\/main[\s\S]*?refs\/tags\/v\*/,
   );
-  assert.match(workflow, /default: "@getpaseo\/highlight"/);
-  assert.match(workflow, /dry_run:[\s\S]*?default: false/);
-  assert.match(workflow, /--tag canary/);
+  assert.match(workflow, /dry_run:[\s\S]*?default: true/);
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /package-manager-cache: false/);
-  assert.doesNotMatch(workflow, /NPM_TOKEN/);
   const actions = [...workflow.matchAll(/uses:\s*([^\s#]+)/g)];
   assert.ok(actions.length > 0);
   for (const [, action] of actions) assert.match(action, /@[a-f0-9]{40}$/);
+
+  const releaseWorkflow = readFileSync(new URL(".github/workflows/release.yml", repoRoot), "utf8");
+  assert.match(releaseWorkflow, /workflow_dispatch:/);
+  assert.match(releaseWorkflow, /gh workflow run desktop-release\.yml/);
+  assert.match(releaseWorkflow, /gh workflow run npm-release\.yml/);
+  for (const [, action] of releaseWorkflow.matchAll(/uses:\s*([^\s#]+)/g)) {
+    assert.match(action, /@[a-f0-9]{40}$/);
+  }
 });
 
 test("nightly workflow pins actions and wires plan and publish jobs", () => {

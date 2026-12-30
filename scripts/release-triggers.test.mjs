@@ -144,14 +144,9 @@ function runningJobs(path, context) {
 
 const NIGHTLY_VERSION = "0.21.8-nightly.20261218.1";
 const NIGHTLY_TAG = nightlyReleaseTag(NIGHTLY_VERSION);
-const PRODUCTION_PUBLISHERS = [
-  ".github/workflows/android-apk-release.yml",
-  ".github/workflows/deploy-app.yml",
-  ".github/workflows/deploy-website.yml",
+const ACTIVE_TAG_PUBLISHERS = [
   ".github/workflows/desktop-release.yml",
-  ".github/workflows/docker.yml",
   ".github/workflows/npm-release.yml",
-  ".github/workflows/release-notes-sync.yml",
   "packages/app/.eas/workflows/release-mobile.yml",
 ];
 
@@ -420,46 +415,44 @@ test("a Nightly desktop dispatch builds every platform without creating or final
   );
 });
 
-test("a Nightly npm dispatch runs the publish job", () => {
-  const path = ".github/workflows/npm-release.yml";
-  const inputs = {
-    nightly_version: NIGHTLY_VERSION,
-    nightly_commit: "0123456789abcdef0123456789abcdef01234567",
-    package: "@getpaseo/highlight",
-    dry_run: false,
-  };
-  const github = { event_name: "workflow_dispatch", ref: "refs/heads/main", ref_name: "main" };
-  assert.deepEqual(runningJobs(path, { github, inputs }), ["publish"]);
-});
-
-test("a Stable tag still starts every production release workflow", () => {
+test("a Stable tag starts only the enabled macOS and npm release workflows", () => {
   const tag = "v0.21.4";
-  assert.deepEqual(
-    startedWorkflows({ name: "push", tag }),
-    PRODUCTION_PUBLISHERS.filter((path) => !path.endsWith("deploy-website.yml")),
-  );
+  assert.deepEqual(startedWorkflows({ name: "push", tag }), ACTIVE_TAG_PUBLISHERS);
+
   const github = { event_name: "push", ref: `refs/tags/${tag}`, ref_name: tag };
   assert.deepEqual(runningJobs(".github/workflows/npm-release.yml", { github }), ["publish"]);
-
-  const release = { tag_name: tag, prerelease: false, draft: false };
-  assert.deepEqual(startedWorkflows({ name: "release", action: "published" }), [
-    ".github/workflows/deploy-website.yml",
-  ]);
-  assert.ok(
-    runningJobs(".github/workflows/deploy-website.yml", {
-      github: { event_name: "release", event: { action: "published", release } },
-    }).length > 0,
+  assert.deepEqual(
+    runningJobs(".github/workflows/desktop-release.yml", {
+      github,
+      needs: {
+        "create-release": { result: "success" },
+        "publish-macos": { result: "success" },
+        "publish-linux": { result: "skipped" },
+        "publish-windows": { result: "skipped" },
+        "finalize-rollout": { result: "success" },
+      },
+    }),
+    ["create-release", "publish-macos", "finalize-rollout", "update-homebrew-cask"],
   );
+
+  // Unused release workflows stay manual-only (workflow_dispatch) until re-enabled.
+  for (const workflow of [
+    "android-apk-release.yml",
+    "deploy-app.yml",
+    "deploy-website.yml",
+    "docker.yml",
+    "release-notes-sync.yml",
+  ]) {
+    assert.deepEqual(startedWorkflows({ name: "workflow_dispatch", workflow }), [
+      `.github/workflows/${workflow}`,
+    ]);
+  }
+  assert.deepEqual(startedWorkflows({ name: "release", action: "published" }), []);
 });
 
-test("release-ios-beta.yml is retired and a Beta tag launches no EAS iOS or npm workflows", () => {
+test("release-ios-beta.yml is retired and a Beta tag launches no desktop, npm, or EAS workflows", () => {
   assert.equal(workflows.has("packages/app/.eas/workflows/release-ios-beta.yml"), false);
   const tag = "v0.21.4-beta.1";
   const started = startedWorkflows({ name: "push", tag });
-  assert.deepEqual(
-    started.filter((path) => path.startsWith("packages/app/.eas/workflows/")),
-    [],
-  );
-  const github = { event_name: "push", ref: `refs/tags/${tag}`, ref_name: tag };
-  assert.deepEqual(runningJobs(".github/workflows/npm-release.yml", { github }), []);
+  assert.deepEqual(started, []);
 });

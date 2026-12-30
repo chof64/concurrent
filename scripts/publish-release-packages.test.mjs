@@ -306,7 +306,7 @@ test("published workspaces identify their repository and directory", () => {
     const pkg = JSON.parse(readFileSync(new URL(`../${directory}/package.json`, import.meta.url)));
     assert.deepEqual(pkg.repository, {
       type: "git",
-      url: "git+https://github.com/getpaseo/paseo.git",
+      url: "git+https://github.com/chof64/concurrent.git",
       directory,
     });
   }
@@ -762,4 +762,55 @@ test("default visibility wait times out at 20 minutes with aligned poll count", 
     /after 241 checks or the visibility timeout/,
   );
   assert.equal(nonAdvancingChecks, 241);
+});
+
+test("publishes staged @chof64/concurrent-* directories in manifest order when fromDir is set", async () => {
+  const stageDir = mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "concurrent-pub-stage-"));
+  try {
+    writeFileSync(
+      path.join(stageDir, "manifest.json"),
+      JSON.stringify({
+        version: "0.24.0",
+        packages: [
+          {
+            name: "@chof64/concurrent-highlight",
+            internal: "@getpaseo/highlight",
+            dir: "highlight",
+          },
+          { name: "@chof64/concurrent-cli", internal: "@getpaseo/cli", dir: "cli" },
+        ],
+      }),
+    );
+
+    const published = new Set();
+    const publishArgs = [];
+    await publishReleasePackages(
+      { fromDir: stageDir, tag: "v0.24.0", dryRun: false },
+      {
+        sleep: noSleep,
+        runNpm(args) {
+          if (args[0] === "view" && args[2] === "version") {
+            return published.has(args[1]) ? ok(JSON.stringify("0.24.0")) : fail("E404");
+          }
+          if (args[0] === "publish") {
+            publishArgs.push(args);
+            const targetDir = args[1];
+            const pkgName = targetDir.endsWith("highlight")
+              ? "@chof64/concurrent-highlight"
+              : "@chof64/concurrent-cli";
+            published.add(`${pkgName}@0.24.0`);
+            return ok();
+          }
+          throw new Error(`Unexpected npm args: ${args.join(" ")}`);
+        },
+      },
+    );
+
+    assert.deepEqual(publishArgs, [
+      ["publish", path.join(stageDir, "highlight"), "--access", "public"],
+      ["publish", path.join(stageDir, "cli"), "--access", "public"],
+    ]);
+  } finally {
+    rmSync(stageDir, { recursive: true, force: true });
+  }
 });

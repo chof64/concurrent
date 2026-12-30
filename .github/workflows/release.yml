@@ -1,0 +1,160 @@
+name: Release
+run-name: ${{ inputs.dry_run && format('Release ({0}, dry-run)', inputs.bump) || format('Release ({0})', inputs.bump) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump to release
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+      notes:
+        description: Optional release notes (leave empty to auto-generate from merged PRs)
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: Preview the next version without committing, tagging, or publishing
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require main branch
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [[ "$REF" != "refs/heads/main" ]]; then
+            echo "::error::Release must be triggered from main (got $REF)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Compute next version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          current="$(node -p "require('./package.json').version")"
+          next="$(node scripts/set-release-version.mjs --mode "$BUMP" --print)"
+          tag="v${next}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            echo "::error::Tag ${tag} already exists on origin."
+            exit 1
+          fi
+          echo "current=${current}" >> "$GITHUB_OUTPUT"
+          echo "next=${next}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "Planned release: ${current} -> ${next} (${tag})"
+
+      - name: Preview dry-run
+        if: inputs.dry_run
+        run: |
+          {
+            echo "## Release dry-run"
+            echo ""
+            echo "- **Bump:** \`${{ inputs.bump }}\`"
+            echo "- **Version:** \`${{ steps.version.outputs.current }}\` → \`${{ steps.version.outputs.next }}\`"
+            echo "- **Tag:** \`${{ steps.version.outputs.tag }}\`"
+            echo "- **Would trigger:** Desktop Release (macOS arm64 + Homebrew Cask), NPM Release (\`@chof64/concurrent-*\`)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Bump version, commit, and push tag
+        if: ${{ !inputs.dry_run }}
+        env:
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          npm pkg set version="$NEXT_VERSION"
+          npm run version:sync-internal
+          npm install --package-lock-only --ignore-scripts
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json packages/*/package.json plugins/package.json
+          git commit -m "chore(release): cut ${NEXT_VERSION}"
+          git tag "$RELEASE_TAG"
+          git push --atomic origin HEAD:main "refs/tags/${RELEASE_TAG}"
+
+      - name: Create draft GitHub release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_NOTES: ${{ inputs.notes }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if node scripts/github-release.mjs --repo "$REPO" --tag "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists, skipping creation."
+            exit 0
+          fi
+          create_args=(
+            release create "$RELEASE_TAG"
+            --repo "$REPO"
+            --title "Concurrent $RELEASE_TAG"
+            --draft
+          )
+          if [[ -n "$RELEASE_NOTES" ]]; then
+            notes_file="$(mktemp)"
+            trap 'rm -f "$notes_file"' EXIT
+            printf '%s\n' "$RELEASE_NOTES" > "$notes_file"
+            create_args+=(--notes-file "$notes_file")
+          else
+            create_args+=(--generate-notes)
+          fi
+          gh "${create_args[@]}"
+
+      - name: Dispatch distribution workflows
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh workflow run desktop-release.yml \
+            --repo "$REPO" \
+            --ref "refs/tags/${RELEASE_TAG}" \
+            -f tag="$RELEASE_TAG" \
+            -f platform=macos \
+            -f publish=true
+          gh workflow run npm-release.yml \
+            --repo "$REPO" \
+            --ref "refs/tags/${RELEASE_TAG}" \
+            -f dry_run=false
+
+      - name: Write release summary
+        if: ${{ !inputs.dry_run }}
+        run: |
+          {
+            echo "## Release ${{ steps.version.outputs.tag }} dispatched"
+            echo ""
+            echo "- **Version:** \`${{ steps.version.outputs.current }}\` → \`${{ steps.version.outputs.next }}\`"
+            echo "- **Dispatched workflows:**"
+            echo "  - Desktop Release (macOS arm64 DMG/ZIP + GitHub Release + \`chof64/homebrew-tap\`)"
+            echo "  - NPM Release (\`@chof64/concurrent-{highlight,relay,protocol,client,plugin,server,cli}\`)"
+          } >> "$GITHUB_STEP_SUMMARY"

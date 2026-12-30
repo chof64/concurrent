@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "vitest";
-import { mergeMacManifest } from "./merge-mac-manifest.mjs";
+import { mergeMacManifest, mergeMacManifests } from "./merge-mac-manifest.mjs";
 
 test("preserves unknown fields while merging files by url", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "paseo-merge-mac-manifest-"));
@@ -25,6 +25,24 @@ test("preserves unknown fields while merging files by url", () => {
     assert.match(output, /minimumSystemVersion: 22\.0\.0/);
     assert.match(output, /url: app-arm64\.zip/);
     assert.match(output, /url: app-x64\.zip/);
+  } finally {
+    rmSync(dir, { force: true, recursive: true });
+  }
+});
+
+test("supports single-architecture arm64 manifests", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "paseo-merge-mac-manifest-arm64-"));
+  try {
+    const arm64Path = path.join(dir, "arm64.yml");
+    const outputPath = path.join(dir, "latest-mac.yml");
+    writeFileSync(
+      arm64Path,
+      "version: 1.2.3\nfiles:\n  - url: Concurrent-1.2.3-arm64.zip\n    sha512: arm\npath: Concurrent-1.2.3-arm64.zip\nsha512: arm\n",
+    );
+    mergeMacManifests([arm64Path], outputPath);
+    const output = readFileSync(outputPath, "utf8");
+    assert.match(output, /minimumSystemVersion: 22\.0\.0/);
+    assert.match(output, /url: Concurrent-1\.2\.3-arm64\.zip/);
   } finally {
     rmSync(dir, { force: true, recursive: true });
   }
