@@ -151,7 +151,6 @@ export function useAppSettings(): UseAppSettingsReturn {
   const queryOptions = useMemo(
     () =>
       createAppSettingsQueryOptions({
-        initialSettings: null,
         queryFn: ({ signal }) => loadAppSettingsFromStorage(undefined, { signal }),
       }),
     [],

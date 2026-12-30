@@ -45,11 +45,6 @@ vi.mock("@/i18n/provider", () => ({
     React.createElement(React.Fragment, null, children),
 }));
 
-vi.mock("@/keyboard", () => ({
-  KeyboardRoot: ({ children }: { children?: ReactNode }) =>
-    React.createElement(React.Fragment, null, children),
-}));
-
 vi.mock("@/navigation/route-leave-guard", () => ({
   installRouteLeavePopStateGuard,
 }));

@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 import { ReviewCommentSheet } from "./comment-sheet";
 import type { InlineReviewActions, InlineReviewEditorState } from "./geometry";
@@ -80,14 +79,12 @@ function mount(node: ReactNode) {
   act(() => {
     root?.render(
       <SheetProviders>
-        <KeyboardRoot>
-          <PortalProvider>
-            <BottomSheetModalProvider>
-              {node}
-              <PortalHost name="modal" />
-            </BottomSheetModalProvider>
-          </PortalProvider>
-        </KeyboardRoot>
+        <PortalProvider>
+          <BottomSheetModalProvider>
+            {node}
+            <PortalHost name="modal" />
+          </BottomSheetModalProvider>
+        </PortalProvider>
       </SheetProviders>,
     );
   });

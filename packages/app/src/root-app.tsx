@@ -9,7 +9,6 @@ import { I18nProvider } from "@/i18n/provider";
 import { getInitialSafeAreaMetrics } from "@/navigation/initial-safe-area-metrics";
 import { installRouteLeavePopStateGuard } from "@/navigation/route-leave-guard";
 import { RootErrorBoundary } from "@/components/root-error-boundary";
-import { KeyboardRoot } from "@/keyboard";
 
 let cachedContext: ComponentProps<typeof ExpoRoot>["context"] | null = null;
 
@@ -28,9 +27,7 @@ function getRootRouteContext(): ComponentProps<typeof ExpoRoot>["context"] {
 export function RootApp() {
   return (
     <RenderProfile id="App">
-      <KeyboardRoot>
-        <RootRouter context={getRootRouteContext()} />
-      </KeyboardRoot>
+      <RootRouter context={getRootRouteContext()} />
     </RenderProfile>
   );
 }

@@ -11,7 +11,6 @@ import { ToastProvider } from "@/contexts/toast-context";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { GitOperationError } from "@/git/actions-store";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 import { refuseNextWrite } from "../../../test-stubs/expo-clipboard";
 import { GitErrorLogHost, useGitErrorToast } from "./index";
@@ -50,9 +49,7 @@ function AppShell({ children }: { children: ReactNode }) {
     <I18nextProvider i18n={i18n}>
       <SafeAreaProvider initialMetrics={SAFE_AREA}>
         <ViewportProvider>
-          <CoreRegistriesProvider>
-            <KeyboardRoot>{children}</KeyboardRoot>
-          </CoreRegistriesProvider>
+          <CoreRegistriesProvider>{children}</CoreRegistriesProvider>
         </ViewportProvider>
       </SafeAreaProvider>
     </I18nextProvider>

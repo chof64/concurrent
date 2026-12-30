@@ -14,7 +14,6 @@ import { useTranslation } from "react-i18next";
 import { decodeString } from "micromark-util-decode-string";
 import {
   EnrichedMarkdownText,
-  type ImageContextMenuEvent,
   type LinkPressEvent,
   type MarkdownStyle,
 } from "react-native-enriched-markdown";
@@ -35,7 +34,6 @@ import { openExternalUrl } from "@/utils/open-external-url";
 import type { MarkdownMatcherPattern } from "@/markdown-matchers/pattern";
 import { useOptionalToast } from "@/contexts/toast-context";
 import { AttachmentLightbox, type ImageLightboxSource } from "@/components/attachment-lightbox";
-import { supportsImageContextMenu, useImageContextMenu } from "@/components/image-context-menu";
 import type { Theme } from "@/styles/theme";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { isWeb } from "@/constants/platform";
@@ -508,11 +506,6 @@ function MarkdownPartBody({
     return { kind: "path", source: link.source, inspection, workspace: linkWorkspace };
   });
   const isCompactLayout = useIsCompactFormFactor();
-  const imageMenu = useImageContextMenu("markdown-image-menu");
-  const handleImageContextMenu = useStableEvent(({ url, pageX, pageY }: ImageContextMenuEvent) => {
-    if (url === PENDING_MARKDOWN_IMAGE) return;
-    imageMenu.open({ uri: url, pageX, pageY, suggestedFileName: imageSources[url] });
-  });
   const textStyle = useMatcherStyle(
     pickMarkdownStyle({ compact, muted, isCompactLayout }),
     activeMatchers,
@@ -543,13 +536,11 @@ function MarkdownPartBody({
                   streamingAnimation={false}
                   onLinkPress={pressLink}
                   onImagePress={onImagePress}
-                  onImageContextMenu={supportsImageContextMenu ? handleImageContextMenu : undefined}
                   renderers={isWeb ? WEB_RENDERERS : undefined}
                 />
               ),
             )}
           </MarkdownBlockStack>
-          {imageMenu.menu}
         </LinkMenu>
       </CodeFenceDocument>
     </LinkModeContext.Provider>
