@@ -438,7 +438,47 @@ function runSyncChecked(runSync, command, args, options) {
   return result;
 }
 
-function assertDarwinAdhocAddonLibraryValidation(appPath, { runSync, arch, log, findAddon }) {
+function assertGenericHelperLibraryValidationResult({
+  genericLoad,
+  sip,
+  allowUnsigned,
+  tempAddonPath,
+  log,
+}) {
+  const genericOutput = `${genericLoad.stderr ?? ""}\n${genericLoad.stdout ?? ""}`.trim();
+  const rejectedByLibraryValidation =
+    genericLoad.status !== 0 && DARWIN_LIBRARY_VALIDATION_ERROR_PATTERN.test(genericOutput);
+
+  if (rejectedByLibraryValidation) {
+    const rejectionSummary =
+      genericOutput.split(/\r?\n/).find((line) => line.trim().length > 0) ?? "";
+    log(
+      `Packaged desktop smoke: generic Helper rejected ad-hoc-signed pty.node under Library Validation (code ${genericLoad.status}): ${rejectionSummary.slice(0, 300)}`,
+    );
+    return;
+  }
+
+  if (genericLoad.status === 0 && (!sip.enabled || allowUnsigned)) {
+    const reason = !sip.enabled
+      ? `host SIP is disabled (${sip.raw})`
+      : "the app bundle is ad-hoc signed";
+    log(
+      `Packaged desktop smoke: generic Helper loaded ad-hoc-signed pty.node because ${reason}; Hardened Runtime flag and entitlements were verified via codesign`,
+    );
+    return;
+  }
+
+  throw new Error(
+    `Expected generic Helper to reject ad-hoc-signed addon ${tempAddonPath} under Library Validation (SIP status: ${sip.raw}), got code ${genericLoad.status}.\nOutput:\n${
+      genericOutput || "<empty>"
+    }`,
+  );
+}
+
+function assertDarwinAdhocAddonLibraryValidation(
+  appPath,
+  { runSync, arch, log, findAddon, allowUnsigned = false },
+) {
   const pluginHelperExecutable = getMacHelperExecutablePath(appPath, " (Plugin)");
   const genericHelperExecutable = getMacHelperExecutablePath(appPath, "");
   assertExecutable(pluginHelperExecutable, "Packaged Plugin Helper executable");
@@ -497,31 +537,13 @@ function assertDarwinAdhocAddonLibraryValidation(appPath, { runSync, arch, log, 
       ["-e", dlopenScript, tempAddonPath],
       execOptions,
     );
-    const genericOutput = `${genericLoad.stderr ?? ""}\n${genericLoad.stdout ?? ""}`.trim();
-    const rejectedByLibraryValidation =
-      genericLoad.status !== 0 && DARWIN_LIBRARY_VALIDATION_ERROR_PATTERN.test(genericOutput);
-
-    if (rejectedByLibraryValidation) {
-      const rejectionSummary =
-        genericOutput.split(/\r?\n/).find((line) => line.trim().length > 0) ?? "";
-      log(
-        `Packaged desktop smoke: generic Helper rejected ad-hoc-signed pty.node under Library Validation (code ${genericLoad.status}): ${rejectionSummary.slice(0, 300)}`,
-      );
-      return;
-    }
-
-    if (!sip.enabled && genericLoad.status === 0) {
-      log(
-        `Packaged desktop smoke: generic Helper loaded ad-hoc-signed pty.node because host SIP is disabled (${sip.raw}); Hardened Runtime flag and entitlements were verified via codesign`,
-      );
-      return;
-    }
-
-    throw new Error(
-      `Expected generic Helper to reject ad-hoc-signed addon ${tempAddonPath} under Library Validation (SIP status: ${sip.raw}), got code ${genericLoad.status}.\nOutput:\n${
-        genericOutput || "<empty>"
-      }`,
-    );
+    assertGenericHelperLibraryValidationResult({
+      genericLoad,
+      sip,
+      allowUnsigned,
+      tempAddonPath,
+      log,
+    });
   } finally {
     fs.rmSync(addonTempDir, { recursive: true, force: true });
   }
@@ -534,12 +556,15 @@ function assertDarwinSigningAndLibraryValidation(appPath, deps = {}) {
 
   const runSync = deps.spawnSync ?? spawnSync;
   const log = deps.log ?? console.log;
+  const allowUnsigned =
+    deps.allowUnsigned ?? process.env.PASEO_DESKTOP_SMOKE_ALLOW_UNSIGNED === "1";
   assertDarwinBundleEntitlements(appPath, { runSync, log });
   assertDarwinAdhocAddonLibraryValidation(appPath, {
     runSync,
     arch: deps.arch ?? process.arch,
     log,
     findAddon: deps.findBundledDarwinPtyAddon ?? findBundledDarwinPtyAddon,
+    allowUnsigned,
   });
 }
 
@@ -617,7 +642,7 @@ function extractPaseoElectronPids(processList) {
 
   const pids = [];
   for (const line of processList.split(/\r?\n/).slice(1)) {
-    if (!line.includes("Paseo.app/Contents/")) {
+    if (!line.includes(`${EXECUTABLE_NAME}.app/Contents/`)) {
       continue;
     }
     const match = line.trim().match(/^(\d+)\s+/);

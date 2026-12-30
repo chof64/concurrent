@@ -6,24 +6,34 @@ import { isMainModule } from "./is-main-module.mjs";
 // kernel version. Darwin 22 is macOS 13 Ventura.
 export const MACOS_MINIMUM_DARWIN_VERSION = "22.0.0";
 
-export function mergeMacManifest(arm64Path, x64Path, outputPath) {
-  const arm64 = load(fs.readFileSync(arm64Path, "utf8"));
-  const x64 = load(fs.readFileSync(x64Path, "utf8"));
-  const files = [...(arm64.files ?? []), ...(x64.files ?? [])].filter(
-    (file, index, all) => all.findIndex((entry) => entry.url === file.url) === index,
-  );
+export function mergeMacManifests(inputPaths, outputPath) {
+  if (!Array.isArray(inputPaths) || inputPaths.length === 0) {
+    throw new Error("mergeMacManifests requires at least one input manifest");
+  }
+  const manifests = inputPaths.map((manifestPath) => load(fs.readFileSync(manifestPath, "utf8")));
+  const files = manifests
+    .flatMap((manifest) => manifest.files ?? [])
+    .filter((file, index, all) => all.findIndex((entry) => entry.url === file.url) === index);
   const output = dump(
-    { ...arm64, files, minimumSystemVersion: MACOS_MINIMUM_DARWIN_VERSION },
+    { ...manifests[0], files, minimumSystemVersion: MACOS_MINIMUM_DARWIN_VERSION },
     { lineWidth: -1, noRefs: true },
   );
   fs.writeFileSync(outputPath, output);
   return output;
 }
 
+export function mergeMacManifest(arm64Path, x64Path, outputPath) {
+  return mergeMacManifests([arm64Path, x64Path], outputPath);
+}
+
 if (isMainModule(import.meta.url)) {
-  const [, , arm64Path, x64Path, outputPath] = process.argv;
-  if (!arm64Path || !x64Path || !outputPath) {
-    throw new Error("Usage: node scripts/merge-mac-manifest.mjs <arm64.yml> <x64.yml> <out.yml>");
+  const args = process.argv.slice(2);
+  if (args.length < 2) {
+    throw new Error(
+      "Usage: node scripts/merge-mac-manifest.mjs <input1.yml> [input2.yml ...] <out.yml>",
+    );
   }
-  process.stdout.write(mergeMacManifest(arm64Path, x64Path, outputPath));
+  const outputPath = args.at(-1);
+  const inputPaths = args.slice(0, -1);
+  process.stdout.write(mergeMacManifests(inputPaths, outputPath));
 }

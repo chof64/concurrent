@@ -516,21 +516,17 @@ test("Docker checks build every published platform on a native runner without pu
   assert.match(publish, /push: true/);
 });
 
-test("Docker packaging runs on main", () => {
+test("Docker packaging is gated to manual runs while focusing on macOS releases", () => {
   const docker = readFileSync(dockerWorkflowPath, "utf8");
   const dockerTrigger = docker.split("jobs:", 1)[0];
-  assert.match(dockerTrigger, /push:\s*\n\s+branches: \[main\]/);
+  assert.match(dockerTrigger, /^\s+workflow_dispatch:/m);
+  assert.doesNotMatch(dockerTrigger, /\bpush:/);
   assert.doesNotMatch(dockerTrigger, /pull_request/);
   assert.doesNotMatch(docker, /dorny\/paths-filter/);
   assert.match(
     docker,
     /group: docker-\$\{\{ github\.workflow \}\}-\$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.publish == 'true' && format\('publish-\{0\}', inputs\.paseo_version \|\| github\.run_id\) \|\| github\.ref \}\}/,
     "manual Docker release retries use their own concurrency group so main pushes never cancel them",
-  );
-  assert.equal(
-    cancelsInProgress(dockerWorkflowPath, { ref: "refs/tags/v1.0.0" }),
-    false,
-    "tag publishes finish",
   );
   const dispatch = (publish) =>
     cancelsInProgress(dockerWorkflowPath, {
@@ -1206,15 +1202,16 @@ test("workflows avoid retired macOS 14 runners", () => {
   }
 });
 
-test("macOS jobs use latest runners while preserving release architectures", () => {
+test("macOS jobs use latest runners for Apple Silicon releases", () => {
   assert.match(
     jobBlocks(readFileSync(ciWorkflowPath, "utf8")).get("server-tests-macos").join("\n"),
     /^    runs-on: macos-latest$/m,
   );
   const release = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   assert.match(release, /runner: macos-latest\n\s+electron_arch: arm64/);
-  // GitHub has no standard macos-latest-intel alias; use the newest Intel image.
-  assert.match(release, /runner: macos-26-intel\n\s+electron_arch: x64/);
+  assert.match(release, /PASEO_MAC_ADHOC_SIGN=1/);
+  assert.match(release, /scripts\/render-homebrew-cask\.mjs/);
+  assert.match(release, /^  update-homebrew-cask:/m);
 });
 
 test("GitHub Actions are pinned to full commit SHAs", () => {
@@ -1229,7 +1226,7 @@ test("GitHub Actions are pinned to full commit SHAs", () => {
 
 test("npm release uses pinned actions and OIDC without credentials or cache", () => {
   const workflow = readFileSync(new URL(".github/workflows/npm-release.yml", repoRoot), "utf8");
-  assert.match(workflow, /tags:\s*\n\s*- ["']v\*["']/);
+  assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /runs-on: ubuntu-latest/);

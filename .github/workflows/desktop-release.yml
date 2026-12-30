@@ -20,11 +20,11 @@ on:
       platform:
         description: "Optional desktop platform to build."
         required: false
-        default: "all"
+        default: "macos"
         type: choice
         options:
-          - all
           - macos
+          - all
           - linux
           - windows
       checkout_ref:
@@ -66,7 +66,7 @@ env:
 
 jobs:
   create-release:
-    if: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'desktop-macos-v') && !startsWith(github.ref_name, 'desktop-linux-v') && !startsWith(github.ref_name, 'desktop-windows-v')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.platform == 'all' && github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version) }}
+    if: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'desktop-linux-v') && !startsWith(github.ref_name, 'desktop-windows-v')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version) }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -94,7 +94,7 @@ jobs:
             fi
             gh release create "$RELEASE_TAG" \
               --repo "${{ github.repository }}" \
-              --title "Paseo $RELEASE_TAG" \
+              --title "Concurrent $RELEASE_TAG" \
               --notes "" \
               --draft \
               $prerelease_flag || {
@@ -114,9 +114,8 @@ jobs:
           - runner: macos-latest
             electron_arch: arm64
             node_heap_mb: 4096
-          - runner: macos-26-intel
-            electron_arch: x64
-            node_heap_mb: 8192
+    outputs:
+      signed: ${{ steps.signing_mode.outputs.signed }}
     permissions:
       contents: write
       packages: read
@@ -186,6 +185,20 @@ jobs:
         shell: bash
         run: npm pkg set version="$RELEASE_VERSION" && npm run version:sync-internal
 
+      - name: Detect macOS signing credentials
+        id: signing_mode
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+        run: |
+          if [[ -n "$APPLE_CERTIFICATE" ]]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Apple Developer ID signing credentials detected."
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "APPLE_CERTIFICATE secret not configured; building ad-hoc signed macOS bundle without notarization."
+          fi
+
       - name: Build desktop release
         shell: bash
         env:
@@ -196,6 +209,7 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          HAS_APPLE_SIGNING: ${{ steps.signing_mode.outputs.signed }}
           PASEO_DESKTOP_SMOKE: "1"
           PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
           # Metro's jest workers OOM on the generated ws-outbound.aot.js validator,
@@ -204,15 +218,24 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=${{ matrix.node_heap_mb }}
         run: |
           set -euo pipefail
-          export PASEO_REAL_XCRUN="$(command -v xcrun)"
-          xcrun_bin="$(mktemp -d)"
-          trap 'rm -rf "$xcrun_bin"' EXIT
-          cp scripts/macos-xcrun-retry.sh "$xcrun_bin/xcrun"
-          chmod +x "$xcrun_bin/xcrun"
-          export PATH="$xcrun_bin:$PATH"
           build_args=(-- --publish never --mac --${{ matrix.electron_arch }})
           build_args+=("-c.publish.releaseType=$RELEASE_TYPE")
           build_args+=("-c.publish.channel=$RELEASE_CHANNEL")
+          if [[ "$HAS_APPLE_SIGNING" == "true" ]]; then
+            export PASEO_REAL_XCRUN="$(command -v xcrun)"
+            xcrun_bin="$(mktemp -d)"
+            trap 'rm -rf "$xcrun_bin"' EXIT
+            cp scripts/macos-xcrun-retry.sh "$xcrun_bin/xcrun"
+            chmod +x "$xcrun_bin/xcrun"
+            export PATH="$xcrun_bin:$PATH"
+          else
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+            export PASEO_MAC_ADHOC_SIGN=1
+            export PASEO_DESKTOP_SMOKE_ALLOW_UNSIGNED=1
+            build_args+=("-c.mac.identity=null")
+            build_args+=("-c.mac.hardenedRuntime=false")
+            build_args+=("-c.mac.notarize=false")
+          fi
           npm run build:desktop "${build_args[@]}"
 
       - name: Upload packaged smoke diagnostics
@@ -227,6 +250,25 @@ jobs:
       - name: Generate desktop checksums
         if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
         run: node scripts/release-checksums.mjs "${{ env.DESKTOP_PACKAGE_PATH }}/release" "SHA256SUMS-desktop-macos-${{ matrix.electron_arch }}.txt"
+
+      - name: Render Homebrew Cask
+        if: matrix.electron_arch == 'arm64' && env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true' && env.IS_PRERELEASE != 'true'
+        shell: bash
+        env:
+          HAS_APPLE_SIGNING: ${{ steps.signing_mode.outputs.signed }}
+        run: |
+          set -euo pipefail
+          signing_flag="--unsigned"
+          if [[ "$HAS_APPLE_SIGNING" == "true" ]]; then
+            signing_flag="--signed"
+          fi
+          node scripts/render-homebrew-cask.mjs \
+            --version "$DESKTOP_VERSION" \
+            --tag "$RELEASE_TAG" \
+            --repo "${{ github.repository }}" \
+            --checksums "${{ env.DESKTOP_PACKAGE_PATH }}/release/SHA256SUMS-desktop-macos-arm64.txt" \
+            "$signing_flag" \
+            --output "${{ env.DESKTOP_PACKAGE_PATH }}/release/concurrent.rb"
 
       - name: Upload desktop artifacts to release
         if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
@@ -272,9 +314,17 @@ jobs:
           path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/${{ env.RELEASE_CHANNEL }}-mac.yml
           retention-days: 1
 
+      - name: Upload Homebrew Cask artifact
+        if: matrix.electron_arch == 'arm64' && env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true' && env.IS_PRERELEASE != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: homebrew-cask
+          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/concurrent.rb
+          retention-days: 1
+
   publish-linux:
     needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v') || startsWith(github.ref_name, 'desktop-v') || startsWith(github.ref_name, 'desktop-linux-v')))) }}
+    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-linux-v'))) }}
     permissions:
       contents: write
       packages: read
@@ -416,7 +466,7 @@ jobs:
 
   publish-windows:
     needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v') || startsWith(github.ref_name, 'desktop-v') || startsWith(github.ref_name, 'desktop-windows-v')))) }}
+    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-windows-v'))) }}
     permissions:
       contents: write
       packages: read
@@ -633,11 +683,20 @@ jobs:
           manifests_dir="$PWD/final"
           mkdir -p "$manifests_dir"
 
-          expected_manifests=(
-            "${RELEASE_CHANNEL}-mac.yml"
-            "${RELEASE_CHANNEL}-linux.yml"
-            "${RELEASE_CHANNEL}.yml"
-          )
+          expected_manifests=()
+          if [[ "${{ needs.publish-macos.result }}" != "skipped" ]]; then
+            expected_manifests+=("${RELEASE_CHANNEL}-mac.yml")
+          fi
+          if [[ "${{ needs.publish-linux.result }}" != "skipped" ]]; then
+            expected_manifests+=("${RELEASE_CHANNEL}-linux.yml")
+          fi
+          if [[ "${{ needs.publish-windows.result }}" != "skipped" ]]; then
+            expected_manifests+=("${RELEASE_CHANNEL}.yml")
+          fi
+          if (( ${#expected_manifests[@]} == 0 )); then
+            echo "::error::No desktop platforms ran for this release"
+            exit 1
+          fi
           release_lookup="$(node ../scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG" --cleanup-duplicates)"
           existing_assets="$(gh release view "$release_lookup" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
           for manifest_name in "${expected_manifests[@]}"; do
@@ -662,10 +721,13 @@ jobs:
 
           if [[ "${{ needs.publish-macos.result }}" == "success" ]]; then
             manifest_name="${RELEASE_CHANNEL}-mac.yml"
-            node ../scripts/merge-mac-manifest.mjs \
-              "mac-manifest-arm64/${manifest_name}" \
-              "mac-manifest-x64/${manifest_name}" \
-              "$manifests_dir/${manifest_name}"
+            shopt -s nullglob
+            mac_manifests=( mac-manifest-*/"${manifest_name}" )
+            if (( ${#mac_manifests[@]} == 0 )); then
+              echo "::error::No macOS manifest artifacts were downloaded"
+              exit 1
+            fi
+            node ../scripts/merge-mac-manifest.mjs "${mac_manifests[@]}" "$manifests_dir/${manifest_name}"
           fi
 
           if [[ "${{ needs.publish-linux.result }}" == "success" ]]; then
@@ -713,3 +775,69 @@ jobs:
             publish_args+=(--prerelease)
           fi
           gh "${publish_args[@]}"
+
+  update-homebrew-cask:
+    needs: [publish-macos, finalize-rollout]
+    if: ${{ needs.publish-macos.result == 'success' && needs.finalize-rollout.result == 'success' && (github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version)) }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts
+          ref: ${{ env.CHECKOUT_REF }}
+
+      - name: Resolve release metadata
+        shell: bash
+        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" >> "$GITHUB_ENV"
+
+      - name: Check Homebrew tap token
+        id: tap_config
+        if: env.IS_SMOKE_TAG != 'true' && env.IS_PRERELEASE != 'true'
+        shell: bash
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO }}
+        run: |
+          tap_repo="${HOMEBREW_TAP_REPO:-${GITHUB_REPOSITORY_OWNER}/homebrew-tap}"
+          echo "repo=$tap_repo" >> "$GITHUB_OUTPUT"
+          if [[ -n "$HOMEBREW_TAP_TOKEN" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "HOMEBREW_TAP_TOKEN secret is not set; skipping push to $tap_repo. concurrent.rb is attached to the GitHub Release."
+          fi
+
+      - name: Download Homebrew Cask artifact
+        if: steps.tap_config.outputs.enabled == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: homebrew-cask
+          path: homebrew-cask
+
+      - name: Checkout Homebrew tap
+        if: steps.tap_config.outputs.enabled == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ steps.tap_config.outputs.repo }}
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: homebrew-tap
+
+      - name: Commit and push Cask update
+        if: steps.tap_config.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p homebrew-tap/Casks
+          cp homebrew-cask/concurrent.rb homebrew-tap/Casks/concurrent.rb
+          cd homebrew-tap
+          if git diff --quiet -- Casks/concurrent.rb && [[ -z "$(git ls-files --others --exclude-standard Casks/concurrent.rb)" ]]; then
+            echo "Homebrew Cask is already up to date for $DESKTOP_VERSION."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/concurrent.rb
+          git commit -m "chore(cask): update concurrent to $DESKTOP_VERSION"
+          git push

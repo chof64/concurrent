@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chof64/paseo.git"
+    "url": "https://github.com/chof64/concurrent.git"
   },
   "main": "dist/main.js",
   "scripts": {

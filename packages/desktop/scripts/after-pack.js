@@ -1,3 +1,4 @@
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -6,6 +7,7 @@ const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 const { installLinuxLauncher } = require("./linux-sandbox");
 
 const EXECUTABLE_NAME = "Concurrent";
+const BUILD_DIR = path.resolve(__dirname, "..", "build");
 
 // electron-builder arch enum → Node.js arch string
 const ARCH_MAP = { 0: "ia32", 1: "x64", 2: "armv7l", 3: "arm64", 4: "universal" };
@@ -115,11 +117,68 @@ function fmtMB(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
+function adhocSignMacApp(appPath, { run = execFileSync, exists = fs.existsSync } = {}) {
+  const mainEntitlements = path.join(BUILD_DIR, "entitlements.mac.plist");
+  const inheritEntitlements = path.join(BUILD_DIR, "entitlements.mac.inherit.plist");
+  const pluginEntitlements = path.join(BUILD_DIR, "entitlements.mac.plugin.plist");
+
+  // Ad-hoc sign nested frameworks, dylibs, and native addons first, then re-sign
+  // each helper and the main bundle with its exact entitlements.
+  run("codesign", ["--force", "--deep", "--sign", "-", "--options", "runtime", appPath], {
+    stdio: "inherit",
+  });
+
+  const frameworksDir = path.join(appPath, "Contents", "Frameworks");
+  const helperSpecs = [
+    { name: `${EXECUTABLE_NAME} Helper.app`, entitlements: inheritEntitlements },
+    { name: `${EXECUTABLE_NAME} Helper (GPU).app`, entitlements: inheritEntitlements },
+    { name: `${EXECUTABLE_NAME} Helper (Renderer).app`, entitlements: inheritEntitlements },
+    { name: `${EXECUTABLE_NAME} Helper (Plugin).app`, entitlements: pluginEntitlements },
+  ];
+
+  for (const { name, entitlements } of helperSpecs) {
+    const helperPath = path.join(frameworksDir, name);
+    if (!exists(helperPath)) continue;
+    run(
+      "codesign",
+      [
+        "--force",
+        "--sign",
+        "-",
+        "--options",
+        "runtime",
+        "--entitlements",
+        entitlements,
+        helperPath,
+      ],
+      { stdio: "inherit" },
+    );
+  }
+
+  run(
+    "codesign",
+    ["--force", "--sign", "-", "--options", "runtime", "--entitlements", mainEntitlements, appPath],
+    { stdio: "inherit" },
+  );
+}
+
 exports.default = async function afterPack(context) {
   const platform = context.electronPlatformName;
   const arch = ARCH_MAP[context.arch] || process.arch;
 
   pruneNativeModules(context.appOutDir, platform, arch);
+
+  if (platform === "darwin" && process.env.PASEO_MAC_ADHOC_SIGN === "1") {
+    const appPath = path.join(context.appOutDir, `${EXECUTABLE_NAME}.app`);
+    adhocSignMacApp(appPath);
+    if (arch !== process.arch) {
+      console.log(
+        `Skipping packaged-app smoke: build arch ${arch} differs from host ${process.arch}.`,
+      );
+    } else {
+      await smokeUnpackedAppIfRequested(appPath);
+    }
+  }
 
   if (platform === "linux") {
     installLinuxLauncher(context.appOutDir);
@@ -135,6 +194,8 @@ exports.default = async function afterPack(context) {
     }
   }
 };
+
+exports.adhocSignMacApp = adhocSignMacApp;
 
 async function smokeUnpackedAppIfRequested(appOutDir) {
   if (process.env.PASEO_DESKTOP_SMOKE !== "1") {

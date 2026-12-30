@@ -534,6 +534,21 @@ describe("desktop packaging", () => {
       });
       expect(sipDisabledLogs.some((line) => line.includes("host SIP is disabled"))).toBe(true);
 
+      // When allowUnsigned is enabled (ad-hoc signed builds), the smoke still verifies Hardened
+      // Runtime flags, per-bundle entitlements, and Helper (Plugin) dlopen even with SIP enabled.
+      const unsignedLogs: string[] = [];
+      smoke.assertDarwinSigningAndLibraryValidation(appPath, {
+        platform: "darwin",
+        arch: "arm64",
+        allowUnsigned: true,
+        log: (message) => unsignedLogs.push(message),
+        spawnSync: createFakeSpawn({
+          genericHelperResult: addonLoadedResult,
+          sipEnabled: true,
+        }),
+      });
+      expect(unsignedLogs.some((line) => line.includes("app bundle is ad-hoc signed"))).toBe(true);
+
       // Even when SIP is disabled, an unrelated non-zero generic Helper failure must still fail smoke.
       expect(() =>
         smoke.assertDarwinSigningAndLibraryValidation(appPath, {
@@ -653,4 +668,57 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+it("ad-hoc signs macOS bundles with Hardened Runtime and per-helper entitlements", () => {
+  const { adhocSignMacApp } = requireFromTest(join(packageRoot, "scripts", "after-pack.js")) as {
+    adhocSignMacApp: (
+      appPath: string,
+      deps?: {
+        run?: (command: string, args: string[], options?: unknown) => void;
+        exists?: (target: string) => boolean;
+      },
+    ) => void;
+  };
+
+  const calls: Array<{ command: string; args: string[] }> = [];
+  const appPath = "/tmp/Concurrent.app";
+  adhocSignMacApp(appPath, {
+    exists: () => true,
+    run: (command, args) => {
+      calls.push({ command, args });
+    },
+  });
+
+  expect(calls).toHaveLength(6);
+  expect(calls[0]).toEqual({
+    command: "codesign",
+    args: ["--force", "--deep", "--sign", "-", "--options", "runtime", appPath],
+  });
+  expect(calls[4]).toEqual({
+    command: "codesign",
+    args: [
+      "--force",
+      "--sign",
+      "-",
+      "--options",
+      "runtime",
+      "--entitlements",
+      join(packageRoot, "build", "entitlements.mac.plugin.plist"),
+      join(appPath, "Contents", "Frameworks", "Concurrent Helper (Plugin).app"),
+    ],
+  });
+  expect(calls[5]).toEqual({
+    command: "codesign",
+    args: [
+      "--force",
+      "--sign",
+      "-",
+      "--options",
+      "runtime",
+      "--entitlements",
+      join(packageRoot, "build", "entitlements.mac.plist"),
+      appPath,
+    ],
+  });
 });
