@@ -400,7 +400,7 @@ test("an undo on a workspace that was never archived leaves it as it was", async
   }).toEqual({ workspaceActive: true, directoryExists: true, agentArchived: false });
 }, 60000);
 
-test.each(["restore", "undo", "reopen", "refresh", "legacy"] as const)(
+test.each(["restore", "undo", "reopen", "legacy"] as const)(
   "%s after a daemon restart returns the archive's agents and leaves earlier closed agents archived",
   async (route) => {
     const artifacts = path.resolve(import.meta.dirname, "../../../../.artifacts");
@@ -459,18 +459,6 @@ test.each(["restore", "undo", "reopen", "refresh", "legacy"] as const)(
     if (route === "restore" || route === "legacy") await ctx.client.restoreWorkspace(workspaceId);
     if (route === "undo") await ctx.client.undoWorkspaceArchive(workspaceId);
     if (route === "reopen") await ctx.client.openProject(repoDir);
-    if (route === "refresh") {
-      const legacy = new DaemonClient({
-        url: `ws://127.0.0.1:${ctx.daemon.port}/ws`,
-        appVersion: "0.1.104",
-      });
-      await legacy.connect();
-      try {
-        await legacy.refreshAgent(a.id);
-      } finally {
-        await legacy.close();
-      }
-    }
     expect(await isWorkspaceActive(workspaceId)).toBe(true);
     expect(await isAgentArchived(a.id)).toBe(false);
     expect(await isAgentArchived(b.id)).toBe(false);

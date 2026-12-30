@@ -6514,7 +6514,7 @@ describe("agent config setters", () => {
   });
 });
 
-test("provider snapshots preserve versionless visibility while capabilities update independently", async () => {
+test("provider snapshots reflect capability updates independently", async () => {
   const messages: SessionOutboundMessage[] = [];
   const { manager } = createProviderSnapshotManagerStub();
   manager.getSnapshot = () =>
@@ -6541,9 +6541,9 @@ test("provider snapshots preserve versionless visibility while capabilities upda
     );
     return findByType(messages, "get_providers_snapshot_response")!.payload;
   };
-  const versionless = await read();
-  expect(versionless.entries.map((entry) => entry.provider)).toEqual(["codex"]);
-  expect(versionless.entries[0]!.modes![0]!.icon).toBe("ShieldCheck");
+  const baseline = await read();
+  expect(baseline.entries.map((entry) => entry.provider)).toEqual(["codex", "plugin-provider"]);
+  expect(baseline.entries[0]!.modes![0]!.icon).toBe("ShieldCheck");
   session.updateClientCapabilities(
     {
       [CLIENT_CAPS.customModeIcons]: true,
@@ -6552,25 +6552,15 @@ test("provider snapshots preserve versionless visibility while capabilities upda
     source,
   );
   const iconsOnly = await read();
-  expect(iconsOnly.entries.map((entry) => entry.provider)).toEqual(["codex"]);
+  expect(iconsOnly.entries.map((entry) => entry.provider)).toEqual(["codex", "plugin-provider"]);
   expect(iconsOnly.entries[0]!.modes![0]!.icon).toBe("Sparkles");
   expect(iconsOnly.snapshotHash).toBeUndefined();
-  session.updateClientCapabilities(
-    { [CLIENT_CAPS.customModeIcons]: true, [CLIENT_CAPS.providerSnapshotReferences]: true },
-    source,
-    "0.1.45",
-  );
-  expect((await read()).entries.map((entry) => entry.provider)).toEqual([
-    "codex",
-    "plugin-provider",
-  ]);
   session.updateClientCapabilities(
     {
       [CLIENT_CAPS.compactProviderSnapshots]: true,
       [CLIENT_CAPS.providerSnapshotReferences]: true,
     },
     source,
-    "0.1.45",
   );
   const references = await read();
   expect(references.entries).toEqual([]);

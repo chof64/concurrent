@@ -442,42 +442,11 @@ type ProviderSubagentManagerEvent = Extract<
   { type: "provider_subagent" }
 >["event"];
 
-// TODO: Remove once all app store clients are on >=0.1.45 and understand arbitrary provider strings.
-// Clients before 0.1.45 validate providers with z.enum(["claude", "codex", "opencode"]) and reject
-// the entire session message if they encounter an unknown provider.
-const LEGACY_PROVIDER_IDS = new Set(["claude", "codex", "opencode"]);
 const FULL_AGENT_ID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-const MIN_VERSION_ALL_PROVIDERS = "0.1.45";
-const MIN_VERSION_EXPLICIT_WORKSPACE_RECOVERY = "0.1.105";
 function errorToFriendlyMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === "string") return error;
   return "Unknown error";
-}
-
-function isAppVersionAtLeast(appVersion: string | null, minVersion: string): boolean {
-  if (!appVersion) return false;
-  // Strip prerelease suffix: "0.1.45-beta.4" -> "0.1.45"
-  const base = appVersion.replace(/-.*$/, "");
-  const parts = base.split(".").map(Number);
-  const minParts = minVersion.split(".").map(Number);
-  for (let i = 0; i < minParts.length; i++) {
-    const a = parts[i] ?? 0;
-    const b = minParts[i] ?? 0;
-    if (a > b) return true;
-    if (a < b) return false;
-  }
-  return true;
-}
-
-function clientSupportsAllProviders(appVersion: string | null): boolean {
-  return isAppVersionAtLeast(appVersion, MIN_VERSION_ALL_PROVIDERS);
-}
-
-function clientUsesLegacyWorkspaceRestore(appVersion: string | null): boolean {
-  return (
-    appVersion !== null && !isAppVersionAtLeast(appVersion, MIN_VERSION_EXPLICIT_WORKSPACE_RECOVERY)
-  );
 }
 
 type DeleteFencedAgentStorage = AgentStorage & {
@@ -1500,7 +1469,7 @@ export class Session {
     this.providerCatalogSession = new ProviderCatalogSession({
       host: {
         emit: (msg) => this.emit(msg),
-        isProviderVisibleToClient: (provider) => this.isProviderVisibleToClient(provider),
+        isProviderVisibleToClient: () => true,
         supportsCustomModeIcons: () => this.supports(CLIENT_CAPS.customModeIcons),
         supportsCompactProviderSnapshots: () => this.supports(CLIENT_CAPS.compactProviderSnapshots),
         publishSnapshot: (project) => {
@@ -1661,7 +1630,7 @@ export class Session {
         this.buildProjectPlacementForWorkspaceId(workspaceId),
       projectLive: (agent) => this.buildAgentPayload(agent),
       projectStored: (record, providers) => this.buildStoredAgentPayload(record, providers),
-      isProviderVisible: (provider) => this.isProviderVisibleToClient(provider),
+      isProviderVisible: () => true,
       registeredProviders: () => this.providerSnapshotManager.listRegisteredProviderIds(),
     });
     this.agentUpdates = createAgentUpdatesService({
@@ -1682,7 +1651,7 @@ export class Session {
         }
         return this.buildStoredAgentPayload(stored);
       },
-      isProviderVisibleToClient: (provider) => this.isProviderVisibleToClient(provider),
+      isProviderVisibleToClient: () => true,
       buildProjectPlacementForWorkspaceId: (workspaceId) =>
         this.buildProjectPlacementForWorkspaceId(workspaceId),
       resolveWorkspacePlacement: (workspaceId) => this.resolveWorkspacePlacementEntry(workspaceId),
@@ -1765,7 +1734,7 @@ export class Session {
         this.agentDirectory.workspaceLastUserMessageTimes(workspaceIds),
       listProviderSubagentActivity: async () => this.agentManager.listProviderSubagentActivity(),
       listTerminalActivityContributions: () => this.listTerminalActivityContributions(),
-      isProviderVisibleToClient: (provider) => this.isProviderVisibleToClient(provider),
+      isProviderVisibleToClient: () => true,
       resolveWorkspaceName: (workspace, nameOptions) =>
         this.resolveWorkspaceDescriptorName(workspace, nameOptions),
       resolveWorkspaceBranch: (workspace) =>
@@ -3029,20 +2998,6 @@ export class Session {
     registeredProviders?: ReadonlySet<string>,
   ): AgentSnapshotPayload {
     return this.agentProjector.projectStored(record, { registeredProviders });
-  }
-
-  private isProviderVisibleToClient(provider: string): boolean {
-    if (
-      this.supports(CLIENT_CAPS.allProviders) ||
-      clientSupportsAllProviders(
-        this.delivery.currentSource
-          ? (this.clientSources.get(this.delivery.currentSource)?.appVersion ?? null)
-          : this.appVersion,
-      )
-    ) {
-      return true;
-    }
-    return LEGACY_PROVIDER_IDS.has(provider);
   }
 
   private async buildProjectPlacementForWorkspace(
@@ -6633,7 +6588,6 @@ export class Session {
     this.sessionLogger.info({ agentId }, `Refreshing agent ${agentId} from persistence`);
 
     try {
-      await this.restoreOwningWorkspaceForLegacyAgentRefresh(agentId);
       // Runtime replacement is serialized, but the reply also reconciles provider history.
       // Share the whole reload and reconciliation across connections, including failures.
       const refreshes =
@@ -7439,16 +7393,14 @@ export class Session {
   private async getAgentPayloadById(agentId: string): Promise<AgentSnapshotPayload | null> {
     const live = this.agentManager.getAgent(agentId);
     if (live) {
-      const payload = await this.buildAgentPayload(live);
-      return this.isProviderVisibleToClient(payload.provider) ? payload : null;
+      return await this.buildAgentPayload(live);
     }
 
     const settled = await this.readSettledAgent(agentId);
     if (!settled) {
       return null;
     }
-    const payload = this.buildStoredAgentPayload(settled.record);
-    return this.isProviderVisibleToClient(payload.provider) ? payload : null;
+    return this.buildStoredAgentPayload(settled.record);
   }
 
   private async resolveDelegationRootWorkspaceId(agentId: string): Promise<string | null> {
@@ -7886,23 +7838,6 @@ export class Session {
     await this.refreshRecoveredWorkspaceForExternalMutation(workspace);
   }
 
-  private async restoreOwningWorkspaceForLegacyAgentRefresh(agentId: string): Promise<void> {
-    // COMPAT(worktreeRestore): clients older than v0.1.105 used refresh_agent_request
-    // as their explicit recovery RPC. Remove after 2027-01-11.
-    if (!clientUsesLegacyWorkspaceRestore(this.appVersion)) {
-      return;
-    }
-    const record = await this.agentStorage.get(agentId);
-    if (!record?.workspaceId) {
-      return;
-    }
-    const recovery = await this.workspaceRecovery.inspect(record.workspaceId);
-    if (recovery.kind !== "recoverable") {
-      return;
-    }
-    await this.restoreWorkspaceAndEmit(record.workspaceId);
-  }
-
   private async createPaseoWorktree(
     input: CreatePaseoWorktreeInput,
   ): Promise<CreatePaseoWorktreeResult> {
@@ -8017,8 +7952,7 @@ export class Session {
       if (owner) {
         this.agentUpdates.beginSubscription({
           subscriptionId: owner.id,
-          isProviderVisible: (provider) =>
-            this.delivery.forSource(owner.source, () => this.isProviderVisibleToClient(provider)),
+          isProviderVisible: () => true,
           filter: request.filter,
           backgroundVisibility,
           syncEnabled: Boolean(request.sync),
@@ -9838,13 +9772,11 @@ export class Session {
         throw new Error(`Workspace not found: ${workspaceId}`);
       }
 
-      const agents = (
-        await this.listAgentPayloads({
-          workspaceIds: [workspaceId],
-          includeBackground: true,
-          includeAncestors: true,
-        })
-      ).filter((agent) => this.isProviderVisibleToClient(agent.provider));
+      const agents = await this.listAgentPayloads({
+        workspaceIds: [workspaceId],
+        includeBackground: true,
+        includeAncestors: true,
+      });
       const agentsById = new Map(agents.map((agent) => [agent.id, agent] as const));
       const candidates = agents
         .filter((agent) => !agent.archivedAt && !agent.background)
