@@ -1,14 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { relative as relativePath } from "node:path";
@@ -21,7 +13,6 @@ const repoRoot = new URL("../", import.meta.url);
 const ciWorkflowPath = new URL(".github/workflows/ci.yml", repoRoot);
 const dockerWorkflowPath = new URL(".github/workflows/docker.yml", repoRoot);
 const dockerfilePath = new URL("docker/base/Dockerfile", repoRoot);
-const nixWorkflowPath = new URL(".github/workflows/nix.yml", repoRoot);
 const desktopPackagesWorkflowPath = new URL(".github/workflows/desktop-packages.yml", repoRoot);
 const filtersPath = new URL(".github/ci-paths.yml", repoRoot);
 const serverTsconfigPath = new URL("packages/server/tsconfig.server.json", repoRoot);
@@ -46,7 +37,7 @@ function loadWorkflowYaml(relativeWorkflowPath) {
 // `optional` marks the jobs behind no check the `main` ruleset requires. ci.yml's
 // `required` job summarizes all the others.
 const gatedCiJobs = new Map([
-  ["quality", { name: "quality", contracts: ["format", "quality", "relay", "sdk", "nix_hash"] }],
+  ["quality", { name: "quality", contracts: ["format", "quality", "relay", "sdk"] }],
   ["sdk-tests-windows", { name: "sdk-tests (windows-latest)", contract: "sdk", optional: true }],
   ["typecheck", { name: "typecheck", contract: "quality" }],
   ["website-tests", { name: "website-tests", contract: "website", optional: true }],
@@ -210,7 +201,7 @@ test("CI injects OpenRouter as its only provider inference secret", () => {
 });
 
 test("pull-request checks run for every base branch, including stacked PRs", () => {
-  for (const workflowPath of [ciWorkflowPath, nixWorkflowPath, desktopPackagesWorkflowPath]) {
+  for (const workflowPath of [ciWorkflowPath, desktopPackagesWorkflowPath]) {
     const trigger = readFileSync(workflowPath, "utf8").split("jobs:", 1)[0];
     const pullRequest = trigger.match(/^  pull_request:\n((?:    .*\n)*)/m);
     assert.ok(pullRequest, `${workflowPath.pathname} runs on pull requests`);
@@ -231,7 +222,7 @@ test("superseded CI and packaging runs cancel everywhere except main", () => {
     assert.equal(cancels("refs/pull/1/merge"), true, workflowPath.pathname);
     assert.equal(cancels("refs/heads/release/1.0"), true, workflowPath.pathname);
   }
-  for (const workflowPath of [ciWorkflowPath, dockerWorkflowPath, nixWorkflowPath]) {
+  for (const workflowPath of [ciWorkflowPath, dockerWorkflowPath]) {
     let source = readFileSync(workflowPath, "utf8");
     // ci.yml's `required` job must outlive cancellation to report it as a failure.
     if (workflowPath === ciWorkflowPath) source = source.replace("    if: ${{ always() }}\n", "");
@@ -367,13 +358,6 @@ test("PR routing declares stable behavior ownership", () => {
       "packages/protocol/**",
       "packages/workflows/**",
     ],
-    nix_hash: [
-      "package-lock.json",
-      "nix/**",
-      "flake.lock",
-      "scripts/fix-lockfile.mjs",
-      "scripts/update-nix.sh",
-    ],
     browser: [
       "packages/server/src/server/agent/provider-snapshot-manager.ts",
       "packages/server/src/server/session/provider/provider-catalog-session.ts",
@@ -496,11 +480,7 @@ test("Docker image installs the daemon closure traced from the lockfile tree", (
   assert.doesNotMatch(dockerfile, /npm install\b/, "no install resolves dependencies afresh");
   assert.doesNotMatch(dockerfile, /npm pack\b|paseo-packs/, "no workspace tarballs");
   assert.match(dockerfile, /^RUN .*\bnpm ci\b/m, "dependencies come from package-lock.json");
-  assert.match(
-    dockerfile,
-    /scripts\/trace-daemon\.mjs/,
-    "the closure is traced like the Nix package",
-  );
+  assert.match(dockerfile, /scripts\/trace-daemon\.mjs/, "the daemon runtime closure is traced");
   const closureStage = stages.find((stage) => /\bAS closure\b/.test(stage.split("\n", 1)[0]));
   assert.ok(closureStage, "a closure stage assembles the runtime tree");
   assert.doesNotMatch(
@@ -536,7 +516,7 @@ test("Docker checks build every published platform on a native runner without pu
   assert.match(publish, /push: true/);
 });
 
-test("Docker packaging runs on main while Nix verifies packaging PRs on Linux", () => {
+test("Docker packaging runs on main", () => {
   const docker = readFileSync(dockerWorkflowPath, "utf8");
   const dockerTrigger = docker.split("jobs:", 1)[0];
   assert.match(dockerTrigger, /push:\s*\n\s+branches: \[main\]/);
@@ -560,38 +540,6 @@ test("Docker packaging runs on main while Nix verifies packaging PRs on Linux", 
     });
   assert.equal(dispatch("true"), false, "manual publishes finish");
   assert.equal(dispatch("false"), true, "a newer manual check supersedes the running one");
-
-  const nix = readFileSync(nixWorkflowPath, "utf8");
-  const nixTrigger = nix.split("jobs:", 1)[0];
-  assert.match(nixTrigger, /push:\s*\n\s+branches: \[main\]/);
-  assert.match(nixTrigger, /^\s+workflow_dispatch:/m);
-  assert.match(nixTrigger, /pull_request:\s*\n\s+paths:/);
-  for (const expectedPath of [
-    "nix/**",
-    "package.json",
-    "package-lock.json",
-    "patches/**",
-    "packages/server/**",
-    "packages/cli/**",
-    "packages/desktop/**",
-    "scripts/postinstall-patches.mjs",
-    "scripts/trace-daemon.mjs",
-    "scripts/is-main-module.mjs",
-    ".github/workflows/nix.yml",
-  ]) {
-    assert.match(
-      nixTrigger,
-      new RegExp(`- "${expectedPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`),
-      `Nix PR paths include ${expectedPath}`,
-    );
-  }
-  assert.match(nixTrigger, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
-  assert.doesNotMatch(nix, /dorny\/paths-filter/);
-  assert.match(
-    jobBlocks(nix).get("build-desktop-darwin").join("\n"),
-    /^    if: \$\{\{ github\.event_name != 'pull_request' \}\}$/m,
-    "Nix PR checks run the Linux build and daemon smoke without allocating macOS runners",
-  );
 });
 
 test("CI and desktop packaging verify release branches isolated from main traffic", () => {
@@ -778,7 +726,6 @@ test("quality preserves commands and routes each domain independently after fail
       "npm run test --workspace=@getpaseo/workflows",
       "npm run typecheck:examples --workspace=@getpaseo/client",
     ],
-    nix_hash: ["./scripts/update-nix.sh --check"],
   };
   const checks = [...quality.matchAll(/        if: \$\{\{ (.+) \}\}\n        run: (.+)/g)];
   assert.deepEqual(
@@ -1260,64 +1207,14 @@ test("workflows avoid retired macOS 14 runners", () => {
 });
 
 test("macOS jobs use latest runners while preserving release architectures", () => {
-  for (const [workflow, jobId] of [
-    [ciWorkflowPath, "server-tests-macos"],
-    [nixWorkflowPath, "build-desktop-darwin"],
-  ]) {
-    assert.match(
-      jobBlocks(readFileSync(workflow, "utf8")).get(jobId).join("\n"),
-      /^    runs-on: macos-latest$/m,
-    );
-  }
+  assert.match(
+    jobBlocks(readFileSync(ciWorkflowPath, "utf8")).get("server-tests-macos").join("\n"),
+    /^    runs-on: macos-latest$/m,
+  );
   const release = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   assert.match(release, /runner: macos-latest\n\s+electron_arch: arm64/);
   // GitHub has no standard macos-latest-intel alias; use the newest Intel image.
   assert.match(release, /runner: macos-26-intel\n\s+electron_arch: x64/);
-});
-
-test("Nix desktop packaging resolves the workspace-local builder", () => {
-  const source = readFileSync(new URL("nix/desktop-package.nix", repoRoot), "utf8");
-  const invocation = source.match(/^\s+([^\n]*electron-builder) \\\n/m)?.[1];
-  assert.ok(invocation, "Nix invokes the desktop packaging tool");
-  const directory = mkdtempSync(join(tmpdir(), "nix-builder-resolution-"));
-  try {
-    const desktop = join(directory, "packages/desktop");
-    mkdirSync(join(desktop, "node_modules/.bin"), { recursive: true });
-    mkdirSync(join(desktop, "node_modules/electron-builder"));
-    writeFileSync(
-      join(desktop, "node_modules/electron-builder/package.json"),
-      JSON.stringify({
-        name: "electron-builder",
-        version: "1.0.0",
-        bin: { "electron-builder": "../.bin/electron-builder" },
-      }),
-    );
-    writeFileSync(
-      join(directory, "package.json"),
-      JSON.stringify({ private: true, workspaces: ["packages/desktop"] }),
-    );
-    writeFileSync(
-      join(desktop, "package.json"),
-      JSON.stringify({
-        name: "desktop-fixture",
-        private: true,
-        devDependencies: { "electron-builder": "1.0.0" },
-      }),
-    );
-    writeFileSync(
-      join(desktop, "node_modules/.bin/electron-builder"),
-      '#!/bin/sh\nprintf "workspace-builder\\n"\n',
-      { mode: 0o755 },
-    );
-    const result = spawnSync("sh", ["-c", `${invocation} --version`], {
-      cwd: desktop,
-      encoding: "utf8",
-    });
-    assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout.trim(), "workspace-builder");
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
 });
 
 test("GitHub Actions are pinned to full commit SHAs", () => {
@@ -1477,112 +1374,6 @@ test("npm release offers a main-only canary with trusted publishing", () => {
   const actions = [...workflow.matchAll(/uses:\s*([^\s#]+)/g)];
   assert.ok(actions.length > 0);
   for (const [, action] of actions) assert.match(action, /@[a-f0-9]{40}$/);
-});
-
-test("no Nix workflow can write to the repository or self-heal the hash", () => {
-  assert.equal(
-    existsSync(new URL(".github/workflows/nix-update-hash.yml", repoRoot)),
-    false,
-    ".github/workflows/nix-update-hash.yml must not exist",
-  );
-
-  const nixWorkflows = [];
-  for (const path of filesUnder(".github/workflows", (candidate) => /\.ya?ml$/.test(candidate))) {
-    const source = readFileSync(new URL(path, repoRoot), "utf8");
-    if (!/\bnix build\b/.test(source)) continue;
-    nixWorkflows.push(path);
-
-    const topLevel = source.split(/\njobs:\r?\n/, 1)[0];
-    const permBlock = topLevel.match(/^permissions:\s*\n((?:[ \t]+[^\n]+\n?)*)/m);
-    assert.ok(permBlock, `${path} must declare top-level permissions`);
-    const permLines = permBlock[1]
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-    assert.deepEqual(permLines, ["contents: read"], `${path} must have contents: read only`);
-    assert.doesNotMatch(source, /^[ \t]+permissions:/m, `${path} must not override permissions`);
-    assert.doesNotMatch(source, /actions\/create-github-app-token/, path);
-    assert.doesNotMatch(source, /\bgit\s+push\b/, path);
-  }
-  assert.ok(nixWorkflows.length > 0, "expected at least one Nix build workflow");
-
-  const nixWorkflow = readFileSync(nixWorkflowPath, "utf8");
-  assert.doesNotMatch(nixWorkflow, /update-nix\.sh|fix-lockfile\.mjs|actions\/setup-node/);
-});
-
-test("ci.yml verifies nix/npm-deps.hash when Nix inputs change", () => {
-  const ci = readFileSync(ciWorkflowPath, "utf8");
-  const quality = jobBlocks(ci).get("quality").join("\n");
-  assert.match(quality, /uses: cachix\/install-nix-action@[0-9a-f]{40}/);
-  assert.match(quality, /run: \.\/scripts\/update-nix\.sh --check$/m);
-  const nixInstallStep = quality.match(
-    /- name: Install Nix\n\s+if: \$\{\{ (.+) \}\}\n\s+uses: cachix\/install-nix-action/,
-  );
-  assert.ok(nixInstallStep, "quality installs Nix for nix_hash");
-  assert.match(nixInstallStep[1], /needs\.changes\.outputs\.nix_hash != 'false'/);
-});
-
-test("every installable lockfile entry can be fetched by Nix", () => {
-  const lockfile = JSON.parse(readFileSync(new URL("package-lock.json", repoRoot), "utf8"));
-  const incomplete = [];
-  for (const [key, entry] of Object.entries(lockfile.packages ?? {})) {
-    if (!key.includes("node_modules/") || entry.link || entry.inBundle) continue;
-    const hasHttpUrl = typeof entry.resolved === "string" && /^https?:\/\//.test(entry.resolved);
-    const hasIntegrity = typeof entry.integrity === "string" && entry.integrity.length > 0;
-    if (!hasHttpUrl || !hasIntegrity) {
-      incomplete.push(key);
-    }
-  }
-  assert.equal(
-    incomplete.length,
-    0,
-    `package-lock.json entries cannot be fetched by Nix (${incomplete.join(", ")}). Run: node scripts/fix-lockfile.mjs`,
-  );
-});
-
-test("update-nix.sh --check reports the exact expected hash when stale without mutating the lockfile", () => {
-  const scriptSource = readFileSync(new URL("scripts/update-nix.sh", repoRoot), "utf8");
-  const directory = mkdtempSync(join(tmpdir(), "update-nix-check-"));
-  try {
-    mkdirSync(join(directory, "scripts"), { recursive: true });
-    mkdirSync(join(directory, "nix"), { recursive: true });
-    mkdirSync(join(directory, "bin"), { recursive: true });
-
-    writeFileSync(join(directory, "scripts/update-nix.sh"), scriptSource, { mode: 0o755 });
-    writeFileSync(
-      join(directory, "scripts/fix-lockfile.mjs"),
-      'throw new Error("fix-lockfile.mjs must not run in --check mode");\n',
-    );
-    writeFileSync(
-      join(directory, "flake.lock"),
-      JSON.stringify({
-        nodes: { nixpkgs: { locked: { owner: "NixOS", repo: "nixpkgs", rev: "abc" } } },
-      }),
-    );
-    const lockContent = JSON.stringify({ lockfileVersion: 3, packages: {} }) + "\n";
-    writeFileSync(join(directory, "package-lock.json"), lockContent);
-    writeFileSync(join(directory, "bin/nix"), '#!/bin/sh\nprintf "sha256-expectedHash123=\\n"\n', {
-      mode: 0o755,
-    });
-
-    const env = { ...process.env, PATH: `${join(directory, "bin")}:${process.env.PATH}` };
-    const scriptPath = join(directory, "scripts/update-nix.sh");
-
-    writeFileSync(join(directory, "nix/npm-deps.hash"), "sha256-staleHash000=\n");
-    const stale = spawnSync("bash", [scriptPath, "--check"], { encoding: "utf8", env });
-    assert.notEqual(stale.status, 0);
-    assert.match(stale.stdout + stale.stderr, /sha256-staleHash000=/);
-    assert.match(stale.stdout + stale.stderr, /sha256-expectedHash123=/);
-    assert.match(stale.stdout + stale.stderr, /\.\/scripts\/update-nix\.sh/);
-    assert.equal(readFileSync(join(directory, "package-lock.json"), "utf8"), lockContent);
-
-    writeFileSync(join(directory, "nix/npm-deps.hash"), "sha256-expectedHash123=\n");
-    const fresh = spawnSync("bash", [scriptPath, "--check"], { encoding: "utf8", env });
-    assert.equal(fresh.status, 0, fresh.stdout + fresh.stderr);
-    assert.equal(readFileSync(join(directory, "package-lock.json"), "utf8"), lockContent);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
 });
 
 test("nightly workflow builds signed GPUI macOS and Linux x64 in parallel with Electron", () => {

@@ -23,7 +23,7 @@ RUN set -eux; \
     npm run build:daemon-web-ui
 
 # Assemble the daemon's runtime closure on the target platform, from the root
-# package-lock.json, root overrides and root patches/, the way the Nix package does.
+# package-lock.json, root overrides and root patches/.
 # Only the daemon workspaces are installed, so native packages (node-pty, the sherpa
 # speech runtime) resolve for the architecture the image runs on.
 FROM ${NODE_IMAGE} AS closure

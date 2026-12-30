@@ -213,10 +213,6 @@ function Download() {
           <PlatformRow icon={TerminalIcon} label="npm">
             <CodeBlock size="sm">npm install -g @getpaseo/cli && paseo</CodeBlock>
           </PlatformRow>
-
-          <PlatformRow icon={TerminalIcon} label="Nix">
-            <CodeBlock size="sm">nix run github:getpaseo/paseo</CodeBlock>
-          </PlatformRow>
         </div>
       </section>
 
