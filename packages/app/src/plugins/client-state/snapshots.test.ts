@@ -1,5 +1,4 @@
 import { i18n } from "@/i18n/i18next";
-import { fr } from "@/i18n/resources/fr";
 import { describe, expect, it } from "vitest";
 import {
   normalizeWorkspaceDescriptor,
@@ -275,7 +274,9 @@ describe("sidebar entity snapshots", () => {
 });
 
 it("uses the app status labels and invalidates a snapshot on language change", async () => {
-  i18n.addResourceBundle("fr", "translation", fr);
+  i18n.addResourceBundle("fr", "translation", {
+    sidebar: { statusBucket: { working: "En cours" } },
+  });
   const previousLanguage = i18n.language;
   try {
     await i18n.changeLanguage("en");
@@ -288,6 +289,7 @@ it("uses the app status labels and invalidates a snapshot on language change", a
     expect(french.indicatorLabel).toBe("En cours");
     expect(createPluginWorkspaceSnapshot(workspace, "host-1")).toBe(french);
   } finally {
+    i18n.removeResourceBundle("fr", "translation");
     await i18n.changeLanguage(previousLanguage);
   }
 });

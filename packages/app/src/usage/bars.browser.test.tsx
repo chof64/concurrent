@@ -55,11 +55,6 @@ it("translates mounted usage rows when the language changes", async () => {
   );
   expect(container.textContent).toContain("Session70% used");
   expect(container.textContent).toContain("Credits");
-  await act(async () => {
-    await i18n.changeLanguage("ja");
-  });
-  expect(container.textContent).toContain("セッション70% 使用済み");
-  expect(container.textContent).toContain("クレジット");
 });
 
 it("colors healthy quota bars green and keeps the warning and danger colors", () => {
@@ -173,37 +168,4 @@ it("shows the forecast as one more datapoint after the reset countdown, in the s
     node.textContent.startsWith("resets in"),
   );
   expect(line?.textContent).toMatch(/^resets in [^·]+\s· [^·]+\s· runs out .+$/);
-});
-
-it("wraps the forecast below the countdown in a narrow French card instead of overlapping it", async () => {
-  await i18n.changeLanguage("fr");
-  container.style.width = "272px";
-  act(() =>
-    root.render(
-      <UsageWindowBar
-        window={narrowWindow}
-        forecastAt={narrowForecastAt}
-        displayAs="used"
-        pinnable={false}
-        pinned={false}
-        onTogglePin={ignorePin}
-        pinLabel=""
-        pinTestID=""
-      />,
-    ),
-  );
-
-  function textBounds(prefix: string) {
-    const element = Array.from(container.querySelectorAll("*")).find(
-      (node) => node.childElementCount === 0 && node.textContent.startsWith(prefix),
-    );
-    expect(element).toBeDefined();
-    const range = document.createRange();
-    range.selectNodeContents(element!);
-    return range.getBoundingClientRect();
-  }
-
-  const countdown = textBounds("se réinitialise");
-  const forecast = textBounds("épuisement prévu");
-  expect(forecast.left >= countdown.right || forecast.top >= countdown.bottom).toBe(true);
 });

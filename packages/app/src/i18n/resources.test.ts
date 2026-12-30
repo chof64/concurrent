@@ -1,22 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { createInstance } from "i18next";
 import { describe, expect, it } from "vitest";
-import type { SupportedLocale } from "./locales";
-import { ar } from "./resources/ar";
 import { en } from "./resources/en";
-import { es } from "./resources/es";
-import { fr } from "./resources/fr";
-import { ja } from "./resources/ja";
-import { ko } from "./resources/ko";
-import { ptBR } from "./resources/pt-BR";
-import { ru } from "./resources/ru";
-import { zhCN } from "./resources/zh-CN";
-
-const locales = { ar, es, fr, ja, ko, "pt-BR": ptBR, ru, "zh-CN": zhCN } satisfies Record<
-  Exclude<SupportedLocale, "en">,
-  unknown
->;
 
 function flattenKeys(value: unknown, prefix = ""): string[] {
   if (typeof value !== "object" || value === null) {
@@ -28,15 +13,6 @@ function flattenKeys(value: unknown, prefix = ""): string[] {
 }
 
 const pluralSuffixPattern = /_(zero|one|two|few|many|other)$/;
-const arabicPluralSuffixes = ["zero", "one", "two", "few", "many", "other"] as const;
-const arabicProviderUsagePluralKeys = [
-  "providerUsage.duration.days",
-  "providerUsage.duration.hours",
-  "providerUsage.duration.minutes",
-  "providerUsage.timing.daysAgo",
-  "providerUsage.timing.hoursAgo",
-  "providerUsage.timing.minutesAgo",
-] as const;
 
 function canonicalKeys(value: unknown): string[] {
   const keys = flattenKeys(value);
@@ -51,69 +27,6 @@ function canonicalKeys(value: unknown): string[] {
       }),
     ),
   ].sort();
-}
-
-function flattenStrings(value: unknown, prefix = ""): Record<string, string> {
-  if (typeof value === "string") {
-    return { [prefix]: value };
-  }
-  if (typeof value !== "object" || value === null) {
-    return {};
-  }
-
-  return Object.fromEntries(
-    Object.entries(value).flatMap(([key, child]) =>
-      Object.entries(flattenStrings(child, prefix ? `${prefix}.${key}` : key)),
-    ),
-  );
-}
-
-function countMatchingEnglishStrings(resource: unknown): number {
-  const englishStrings = flattenStrings(en);
-  const localeStrings = flattenStrings(resource);
-  return Object.entries(englishStrings).filter(([key, value]) => localeStrings[key] === value)
-    .length;
-}
-
-function findInterpolationMismatches(resource: unknown): string[] {
-  const interpolationPattern = /\{\{[^}]+\}\}/g;
-  const englishStrings = flattenStrings(en);
-  const localeStrings = flattenStrings(resource);
-  return Object.entries(englishStrings).flatMap(([key, value]) => {
-    const expected = [...value.matchAll(interpolationPattern)].map((match) => match[0]).sort();
-    const actual = [...(localeStrings[key] ?? "").matchAll(interpolationPattern)]
-      .map((match) => match[0])
-      .sort();
-    return expected.join("|") === actual.join("|")
-      ? []
-      : [`${key}: ${expected.join(", ")} -> ${actual.join(", ")}`];
-  });
-}
-
-// The plural forms a language uses for the counts 0 to 120 that an English counted string lacks.
-// i18next falls back to English for a count whose form is missing.
-function findMissingPluralForms(locale: string, resource: unknown): string[] {
-  const keys = new Set(flattenKeys(resource));
-  const rules = new Intl.PluralRules(locale);
-  const categories = new Set<string>();
-  for (let count = 0; count <= 120; count++) {
-    categories.add(rules.select(count));
-  }
-
-  const missing: string[] = [];
-  for (const englishKey of flattenKeys(en)) {
-    const key = englishKey.replace(pluralSuffixPattern, "");
-    if (key === englishKey || keys.has(key)) {
-      continue;
-    }
-    for (const category of categories) {
-      const form = `${locale} ${key}_${category}`;
-      if (!keys.has(`${key}_${category}`) && !missing.includes(form)) {
-        missing.push(form);
-      }
-    }
-  }
-  return missing;
 }
 
 const appSourceRoot = join(__dirname, "..");
@@ -221,382 +134,12 @@ function findUnknownTranslationKeys(): string[] {
 }
 
 describe("translation resources", () => {
-  it("keeps all supported language keys in sync with English", () => {
-    const englishKeys = canonicalKeys(en);
-    expect(canonicalKeys(ar)).toEqual(englishKeys);
-    expect(canonicalKeys(es)).toEqual(englishKeys);
-    expect(canonicalKeys(fr)).toEqual(englishKeys);
-    expect(canonicalKeys(ja)).toEqual(englishKeys);
-    expect(canonicalKeys(ko)).toEqual(englishKeys);
-    expect(canonicalKeys(ptBR)).toEqual(englishKeys);
-    expect(canonicalKeys(ru)).toEqual(englishKeys);
-    expect(canonicalKeys(zhCN)).toEqual(englishKeys);
-  });
-
-  it("describes uncommitted changes in the Russian archive setting", () => {
-    expect(ru.settings.host.workspaces.archiveAfterMerge.description).toContain(
-      "без незафиксированных изменений",
-    );
-  });
-
-  it("translates the desktop Open location settings into Russian", () => {
-    const english = flattenStrings(en.settings.layout.openInSidePane);
-    const russian = flattenStrings(ru.settings.layout.openInSidePane);
-    const untranslated = Object.keys(english).filter((key) => russian[key] === english[key]);
-
-    expect(untranslated).toEqual([]);
-    expect(ru.settings.layout.openInSidePane.sources.diffFiles.label).toBe(
-      "Открытие исходного файла из просмотра изменений",
-    );
-  });
-
-  it("includes every Arabic form for provider-usage durations", () => {
-    const arabicStrings = flattenStrings(ar);
-    for (const key of arabicProviderUsagePluralKeys) {
-      for (const suffix of arabicPluralSuffixes) {
-        expect(arabicStrings[`${key}_${suffix}`]).toBeTypeOf("string");
-      }
-    }
-  });
-
-  it("says the heartbeat count in the selected language for every count", async () => {
-    const i18n = createInstance();
-    await i18n.init({
-      compatibilityJSON: "v4",
-      fallbackLng: "en",
-      resources: Object.fromEntries(
-        Object.entries({ en, ...locales }).map(([locale, resource]) => [
-          locale,
-          { translation: resource },
-        ]),
-      ),
-    });
-    const english = i18n.getFixedT("en");
-    for (const locale of Object.keys(locales)) {
-      const t = i18n.getFixedT(locale);
-      for (let count = 0; count <= 120; count++) {
-        expect(t("sidebar.heartbeatCount", { count }), `${locale} ${count}`).not.toBe(
-          english("sidebar.heartbeatCount", { count }),
-        );
-      }
-    }
-  });
-
-  it("resolves all Arabic and Russian plural forms for project and label counts", async () => {
-    const i18n = createInstance();
-    await i18n.init({
-      compatibilityJSON: "v4",
-      fallbackLng: "en",
-      resources: {
-        en: { translation: en },
-        ar: { translation: ar },
-        ru: { translation: ru },
-      },
-    });
-    const english = i18n.getFixedT("en");
-    const keys = [
-      "sidebar.project.confirmations.workspaceCount",
-      "sidebar.project.confirmations.agentCount",
-      "sidebar.project.confirmations.runningAgentCount",
-      "workspaceLabels.manage.deleteMessage",
-      "onboarding.setup.steps.projects.suggestions.addSelected",
-      "workspace.tabs.confirmations.bulkUnsaved",
-      "workspace.tabs.confirmations.bulk.archiveAgents",
-      "workspace.tabs.confirmations.bulk.closeTerminals",
-      "workspace.tabs.confirmations.bulk.closeTabs",
-      "devices.relay.turnOff.deviceCount",
-      "devices.relay.server.deviceCount",
-    ] as const;
-
-    const arabic = i18n.getFixedT("ar");
-    const russian = i18n.getFixedT("ru");
-    for (const key of keys) {
-      for (let count = 0; count <= 120; count++) {
-        expect(arabic(key, { count }), `ar ${key} ${count}`).not.toBe(english(key, { count }));
-        expect(arabic(key, { count }), `ar ${key} ${count}`).toMatch(/[\u0600-\u06FF]/);
-        expect(russian(key, { count }), `ru ${key} ${count}`).not.toBe(english(key, { count }));
-        expect(russian(key, { count }), `ru ${key} ${count}`).toMatch(/[\u0400-\u04FF]/);
-      }
-    }
-  });
-
-  it("gives every counted string the plural forms its language uses", () => {
-    const missing = Object.entries(locales).flatMap(([locale, resource]) =>
-      findMissingPluralForms(locale, resource),
-    );
-    expect(missing).toEqual([]);
-  });
-
-  it("keeps non-English supported languages translated beyond fallback labels", () => {
-    const totalStrings = Object.keys(flattenStrings(en)).length;
-    const maxFallbackStrings = Math.floor(totalStrings * 0.25);
-    expect(countMatchingEnglishStrings(ar)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(es)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(fr)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(ja)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(ko)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(ptBR)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(ru)).toBeLessThan(maxFallbackStrings);
-    expect(countMatchingEnglishStrings(zhCN)).toBeLessThan(maxFallbackStrings);
-  });
-
-  it("identifies the host in Chinese skill availability and deletion messages", () => {
-    const skills = zhCN.settings.host.skills;
-    expect(skills.chooseEmpty).toContain("此主机");
-    expect(skills.uninstallMessage).toContain("此主机上的");
-    expect(skills.removeMessage).toContain("此主机上的");
-  });
-
-  it("uses Chinese agent terminology for both send shortcuts in every mode", () => {
-    const { descriptions, commandEnterDescriptions } = zhCN.settings.general.defaultSend;
-    for (const guidance of [descriptions, commandEnterDescriptions]) {
-      for (const text of Object.values(guidance)) {
-        expect(text).toContain("智能体运行时");
-      }
-    }
-  });
-
-  it("uses 智能体 in loading messages and parent agent navigation", () => {
-    const { loadingAgent, loadingHistory } = zhCN.agentPanel.states;
-    const { backToParent, parentAgent, openParent } = zhCN.subagents.parent;
-    for (const label of [loadingAgent, loadingHistory, backToParent, parentAgent, openParent]) {
-      expect(label).toContain("智能体");
-    }
-  });
-
-  it("translates generic product terms inside Chinese sentences", () => {
-    const untranslated = Object.entries(flattenStrings(zhCN))
-      .filter(([, text]) =>
-        /(?<![-{])\b(?:agent|host|provider|model|workspace|project|push|(?:pull|merge) requests?)\b/i.test(
-          text,
-        ),
-      )
-      .map(([key]) => key);
-    expect(untranslated).toEqual([]);
-  });
-
-  it("limits Chinese English matches to names, identifiers, and command examples", () => {
-    const englishStrings = flattenStrings(en);
-    const chineseStrings = flattenStrings(zhCN);
-    const matchingKeys = Object.entries(englishStrings)
-      .filter(([key, value]) => chineseStrings[key] === value)
-      .map(([key]) => key)
-      .sort();
-
-    expect(matchingKeys).toEqual(
-      [
-        "desktop.daemon.status.pid",
-        "devices.auth.hub",
-        "devices.kind.hub",
-        "devices.transport.hub",
-        "devices.transport.tailscale",
-        "mcpServer.auth.oauth",
-        "mcpServer.connect.url",
-        "mcpServer.urls.customUrlPlaceholder",
-        "message.backgroundWork.shell",
-        "newWorkspace.worktreePicker.title",
-        "onboarding.setup.steps.phone.appStore",
-        "onboarding.setup.steps.phone.googlePlay",
-        "onboarding.setup.title",
-        "pairing.direct.errors.noAdditionalDetails",
-        "pairing.direct.modes.uri",
-        "panels.file.filePanels.builtin.html",
-        "panels.file.filePanels.builtin.markdown",
-        "panels.file.filePanels.builtin.owner",
-        "panels.file.filePanels.option",
-        "providerCatalog.types.acp",
-        "providerUsage.timing.resetsAtWeekday",
-        "settings.about.releaseChannel.nightly",
-        "settings.appearance.theme.options.claude",
-        "settings.appearance.theme.options.ghostty",
-        "settings.appearance.theme.options.midnight",
-        "settings.appearance.theme.options.nikus",
-        "settings.appearance.theme.options.zinc",
-        "settings.general.language.options.en",
-        "settings.general.sendShortcut.options.enter",
-        "settings.general.sendShortcut.options.mod-enter",
-        "settings.host.appearance.preview.workspaceName",
-        "settings.host.connectionKinds.ssh",
-        "settings.host.connectionKinds.tailscale",
-        "settings.host.terminalProfiles.argsPlaceholder",
-        "settings.host.terminalProfiles.commandPlaceholder",
-        "settings.host.terminalProfiles.namePlaceholder",
-        "settings.plugins.gallery.actions.sponsorPlatforms.buymeacoffee",
-        "settings.plugins.gallery.details.platformNames.android",
-        "settings.plugins.gallery.details.platformNames.ios",
-        "settings.shortcuts.sections.git",
-        "settings.voice.openai.keyPlaceholder",
-        "settings.voice.providers.openai",
-        "sidebar.help.appName",
-        "sidebar.help.discord",
-        "workspaceSwitcher.hints.cycleKey",
-      ].sort(),
-    );
-  });
-
-  it("localizes the pull request empty state in every supported language", () => {
-    for (const resource of [ar, es, fr, ja, ko, ptBR, ru, zhCN]) {
-      expect(resource.panels.pullRequest.emptyTitle).not.toBe(en.panels.pullRequest.emptyTitle);
-      expect(resource.panels.pullRequest.emptyDescription).not.toBe(
-        en.panels.pullRequest.emptyDescription,
-      );
-    }
-  });
-
-  it("distinguishes Git stashing from staging in Chinese action and restore guidance", () => {
-    const unavailable = zhCN.workspace.git.actions.unavailable;
-    const branchSwitcher = zhCN.branchSwitcher;
-    const stashGuidance = [
-      unavailable.pullDirty,
-      unavailable.mergeDirty,
-      unavailable.updateDirty,
-      branchSwitcher.uncommittedMessage,
-      branchSwitcher.stashAndSwitch,
-      branchSwitcher.failedToStash,
-      branchSwitcher.restoreStashTitle,
-      branchSwitcher.restoreStashMessage,
-      branchSwitcher.stashRestored,
-    ];
-
-    for (const label of stashGuidance) {
-      expect(label).toContain("贮藏（stash）");
-      expect(label).not.toContain("暂存");
-    }
-  });
-
-  it("preserves interpolation placeholders in every language", () => {
-    expect(findInterpolationMismatches(ar)).toEqual([]);
-    expect(findInterpolationMismatches(es)).toEqual([]);
-    expect(findInterpolationMismatches(fr)).toEqual([]);
-    expect(findInterpolationMismatches(ja)).toEqual([]);
-    expect(findInterpolationMismatches(ko)).toEqual([]);
-    expect(findInterpolationMismatches(ptBR)).toEqual([]);
-    expect(findInterpolationMismatches(ru)).toEqual([]);
-    expect(findInterpolationMismatches(zhCN)).toEqual([]);
-  });
-
-  it("keeps reported Spanish settings and scripts labels clean", () => {
-    expect(es.workspace.scripts.title).toBe("Scripts");
-    expect(es.settings.general.terminalScrollback.label).toBe("Historial de terminal");
-    expect(es.settings.project.scripts.title).toBe("Scripts");
-  });
-
-  it("uses the Russian term for continuing a session in copied commands", () => {
-    expect(ru.workspace.tabs.menu.copyResumeCommand).toBe("Копировать команду продолжения");
-    expect(ru.workspace.tabs.toasts.resumeCommandCopiedLabel).toBe("команда продолжения");
-  });
-
-  it("keeps model count labels spaced around the count", () => {
-    expect(ar.modelSelector.modelCountPlural).toBe("{{count}} نماذج");
-    expect(es.modelSelector.modelCountPlural).toBe("{{count}} modelos");
-    expect(fr.modelSelector.modelCountPlural).toBe("{{count}} modèles");
-    expect(ja.modelSelector.modelCountPlural).toBe("{{count}}つのモデル");
-    expect(ko.modelSelector.modelCountPlural).toBe("모델 {{count}}개");
-    expect(ptBR.modelSelector.modelCountPlural).toBe("{{count}} modelos");
-    expect(ru.modelSelector.modelCountPlural).toBe("{{count}} моделей");
-    expect(zhCN.modelSelector.modelCountPlural).toBe("{{count}} 个模型");
-    expect(ar.settings.providers.models.many).toBe("{{count}} نماذج");
-    expect(es.settings.providers.models.many).toBe("{{count}} modelos");
-    expect(fr.settings.providers.models.many).toBe("{{count}} modèles");
-    expect(ja.settings.providers.models.many).toBe("{{count}}つのモデル");
-    expect(ptBR.settings.providers.models.many).toBe("{{count}} modelos");
-    expect(ru.settings.providers.models.many).toBe("{{count}} моделей");
-    expect(zhCN.settings.providers.models.many).toBe("{{count}} 个模型");
-  });
-
-  it("preserves reviewed Korean status labels", () => {
-    expect(ko.common.states.starting).toBe("시작 중...");
-    expect(ko.desktop.daemon.status.notRunning).toBe("실행 중이 아님");
-  });
-
-  it("keeps Korean workflow and daemon warning text localized", () => {
-    const english = flattenStrings(en);
-    const korean = flattenStrings(ko);
-    const keys = [
-      "newWorkspace.tooltips.project",
-      "newWorkspace.launch.commandPlaceholder",
-      "newWorkspace.launch.chat",
-      "newWorkspace.launch.terminal",
-      "newWorkspace.launch.submit",
-      "desktop.daemon.lifecycle.stopTitle",
-      "desktop.daemon.lifecycle.stopMessage",
-      "settings.layout.openInSidePane.sources.chatFiles.description",
-      "settings.plugins.logs.errorTitle",
-      "settings.host.skills.unsupported",
-      "importSession.chooseHostTitle",
-      "composer.input.terminalAccessibilityLabel",
-    ];
-    for (const key of keys) {
-      expect(korean[key], key).toBeDefined();
-      expect(korean[key], key).not.toBe(english[key]);
-      expect(korean[key], key).toMatch(/[가-힣]/);
-    }
-    expect(ko.desktop.daemon.lifecycle.stopMessage).toContain("에이전트 작업이 중단");
-    expect(ko.desktop.daemon.lifecycle.stopMessage.split("\n")).toHaveLength(4);
-  });
-
-  it("uses reservation wording for Korean schedule labels", () => {
-    expect(ko.sidebar.sections.schedules).toBe("예약");
-    expect(ko.mcpServer.presets.fullHint).toBe("워크스페이스를 만들고 보관하며 예약도 관리합니다.");
-    expect(ko.settings.host.tools.groups.schedules).toEqual({
-      title: "예약",
-      hint: "예약 및 하트비트 생성과 관리",
-    });
-  });
-
-  it("uses the French navigation and Git meanings for reported labels", () => {
-    expect(fr.common.back).toBe("Retour");
-    expect(fr.common.actions.back).toBe("Retour");
-    expect(fr.common.actions.copy).toBe("Copier");
-    expect(fr.common.states.starting).toBe("Démarrage…");
-    expect(fr.common.connectionStatus.connecting).toBe("Connexion…");
-    expect(fr.workspace.git.pr.sections.checks).toBe("Vérifications");
-    expect(fr.sidebar.display.show.checks).toBe("Vérifications");
-  });
-
-  it("shows Open location in French", () => {
-    expect(fr.settings.layout.openInSidePane.title).toBe("Emplacement d’ouverture");
-  });
-
-  it("shows the daemon stop action in French", () => {
-    expect(fr.desktop.daemon.lifecycle.stop).toBe("Arrêter le daemon");
-  });
-
-  it("separates French interpolation placeholders from neighboring words", () => {
-    const glued = Object.entries(flattenStrings(fr)).filter(([, value]) =>
-      /\p{L}\{\{|\}\}\p{L}{2,}/u.test(value),
-    );
-    expect(glued).toEqual([]);
-  });
-
   it("labels the immediate add-to-chat action without an ellipsis", () => {
     expect(en.workspace.fileActions.addToChat).toBe("Add to chat");
   });
 
   it("keeps pull request panel and sidebar status group labels translated", () => {
     expect(findUntranslatedPullRequestPanelLabels()).toEqual([]);
-    for (const resource of [ar, es, fr, ja, ko, ptBR, ru, zhCN]) {
-      const pr = resource.workspace.git.pr;
-      const englishPr = en.workspace.git.pr;
-      expect(pr.sections.activity).not.toBe(englishPr.sections.activity);
-      expect(pr.empty.noActivity).not.toBe(englishPr.empty.noActivity);
-      expect(pr.actions.addToChat).not.toBe(englishPr.actions.addToChat);
-      expect(pr.actions.addAllToChat).not.toBe(englishPr.actions.addAllToChat);
-      expect(pr.actions.addingToChat).not.toBe(englishPr.actions.addingToChat);
-      expect(pr.accessibility.commentActions).not.toBe(englishPr.accessibility.commentActions);
-      expect(pr.accessibility.threadActions).not.toBe(englishPr.accessibility.threadActions);
-      for (const verb of Object.keys(englishPr.activity) as (keyof typeof englishPr.activity)[]) {
-        expect(pr.activity[verb]).not.toBe(englishPr.activity[verb]);
-      }
-      for (const state of Object.keys(englishPr.states) as (keyof typeof englishPr.states)[]) {
-        expect(pr.states[state]).not.toBe(englishPr.states[state]);
-      }
-      expect(pr.thread.resolved).not.toBe(englishPr.thread.resolved);
-      expect(pr.thread.outdated).not.toBe(englishPr.thread.outdated);
-      expect(resource.sidebar.statusGroupAccessibility).not.toBe(
-        en.sidebar.statusGroupAccessibility,
-      );
-    }
   });
 
   it("keeps local connection fallback errors translated", () => {
@@ -1121,30 +664,20 @@ describe("translation resources", () => {
     expect(en.startup.logs.loadFailed).toBe("Unable to load daemon logs: {{message}}");
   });
 
-  it("registers the proper-noun Nikus theme label across all 9 locales", () => {
-    for (const resource of [en, ar, es, fr, ja, ko, ptBR, ru, zhCN]) {
-      expect(resource.settings.appearance.theme.options.nikus).toBe("Nikus");
-    }
+  it("registers the proper-noun Nikus theme label", () => {
+    expect(en.settings.appearance.theme.options.nikus).toBe("Nikus");
   });
 
-  it("localizes project removal danger zone keys across all 9 locales", () => {
+  it("includes project removal danger zone keys", () => {
     expect(en.settings.project.dangerZone).toBe("Danger zone");
     expect(en.settings.project.removeHint).toBe(
       "Removes this project from Paseo without deleting files on disk",
     );
-    for (const resource of [ar, es, fr, ja, ko, ptBR, ru, zhCN]) {
-      expect(resource.settings.project.dangerZone).not.toBe(en.settings.project.dangerZone);
-      expect(resource.settings.project.removeHint).not.toBe(en.settings.project.removeHint);
-    }
   });
 
-  it("localizes Load earlier and partial turn summary keys across all 9 locales without + suffixes", () => {
+  it("includes Load earlier and partial turn summary keys without + suffixes", () => {
     expect(en.loadOlderHistory.action).toBe("Load earlier");
     expect(en.turnSummary.partial).toBe("Partial");
-    for (const resource of [ar, es, fr, ja, ko, ptBR, ru, zhCN]) {
-      expect(resource.loadOlderHistory.action).not.toBe(en.loadOlderHistory.action);
-      expect(resource.turnSummary.partial).not.toBe(en.turnSummary.partial);
-      expect(resource.turnSummary.partial).not.toContain("+");
-    }
+    expect(en.turnSummary.partial).not.toContain("+");
   });
 });

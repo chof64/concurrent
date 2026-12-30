@@ -31,7 +31,7 @@ npm dist-tags are independent pointers:
 
 1. Fetch `origin` with tags, create a Paseo worktree on `release/vX.Y.Z` (or `release/vX.Y.Z-beta.N`), and cherry-pick approved commits in `main` order with `git cherry-pick -x`.
 2. When starting from an older tag, verify `.github/workflows/npm-release.yml` exists (`git cat-file -e HEAD:.github/workflows/npm-release.yml`); cherry-pick release tooling from `main` if missing.
-3. Commit approved `CHANGELOG.md`, `CHANGELOG.zh-CN.md`, and any requested ACP catalog update (`npm run acp:version-drift:update`), run `format`/`lint`/`typecheck`, then run `npm run release:prep:<mode>` (updates `package-lock.json` and `nix/npm-deps.hash` check runs in `CI`).
+3. Commit approved `CHANGELOG.md` and any requested ACP catalog update (`npm run acp:version-drift:update`), run `format`/`lint`/`typecheck`, then run `npm run release:prep:<mode>` (updates `package-lock.json` and `nix/npm-deps.hash` check runs in `CI`).
 4. Push `release/*` before tagging so `npm run release:push` does not trigger a second branch CI run.
 5. Right after pushing `release/*`, branch `reconcile/vX.Y.Z` (or `-beta.N`) from current `origin/main` (not from `release/*`, because `scripts/reconcile-release.mjs` edits the current checkout) and open the unmerged reconcile PR using `npm run release:reconcile -- --ref origin/release/...`. At Ship, re-run with `--tag vX.Y.Z` after `release:push`; if `git status` is clean, merge in parallel with `NPM Release` and tag builds.
 
@@ -128,7 +128,6 @@ Committed exports live under `assets/store-screenshots/output/` (see [its README
 
 - **Strict heading format:** `## X.Y.Z - YYYY-MM-DD` or `## X.Y.Z-beta.N - YYYY-MM-DD` (no `v`, no extra text). `Release Notes Sync` matches this line verbatim.
 - **What's new parser contract:** `CHANGELOG.md` is a shipped product surface parsed by installed apps (`html: false`). Only `##` (release) and `###` (section) are fixed heading levels. Keep raw HTML out of entries; change structure rules in `scripts/test-support/changelog-structure.json` first.
-- **Chinese translation:** `CHANGELOG.zh-CN.md` must match the English heading verbatim (version and date) or the website shows English. Follow [i18n.md#chinese-style](i18n.md#chinese-style). CI fails on missing current translations.
 - **Source and attribution:** Read every PR description and linked issue in the release range (never commit subjects alone). Credit commit authors via `gh pr view N --json commits --jq '[.commits[].authors[].login] | unique | .[]'`, not the PR opener. Skip `@boudra`.
 - **Highlights and bullets:** Order sections `Breaking`, `Security`, `Added`, `Improved`, `Changed`, `Plugins`, `Fixed`. Rank highlights across four groups: (1) new capabilities, (2) everyday improvements, (3) audience-specific changes, (4) small conveniences and rare fixes. Section bullets stay one line, one change, no trailing periods, no setup instructions or hedges.
 - **Scope:** Every entry (beta, promotion, direct stable) covers `previous stable -> release source`.
@@ -151,7 +150,7 @@ Create a release heartbeat via `create_heartbeat` immediately after `npm run rel
 ### Beta release
 
 - [ ] Base and approved inventory match [Release base and source](#release-base-and-source); patch/minor version approved
-- [ ] Every PR and linked issue in the range read; single `## X.Y.Z-beta.N - YYYY-MM-DD` entry and `CHANGELOG.zh-CN.md` approved and committed
+- [ ] Every PR and linked issue in the range read; single `## X.Y.Z-beta.N - YYYY-MM-DD` entry approved and committed
 - [ ] `npm run release:prep:beta:patch` / `:minor` / `:next` committed on `release/vX.Y.Z-beta.N`; branch passed `CI` and `Desktop Packages`; unmerged reconcile PR opened; pre-release dependency checks passed
 - [ ] After go-ahead, `npm run release:push` pushed `vX.Y.Z-beta.N`; reconcile PR checked against tag and merged; heartbeat created
 - [ ] `Desktop Release`, `Android APK Release`, `Docker` (versioned beta tag only, `latest` unchanged), and `Release Notes Sync` are green
@@ -161,7 +160,7 @@ Create a release heartbeat via `create_heartbeat` immediately after `npm run rel
 ### Stable release (or promotion)
 
 - [ ] Pre-release sanity check completed and findings surfaced; patch/minor version and base/inventory approved (promotions ship soaked beta unchanged unless overridden)
-- [ ] Every PR and linked issue in the range read; strict `## X.Y.Z - YYYY-MM-DD` entry and `CHANGELOG.zh-CN.md` committed; `format`, `lint`, and `typecheck` green on clean tree
+- [ ] Every PR and linked issue in the range read; strict `## X.Y.Z - YYYY-MM-DD` entry committed; `format`, `lint`, and `typecheck` green on clean tree
 - [ ] `npm run release:prep:patch` / `:minor` / `:promote` committed on `release/vX.Y.Z`; branch passed `CI` and `Desktop Packages`; unmerged reconcile PR opened; pre-release dependency checks passed
 - [ ] After go-ahead, `npm run release:push` pushed `vX.Y.Z`; reconcile PR (with F-Droid changelogs) checked against tag and merged; heartbeat created
 - [ ] All seven `@getpaseo/*` npm packages show `latest` at the new stable (`beta` stays untouched; npm Beta publication is retired)

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { DocsNav } from "~/components/docs-nav";
 import { DocsProductSwitcher } from "~/components/docs-product-switcher";
-import { LanguageSelector } from "~/components/language-selector";
 import { PaseoLockup } from "~/components/paseo-brand";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { getDocsProduct } from "~/docs";
@@ -42,7 +41,6 @@ export function DocsSidebar() {
           {/* Page-wide controls collect at this end of the row. */}
           {/* The toggle is a ghost control, so its glyph, not its hover box, ends the row. */}
           <div className="-mr-2 flex items-center gap-1">
-            <LanguageSelector appearance="pill" />
             <ThemeToggle />
           </div>
         </div>
@@ -98,7 +96,6 @@ export function DocsMobileHeader({
       <div className="flex h-14 items-center justify-between gap-3 pr-2 pl-4">
         <HomeLink />
         <div className="flex items-center gap-1.5">
-          <LanguageSelector appearance="pill" />
           <ThemeToggle />
           <button
             ref={buttonRef}
