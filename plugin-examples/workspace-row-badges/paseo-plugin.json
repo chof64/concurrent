@@ -1,1 +1,1 @@
-{ "id": "workspace-row-badges", "requirements": { "paseo": ">=0.16.0" } }
+{ "id": "workspace-row-badges", "requirements": { "paseo": ">=0.0.1" } }

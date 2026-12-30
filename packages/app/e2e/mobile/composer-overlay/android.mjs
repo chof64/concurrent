@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Start on a completed conversation in the connected Android dev client.
 // node android.mjs <session> <daemon-ws-url> <workspace-id> <agent-id> [app-id] [metro-port]
 import assert from "node:assert/strict";
@@ -47,7 +48,7 @@ try {
     path.join(directory, "paseo-plugin.json"),
     JSON.stringify({
       id: pluginId,
-      requirements: { paseo: ">=0.11.4" },
+      requirements: { paseo: ">=0.0.1" },
     }),
   );
   await writeFile(

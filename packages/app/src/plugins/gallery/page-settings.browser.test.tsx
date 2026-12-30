@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -64,7 +65,7 @@ beforeEach(async () => {
       [
         catalogFixture({
           id: PLUGIN_ID,
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: CLIENT_BUNDLE,
         }),
       ],

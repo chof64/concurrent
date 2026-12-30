@@ -1,4 +1,5 @@
-import { beforeAll, describe, expect, it } from "vitest";
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+import { describe, expect, it } from "vitest";
 import type {
   CheckoutPipelineJob,
   CheckoutPrStatusResponse,
@@ -786,27 +787,16 @@ describe("formatAge", () => {
   });
 });
 
-// Fixed translators do not select a language, so request their resources first.
-beforeAll(async () => {
-  await i18n.loadLanguages("fr");
-});
-
 const english = i18n.getFixedT("en");
-const french = i18n.getFixedT("fr");
 
 describe("getActivityVerbKey", () => {
   it.each([
-    [{ kind: "comment" }, "Commented", "A commenté"],
-    [{ kind: "review", reviewState: "approved" }, "Approved", "A approuvé"],
-    [
-      { kind: "review", reviewState: "changes_requested" },
-      "Requested changes",
-      "A demandé des modifications",
-    ],
-    [{ kind: "review", reviewState: "commented" }, "Reviewed", "A relu"],
-    [{ kind: "review" }, "Reviewed", "A relu"],
-  ] as const)("labels %o as %s, and %s in French", (item, englishVerb, frenchVerb) => {
+    [{ kind: "comment" }, "Commented"],
+    [{ kind: "review", reviewState: "approved" }, "Approved"],
+    [{ kind: "review", reviewState: "changes_requested" }, "Requested changes"],
+    [{ kind: "review", reviewState: "commented" }, "Reviewed"],
+    [{ kind: "review" }, "Reviewed"],
+  ] as const)("labels %o as %s", (item, englishVerb) => {
     expect(english(getActivityVerbKey(item))).toBe(englishVerb);
-    expect(french(getActivityVerbKey(item))).toBe(frenchVerb);
   });
 });

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pluginExecutionApprovals } from "@/plugins/execution-approval";
@@ -23,7 +24,7 @@ describe("buildPluginWorkspaceTabLaunchItems", () => {
       [
         catalogFixture({
           id: "launcher-plugin",
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function(require) {
             const { z } = require("zod");
             const Component = () => null;

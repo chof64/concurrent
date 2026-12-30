@@ -1,5 +1,5 @@
 {
   "id": "sidebar-footer-icons",
-  "requirements": { "paseo": ">=0.8.0" },
+  "requirements": { "paseo": ">=0.0.1" },
   "description": "Adds compact icon actions to the sidebar's bottom icon strip"
 }

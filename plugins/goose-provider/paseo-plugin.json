@@ -1,1 +1,1 @@
-{ "id": "goose-provider", "requirements": { "paseo": ">=0.17.0" } }
+{ "id": "goose-provider", "requirements": { "paseo": ">=0.0.1" } }

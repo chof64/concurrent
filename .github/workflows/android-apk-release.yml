@@ -68,7 +68,7 @@ jobs:
           release_args=(
             release create "$RELEASE_TAG"
             --repo "${{ github.repository }}"
-            --title "Paseo $RELEASE_TAG"
+            --title "Concurrent $RELEASE_TAG"
             --notes ""
             --draft
           )
@@ -205,9 +205,9 @@ jobs:
           fi
 
           if [[ "$RELEASE_CHANNEL" == "nightly" ]]; then
-            asset_name="Paseo-${RELEASE_VERSION}-android.apk"
+            asset_name="Concurrent-${RELEASE_VERSION}-android.apk"
           else
-            asset_name="paseo-${RELEASE_TAG}-android.apk"
+            asset_name="concurrent-${RELEASE_TAG}-android.apk"
           fi
           asset_path="$RUNNER_TEMP/$asset_name"
 

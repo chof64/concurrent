@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { UsageReportEntry } from "@getpaseo/protocol/messages";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -247,7 +248,7 @@ async function installUsageHost(options: {
       [
         catalogFixture({
           id: "usage-test-plugin",
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function(require) {
             const React = require("react");
             const { SidebarRow } = require("@getpaseo/plugin/client/ui");
@@ -398,7 +399,7 @@ async function installPluginSidebarView() {
     [
       catalogFixture({
         id: PLUGIN_ID,
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: `(function(require) {
           const React = require("react");
           const { Pressable, ScrollView, Text, View } = require("react-native");

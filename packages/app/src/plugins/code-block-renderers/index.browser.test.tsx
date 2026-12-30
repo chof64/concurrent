@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, {
   act,
   useCallback,
@@ -135,7 +136,7 @@ function install(...specs: PluginSpec[]): void {
         ofHost.map(({ id }) =>
           catalogFixture({
             id,
-            requirements: { paseo: ">=0.8.0" },
+            requirements: { paseo: ">=0.0.1" },
             clientBundle: clientBundle(`${serverId}/${id}`),
           }),
         ),

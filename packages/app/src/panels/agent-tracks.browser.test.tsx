@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
 import React, { act, useLayoutEffect, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -299,7 +300,7 @@ describe("AgentTracks", () => {
         [
           catalogFixture({
             id: "pill-plugin",
-            requirements: { paseo: ">=0.8.0" },
+            requirements: { paseo: ">=0.0.1" },
             clientBundle: `(function() {
               return { default: function(client) {
                 client.addComposerPillItem({

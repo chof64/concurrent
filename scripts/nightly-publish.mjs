@@ -113,21 +113,21 @@ function copyMatchingFiles(sourceDir, targetDir, predicate) {
 }
 
 const LINUX_UNVERSIONED_ASSETS = new Set([
-  "Paseo-x86_64.AppImage",
-  "Paseo-x86_64.AppImage.blockmap",
+  "Concurrent-x86_64.AppImage",
+  "Concurrent-x86_64.AppImage.blockmap",
 ]);
 
 function isPlatformAsset(platform, version, fileName) {
   if (platform === "windows") {
     return (
-      fileName.startsWith(`Paseo-Setup-${version}-`) ||
-      fileName.startsWith(`Paseo-Setup-${version}.`)
+      fileName.startsWith(`Concurrent-Setup-${version}-`) ||
+      fileName.startsWith(`Concurrent-Setup-${version}.`)
     );
   }
   if (platform === "linux") {
-    return fileName.startsWith(`Paseo-${version}-`) || LINUX_UNVERSIONED_ASSETS.has(fileName);
+    return fileName.startsWith(`Concurrent-${version}-`) || LINUX_UNVERSIONED_ASSETS.has(fileName);
   }
-  return fileName.startsWith(`Paseo-${version}-`);
+  return fileName.startsWith(`Concurrent-${version}-`);
 }
 
 function recordUploadedPlatform(state, { version, platform, isDraft, now }) {
@@ -345,7 +345,7 @@ async function uploadAndroidPlatform({
       return state;
     }
 
-    const apkName = `Paseo-${version}-android.apk`;
+    const apkName = `Concurrent-${version}-android.apk`;
     const sourceApk = path.join(artifactDir, apkName);
     if (!existsSync(sourceApk)) {
       warn(`::warning::${apkName} was not found in ${artifact}.`);
@@ -684,7 +684,7 @@ async function persistStateAndNotes({
 function collectPublishedAssetPlatforms(remoteAssets, version) {
   const platforms = [...REQUIRED_DESKTOP_PLATFORMS];
   if (
-    remoteAssets.has(`Paseo-${version}-android.apk`) &&
+    remoteAssets.has(`Concurrent-${version}-android.apk`) &&
     remoteAssets.has(`SHA256SUMS-${version}-android.txt`)
   ) {
     platforms.push("android");
@@ -762,7 +762,7 @@ async function promoteDraftRelease({
     "-f",
     `target_commitish=${targetCommit}`,
     "-f",
-    `name=Paseo Nightly ${tag}`,
+    `name=Concurrent Nightly ${tag}`,
     "-F",
     `body=@${notesPath}`,
     "-F",

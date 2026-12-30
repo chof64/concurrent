@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { act } from "react";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
@@ -164,7 +165,7 @@ const inputLocked = (testID: string) => {
 describe("RelayServerSheet", () => {
   it("explains the hosted relay and has nothing to save", async () => {
     await openRelayServer({ serverId: "relay-server-default", relay: HOSTED });
-    expect(textOf("relay-server-default")).toContain("relay.paseo.sh (hosted by Paseo)");
+    expect(textOf("relay-server-default")).toContain("relay.paseo.sh (hosted by Concurrent)");
     expect(textOf("relay-server-encryption")).toBe(
       "Traffic is end-to-end encrypted. The relay can't read it.",
     );

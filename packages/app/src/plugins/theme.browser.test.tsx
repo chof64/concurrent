@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { PluginTheme, PluginThemeContribution } from "@getpaseo/plugin";
@@ -112,7 +113,7 @@ async function mountThemeProbe(
     [
       catalogFixture({
         id: PLUGIN_ID,
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: `(function() {
           return { default: function(client) {
             ${JSON.stringify(themes)}.forEach(function(theme) { client.addTheme(theme); });

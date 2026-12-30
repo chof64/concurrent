@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, { type ReactNode } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { userEvent } from "vitest/browser";
@@ -182,7 +183,7 @@ function installPlugin(client: DaemonClient) {
     [
       catalogFixture({
         id: PLUGIN_ID,
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: `(function() {
           return { default: function(client) { ${contributions} return function() {}; } };
         })`,

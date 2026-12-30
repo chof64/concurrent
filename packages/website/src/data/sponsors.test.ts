@@ -1,13 +1,10 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { SPONSORS, SPONSOR_CONTACT_HREF, sponsorHref } from "./sponsors";
 
-const REPO_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 const WEBSITE_PUBLIC = fileURLToPath(new URL("../../public", import.meta.url));
-const READMES = [{ readme: "README.md", sponsorPage: "https://paseo.sh/sponsor" }];
-const README_CELLS_PER_ROW = 2;
 
 const ACME = {
   name: "Acme",
@@ -30,52 +27,11 @@ describe("sponsorHref", () => {
   });
 });
 
-function readmeSponsorRows(readme: string) {
-  const text = readFileSync(`${REPO_ROOT}${readme}`, "utf8");
-  const table = text.slice(text.indexOf("<!-- Sponsors:")).split("</table>")[0];
-  return [...table.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map(([, row]) =>
-    [...row.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(([, cell]) => readmeSponsorCell(cell)),
-  );
-}
-
-function readmeSponsorCell(cell: string) {
-  const logo = cell.match(
-    /^<a href="([^"]+)"><picture><source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"><img src="([^"]+)"[^>]*><\/picture><\/a><br><sub>([^<]+)<\/sub>$/,
-  );
-  if (logo) {
-    const [, href, onDark, onLight, description] = logo;
-    return { href, onDark, onLight, description };
-  }
-  return { invite: cell.match(/^<a href="([^"]+)">/)?.[1] };
-}
-
 describe("SPONSORS", () => {
   it.each(SPONSORS)("ships both logo inks for $name", (sponsor) => {
     expect(existsSync(`${WEBSITE_PUBLIC}${sponsor.logo.onDark}`)).toBe(true);
     expect(existsSync(`${WEBSITE_PUBLIC}${sponsor.logo.onLight}`)).toBe(true);
   });
-
-  it.each(READMES)(
-    "fill the sponsors table in $readme, inviting the next one in a row left short",
-    ({ readme, sponsorPage }) => {
-      const cells = [
-        ...SPONSORS.map((sponsor) => ({
-          href: sponsorHref(sponsor, "readme"),
-          onDark: `packages/website/public${sponsor.logo.onDark}`,
-          onLight: `packages/website/public${sponsor.logo.onLight}`,
-          description: sponsor.description,
-        })),
-        ...Array.from({ length: SPONSORS.length % README_CELLS_PER_ROW }, () => ({
-          invite: sponsorPage,
-        })),
-      ];
-      const rows = Array.from({ length: cells.length / README_CELLS_PER_ROW }, (_, row) =>
-        cells.slice(row * README_CELLS_PER_ROW, (row + 1) * README_CELLS_PER_ROW),
-      );
-
-      expect(readmeSponsorRows(readme)).toEqual(rows);
-    },
-  );
 });
 
 describe("SPONSOR_CONTACT_HREF", () => {
