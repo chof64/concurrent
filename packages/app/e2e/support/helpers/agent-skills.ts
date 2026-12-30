@@ -16,7 +16,6 @@ import {
   goBackInSettings,
   openCompactSettings,
   openHostSection,
-  selectSettingsHost,
 } from "./settings";
 
 type AgentSkillsClient = Pick<
@@ -137,11 +136,9 @@ export async function openAgentSkillsSettings(
     port: sandbox.daemon.port,
   });
   if (options.compact) {
-    // Adding a host opens its client host detail page; back once goes to Hosts, back again returns to the Settings root.
-    await goBackInSettings(page);
+    // Adding a host opens its Connection page, one step into the host's own list of pages.
     await goBackInSettings(page);
   }
-  await selectSettingsHost(page, sandbox.daemon.serverId);
   await openHostSection(page, sandbox.daemon.serverId, "tools");
   await expect(page.getByTestId("host-agent-skills-card")).toBeVisible();
 }
