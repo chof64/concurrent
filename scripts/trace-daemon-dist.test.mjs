@@ -17,7 +17,7 @@ const sherpaModule =
 const sherpaEnvModule =
   "packages/server/dist/server/server/speech/providers/local/sherpa/sherpa-runtime-env.js";
 
-// Mirrors nix/package.nix's installPhase: copy every traced path into $out.
+// Mirrors docker/base/Dockerfile's closure stage: copy every traced path into an output root.
 async function installTracedDaemon(outRoot) {
   const { stdout } = await promisify(execFile)(
     process.execPath,

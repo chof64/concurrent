@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Emit the set of files the daemon and CLI need at runtime, computed by
 // static module-graph tracing (@vercel/nft) from the daemon entry points.
-// Used by nix/package.nix's installPhase to materialize $out/lib/paseo
+// Used by docker/base/Dockerfile's closure stage to materialize /opt/paseo
 // with only the bytes the daemon actually loads — no Expo, RN, Metro,
 // Electron, ML stacks, or other non-daemon workspace bloat.
 //
-// Output: newline-separated repo-relative file paths on stdout. The Nix
-// installPhase copies each path to $out/lib/paseo/<path>, preserving the
+// Output: newline-separated repo-relative file paths on stdout. The Docker
+// closure stage copies each path to /opt/paseo/<path>, preserving the
 // directory structure node's module resolution expects.
 //
 // Run from the repo root, after `npm run build:server`. Requires
-// node_modules populated (the Nix build invokes this post-configHook).
+// node_modules populated.
 
 import { nodeFileTrace } from "@vercel/nft";
 import { glob, readFile, readdir, realpath } from "node:fs/promises";
@@ -154,7 +154,6 @@ async function main() {
     ).href
   );
 
-  const traceDesktop = process.env.PASEO_TRACE_DESKTOP === "1";
   const terminalModule = "packages/server/dist/server/terminal/terminal.js";
   const sherpaModule =
     "packages/server/dist/server/server/speech/providers/local/sherpa/sherpa-onnx-node-loader.js";
@@ -169,13 +168,6 @@ async function main() {
     [terminalModule, ["@getpaseo/cli/bin/paseo", "node-pty/package.json"]],
     [sherpaModule, ["sherpa-onnx-node"]],
     [sherpaEnvModule, [`${sherpaPlatformPackageName()}/package.json`]],
-    ...(traceDesktop
-      ? [
-          ["packages/desktop/dist/daemon/runtime-paths.js", ["@getpaseo/server"]],
-          ["packages/desktop/dist/daemon/cli/entrypoints.js", ["@getpaseo/cli/dist/run.js"]],
-          ["packages/desktop/dist/integrations/cli-install/paths.js", ["@getpaseo/cli/bin/paseo"]],
-        ]
-      : []),
   ]);
 
   // Let node-pty select the native build it actually loads. npm hoisting and
@@ -190,20 +182,12 @@ async function main() {
 
   // Daemon entry points. Workers forked into their own Node processes have
   // independent require trees; nft does not follow fork boundaries, so trace
-  // them separately. The desktop derivation opts into tracing its Electron main
-  // process and preloads as well.
+  // them separately.
   const entries = [
     "packages/cli/dist/index.js",
     "packages/server/dist/scripts/supervisor-entrypoint.js",
     "packages/server/dist/server/terminal/terminal-worker-process.js",
     "packages/server/dist/server/server/speech/providers/local/worker-process.js",
-    ...(traceDesktop
-      ? [
-          "packages/desktop/dist/main.js",
-          "packages/desktop/dist/preload.js",
-          "packages/desktop/dist/features/browser-keyboard/guest-preload.js",
-        ]
-      : []),
   ];
 
   // Files read at runtime via fs APIs rather than `require`. nft only
@@ -225,13 +209,6 @@ async function main() {
     // Resolve native speech packages from the same modules as the runtime.
     resolvedPackageFiles(repoRoot, sherpaModule, "sherpa-onnx-node"),
     resolvedPackageFiles(repoRoot, sherpaEnvModule, sherpaPlatformPackageName()),
-    ...(traceDesktop
-      ? [
-          // The unpackaged Nix launcher resolves these beside desktop/dist.
-          "packages/desktop/package.json",
-          "packages/desktop/assets/**",
-        ]
-      : []),
   ];
 
   // Tolerate the conditional / dynamic patterns we already audited:
@@ -253,9 +230,6 @@ async function main() {
     // tries to walk into them via index files. Belt and suspenders.
     "**/*.test.js",
     "**/*.e2e.test.js",
-    // The Nix desktop package runs under nixpkgs' Electron. Tracing the npm
-    // package would duplicate the complete Electron distribution in $out.
-    ...(traceDesktop ? ["node_modules/electron/**"] : []),
   ];
 
   const { files, warnings } = await traceRuntimeClosure({
@@ -266,7 +240,7 @@ async function main() {
     ignore,
   });
 
-  // Surface non-trivial trace warnings so the Nix build log captures them.
+  // Surface non-trivial trace warnings so the build log captures them.
   for (const w of warnings) {
     // Drop the "Failed to resolve dependency" noise for things we
     // explicitly ignore above.
