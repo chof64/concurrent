@@ -133,8 +133,6 @@ describe("plugin registry", () => {
     const now = "2026-10-03T12:00:00.000Z";
     expect(addedAgo(listedLater, now, getTranslator("en"))).toBe("3d ago");
     expect(updatedAgo(listedFirst, now, getTranslator("en"))).toBe("yesterday");
-    expect(addedAgo(listedLater, now, getTranslator("zh-CN"))).toBe("3 天前");
-    expect(updatedAgo(listedFirst, now, getTranslator("zh-CN"))).toBe("昨天");
   });
   it("lists only plugins updated after their first listing as recently updated, latest update first", () => {
     const bumped = {
@@ -307,63 +305,19 @@ describe("plugin registry", () => {
     expect(searchPlugins(plugins, "tools omp", "en").map((p) => p.id)).toEqual(["omp/tools"]);
   });
 
-  it("shows each listing field in the reader's language, falling back to English per field", () => {
-    const translated: Plugin = {
-      ...plugin,
-      translations: { "zh-CN": { description: "一个示例" } },
-    };
-    expect(pluginListing(translated, "zh-CN")).toEqual({
-      name: "Example",
-      description: "一个示例",
-    });
-    expect(pluginListing(translated, "en")).toEqual({ name: "Example", description: "An example" });
-    expect(pluginListing(plugin, "zh-CN")).toEqual({ name: "Example", description: "An example" });
-
-    const baseTagged: Plugin = {
-      ...plugin,
-      translations: { zh: { name: "基础标签" } },
-    };
-    expect(pluginListing(baseTagged, "zh-CN")).toEqual({
-      name: "基础标签",
-      description: "An example",
-    });
-  });
-
-  it("resolves localized media and card/OG thumbnail images per locale", () => {
+  it("uses English listing fields, media, overview, and OG metadata", () => {
     const enImg = "https://cdn.jsdelivr.net/npm/paseo-example@1.0.0/en.png";
-    const zhImg = "https://cdn.jsdelivr.net/npm/paseo-example@1.0.0/zh-CN.png";
-    const zhVid = "https://cdn.jsdelivr.net/npm/paseo-example@1.0.0/zh-CN.mp4";
-    const translated: Plugin = {
-      ...plugin,
-      media: [enImg],
-      translations: { "zh-CN": { media: [zhVid, zhImg] } },
-    };
-    expect(pluginLocalizedMedia(translated, "en")).toEqual([enImg]);
-    expect(pluginLocalizedMedia(translated, "zh-CN")).toEqual([zhVid, zhImg]);
-    expect(firstMediaImage(translated, "en")).toBe(enImg);
-    expect(firstMediaImage(translated, "zh-CN")).toBe(zhImg);
-
-    const videoOnlyLocalized: Plugin = {
-      ...plugin,
-      media: [enImg],
-      translations: { "zh-CN": { media: [zhVid] } },
-    };
-    expect(pluginLocalizedMedia(videoOnlyLocalized, "zh-CN")).toEqual([zhVid]);
-    expect(firstMediaImage(videoOnlyLocalized, "zh-CN")).toBe(enImg);
+    const withMedia: Plugin = { ...plugin, media: [enImg] };
+    expect(pluginListing(withMedia, "en")).toEqual({ name: "Example", description: "An example" });
+    expect(pluginLocalizedMedia(withMedia, "en")).toEqual([enImg]);
+    expect(firstMediaImage(withMedia, "en")).toBe(enImg);
 
     const enHead = pageMeta({
       title: "Example",
       description: "An example",
       path: "/plugins/acme/example",
       locale: "en",
-      image: firstMediaImage(translated, "en"),
-    });
-    const zhHead = pageMeta({
-      title: "示例",
-      description: "An example",
-      path: "/plugins/acme/example",
-      locale: "zh-CN",
-      image: firstMediaImage(translated, "zh-CN"),
+      image: firstMediaImage(withMedia, "en"),
     });
     expect(enHead.meta).toEqual(
       expect.arrayContaining([
@@ -371,79 +325,12 @@ describe("plugin registry", () => {
         { name: "twitter:image", content: enImg },
       ]),
     );
-    expect(zhHead.meta).toEqual(
-      expect.arrayContaining([
-        { property: "og:image", content: zhImg },
-        { name: "twitter:image", content: zhImg },
-      ]),
-    );
-  });
 
-  it("shows a translated overview whole, or the whole English README when there is none", () => {
     const detail = { ...plugin, readme: "# Example\n\nEnglish body\n" };
-    expect(pluginOverview(detail, "zh-CN")).toEqual({ raw: detail.readme, locale: "en" });
-    const translated = { ...detail, overviewTranslations: { "zh-CN": "# 示例\n\n中文正文\n" } };
-    expect(pluginOverview(translated, "zh-CN")).toEqual({
-      raw: "# 示例\n\n中文正文\n",
-      locale: "zh-CN",
-    });
-    expect(pluginOverview(translated, "en")).toEqual({ raw: detail.readme, locale: "en" });
+    expect(pluginOverview(detail, "en")).toEqual({ raw: detail.readme, locale: "en" });
   });
 
-  it("falls back from a regional locale to its base language and ignores English overrides", () => {
-    const detail = {
-      ...plugin,
-      readme: "# Example\n\nEnglish body\n",
-      overviewTranslations: {
-        fr: "# Exemple\n\nTexte français\n",
-        ko: "# 예시\n\n한국어 본문\n",
-        "en-US": "# Stray override\n",
-      },
-    };
-    expect(pluginOverview(detail, "fr-CA" as never)).toEqual({
-      raw: "# Exemple\n\nTexte français\n",
-      locale: "fr-CA",
-    });
-    expect(pluginOverview(detail, "ko-KR" as never)).toEqual({
-      raw: "# 예시\n\n한국어 본문\n",
-      locale: "ko-KR",
-    });
-    expect(pluginOverview(detail, "en-US" as never)).toEqual({
-      raw: detail.readme,
-      locale: "en",
-    });
-    expect(
-      pluginOverview(
-        { ...detail, overviewTranslations: { fr: "# Exemple\n\nTexte français\n", "fr-CA": "  " } },
-        "fr-CA" as never,
-      ),
-    ).toEqual({
-      raw: "# Exemple\n\nTexte français\n",
-      locale: "fr-CA",
-    });
-    expect(pluginOverview(detail, "toString" as never)).toEqual({
-      raw: detail.readme,
-      locale: "en",
-    });
-  });
-
-  it("searches the reader's language and English, but not other languages", () => {
-    const theme: Plugin = {
-      ...plugin,
-      id: "acme/midnight",
-      name: "Midnight",
-      description: "A dark theme",
-      translations: { "zh-CN": { name: "午夜", description: "深色主题" } },
-    };
-    const plugins = [plugin, theme];
-    expect(searchPlugins(plugins, "午夜", "zh-CN").map((p) => p.id)).toEqual(["acme/midnight"]);
-    expect(searchPlugins(plugins, "深色", "zh-CN").map((p) => p.id)).toEqual(["acme/midnight"]);
-    expect(searchPlugins(plugins, "midnight", "zh-CN").map((p) => p.id)).toEqual(["acme/midnight"]);
-    expect(searchPlugins(plugins, "dark", "zh-CN").map((p) => p.id)).toEqual(["acme/midnight"]);
-    expect(searchPlugins(plugins, "午夜", "en")).toEqual([]);
-  });
-
-  it("lists every plugin page in each language with reciprocal alternates", async () => {
+  it("lists every plugin page with canonical English alternates", async () => {
     const response = await handlePluginRegistryRequest(
       new Request("https://paseo.sh/sitemap-plugins.xml"),
       { PLUGINS_REGISTRY_URL: "https://registry.example.test" },
@@ -451,16 +338,12 @@ describe("plugin registry", () => {
     );
     const xml = (await response?.text()) ?? "";
     const english = "https://paseo.sh/plugins/acme/example";
-    const chinese = "https://paseo.sh/zh-CN/plugins/acme/example";
-    for (const loc of [english, chinese]) {
-      expect(xml).toContain(
-        `<url><loc>${loc}</loc>` +
-          `<xhtml:link rel="alternate" hreflang="en" href="${english}"/>` +
-          `<xhtml:link rel="alternate" hreflang="zh-CN" href="${chinese}"/>` +
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${english}"/></url>`,
-      );
-    }
-    expect(xml).toContain("<loc>https://paseo.sh/zh-CN/plugins/category/themes</loc>");
+    expect(xml).toContain(
+      `<url><loc>${english}</loc>` +
+        `<xhtml:link rel="alternate" hreflang="en" href="${english}"/>` +
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${english}"/></url>`,
+    );
+    expect(xml).toContain("<loc>https://paseo.sh/plugins/category/themes</loc>");
   });
 
   it("includes dynamic index.categories in sitemap-plugins.xml", async () => {
@@ -480,7 +363,6 @@ describe("plugin registry", () => {
     );
     const xml = (await response?.text()) ?? "";
     expect(xml).toContain("<loc>https://paseo.sh/plugins/category/workflows</loc>");
-    expect(xml).toContain("<loc>https://paseo.sh/zh-CN/plugins/category/workflows</loc>");
   });
 
   it("strips the README title and quoted description that the page already shows", () => {

@@ -3,7 +3,6 @@ import { lightTheme } from "@/styles/theme";
 import { toPluginTheme } from "../theme";
 import { createConnectedPluginHosts } from "./connected-hosts";
 import { i18n } from "@/i18n/i18next";
-import { fr } from "@/i18n/resources/fr";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
@@ -390,7 +389,9 @@ describe("sidebar data hooks through the app store and plugin provider", () => {
   });
   it("refreshes translated labels through the subscribed source when language changes", async () => {
     seedHost("host-1");
-    i18n.addResourceBundle("fr", "translation", fr);
+    i18n.addResourceBundle("fr", "translation", {
+      sidebar: { statusBucket: { working: "En cours" } },
+    });
     const source = mount(<Workspaces />);
     const before = source.getSnapshot().workspaces[0]!;
     const previousLanguage = i18n.language;
@@ -405,6 +406,7 @@ describe("sidebar data hooks through the app store and plugin provider", () => {
       expect(renders.get(before.ref.key)).toBe(2);
       expect(renders.get("workspaces")).toBe(1);
     } finally {
+      i18n.removeResourceBundle("fr", "translation");
       await act(async () => {
         await i18n.changeLanguage(previousLanguage);
       });

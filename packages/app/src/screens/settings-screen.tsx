@@ -39,7 +39,6 @@ import Laptop from "lucide-react-native/icons/laptop";
 import Cable from "lucide-react-native/icons/cable";
 import { McpServerSettings } from "@/mcp-server";
 import { useHostFeature } from "@/runtime/host-features";
-import { DropdownTrigger } from "@/components/ui/dropdown-trigger";
 import { ComboboxTrigger, type ComboboxTriggerState } from "@/components/ui/combobox-trigger";
 import { SidebarHeaderRow } from "@/components/sidebar/sidebar-header-row";
 import { HostPicker as SharedHostPicker } from "@/components/hosts/host-picker";
@@ -67,7 +66,6 @@ import { SendingSection } from "@/screens/settings/general/sending-section";
 import {
   useAppSettings,
   useSettings,
-  type AppSettings,
   type Settings as EffectiveSettings,
 } from "@/hooks/use-settings";
 import { useHosts } from "@/runtime/host-runtime";
@@ -94,7 +92,6 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { Switch } from "@/components/ui/switch";
 import { CommunityLinks } from "@/components/community-links";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { DesktopPermissionsSection } from "@/desktop/components/desktop-permissions-section";
 import { NotificationsSection } from "@/components/settings/notifications-section";
 import { BrowserDataSection } from "@/desktop/browser/settings/browser-data-section";
@@ -117,14 +114,6 @@ import { useAppDiagnosticStore } from "@/diagnostics/store";
 import { settingsStyles } from "@/styles/settings";
 import { loadThinkingCue } from "@/voice/thinking-cue";
 import { useVoiceAudioEngineOptional } from "@/contexts/voice-context";
-import {
-  LANGUAGE_OPTIONS,
-  formatLanguageOptionLabel,
-  parseAppLanguage,
-  type AppLanguage,
-  type SupportedLocale,
-} from "@/i18n/locales";
-import { retryLanguage } from "@/i18n/provider";
 import { AgentProfilePage, AgentProfilesListAndItem } from "@/agent-profiles";
 import { PairDeviceHeaderAction } from "@/devices";
 import {
@@ -321,81 +310,15 @@ function makeSidebarItemStyle({
   ];
 }
 
-function getActiveLocale(language: string | undefined): SupportedLocale {
-  const parsed = parseAppLanguage(language);
-  return parsed && parsed !== "system" ? parsed : "en";
-}
-
 // ---------------------------------------------------------------------------
 // Section components
 // ---------------------------------------------------------------------------
 
-interface GeneralSectionProps {
-  settings: AppSettings;
-  handleLanguageChange: (language: AppLanguage) => void;
-}
-
-interface LanguageMenuItemProps {
-  value: AppLanguage;
-  activeLocale: SupportedLocale;
-  selected: boolean;
-  onChange: (value: AppLanguage) => void;
-}
-
-function LanguageMenuItem({ value, activeLocale, selected, onChange }: LanguageMenuItemProps) {
+function GeneralSection() {
   const { t } = useTranslation();
-  const handleSelect = useCallback(() => {
-    onChange(value);
-  }, [onChange, value]);
-  const option = LANGUAGE_OPTIONS.find((entry) => entry.value === value);
-  const label = option
-    ? formatLanguageOptionLabel(option, activeLocale, t(option.labelKey))
-    : value;
-
-  return (
-    <DropdownMenuItem selected={selected} onSelect={handleSelect}>
-      {label}
-    </DropdownMenuItem>
-  );
-}
-
-function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps) {
-  const { t, i18n } = useTranslation();
-  const activeLocale = getActiveLocale(i18n.language);
-  const selectedLanguageOption = LANGUAGE_OPTIONS.find(
-    (option) => option.value === settings.language,
-  );
-  const selectedLanguageLabel = selectedLanguageOption
-    ? formatLanguageOptionLabel(
-        selectedLanguageOption,
-        activeLocale,
-        t(selectedLanguageOption.labelKey),
-      )
-    : settings.language;
   return (
     <SettingsSection title={t("settings.general.title")}>
       <SettingsCard>
-        <SettingsRow
-          label={t("settings.general.language.label")}
-          hint={t("settings.general.language.description")}
-        >
-          <DropdownMenu>
-            <DropdownTrigger accessibilityRole="button" accessibilityLabel={selectedLanguageLabel}>
-              {selectedLanguageLabel}
-            </DropdownTrigger>
-            <DropdownMenuContent side="bottom" align="end" width={300}>
-              {LANGUAGE_OPTIONS.map((option) => (
-                <LanguageMenuItem
-                  key={option.value}
-                  value={option.value}
-                  activeLocale={activeLocale}
-                  selected={settings.language === option.value}
-                  onChange={handleLanguageChange}
-                />
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </SettingsRow>
         {isNative ? null : <ShowSetupAgainRow />}
         <PluginExecutionBypassRow />
         {getExternalProtocolApprovalsHandle() ? <ExternalAppLinksRow /> : null}
@@ -1532,7 +1455,7 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
   const router = useRouter();
   const { t } = useTranslation();
   const voiceAudioEngine = useVoiceAudioEngineOptional();
-  const { settings, isLoading: settingsLoading, updateSettings } = useAppSettings();
+  const { isLoading: settingsLoading } = useAppSettings();
   const [isPlaybackTestRunning, setIsPlaybackTestRunning] = useState(false);
   const [playbackTestResult, setPlaybackTestResult] = useState<string | null>(null);
   const isDesktopApp = isElectronRuntime();
@@ -1566,17 +1489,6 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
       orderedHosts: sortedHosts,
     });
   }, [view, selectedSettingsHostServerId, localServerId, hosts, sortedHosts]);
-
-  const handleLanguageChange = useCallback(
-    (language: AppLanguage) => {
-      if (language === settings.language) {
-        retryLanguage(language);
-        return;
-      }
-      void updateSettings({ language });
-    },
-    [settings.language, updateSettings],
-  );
 
   const handlePlaybackTest = useCallback(async () => {
     if (!voiceAudioEngine || isPlaybackTestRunning) {
@@ -1851,7 +1763,7 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
         case "general":
           return (
             <>
-              <GeneralSection settings={settings} handleLanguageChange={handleLanguageChange} />
+              <GeneralSection />
               {isDesktopApp ? <IntegrationsSection /> : null}
             </>
           );

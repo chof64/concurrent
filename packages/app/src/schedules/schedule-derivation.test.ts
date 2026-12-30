@@ -113,17 +113,6 @@ describe("resolveSchedule target line", () => {
     expect(result.target.label).toBe("Untitled agent");
   });
 
-  it("labels agent targets in the selected language", async () => {
-    const language = i18n.language;
-    try {
-      await i18n.changeLanguage("ko");
-      const schedule = makeSchedule({ target: { type: "agent", agentId: AGENT_ID } });
-      expect(resolve(schedule).target.label).toBe("에이전트를 사용할 수 없습니다");
-    } finally {
-      await i18n.changeLanguage(language);
-    }
-  });
-
   it("labels a gone agent target as unavailable with no glyph", () => {
     const schedule = makeSchedule({ target: { type: "agent", agentId: AGENT_ID } });
     expect(resolve(schedule).target).toEqual({ label: "Agent unavailable", provider: null });
