@@ -120,7 +120,6 @@ const CHECKS: { name: string; context: string; time: string }[] = [
   { name: "setup", context: "Docker", time: "5s" },
   { name: "build", context: "Docker", time: "16m 18s" },
   { name: "format", context: "CI", time: "1m 23s" },
-  { name: "build-desktop-darwin", context: "Nix", time: "6m 40s" },
   { name: "lint", context: "CI", time: "1m 43s" },
   { name: "typecheck", context: "CI", time: "2m 19s" },
   { name: "server-tests (ubuntu-latest)", context: "CI", time: "7m 15s" },

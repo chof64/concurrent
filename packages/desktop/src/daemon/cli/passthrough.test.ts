@@ -65,12 +65,12 @@ describe("passthrough CLI", () => {
     ).toBeNull();
   });
 
-  it("ignores Linux desktop identity arguments injected by the Nix wrapper", () => {
+  it("ignores Linux desktop identity arguments injected by a wrapper", () => {
     expect(
       parsePassthroughCliArgs({
         argv: [
-          "/nix/store/electron/bin/electron",
-          "/nix/store/paseo-desktop/share/paseo-desktop/electron-app",
+          "/usr/bin/electron",
+          "/opt/paseo-desktop/electron-app",
           "--no-sandbox",
           "--class=paseo-desktop",
           "daemon",

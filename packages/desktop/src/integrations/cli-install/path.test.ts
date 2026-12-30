@@ -68,7 +68,7 @@ describe("CLI executable selection", () => {
       resolveCliShimPath({
         platform: "linux",
         isPackaged: false,
-        executablePath: "/nix/store/electron/bin/electron",
+        executablePath: "/usr/bin/electron",
         resolveWorkspaceCli,
       }),
     ).toBe(resolveWorkspaceCli());
