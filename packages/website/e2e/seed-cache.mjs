@@ -32,8 +32,6 @@ const entries = [
         npm: NIGHTLY_VERSION,
         android: NIGHTLY_VERSION,
         ios: NIGHTLY_VERSION,
-        gpuiMacos: NIGHTLY_VERSION,
-        gpuiLinux: NIGHTLY_VERSION,
       },
     },
   },

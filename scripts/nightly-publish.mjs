@@ -1,20 +1,16 @@
-// Publishes built Nightly Electron desktop, GPUI NATIVE-EXPERIMENTAL, Android
-// APK, iOS TestFlight, and npm results to a dedicated `v<version>` GitHub
-// prerelease. Owns staging, checksums, manifest validation, atomic draft-to-
-// publish promotion for the Electron desktop trio, non-blocking GPUI/mobile
-// publication, release notes, and pruning older Nightly releases + git tags so
-// GitHub's 10-entry releases.atom feed never crowds out Stable or Beta.
+// Publishes built Nightly Electron desktop, Android APK, iOS TestFlight, and
+// npm results to a dedicated `v<version>` GitHub prerelease. Owns staging,
+// checksums, manifest validation, atomic draft-to-publish promotion for the
+// Electron desktop trio, non-blocking mobile publication, release notes, and
+// pruning older Nightly releases + git tags so GitHub's 10-entry releases.atom
+// feed never crowds out Stable or Beta.
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import {
   copyFileSync,
-  createReadStream,
   existsSync,
-  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
-  rmSync,
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -26,7 +22,6 @@ import {
   backfillApprovedIosBuilds,
   DESKTOP_PLATFORM_ARTIFACTS,
   findReleaseByTag,
-  gpuiNightlyAssetNames,
   isNightlyReleaseTag,
   listPrunedNightlyReleases,
   markReleasePublished,
@@ -56,19 +51,6 @@ const PLATFORM_MANIFESTS = {
   windows: "nightly.yml",
   linux: "nightly-linux.yml",
 };
-
-const RAW_GPUI_FILES = {
-  macos: {
-    asset: "Paseo-GPUI-experimental-macos-arm64.dmg",
-    sums: "SHA256SUMS-gpui-experimental-macos-arm64.txt",
-  },
-  linux: {
-    asset: "paseo-gpui-experimental-linux-x64.tar.gz",
-    sums: "SHA256SUMS-gpui-experimental-linux-x64.txt",
-  },
-};
-
-const SUM_LINE_PATTERN = /^(?<hash>[0-9a-f]{64})  (?<file>[^\s/\\][^/\\]*)$/i;
 
 function defaultRunGh(args) {
   const command = process.platform === "win32" ? "gh.exe" : "gh";
@@ -172,64 +154,6 @@ function assertGhSuccess(result, description) {
 
 function formatError(error) {
   return error instanceof Error ? error.message : String(error);
-}
-
-function assertRegularFile(filePath) {
-  const stats = lstatSync(filePath);
-  if (stats.isSymbolicLink() || !stats.isFile()) {
-    throw new Error(`Expected regular file (not symlink or directory): ${filePath}`);
-  }
-  return stats.size;
-}
-
-async function sha256File(filePath) {
-  const hash = createHash("sha256");
-  for await (const chunk of createReadStream(filePath)) {
-    hash.update(chunk);
-  }
-  return hash.digest("hex");
-}
-
-function parseChecksumsFile(sumsPath) {
-  assertRegularFile(sumsPath);
-  const entries = new Map();
-  const lines = readFileSync(sumsPath, "utf8")
-    .split(/\r?\n/)
-    .map((line) => line.trimEnd())
-    .filter(Boolean);
-  for (const line of lines) {
-    const match = line.match(SUM_LINE_PATTERN);
-    if (!match?.groups) {
-      throw new Error(`Malformed checksum line in ${sumsPath}: "${line}"`);
-    }
-    const { hash, file } = match.groups;
-    if (file.includes("..") || entries.has(file)) {
-      throw new Error(`Invalid or duplicate checksum entry "${file}" in ${sumsPath}`);
-    }
-    entries.set(file, hash.toLowerCase());
-  }
-  if (entries.size === 0) {
-    throw new Error(`Checksum file is empty: ${sumsPath}`);
-  }
-  return entries;
-}
-
-async function verifyRawGpuiDeliverable({ dir, assetName, sumsName }) {
-  const assetPath = path.join(dir, assetName);
-  const sumsPath = path.join(dir, sumsName);
-  assertRegularFile(assetPath);
-  const sums = parseChecksumsFile(sumsPath);
-  const expectedHash = sums.get(assetName);
-  if (!expectedHash) {
-    throw new Error(`${sumsName} is missing checksum entry for ${assetName}`);
-  }
-  const actualHash = await sha256File(assetPath);
-  if (actualHash !== expectedHash) {
-    throw new Error(
-      `Checksum mismatch for ${assetName}: expected ${expectedHash}, got ${actualHash}`,
-    );
-  }
-  return { assetPath, hash: actualHash };
 }
 
 function listAllReleases(runGh, repo) {
@@ -364,180 +288,6 @@ async function uploadDesktopPlatforms({
     }
   }
   return current;
-}
-
-/**
- * Builds the merged GPUI `SHA256SUMS` file by preserving any sibling platform's
- * checksum already attached to the release. Checks the release asset inventory
- * first so fresh drafts proceed cleanly, while a failed download of an existing
- * checksum file returns null so we never overwrite sibling hashes.
- */
-function buildMergedGpuiChecksums({
-  runGh,
-  repo,
-  releaseId,
-  releaseLookup,
-  gpuiNames,
-  newHashes,
-  stagedDir,
-  gpuiStageDir,
-  warn,
-}) {
-  const checksumsName = gpuiNames.checksums;
-  const mergedHashes = new Map();
-  const remoteAssets = listRemoteAssetNames({ runGh, repo, releaseId });
-  const siblingAssets = [gpuiNames.macos, gpuiNames.linux].filter(
-    (name) => !newHashes.has(name) && remoteAssets.has(name),
-  );
-  if (remoteAssets.has(checksumsName)) {
-    const existingSumsDir = path.join(stagedDir, "gpui-existing-sums");
-    mkdirSync(existingSumsDir, { recursive: true });
-    const downloadExisting = runGh([
-      "release",
-      "download",
-      releaseLookup,
-      "--pattern",
-      checksumsName,
-      "--dir",
-      existingSumsDir,
-      "--repo",
-      repo,
-    ]);
-    const existingSumsPath = path.join(existingSumsDir, checksumsName);
-    if (downloadExisting.status !== 0 || !existsSync(existingSumsPath)) {
-      warn(
-        `::warning::Could not inspect existing ${checksumsName}; skipping GPUI upload to avoid overwriting sibling checksums.`,
-      );
-      return null;
-    }
-    for (const [file, hash] of parseChecksumsFile(existingSumsPath)) {
-      mergedHashes.set(file, hash);
-    }
-  } else if (siblingAssets.length > 0) {
-    warn(
-      `::warning::Sibling GPUI asset (${siblingAssets.join(", ")}) exists without a completed ${checksumsName}; skipping GPUI upload to avoid dropping its checksum.`,
-    );
-    return null;
-  }
-  for (const [file, hash] of newHashes) {
-    mergedHashes.set(file, hash);
-  }
-  const checksumsPath = path.join(gpuiStageDir, checksumsName);
-  const lines = [...mergedHashes.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([file, hash]) => `${hash}  ${file}`);
-  writeFileSync(checksumsPath, `${lines.join("\n")}\n`);
-  return checksumsPath;
-}
-
-/**
- * Stages verified GPUI NATIVE-EXPERIMENTAL artifacts for whichever platform(s)
- * succeeded (macOS requires `gpuiMacosSigned === true`), generates/merges
- * `Paseo-GPUI-NATIVE-EXPERIMENTAL-SHA256SUMS-<version>.txt`, and uploads them
- * to the release. Never throws so GPUI failure cannot block Electron Nightly.
- */
-async function uploadGpuiPlatforms({
-  requestedPlatforms,
-  state,
-  version,
-  releaseId,
-  releaseLookup,
-  repo,
-  isDraft,
-  gpuiMacosDir,
-  gpuiMacosSigned,
-  gpuiLinuxDir,
-  dirs,
-  runGh,
-  uploadFiles,
-  now,
-  log,
-  warn,
-}) {
-  const names = gpuiNightlyAssetNames(version);
-  const gpuiStageDir = path.join(dirs.staged, "gpui");
-  rmSync(gpuiStageDir, { recursive: true, force: true });
-  mkdirSync(gpuiStageDir, { recursive: true });
-
-  const uploadedDeliverables = [];
-  const uploadedPlatforms = [];
-  const newHashes = new Map();
-
-  const tryStage = async ({ platform, dir, targetName, rawSpec }) => {
-    if (!requestedPlatforms.has(platform)) {
-      return;
-    }
-    if (!dir || !existsSync(dir)) {
-      return;
-    }
-    if (platform === "gpui-macos" && !gpuiMacosSigned) {
-      warn("::warning::Skipping macOS GPUI upload because build was not signed and notarized.");
-      return;
-    }
-    try {
-      const { assetPath, hash } = await verifyRawGpuiDeliverable({
-        dir,
-        assetName: rawSpec.asset,
-        sumsName: rawSpec.sums,
-      });
-      const destPath = path.join(gpuiStageDir, targetName);
-      copyFileSync(assetPath, destPath);
-      uploadedDeliverables.push(destPath);
-      uploadedPlatforms.push(platform);
-      newHashes.set(targetName, hash);
-    } catch (error) {
-      warn(`::warning::${platform} verification failed: ${formatError(error)}`);
-    }
-  };
-
-  await tryStage({
-    platform: "gpui-macos",
-    dir: gpuiMacosDir,
-    targetName: names.macos,
-    rawSpec: RAW_GPUI_FILES.macos,
-  });
-  await tryStage({
-    platform: "gpui-linux",
-    dir: gpuiLinuxDir,
-    targetName: names.linux,
-    rawSpec: RAW_GPUI_FILES.linux,
-  });
-
-  if (uploadedDeliverables.length === 0) {
-    return state;
-  }
-
-  try {
-    const checksumsPath = buildMergedGpuiChecksums({
-      runGh,
-      repo,
-      releaseId,
-      releaseLookup,
-      gpuiNames: names,
-      newHashes,
-      stagedDir: dirs.staged,
-      gpuiStageDir,
-      warn,
-    });
-    if (!checksumsPath) {
-      return state;
-    }
-
-    if ((await uploadFiles([...uploadedDeliverables, checksumsPath])) !== 0) {
-      warn(`::warning::Failed to upload GPUI NATIVE-EXPERIMENTAL assets for Nightly ${version}.`);
-      return state;
-    }
-
-    let current = state;
-    for (const platform of uploadedPlatforms) {
-      current = recordUploadedPlatform(current, { version, platform, isDraft, now });
-    }
-    log(`Uploaded GPUI NATIVE-EXPERIMENTAL (${uploadedPlatforms.join(", ")}) for ${version}.`);
-    return current;
-  } catch (error) {
-    warn(`::warning::GPUI publish threw an error: ${formatError(error)}`);
-    return state;
-  }
 }
 
 function recordNpmAvailability({ requestedPlatforms, npmResult, state, version, now, log, warn }) {
@@ -931,21 +681,12 @@ async function persistStateAndNotes({
 }
 
 function collectPublishedAssetPlatforms(remoteAssets, version) {
-  const gpuiNames = gpuiNightlyAssetNames(version);
   const platforms = [...REQUIRED_DESKTOP_PLATFORMS];
   if (
     remoteAssets.has(`Paseo-${version}-android.apk`) &&
     remoteAssets.has(`SHA256SUMS-${version}-android.txt`)
   ) {
     platforms.push("android");
-  }
-  if (remoteAssets.has(gpuiNames.checksums)) {
-    if (remoteAssets.has(gpuiNames.macos)) {
-      platforms.push("gpui-macos");
-    }
-    if (remoteAssets.has(gpuiNames.linux)) {
-      platforms.push("gpui-linux");
-    }
   }
   return platforms;
 }
@@ -1066,9 +807,6 @@ export async function publishNightlyRelease(options, deps = {}) {
     platforms = "",
     desktopRunId = "",
     androidRunId = "",
-    gpuiMacosDir = "",
-    gpuiMacosSigned = false,
-    gpuiLinuxDir = "",
     iosResultJson = "",
     npmResult = "skipped",
     workDir = process.cwd(),
@@ -1182,24 +920,6 @@ export async function publishNightlyRelease(options, deps = {}) {
     log,
     warn,
   });
-  state = await uploadGpuiPlatforms({
-    requestedPlatforms,
-    state,
-    version,
-    releaseId: release.id,
-    releaseLookup,
-    repo,
-    isDraft,
-    gpuiMacosDir,
-    gpuiMacosSigned: Boolean(gpuiMacosSigned),
-    gpuiLinuxDir,
-    dirs,
-    runGh,
-    uploadFiles,
-    now,
-    log,
-    warn,
-  });
   state = recordNpmAvailability({ requestedPlatforms, npmResult, state, version, now, log, warn });
   state = await uploadAndroidPlatform({
     requestedPlatforms,
@@ -1276,9 +996,6 @@ if (isMainModule(import.meta.url)) {
     platforms: options.platforms ?? "",
     desktopRunId: options["desktop-run"] ?? "",
     androidRunId: options["android-run"] ?? "",
-    gpuiMacosDir: options["gpui-macos-dir"] ?? "",
-    gpuiMacosSigned: options["gpui-macos-signed"] === "true",
-    gpuiLinuxDir: options["gpui-linux-dir"] ?? "",
     iosResultJson,
     npmResult: options["npm-result"] || "skipped",
   });

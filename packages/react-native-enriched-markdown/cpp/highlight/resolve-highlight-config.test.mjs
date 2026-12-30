@@ -96,10 +96,7 @@ test("generates a registry for the grammars Paseo configures for every platform"
     const configured = readPaseoAppLanguages();
     const { result, customRegistryDir } = resolve(work, {
       extraLanguages: configured,
-      appPackageJsonPaths: [
-        path.join(repoRoot, "packages/app/gpui/package.json"),
-        path.join(repoRoot, "packages/app/package.json"),
-      ],
+      appPackageJsonPaths: [path.join(repoRoot, "packages/app/package.json")],
     });
 
     assert.deepEqual(result.languages, configured);

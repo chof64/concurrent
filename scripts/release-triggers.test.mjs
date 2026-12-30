@@ -203,7 +203,7 @@ test("a manual Nightly defaults dry_run to false", () => {
   assert.equal(inputs.dry_run.default, false);
 });
 
-test("Nightly runs desktop, GPUI, npm, and mobile lanes in parallel and isolates GPUI retries from Electron desktop", () => {
+test("Nightly runs desktop, npm, and mobile lanes in parallel", () => {
   const github = { event_name: "workflow_dispatch", ref: "refs/heads/main" };
   const jobsFor = (platforms, publish = "true") =>
     runningJobs(".github/workflows/nightly.yml", {
@@ -211,10 +211,8 @@ test("Nightly runs desktop, GPUI, npm, and mobile lanes in parallel and isolates
       needs: { plan: { outputs: { action: "build", publish, platforms } } },
     }).filter((job) => job !== "plan");
 
-  assert.deepEqual(jobsFor("macos windows linux npm android ios gpui-macos gpui-linux"), [
+  assert.deepEqual(jobsFor("macos windows linux npm android ios"), [
     "desktop",
-    "gpui-macos",
-    "gpui-linux",
     "npm",
     "android",
     "ios",
@@ -222,17 +220,11 @@ test("Nightly runs desktop, GPUI, npm, and mobile lanes in parallel and isolates
   ]);
   assert.deepEqual(jobsFor("macos windows linux npm"), ["desktop", "npm", "publish"]);
   assert.deepEqual(jobsFor("windows"), ["desktop", "publish"]);
-  assert.deepEqual(jobsFor("gpui-macos"), ["gpui-macos", "publish"]);
-  assert.deepEqual(jobsFor("gpui-linux"), ["gpui-linux", "publish"]);
-  assert.deepEqual(jobsFor("gpui-macos gpui-linux"), ["gpui-macos", "gpui-linux", "publish"]);
   assert.deepEqual(jobsFor("npm"), ["npm", "publish"]);
   assert.deepEqual(jobsFor("android"), ["android", "publish"]);
   assert.deepEqual(jobsFor("ios"), ["ios", "publish"]);
   // dry_run sets publish=false, skipping every build and publish job.
-  assert.deepEqual(
-    jobsFor("macos windows linux npm android ios gpui-macos gpui-linux", "false"),
-    [],
-  );
+  assert.deepEqual(jobsFor("macos windows linux npm android ios", "false"), []);
 
   // Quiet day (action=skip) still runs iOS approval check + publish when a pending iOS build exists.
   const skipJobs = (hasPendingIos, publish = "true") =>
@@ -254,11 +246,10 @@ test("Nightly runs desktop, GPUI, npm, and mobile lanes in parallel and isolates
   assert.deepEqual(skipJobs(true, "false"), []);
 });
 
-test("Nightly unifies GPUI without separate workflow chaining or GPUI_NIGHTLY_UPLOAD kill-switch", () => {
-  assert.equal(workflows.has(".github/workflows/gpui-nightly.yml"), false);
+test("Nightly publishes through nightly-publish.mjs without git pushes or workflow_run chaining", () => {
   const source = readFileSync(new URL(".github/workflows/nightly.yml", repoRoot), "utf8");
   assert.doesNotMatch(source, /git (push|tag)\b/);
-  assert.doesNotMatch(source, /0\.0\.0-nightly|GPUI_NIGHTLY_UPLOAD|workflow_run/);
+  assert.doesNotMatch(source, /0\.0\.0-nightly|workflow_run/);
   assert.match(source, /node scripts\/nightly-publish\.mjs[\s\S]*--version "\$VERSION"/);
   const dispatched = [...source.matchAll(/run-workflow-and-wait\.sh ([\w.-]+)/g)].map(
     (match) => match[1],

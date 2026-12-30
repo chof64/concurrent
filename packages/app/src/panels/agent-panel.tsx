@@ -31,11 +31,7 @@ import { shallow, useShallow } from "zustand/shallow";
 import { useStoreWithEqualityFn } from "zustand/traditional";
 import { useAgentStreamTail } from "@/agent-stream/use-agent-stream-tail";
 import { useMountedAgentTimeline } from "@/timeline/use-mounted-agent-timeline";
-import {
-  AgentStreamView,
-  hasSynchronousInitialStreamPlacement,
-  type AgentStreamViewHandle,
-} from "@/agent-stream/view";
+import { AgentStreamView, type AgentStreamViewHandle } from "@/agent-stream/view";
 import { CHAT_COLUMN_RAIL_DATASET, ChatColumnRailSurface } from "@/chat-rail";
 import { ArchivedAgentCallout } from "@/components/archived-agent-callout";
 import { ComposerDock } from "@/composer/dock";
@@ -1584,7 +1580,6 @@ function useHistoryPresentation({
   const awaitsHostHistory = !hasCachedHistory && isHistorySourceHost;
   const presentationInput = {
     isNative,
-    hasSynchronousInitialPlacement: hasSynchronousInitialStreamPlacement(),
     isInitialHistoryLoading,
     hasDraft: draft !== null,
     showHistorySyncError,

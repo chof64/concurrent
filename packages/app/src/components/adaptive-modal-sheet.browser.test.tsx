@@ -12,7 +12,6 @@ import { AdaptiveRenameModal } from "@/components/rename-modal";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { i18n } from "@/i18n/i18next";
 import { RetainedPanelActivity } from "@/components/retained-panel";
-import { KeyboardRoot } from "@/keyboard";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 
 const SAFE_AREA = {
@@ -57,14 +56,12 @@ function mountSheet(node: ReactNode) {
   act(() => {
     root?.render(
       <SheetProviders>
-        <KeyboardRoot>
-          <PortalProvider>
-            <BottomSheetModalProvider>
-              {node}
-              <PortalHost name="modal" />
-            </BottomSheetModalProvider>
-          </PortalProvider>
-        </KeyboardRoot>
+        <PortalProvider>
+          <BottomSheetModalProvider>
+            {node}
+            <PortalHost name="modal" />
+          </BottomSheetModalProvider>
+        </PortalProvider>
       </SheetProviders>,
     );
   });

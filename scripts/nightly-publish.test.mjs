@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -7,7 +6,6 @@ import test from "node:test";
 
 import { publishNightlyRelease } from "./nightly-publish.mjs";
 import {
-  gpuiNightlyAssetNames,
   nightlyReleaseTag,
   platformHead,
   reconcileDraftReleases,
@@ -19,10 +17,6 @@ const VERSION = "0.21.5-nightly.20261215.1";
 const TAG = nightlyReleaseTag(VERSION);
 const COMMIT = "1".repeat(40);
 const AT = new Date("2026-12-15T23:30:00.000Z");
-
-function sha256(content) {
-  return createHash("sha256").update(content).digest("hex");
-}
 
 function plannedEntry(version = VERSION, overrides = {}) {
   return {
@@ -65,27 +59,6 @@ function writeDesktopArtifact(dir, name, version = VERSION) {
   } else if (name === "android-nightly-apk") {
     writeFileSync(path.join(dir, `Paseo-${version}-android.apk`), "android-apk");
   }
-}
-
-function writeGpuiFixtures(rootDir, { macContent = "gpui-mac", linuxContent = "gpui-linux" } = {}) {
-  const macosDir = path.join(rootDir, "gpui-macos");
-  const linuxDir = path.join(rootDir, "gpui-linux");
-  mkdirSync(macosDir, { recursive: true });
-  mkdirSync(linuxDir, { recursive: true });
-
-  writeFileSync(path.join(macosDir, "Paseo-GPUI-experimental-macos-arm64.dmg"), macContent);
-  writeFileSync(
-    path.join(macosDir, "SHA256SUMS-gpui-experimental-macos-arm64.txt"),
-    `${sha256(macContent)}  Paseo-GPUI-experimental-macos-arm64.dmg\n`,
-  );
-
-  writeFileSync(path.join(linuxDir, "paseo-gpui-experimental-linux-x64.tar.gz"), linuxContent);
-  writeFileSync(
-    path.join(linuxDir, "SHA256SUMS-gpui-experimental-linux-x64.txt"),
-    `${sha256(linuxContent)}  paseo-gpui-experimental-linux-x64.tar.gz\n`,
-  );
-
-  return { macosDir, linuxDir };
 }
 
 function applyPatchFields(args, targetRelease) {
@@ -190,7 +163,6 @@ function handleFakeReleaseCommand({
   uploadedNames,
   editedNotes,
   prunedTags,
-  checksumDownloadError,
   failUploadNames,
 }) {
   const lookup = args[2];
@@ -198,9 +170,6 @@ function handleFakeReleaseCommand({
   if (args[1] === "download") {
     const pattern = args[args.indexOf("--pattern") + 1];
     const dir = args[args.indexOf("--dir") + 1];
-    if (checksumDownloadError && pattern.includes("SHA256SUMS")) {
-      return { status: 1, stdout: "", stderr: checksumDownloadError };
-    }
     if (!bucket.has(pattern)) {
       // Match real `gh release download --pattern` stderr on a missing asset.
       return { status: 1, stdout: "", stderr: "no assets match the file pattern" };
@@ -244,7 +213,6 @@ function createFakeGitHub({
   starterAssetNames = [],
   gitTagRefs = [],
   failPatch = false,
-  checksumDownloadError = null,
   failUploadNames = [],
   availableArtifacts = [
     "desktop-macos-arm64",
@@ -322,7 +290,6 @@ function createFakeGitHub({
         uploadedNames,
         editedNotes,
         prunedTags,
-        checksumDownloadError,
         failUploadNames: failUploadSet,
       });
     }
@@ -356,10 +323,9 @@ function createFakeGitHub({
   };
 }
 
-test("publishes Electron + GPUI + Android atomically to v<version>, prunes beyond 5 with --cleanup-tag, and cleans stale drafts", async () => {
+test("publishes Electron + Android atomically to v<version>, prunes beyond 5 with --cleanup-tag, and cleans stale drafts", async () => {
   const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-"));
   try {
-    const { macosDir, linuxDir } = writeGpuiFixtures(workDir);
     const extraReleases = [
       { id: 1, tag_name: "v0.21.4", draft: false, prerelease: false },
       { id: 2, tag_name: "v0.21.5-beta.1", draft: false, prerelease: true },
@@ -382,12 +348,9 @@ test("publishes Electron + GPUI + Android atomically to v<version>, prunes beyon
         repo: REPO,
         version: VERSION,
         commit: COMMIT,
-        platforms: "macos windows linux npm android ios gpui-macos gpui-linux",
+        platforms: "macos windows linux npm android ios",
         desktopRunId: "101",
         androidRunId: "202",
-        gpuiMacosDir: macosDir,
-        gpuiMacosSigned: true,
-        gpuiLinuxDir: linuxDir,
         npmResult: "success",
         iosResultJson: JSON.stringify({
           status: "available",
@@ -415,20 +378,6 @@ test("publishes Electron + GPUI + Android atomically to v<version>, prunes beyon
     assert.ok(fake.targetAssets.has("nightly-linux.yml"));
     assert.ok(fake.targetAssets.has(`Paseo-${VERSION}-android.apk`));
 
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
-    assert.ok(fake.targetAssets.has(gpuiNames.macos));
-    assert.ok(fake.targetAssets.has(gpuiNames.linux));
-    assert.ok(fake.targetAssets.has(gpuiNames.checksums));
-    const gpuiSums = fake.targetAssets.get(gpuiNames.checksums);
-    assert.ok(gpuiSums.includes(gpuiNames.macos));
-    assert.ok(gpuiSums.includes(gpuiNames.linux));
-
-    // Notes reflect the GPUI preview section without rolling-release disclaimers.
-    assert.match(fake.targetRelease.body, /### Experimental native desktop preview \(GPUI\)/);
-    assert.match(
-      fake.targetRelease.body,
-      /testers on macOS 15\+ \(Apple Silicon\) and Linux x64 \(Vulkan\)\./,
-    );
     assert.doesNotMatch(fake.targetRelease.body, /Source code archives below are not this Nightly/);
 
     // Pruned 6th-oldest published Nightly with --cleanup-tag and deleted stale draft, keeping Stable/Beta.
@@ -436,8 +385,7 @@ test("publishes Electron + GPUI + Android atomically to v<version>, prunes beyon
     assert.deepEqual(fake.deletedDraftIds, [3]);
 
     assert.equal(result.state.nightlies[0].publishedAt, AT.toISOString());
-    assert.equal(platformHead(result.state, "gpui-macos")?.version, VERSION);
-    assert.equal(platformHead(result.state, "gpui-linux")?.version, VERSION);
+    assert.equal(platformHead(result.state, "android")?.version, VERSION);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -446,7 +394,6 @@ test("publishes Electron + GPUI + Android atomically to v<version>, prunes beyon
 test("keeps release as a draft and never prunes when a required Electron desktop platform fails", async () => {
   const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-draft-"));
   try {
-    const { macosDir, linuxDir } = writeGpuiFixtures(workDir);
     const fake = createFakeGitHub({
       state: { schemaVersion: 1, nightlies: [plannedEntry()] },
       availableArtifacts: ["desktop-macos-arm64", "desktop-macos-x64", "desktop-linux"],
@@ -459,11 +406,8 @@ test("keeps release as a draft and never prunes when a required Electron desktop
             repo: REPO,
             version: VERSION,
             commit: COMMIT,
-            platforms: "macos windows linux npm gpui-macos gpui-linux",
+            platforms: "macos windows linux npm",
             desktopRunId: "101",
-            gpuiMacosDir: macosDir,
-            gpuiMacosSigned: true,
-            gpuiLinuxDir: linuxDir,
             npmResult: "success",
             workDir,
           },
@@ -474,108 +418,15 @@ test("keeps release as a draft and never prunes when a required Electron desktop
 
     assert.equal(fake.targetRelease.draft, true);
     assert.deepEqual(fake.prunedTags, []);
-    // Draft keeps already-uploaded macOS, Linux, and GPUI assets + stagedPlatforms for retry.
+    // Draft keeps already-uploaded macOS and Linux assets + stagedPlatforms for retry.
     assert.ok(fake.targetAssets.has("nightly-mac.yml"));
     assert.ok(fake.targetAssets.has("nightly-linux.yml"));
     assert.ok(!fake.targetAssets.has("nightly.yml"));
     const savedState = JSON.parse(fake.targetAssets.get("nightly.json"));
     assert.equal(savedState.nightlies[0].publishedAt, null);
-    assert.deepEqual(savedState.nightlies[0].stagedPlatforms.sort(), [
-      "gpui-linux",
-      "gpui-macos",
-      "linux",
-      "macos",
-    ]);
+    assert.deepEqual(savedState.nightlies[0].stagedPlatforms.sort(), ["linux", "macos"]);
     assert.ok(savedState.nightlies[0].platforms.npm);
     assert.equal(savedState.nightlies[0].platforms.macos, undefined);
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
-test("unsigned macOS GPUI and failed Linux GPUI never block Electron Nightly promotion", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-nogpui-"));
-  try {
-    const { macosDir } = writeGpuiFixtures(workDir);
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [plannedEntry()] },
-      availableArtifacts: [
-        "desktop-macos-arm64",
-        "desktop-macos-x64",
-        "desktop-windows",
-        "desktop-linux",
-      ],
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: VERSION,
-        commit: COMMIT,
-        platforms: "macos windows linux gpui-macos gpui-linux",
-        desktopRunId: "101",
-        gpuiMacosDir: macosDir,
-        gpuiMacosSigned: false,
-        gpuiLinuxDir: path.join(workDir, "missing-linux"),
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.promoted, true);
-    assert.equal(fake.targetRelease.draft, false);
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
-    assert.ok(!fake.targetAssets.has(gpuiNames.macos));
-    assert.ok(!fake.targetAssets.has(gpuiNames.linux));
-    assert.ok(!fake.targetAssets.has(gpuiNames.checksums));
-    assert.doesNotMatch(fake.targetRelease.body, /Experimental native desktop preview \(GPUI\)/);
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
-test("retrying GPUI Linux on an already-published Nightly merges checksums with existing GPUI macOS", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-retry-gpui-"));
-  try {
-    const { linuxDir } = writeGpuiFixtures(workDir, { linuxContent: "linux-retry-bytes" });
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
-    const macHash = sha256("already-published-mac");
-    const entry = plannedEntry(VERSION, {
-      publishedAt: AT.toISOString(),
-      platforms: {
-        macos: { availableAt: AT.toISOString() },
-        windows: { availableAt: AT.toISOString() },
-        linux: { availableAt: AT.toISOString() },
-        "gpui-macos": { availableAt: AT.toISOString() },
-      },
-    });
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [entry] },
-      targetDraft: false,
-      initialTargetAssets: {
-        [gpuiNames.macos]: "already-published-mac",
-        [gpuiNames.checksums]: `${macHash}  ${gpuiNames.macos}\n`,
-      },
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: VERSION,
-        commit: COMMIT,
-        platforms: "gpui-linux",
-        gpuiLinuxDir: linuxDir,
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.promoted, false);
-    const sums = fake.targetAssets.get(gpuiNames.checksums);
-    assert.ok(sums.includes(`${macHash}  ${gpuiNames.macos}`));
-    assert.ok(sums.includes(`${sha256("linux-retry-bytes")}  ${gpuiNames.linux}`));
-    assert.equal(fake.editedNotes.length, 1);
-    assert.match(fake.editedNotes[0], /macOS 15\+ \(Apple Silicon\) and Linux x64 \(Vulkan\)/);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -663,59 +514,12 @@ test("failed promotion PATCH keeps the release a draft and reconciles back to un
   }
 });
 
-test("transient GPUI checksum read failure skips upload instead of clobbering sibling checksums", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-gpui-503-"));
-  try {
-    const { linuxDir } = writeGpuiFixtures(workDir, { linuxContent: "linux-retry" });
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
-    const macHash = sha256("existing-mac");
-    const entry = plannedEntry(VERSION, {
-      publishedAt: AT.toISOString(),
-      platforms: {
-        macos: { availableAt: AT.toISOString() },
-        windows: { availableAt: AT.toISOString() },
-        linux: { availableAt: AT.toISOString() },
-        "gpui-macos": { availableAt: AT.toISOString() },
-      },
-    });
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [entry] },
-      targetDraft: false,
-      initialTargetAssets: {
-        [gpuiNames.macos]: "existing-mac",
-        [gpuiNames.checksums]: `${macHash}  ${gpuiNames.macos}\n`,
-      },
-      checksumDownloadError: "HTTP 503 Service Unavailable",
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: VERSION,
-        commit: COMMIT,
-        platforms: "gpui-linux",
-        gpuiLinuxDir: linuxDir,
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.state.nightlies[0].platforms["gpui-linux"], undefined);
-    assert.equal(fake.targetAssets.get(gpuiNames.checksums), `${macHash}  ${gpuiNames.macos}\n`);
-    assert.ok(fake.warnings.some((w) => w.includes("avoid overwriting sibling checksums")));
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
-test("missing GPUI or Android checksums prevent those optional platforms from being marked published", async () => {
+test("missing Android checksums prevent Android from being marked published", async () => {
   const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-missing-sums-"));
   try {
-    const { macosDir, linuxDir } = writeGpuiFixtures(workDir);
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
     const fake = createFakeGitHub({
       state: { schemaVersion: 1, nightlies: [plannedEntry()] },
-      failUploadNames: [gpuiNames.checksums, `SHA256SUMS-${VERSION}-android.txt`],
+      failUploadNames: [`SHA256SUMS-${VERSION}-android.txt`],
     });
 
     const result = await publishNightlyRelease(
@@ -723,12 +527,9 @@ test("missing GPUI or Android checksums prevent those optional platforms from be
         repo: REPO,
         version: VERSION,
         commit: COMMIT,
-        platforms: "macos windows linux android gpui-macos gpui-linux",
+        platforms: "macos windows linux android",
         desktopRunId: "1001",
         androidRunId: "2001",
-        gpuiMacosDir: macosDir,
-        gpuiMacosSigned: true,
-        gpuiLinuxDir: linuxDir,
         workDir,
       },
       fake.deps,
@@ -736,8 +537,6 @@ test("missing GPUI or Android checksums prevent those optional platforms from be
 
     assert.equal(result.promoted, true);
     assert.equal(result.state.nightlies[0].platforms.android, undefined);
-    assert.equal(result.state.nightlies[0].platforms["gpui-macos"], undefined);
-    assert.equal(result.state.nightlies[0].platforms["gpui-linux"], undefined);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -878,50 +677,6 @@ test("starter desktop manifest placeholders keep the Nightly release as a privat
     );
 
     assert.equal(fake.targetRelease.draft, true);
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
-test("retrying GPUI Linux skips upload when an existing macOS binary has only a starter checksum placeholder", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-gpui-starter-sums-"));
-  try {
-    const { linuxDir } = writeGpuiFixtures(workDir, { linuxContent: "linux-retry" });
-    const gpuiNames = gpuiNightlyAssetNames(VERSION);
-    const entry = plannedEntry(VERSION, {
-      publishedAt: AT.toISOString(),
-      platforms: {
-        macos: { availableAt: AT.toISOString() },
-        windows: { availableAt: AT.toISOString() },
-        linux: { availableAt: AT.toISOString() },
-      },
-    });
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [entry] },
-      targetDraft: false,
-      initialTargetAssets: {
-        [gpuiNames.macos]: "existing-mac-dmg",
-        [gpuiNames.checksums]: "",
-      },
-      starterAssetNames: [gpuiNames.checksums],
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: VERSION,
-        commit: COMMIT,
-        platforms: "gpui-linux",
-        gpuiLinuxDir: linuxDir,
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.state.nightlies[0].platforms["gpui-linux"], undefined);
-    assert.equal(fake.targetAssets.has(gpuiNames.linux), false);
-    assert.equal(fake.targetAssets.get(gpuiNames.checksums), "");
-    assert.ok(fake.warnings.some((w) => w.includes("avoid dropping its checksum")));
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }

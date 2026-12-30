@@ -11,7 +11,6 @@ import type { ToastApi } from "@/components/toast-host";
 import { ToastApiProvider } from "@/contexts/toast-api-context";
 import { daemonConfigQueryKey } from "@/data/daemon-config";
 import { providersSnapshotQueryKey } from "@/data/providers-snapshot";
-import { KeyboardRoot } from "@/keyboard";
 import { createRealStack } from "@/navigation/route-location/testing";
 import { fakeHostRuntime } from "@/test/fake-host-runtime";
 import { HostRuntimeStoreProvider, type HostRuntimeStore } from "@/runtime/host-runtime";
@@ -792,9 +791,7 @@ function GuardedSurface({ surface }: { surface: "sheet" | "page" }) {
     <SafeAreaProvider initialMetrics={SAFE_AREA}>
       <ViewportProvider>
         <QueryClientProvider client={queryClient}>
-          <ToastApiProvider api={toast}>
-            <KeyboardRoot>{inner}</KeyboardRoot>
-          </ToastApiProvider>
+          <ToastApiProvider api={toast}>{inner}</ToastApiProvider>
         </QueryClientProvider>
       </ViewportProvider>
     </SafeAreaProvider>

@@ -20,18 +20,6 @@ export interface SplashShimmerStop {
   alpha: number;
 }
 
-export interface SplashShimmerStrip {
-  waveWidth: number;
-  stripWidth: number;
-  fromX: number;
-  toX: number;
-  stops: readonly SplashShimmerStop[];
-}
-
-function ceilPercent(value: number): number {
-  return Math.ceil(value * 100) / 100;
-}
-
 function roundPercent(value: number): number {
   return Math.round(value * 100) / 100;
 }
@@ -55,40 +43,6 @@ export const DESKTOP_SPLASH_SHIMMER_WAVE_WIDTH = getSplashShimmerWaveWidth(
   SPLASH_SHIMMER_PEAK_WIDTH,
 );
 
-/**
- * Computes a seamless horizontal gradient strip and its stop positions for a logo of `logoSize`:
- * `[0, logoSize]` and `[waveWidth, stripWidth]` are solid foreground color, while the shimmer
- * wave sits centered in the middle. Translating `fromX` (`-waveWidth`) -> `toX` (`0`) sweeps the
- * wave left-to-right across the logo with identical endpoints so looping never jumps.
- */
-export function getSplashShimmerStrip(
-  logoSize: number,
-  peakWidth: number = SPLASH_SHIMMER_PEAK_WIDTH,
-): SplashShimmerStrip {
-  const waveWidth = getSplashShimmerWaveWidth(logoSize, peakWidth);
-  const stripWidth = logoSize + waveWidth;
-  // Round up so each solid endcap always covers at least one full logo width at the loop boundary.
-  const capPct = ceilPercent((logoSize / stripWidth) * 100);
-  const troughOffsetPct = roundPercent(
-    ((waveWidth * SPLASH_SHIMMER_WAVE_TROUGH_OFFSET_RATIO) / stripWidth) * 100,
-  );
-  return {
-    waveWidth,
-    stripWidth,
-    fromX: -waveWidth,
-    toX: 0,
-    stops: [
-      { positionPercent: 0, alpha: 1 },
-      { positionPercent: capPct, alpha: 1 },
-      { positionPercent: roundPercent(50 - troughOffsetPct), alpha: SPLASH_SHIMMER_TROUGH_ALPHA },
-      { positionPercent: 50, alpha: 1 },
-      { positionPercent: roundPercent(50 + troughOffsetPct), alpha: SPLASH_SHIMMER_TROUGH_ALPHA },
-      { positionPercent: roundPercent(100 - capPct), alpha: 1 },
-      { positionPercent: 100, alpha: 1 },
-    ],
-  };
-}
-
 /** Builds the 90deg linear-gradient string for the Web/Electron CSS background-position sweep. */
 export function buildWebSplashShimmerGradient(color: string): string {
   const troughOffsetPct = roundPercent(SPLASH_SHIMMER_WAVE_TROUGH_OFFSET_RATIO * 100);
@@ -99,12 +53,4 @@ export function buildWebSplashShimmerGradient(color: string): string {
     { positionPercent: roundPercent(50 + troughOffsetPct), alpha: SPLASH_SHIMMER_TROUGH_ALPHA },
     { positionPercent: 100, alpha: 1 },
   ]);
-}
-
-/**
- * Builds the 90deg linear-gradient string for the seamless GPUI shimmer strip directly from
- * `strip.stops`, sharing wave contrast and spacing with Web/Electron.
- */
-export function buildSplashShimmerGradient(color: string, strip: SplashShimmerStrip): string {
-  return formatLinearGradient(color, strip.stops);
 }

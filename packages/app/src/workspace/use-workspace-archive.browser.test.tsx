@@ -17,7 +17,6 @@ import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { ToastProvider } from "@/contexts/toast-context";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import { registerWorkspaceRouteNavigationRef } from "@/navigation/workspace-route-navigation";
 import { getHostRuntimeStore, type HostRuntimeController } from "@/runtime/host-runtime";
 import type { UseWorkspaceScriptsMenuPagesInput } from "@/screens/workspace/scripts";
@@ -187,11 +186,9 @@ function MenuTestProviders({
 function OverlayTestProviders({ children }: { children: ReactNode }) {
   return (
     <GestureHandlerRootView style={FLEX_FILL_STYLE}>
-      <KeyboardRoot>
-        <PortalProvider>
-          <BottomSheetModalProvider>{children}</BottomSheetModalProvider>
-        </PortalProvider>
-      </KeyboardRoot>
+      <PortalProvider>
+        <BottomSheetModalProvider>{children}</BottomSheetModalProvider>
+      </PortalProvider>
     </GestureHandlerRootView>
   );
 }

@@ -21,7 +21,7 @@ Track hover on an outer plain `View` with `onPointerEnter`/`onPointerLeave`. Put
 
 ## Touch Fallback
 
-Use `useRevealsWithoutHover()` (`@/hooks/hover-reveal`), never `isNative`: iPad Safari is `isWeb` without hover, and GPUI is native with a mouse. List row controls (such as ⋮) use `useShowsRowControlsWithoutHover()`.
+Use `useRevealsWithoutHover()` (`@/hooks/hover-reveal`), never `isNative`: iPad Safari is `isWeb` without hover. List row controls (such as ⋮) use `useShowsRowControlsWithoutHover()`.
 
 ## Real Gaps With Floating Panels
 

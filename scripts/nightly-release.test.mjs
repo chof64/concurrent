@@ -359,20 +359,16 @@ test("a retry rebuilds only the platforms neither published nor staged on its dr
     let partial = recordAll(monday.state, monday.version, 14, ["npm"]);
     partial = recordStagedPlatform(partial, { version: monday.version, platform: "macos" }).state;
     partial = recordStagedPlatform(partial, { version: monday.version, platform: "android" }).state;
-    partial = recordStagedPlatform(partial, {
-      version: monday.version,
-      platform: "gpui-macos",
-    }).state;
     assert.deepEqual(retryNightly(partial, monday.version), {
       action: "build",
       version: monday.version,
       commit: monday.state.nightlies[0].commit,
-      platforms: ["windows", "linux", "ios", "gpui-linux"],
+      platforms: ["windows", "linux", "ios"],
     });
     const complete = markReleasePublished(partial, {
       version: monday.version,
       at: nightAt(14),
-      platforms: ["macos", "windows", "linux", "npm", "android", "ios", "gpui-macos", "gpui-linux"],
+      platforms: ["macos", "windows", "linux", "npm", "android", "ios"],
     }).state;
     assert.equal(retryNightly(complete, monday.version).action, "skip");
   } finally {
@@ -471,13 +467,13 @@ test("the command line plans, retries and renders from nightly.json with v<versi
     ]);
     assert.equal(
       planOutput,
-      `action=build\nversion=0.21.3-nightly.20261214.1\ntag=v0.21.3-nightly.20261214.1\ncommit=${source}\nplatforms=macos windows linux npm android ios gpui-macos gpui-linux\n`,
+      `action=build\nversion=0.21.3-nightly.20261214.1\ntag=v0.21.3-nightly.20261214.1\ncommit=${source}\nplatforms=macos windows linux npm android ios\n`,
     );
 
     repository.merge(202, "Reconnect after the laptop wakes from sleep");
     assert.equal(
       run(["retry", "--state", statePath, "--version", "0.21.3-nightly.20261214.1"]),
-      `action=build\nversion=0.21.3-nightly.20261214.1\ntag=v0.21.3-nightly.20261214.1\ncommit=${source}\nplatforms=macos windows linux npm android ios gpui-macos gpui-linux\n`,
+      `action=build\nversion=0.21.3-nightly.20261214.1\ntag=v0.21.3-nightly.20261214.1\ncommit=${source}\nplatforms=macos windows linux npm android ios\n`,
     );
     assert.match(
       run([
@@ -640,16 +636,7 @@ test("plan and retry include Android and iOS by default", () => {
       stable: { version: "0.21.3", tag: "v0.21.3" },
       now: nightAt(14),
     });
-    assert.deepEqual(planned.platforms, [
-      "macos",
-      "windows",
-      "linux",
-      "npm",
-      "android",
-      "ios",
-      "gpui-macos",
-      "gpui-linux",
-    ]);
+    assert.deepEqual(planned.platforms, ["macos", "windows", "linux", "npm", "android", "ios"]);
 
     const desktopDone = recordAll(planned.state, planned.version, 14, [
       "macos",
@@ -661,7 +648,7 @@ test("plan and retry include Android and iOS by default", () => {
       action: "build",
       version: planned.version,
       commit: repository.head(),
-      platforms: ["android", "ios", "gpui-macos", "gpui-linux"],
+      platforms: ["android", "ios"],
     });
   } finally {
     repository.cleanup();
@@ -1071,65 +1058,6 @@ test("reusable Android run lookup finds valid android-nightly-apk artifacts", ()
     }),
     301,
   );
-});
-
-test("notes include the GPUI preview section only when GPUI builds are attached", () => {
-  const { repository, tuesday } = runReleaseCycle();
-  try {
-    const withoutGpui = recordAll(tuesday.state, tuesday.version, 15, [
-      "macos",
-      "windows",
-      "linux",
-      "npm",
-    ]);
-    const notesWithoutGpui = renderNightlyNotes(withoutGpui, { repository: "getpaseo/paseo" });
-    assert.doesNotMatch(notesWithoutGpui, /Experimental native desktop preview \(GPUI\)/);
-    assert.doesNotMatch(notesWithoutGpui, /Paseo-GPUI-NATIVE-EXPERIMENTAL/);
-
-    const macosOnly = recordAll(tuesday.state, tuesday.version, 15, [
-      "macos",
-      "windows",
-      "linux",
-      "npm",
-      "gpui-macos",
-    ]);
-    const notesMacosOnly = renderNightlyNotes(macosOnly, { repository: "getpaseo/paseo" });
-    assert.match(notesMacosOnly, /testers on macOS 15\+ \(Apple Silicon\)\./);
-    assert.doesNotMatch(notesMacosOnly, /Linux x64 \(Vulkan\)/);
-
-    const withGpui = recordAll(tuesday.state, tuesday.version, 15, [
-      "macos",
-      "windows",
-      "linux",
-      "npm",
-      "gpui-macos",
-      "gpui-linux",
-    ]);
-    const snapshotBefore = serializeNightlyState(withGpui);
-    const notes = renderNightlyNotes(withGpui, { repository: "getpaseo/paseo" });
-
-    assert.equal(serializeNightlyState(withGpui), snapshotBefore);
-    const downloadsHeading = notes.indexOf("## Downloads");
-    const gpuiHeading = notes.indexOf("### Experimental native desktop preview (GPUI)");
-    const changesHeading = notes.indexOf("## Changes");
-
-    assert.ok(downloadsHeading !== -1);
-    assert.ok(gpuiHeading > downloadsHeading);
-    assert.ok(changesHeading > gpuiHeading);
-    assert.match(
-      notes,
-      /The `Paseo-GPUI-NATIVE-EXPERIMENTAL` files in \*\*Assets\*\* are an early native preview for testers on macOS 15\+ \(Apple Silicon\) and Linux x64 \(Vulkan\)\./,
-    );
-
-    // Re-rendering never duplicates the preview section.
-    const rerendered = renderNightlyNotes(parseNightlyState(snapshotBefore), {
-      repository: "getpaseo/paseo",
-    });
-    assert.equal(rerendered, notes);
-    assert.equal(rerendered.split("### Experimental native desktop preview (GPUI)").length - 1, 1);
-  } finally {
-    repository.cleanup();
-  }
 });
 
 test("notes omit iOS review status even when the first-ever iOS Nightly submission is pending", () => {

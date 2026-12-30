@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Image } from "expo-image";
 import { Platform, View, type StyleProp, type ViewStyle } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { supportsImageContextMenu, useImageContextMenu } from "@/components/image-context-menu";
 import type { ViewportFitOptions, ViewportSize } from "./geometry";
 import { measureImage } from "./image-size";
 import { ZoomableViewport } from "./index";
-import type { ViewportContextMenuEvent, ZoomableViewportAction } from "./types";
+import type { ZoomableViewportAction } from "./types";
 
 // Expo Image draws SVG as well as raster images; React Native's Image cannot draw SVG on native.
 const ViewportImage = withUnistyles(Image);
@@ -38,7 +37,6 @@ export function ZoomableImage({
   onError,
   onPressOutsideContent,
   style,
-  suggestedFileName,
   testID = "zoomable-image",
   wheelActivation = "always",
 }: ZoomableImageProps) {
@@ -46,19 +44,7 @@ export function ZoomableImage({
   const resolvedSize = contentSize ?? (loaded?.uri === uri ? loaded.size : null);
   const source = useMemo(() => ({ uri }), [uri]);
   const [paintedUri, setPaintedUri] = useState<string | null>(null);
-  const imageMenu = useImageContextMenu(`${testID}-context-menu`);
-  const { close: closeImageMenu, open: openImageMenu } = imageMenu;
   const handleLoad = useCallback(() => setPaintedUri(uri), [uri]);
-  const handleContentContextMenu = useCallback(
-    ({ pageX, pageY }: ViewportContextMenuEvent) => {
-      openImageMenu({ uri, pageX, pageY, suggestedFileName });
-    },
-    [openImageMenu, suggestedFileName, uri],
-  );
-
-  useEffect(() => {
-    closeImageMenu();
-  }, [closeImageMenu, uri]);
 
   useEffect(() => {
     if (contentSize) return;
@@ -84,38 +70,34 @@ export function ZoomableImage({
   }
 
   return (
-    <>
-      <ZoomableViewport
-        accessibilityLabel={accessibilityLabel}
-        actions={actions}
-        contentSize={resolvedSize}
-        fit={fit}
-        maxScale={maxScale}
-        minScale={minScale}
-        onContentContextMenu={supportsImageContextMenu ? handleContentContextMenu : undefined}
-        onPressOutsideContent={onPressOutsideContent}
-        style={[style, paintedUri !== uri && styles.loading]}
-        testID={testID}
-        wheelActivation={wheelActivation}
-      >
-        <ViewportImage
-          // Expo Image leaves web draggable unset, so <img> starts a native browser drag that
-          // cancels pointer panning; disabling it here keeps pointer events intact for context menus.
-          draggable={false}
-          // No transition, so the image appears together with its toolbar.
-          transition={null}
-          // The viewport already fits the image's aspect ratio. On Android, fill selects
-          // Expo Image's bitmap size cap while preserving detail below that cap for zoom.
-          contentFit={Platform.OS === "android" ? "fill" : "contain"}
-          onError={onError}
-          onLoad={handleLoad}
-          source={source}
-          style={styles.image}
-          testID={`${testID}-image`}
-        />
-      </ZoomableViewport>
-      {imageMenu.menu}
-    </>
+    <ZoomableViewport
+      accessibilityLabel={accessibilityLabel}
+      actions={actions}
+      contentSize={resolvedSize}
+      fit={fit}
+      maxScale={maxScale}
+      minScale={minScale}
+      onPressOutsideContent={onPressOutsideContent}
+      style={[style, paintedUri !== uri && styles.loading]}
+      testID={testID}
+      wheelActivation={wheelActivation}
+    >
+      <ViewportImage
+        // Expo Image leaves web draggable unset, so <img> starts a native browser drag that
+        // cancels pointer panning; disabling it here keeps pointer events intact for context menus.
+        draggable={false}
+        // No transition, so the image appears together with its toolbar.
+        transition={null}
+        // The viewport already fits the image's aspect ratio. On Android, fill selects
+        // Expo Image's bitmap size cap while preserving detail below that cap for zoom.
+        contentFit={Platform.OS === "android" ? "fill" : "contain"}
+        onError={onError}
+        onLoad={handleLoad}
+        source={source}
+        style={styles.image}
+        testID={`${testID}-image`}
+      />
+    </ZoomableViewport>
   );
 }
 

@@ -207,19 +207,6 @@ describe("buildViewportSnapshotFromWeb", () => {
 
     expect(snapshot.occlusions).toEqual([{ x: 1062, y: 0, width: 138, height: 36 }]);
   });
-
-  it("zeros the top inset when requested by GPUI", () => {
-    const snapshot = buildViewportSnapshotFromWeb({
-      width: 1280,
-      height: 800,
-      fontScale: 1,
-      safeArea: { top: 28, right: 0, bottom: 12, left: 0 },
-      chromeObstruction: null,
-      zeroTopInset: true,
-    });
-
-    expect(snapshot.safeArea).toEqual({ top: 0, right: 0, bottom: 12, left: 0 });
-  });
 });
 
 describe("areNativeGeometryEventsEqual", () => {

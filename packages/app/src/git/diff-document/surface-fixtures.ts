@@ -39,7 +39,7 @@ interface SurfaceOverrides {
   scrollStateRef?: DiffSurfaceProps["scrollStateRef"];
 }
 
-/** Props for a read-only GPUI diff, as the diff document passes them. */
+/** Props for a read-only diff, as the diff document passes them. */
 export function surfaceProps({
   mode = { kind: "commit" },
   wrapLines = false,

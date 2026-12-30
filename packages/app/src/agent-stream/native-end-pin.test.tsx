@@ -1,30 +1,11 @@
 // @vitest-environment jsdom
 
 import { render } from "@testing-library/react";
-import { createRef, forwardRef, useLayoutEffect } from "react";
-import { Animated, type ScrollView, View } from "react-native";
+import { createRef } from "react";
+import { type ScrollView, View } from "react-native";
 import { describe, expect, it, vi } from "vitest";
-import { EndPinnedScrollView, type EndPinMode, resolveInitialEndPinMode } from "./native-end-pin";
-import {
-  createGpuiEndPinnedScrollView,
-  getInitialEndPinMode as getGpuiInitialEndPinMode,
-  type GpuiAnimatedScrollViewProps,
-} from "./native-end-pin.gpui";
+import { EndPinnedScrollView, resolveInitialEndPinMode } from "./native-end-pin";
 import { schedulePostCommitTask } from "./post-commit-task";
-
-const MVCP = { minIndexForVisible: 0 };
-
-function createSpyScrollView(onCommit: (props: GpuiAnimatedScrollViewProps) => void) {
-  return forwardRef<ScrollView, GpuiAnimatedScrollViewProps>(
-    function SpyScrollView(props, forwardedRef) {
-      useLayoutEffect(() => {
-        onCommit(props);
-      });
-      const { pinToEnd: _pinToEnd, ...scrollProps } = props;
-      return <Animated.ScrollView {...scrollProps} ref={forwardedRef} />;
-    },
-  );
-}
 
 describe("native-end-pin (default)", () => {
   it("reports native initial end-pinning only on Android and never synchronous", () => {
@@ -55,12 +36,6 @@ describe("native-end-pin (default)", () => {
 describe("post-commit committed content size reporting", () => {
   const ADAPTERS = [
     { name: "default", Component: EndPinnedScrollView, width: 390, height: 640 },
-    {
-      name: "gpui",
-      Component: createGpuiEndPinnedScrollView(createSpyScrollView(() => {})),
-      width: 420,
-      height: 780,
-    },
   ] as const;
 
   it("runs in a post-commit microtask ahead of macrotasks and cancels cleanly", async () => {
@@ -144,47 +119,6 @@ describe("post-commit committed content size reporting", () => {
       unmount();
       await new Promise<void>((resolve) => queueMicrotask(resolve));
       expect(onContentSizeChange).toHaveBeenCalledTimes(1);
-    },
-  );
-});
-
-describe("native-end-pin (gpui)", () => {
-  it("reports synchronous initial end-pinning", () => {
-    expect(getGpuiInitialEndPinMode()).toBe("synchronous");
-  });
-
-  it.each<{ mode: EndPinMode; expectedPinToEnd: boolean }>([
-    { mode: "initial", expectedPinToEnd: true },
-    { mode: "following", expectedPinToEnd: true },
-    { mode: "off", expectedPinToEnd: false },
-  ])(
-    "passes pinToEnd=$expectedPinToEnd for endPinMode=$mode without dummy anchor views",
-    ({ mode, expectedPinToEnd }) => {
-      let committedProps: GpuiAnimatedScrollViewProps | null = null;
-      const ref = createRef<ScrollView>();
-      const TestEndPinnedScrollView = createGpuiEndPinnedScrollView(
-        createSpyScrollView((props) => {
-          committedProps = props;
-        }),
-      );
-      const child = <View testID="chat-row" />;
-
-      const { container } = render(
-        <TestEndPinnedScrollView ref={ref} endPinMode={mode} maintainVisibleContentPosition={MVCP}>
-          {child}
-        </TestEndPinnedScrollView>,
-      );
-
-      expect(committedProps).not.toBeNull();
-      expect(committedProps!.pinToEnd).toBe(expectedPinToEnd);
-      expect(committedProps!.innerViewRef).toBeDefined();
-      expect(committedProps!.maintainVisibleContentPosition).toEqual(
-        mode === "off" ? MVCP : undefined,
-      );
-      expect(ref.current).not.toBeNull();
-      expect(container.querySelector("#paseo-initial-end-pin")).toBeNull();
-      expect(container.querySelector("#paseo-end-pin")).toBeNull();
-      expect(container.querySelector('[data-testid="chat-row"]')).not.toBeNull();
     },
   );
 });

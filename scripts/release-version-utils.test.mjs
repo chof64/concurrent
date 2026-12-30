@@ -258,8 +258,6 @@ const ignoredPackageDirs = new Set([
   "release",
 ]);
 
-const pinnedReleaseTarballUrl =
-  /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/#?\s]+\/[^/#?\s]+\.tgz$/;
 const approvedZodAotTarballUrl =
   "https://github.com/getpaseo/zod-aot/releases/download/v0.21.9-paseo.1/zod-aot-0.21.9-paseo.1.tgz";
 
@@ -302,11 +300,6 @@ function isAllowedDependencySpec({
       );
       return targetDir === workspacePackagesByName.get(name);
     }
-  }
-
-  // packages/app/gpui consumes exact immutable release tarballs for react-native-gpui/reanimated forks.
-  if (relativePath === "packages/app/gpui/package.json" && pinnedReleaseTarballUrl.test(version)) {
-    return true;
   }
 
   // Temporary fork pin for zod-aot devDependency until upstream PRs #330-#332 ship.

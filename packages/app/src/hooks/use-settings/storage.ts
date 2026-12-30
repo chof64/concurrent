@@ -432,30 +432,16 @@ function replaceAppSettingsCache(queryClient: QueryClient, next: AppSettings): v
   queryClient.setQueryData<AppSettings>(APP_SETTINGS_QUERY_KEY, next);
 }
 
-/**
- * Builds the `useLocalQuery` options for app settings. When `initialSettings` is seeded from a
- * synchronous startup read, `refetchOnMount` returns `"always"` for the untouched seed
- * (`dataUpdatedAt === 0`) because `staleTimeMs: "untilInvalidated"` uses `staleTime: Infinity`.
- * After the single reconciliation fetch succeeds (`dataUpdatedAt > 0`), remounts skip the read
- * unless invalidated.
- */
+/** Builds the `useLocalQuery` options for app settings. */
 export function createAppSettingsQueryOptions(input: {
-  initialSettings: AppSettings | null;
   queryFn: (context: { signal: AbortSignal }) => Promise<AppSettings>;
 }) {
-  const { initialSettings, queryFn } = input;
   return {
     queryKey: APP_SETTINGS_QUERY_KEY,
-    queryFn,
+    queryFn: input.queryFn,
     dataShape: "value" as const,
     staleTimeMs: "untilInvalidated" as const,
-    refetchOnMount: initialSettings
-      ? (query: { state: { isInvalidated: boolean; dataUpdatedAt: number } }) => {
-          if (query.state.dataUpdatedAt === 0) return "always" as const;
-          return query.state.isInvalidated;
-        }
-      : false,
-    ...(initialSettings ? { initialData: initialSettings, initialDataUpdatedAt: 0 } : {}),
+    refetchOnMount: false as const,
     gcTime: Infinity,
   };
 }
@@ -466,12 +452,9 @@ export async function saveAppSettings(input: {
   deps: SettingsDeps;
 }): Promise<void> {
   return enqueueSettingsMutation(input.queryClient, async () => {
-    // An untouched startup seed (`dataUpdatedAt === 0`) may hold fallback defaults rather than the
-    // persisted settings (e.g. legacy `@paseo:settings` recovery or a failed sync read). Only merge
-    // synchronously against settled cache data; otherwise load from storage first.
     const queryState = input.queryClient.getQueryState<AppSettings>(APP_SETTINGS_QUERY_KEY);
     const storedCurrent =
-      queryState?.data !== undefined && queryState.dataUpdatedAt > 0
+      queryState?.data !== undefined
         ? queryState.data
         : await loadAppSettingsFromStorage(input.deps);
     const current = normalizeAppSettings(storedCurrent);

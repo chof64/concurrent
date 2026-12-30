@@ -40,7 +40,6 @@ import { useGlobalWorkspaceArchiveAction } from "@/hooks/use-global-workspace-ar
 import { useKeyedState } from "@/hooks/use-keyed-state";
 import { useCombinedMeasuredWidthSelection, useMeasuredWidth } from "@/hooks/use-measured-width";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import { useWorkspaceExplorerGestureEnabled } from "@/mobile-panels/explorer-open-gesture";
 import { createWorkspaceSwitch } from "@/mobile-panels/workspace-switch";
 import {
@@ -196,14 +195,12 @@ function ModelSheetInnerProviders({ children }: { children: React.ReactNode }) {
   return (
     <ViewportProvider>
       <CoreRegistriesProvider>
-        <KeyboardRoot>
-          <PortalProvider>
-            <BottomSheetModalProvider>
-              {children}
-              <PortalHost name="modal" />
-            </BottomSheetModalProvider>
-          </PortalProvider>
-        </KeyboardRoot>
+        <PortalProvider>
+          <BottomSheetModalProvider>
+            {children}
+            <PortalHost name="modal" />
+          </BottomSheetModalProvider>
+        </PortalProvider>
       </CoreRegistriesProvider>
     </ViewportProvider>
   );
@@ -1217,11 +1214,9 @@ describe("narrowed route-commit subscribers", () => {
         root.render(
           <ToastApiProvider api={TEST_TOAST}>
             <CoreRegistriesProvider registries={core}>
-              <KeyboardRoot>
-                <RouteLocationProvider store={store}>
-                  <ArchiveShortcutProbe />
-                </RouteLocationProvider>
-              </KeyboardRoot>
+              <RouteLocationProvider store={store}>
+                <ArchiveShortcutProbe />
+              </RouteLocationProvider>
             </CoreRegistriesProvider>
           </ToastApiProvider>,
         );

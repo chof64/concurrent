@@ -14,7 +14,6 @@ import type { ToastApi } from "@/components/toast-host";
 import { ToastApiProvider } from "@/contexts/toast-api-context";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import type { ProviderSelectorProvider } from "@/provider-selection/provider-selection";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 import { layoutDelivery } from "@/test/resize";
@@ -136,14 +135,12 @@ function mount(node: ReactNode) {
       <OuterProviders client={queryClient!}>
         <ViewportProvider>
           <CoreRegistriesProvider>
-            <KeyboardRoot>
-              <PortalProvider>
-                <BottomSheetModalProvider>
-                  {node}
-                  <PortalHost name="modal" />
-                </BottomSheetModalProvider>
-              </PortalProvider>
-            </KeyboardRoot>
+            <PortalProvider>
+              <BottomSheetModalProvider>
+                {node}
+                <PortalHost name="modal" />
+              </BottomSheetModalProvider>
+            </PortalProvider>
           </CoreRegistriesProvider>
         </ViewportProvider>
       </OuterProviders>,
@@ -502,14 +499,12 @@ function rerender(node: ReactNode) {
       <OuterProviders client={queryClient!}>
         <ViewportProvider>
           <CoreRegistriesProvider>
-            <KeyboardRoot>
-              <PortalProvider>
-                <BottomSheetModalProvider>
-                  {node}
-                  <PortalHost name="modal" />
-                </BottomSheetModalProvider>
-              </PortalProvider>
-            </KeyboardRoot>
+            <PortalProvider>
+              <BottomSheetModalProvider>
+                {node}
+                <PortalHost name="modal" />
+              </BottomSheetModalProvider>
+            </PortalProvider>
           </CoreRegistriesProvider>
         </ViewportProvider>
       </OuterProviders>,

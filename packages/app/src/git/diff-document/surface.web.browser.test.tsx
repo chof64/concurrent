@@ -13,7 +13,7 @@ import { WorkspaceScreenModelProvider } from "@/workspace/context";
 import { workspaceRef } from "@/workspace/ref";
 import { createTestWorkspaceScreenModel } from "@/workspace/screen-model/testing";
 import type { ReviewDraftComment } from "@/review";
-import { SILENT_TOASTS, surfaceProps } from "./gpui-surface-fixtures";
+import { SILENT_TOASTS, surfaceProps } from "./surface-fixtures";
 import { DiffSurface } from "./surface.web";
 
 const ZERO_INSETS = { top: 0, right: 0, bottom: 0, left: 0 };

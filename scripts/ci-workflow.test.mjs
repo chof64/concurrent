@@ -1376,7 +1376,7 @@ test("npm release offers a main-only canary with trusted publishing", () => {
   for (const [, action] of actions) assert.match(action, /@[a-f0-9]{40}$/);
 });
 
-test("nightly workflow builds signed GPUI macOS and Linux x64 in parallel with Electron", () => {
+test("nightly workflow pins actions and wires plan and publish jobs", () => {
   const workflowSource = readFileSync(new URL(".github/workflows/nightly.yml", repoRoot), "utf8");
   const parsed = loadWorkflowYaml(".github/workflows/nightly.yml");
   assert.equal(parsed.name, "Nightly");
@@ -1386,53 +1386,6 @@ test("nightly workflow builds signed GPUI macOS and Linux x64 in parallel with E
     assert.match(line, /@[a-f0-9]{40}\s+# /);
   }
 
-  const linuxDepsStep = parsed.jobs["gpui-linux"].steps.find(
-    (step) => step.name === "Install Linux GPUI build dependencies",
-  );
-  assert.ok(linuxDepsStep, "linux deps step exists");
-  assert.equal(linuxDepsStep.run, "bash scripts/install-gpui-linux-deps.sh");
-  const linuxDeps = readFileSync(new URL("scripts/install-gpui-linux-deps.sh", repoRoot), "utf8");
-  assert.match(linuxDeps, /\blibfontconfig-dev\b/);
-  assert.match(linuxDeps, /\blibfreetype-dev\b/);
-
-  for (const [jobName, platformDir, buildStepName] of [
-    ["gpui-macos", "macos", "Build macOS GPUI app bundle"],
-    ["gpui-linux", "linux", "Build, package, and smoke-check Linux x64 GPUI archive"],
-  ]) {
-    const job = parsed.jobs[jobName];
-    assert.deepEqual(job.permissions, { contents: "read" });
-    assert.equal(job.needs, "plan");
-    const checkoutStep = job.steps.find((step) => step.uses?.startsWith("actions/checkout@"));
-    assert.equal(checkoutStep?.with?.ref, "${{ needs.plan.outputs.commit }}");
-    const verifyShaStep = job.steps.find(
-      (step) => step.name === "Verify checked-out Nightly commit",
-    );
-    assert.ok(verifyShaStep, `${jobName} verifies checked-out commit`);
-    const cacheStep = job.steps.find((step) => step.name === "Cache Cargo and GPUI target");
-    assert.ok(cacheStep, `${jobName} cache step exists`);
-    assert.match(cacheStep.with.path, new RegExp(`\\.artifacts/gpui/${platformDir}/native-deps`));
-    const clearCmakeStep = job.steps.find(
-      (step) => step.name === "Clear restored CMake cache before configure",
-    );
-    assert.ok(clearCmakeStep, `${jobName} clears restored CMakeCache.txt`);
-    const buildStep = job.steps.find((step) => step.name === buildStepName);
-    assert.equal(
-      buildStep?.env?.RN_GPUI_NATIVE_DEPS_CACHE,
-      `\${{ github.workspace }}/.artifacts/gpui/${platformDir}/native-deps`,
-    );
-  }
-
-  const macosJob = parsed.jobs["gpui-macos"];
-  assert.match(
-    macosJob.outputs.signed_notarized,
-    /steps\.signing_secrets\.outputs\.enabled == 'true' && steps\.sign_notarize\.outcome == 'success'/,
-  );
-  assert.equal(macosJob.outputs.artifact_id, "${{ steps.upload_macos.outputs.artifact-id }}");
-  assert.equal(
-    parsed.jobs["gpui-linux"].outputs.artifact_id,
-    "${{ steps.upload_linux.outputs.artifact-id }}",
-  );
-
   const planJob = parsed.jobs.plan;
   const saveStep = planJob.steps.find((step) => step.name === "Save the draft release");
   assert.ok(saveStep, "save draft release step exists");
@@ -1440,26 +1393,8 @@ test("nightly workflow builds signed GPUI macOS and Linux x64 in parallel with E
   assert.doesNotMatch(saveStep.run, /gh api[^\n]*--jq[^\n]*--arg/);
 
   const publishJob = parsed.jobs.publish;
-  assert.deepEqual(publishJob.needs, [
-    "plan",
-    "desktop",
-    "gpui-macos",
-    "gpui-linux",
-    "npm",
-    "android",
-    "ios",
-  ]);
+  assert.deepEqual(publishJob.needs, ["plan", "desktop", "npm", "android", "ios"]);
   assert.match(publishJob.if, /!cancelled\(\)/);
-  const downloads = publishJob.steps.filter((step) =>
-    step.uses?.startsWith("actions/download-artifact@"),
-  );
-  assert.deepEqual(
-    downloads.map((step) => step.with["artifact-ids"]),
-    ["${{ needs.gpui-macos.outputs.artifact_id }}", "${{ needs.gpui-linux.outputs.artifact_id }}"],
-  );
-  assert.equal(downloads[0]["continue-on-error"], true);
-  assert.equal(downloads[1]["continue-on-error"], true);
-  assert.match(downloads[0].if, /needs\.gpui-macos\.outputs\.signed_notarized == 'true'/);
 });
 
 test("Nightly iOS passes nightly.json via workflow artifact under least-privilege permissions and gives ASC processing a 60-minute budget", () => {

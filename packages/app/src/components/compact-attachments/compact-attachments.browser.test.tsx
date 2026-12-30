@@ -8,7 +8,6 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { i18n } from "@/i18n/i18next";
-import { KeyboardRoot } from "@/keyboard";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 import { isShown } from "@/test/visibility";
 import {
@@ -49,14 +48,12 @@ function wrap(node: React.ReactNode) {
     <SafeAreaProvider initialMetrics={SAFE_AREA}>
       <ViewportProvider>
         <CoreRegistriesProvider>
-          <KeyboardRoot>
-            <PortalProvider>
-              <BottomSheetModalProvider>
-                {node}
-                <PortalHost name="modal" />
-              </BottomSheetModalProvider>
-            </PortalProvider>
-          </KeyboardRoot>
+          <PortalProvider>
+            <BottomSheetModalProvider>
+              {node}
+              <PortalHost name="modal" />
+            </BottomSheetModalProvider>
+          </PortalProvider>
         </CoreRegistriesProvider>
       </ViewportProvider>
     </SafeAreaProvider>

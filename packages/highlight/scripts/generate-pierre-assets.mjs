@@ -1,5 +1,5 @@
 // Writes the Pierre engine's WebAssembly, language names and scopes into a source module, so no
-// runtime has to locate a `.wasm` file: standalone Bun binaries, app.asar, Metro web and GPUI load
+// runtime has to locate a `.wasm` file: standalone Bun binaries, app.asar, and Metro web load
 // it as code. This is the one place that knows how the package lays out its files.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
