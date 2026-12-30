@@ -12,7 +12,7 @@ import {
   parseAnchorIds,
   parseHeadings,
 } from "./docs";
-import { getTranslator, type Locale } from "./i18n";
+import { type Locale } from "./i18n";
 import { buildLlmsTxt } from "./llms";
 
 function sidebar(product: DocsProductId, locale: Locale): DocsNavNode[] {
@@ -31,16 +31,9 @@ function outline(nodes: DocsNavNode[], depth = 0): string[] {
   ]);
 }
 
-function categoryLabels(locale: Locale): string[] {
-  return getDocsProducts(locale)
-    .flatMap((product) => product.tree)
-    .filter((node): node is Extract<DocsNavNode, { type: "category" }> => node.type === "category")
-    .map((node) => node.label);
-}
-
 describe("docs frontmatter", () => {
-  it.each(["en", "zh-CN"] as const)("gives every %s page a title and a description", (locale) => {
-    const incomplete = getDocs(locale)
+  it("gives every page a title and a description", () => {
+    const incomplete = getDocs("en")
       .filter((doc) => !doc.frontmatter.title || !doc.frontmatter.description)
       .map((doc) => doc.sourcePath);
     expect(incomplete).toEqual([]);
@@ -55,8 +48,8 @@ describe("docs frontmatter", () => {
 });
 
 describe("docs products", () => {
-  it.each(["en", "zh-CN"] as const)("opens each %s product on its own first page", (locale) => {
-    expect(getDocsProducts(locale).map(({ id, href }) => [id, href])).toEqual([
+  it("opens each product on its own first page", () => {
+    expect(getDocsProducts("en").map(({ id, href }) => [id, href])).toEqual([
       ["core", "/docs"],
       ["hub", "/docs/hub"],
     ]);
@@ -163,72 +156,53 @@ describe("docs products", () => {
       "  FAQ",
     ]);
   });
-
-  it("names every sidebar section in Chinese", () => {
-    const t = getTranslator("zh-CN");
-    const unnamed = categoryLabels("en").filter(
-      (label) => !t(`docs.categories.${label}`, { defaultValue: "" }),
-    );
-    expect(unnamed).toEqual([]);
-  });
 });
 
 describe("provider documentation", () => {
-  it.each(["en", "zh-CN"] as const)(
-    "nests all native provider pages and Custom providers under Providers in %s",
-    (locale) => {
-      const features = section("core", "Features", locale);
-      const providers =
-        features && features.type === "category"
-          ? features.children.find(
-              (node) => node.type === "group" && node.href === "/docs/providers",
-            )
-          : undefined;
-      expect(providers).toMatchObject({
-        type: "group",
-        href: "/docs/providers",
-        children: [
-          { href: "/docs/providers/antigravity" },
-          { href: "/docs/providers/claude-code" },
-          { href: "/docs/providers/codex" },
-          { href: "/docs/providers/fx" },
-          { href: "/docs/providers/github-copilot" },
-          { href: "/docs/providers/hoplite" },
-          { href: "/docs/providers/mistral-vibe" },
-          { href: "/docs/providers/muse-code" },
-          { href: "/docs/providers/omp" },
-          { href: "/docs/providers/opencode" },
-          { href: "/docs/providers/pi" },
-          { href: "/docs/providers/custom" },
-        ],
-      });
-    },
-  );
+  it("nests all native provider pages and Custom providers under Providers", () => {
+    const features = section("core", "Features", "en");
+    const providers =
+      features && features.type === "category"
+        ? features.children.find((node) => node.type === "group" && node.href === "/docs/providers")
+        : undefined;
+    expect(providers).toMatchObject({
+      type: "group",
+      href: "/docs/providers",
+      children: [
+        { href: "/docs/providers/antigravity" },
+        { href: "/docs/providers/claude-code" },
+        { href: "/docs/providers/codex" },
+        { href: "/docs/providers/fx" },
+        { href: "/docs/providers/github-copilot" },
+        { href: "/docs/providers/hoplite" },
+        { href: "/docs/providers/mistral-vibe" },
+        { href: "/docs/providers/muse-code" },
+        { href: "/docs/providers/omp" },
+        { href: "/docs/providers/opencode" },
+        { href: "/docs/providers/pi" },
+        { href: "/docs/providers/custom" },
+      ],
+    });
+  });
 
-  it.each([
-    ["en", "https://paseo.sh/docs"],
-    ["zh-CN", "https://paseo.sh/zh-CN/docs"],
-  ] as const)(
-    "lists each provider page in the %s llms.txt, in sidebar order",
-    (locale, docsUrl) => {
-      const llms = buildLlmsTxt(locale);
-      const positions = [
-        "providers.md",
-        "providers/antigravity.md",
-        "providers/codex.md",
-        "providers/pi.md",
-        "providers/custom.md",
-      ].map((page) => llms.indexOf(`(${docsUrl}/${page})`));
+  it("lists each provider page in llms.txt, in sidebar order", () => {
+    const llms = buildLlmsTxt("en");
+    const positions = [
+      "providers.md",
+      "providers/antigravity.md",
+      "providers/codex.md",
+      "providers/pi.md",
+      "providers/custom.md",
+    ].map((page) => llms.indexOf(`(https://paseo.sh/docs/${page})`));
 
-      expect(positions).not.toContain(-1);
-      expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    },
-  );
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
 });
 
 describe("plugin and hook documentation", () => {
-  it.each(["en", "zh-CN"] as const)("resolves worktree placement hook links in %s", (locale) => {
-    const pluginsRef = getDoc("reference/plugins", locale)!;
+  it("resolves worktree placement hook links", () => {
+    const pluginsRef = getDoc("reference/plugins", "en")!;
     expect(parseHeadings(pluginsRef.content).map((heading) => heading.id)).toContain(
       "worktreecreatebefore",
     );
@@ -237,7 +211,6 @@ describe("plugin and hook documentation", () => {
 
   it("removes plugins/migration and redirects legacy plugin URLs without loops", () => {
     expect(getDoc("plugins/migration", "en")).toBeUndefined();
-    expect(getDoc("plugins/migration", "zh-CN")).toBeUndefined();
 
     for (const version of ["v0.7", "v0.8"]) {
       const cases = [
@@ -332,98 +305,89 @@ describe("legacy redirects", () => {
     }
   }
 
-  it.each(["en", "zh-CN"] as const)(
-    "maps every legacy fragment redirect to a live page and anchor in %s",
-    (locale) => {
-      for (const [legacy, target] of Object.entries(LEGACY_DOCS_FRAGMENT_REDIRECTS)) {
-        const [legacyPath, legacyHash] = legacy.split("#");
-        expect(getLegacyDocsFragmentRedirect(legacyPath!, `#${legacyHash!}`)).toBe(target);
-        expectLiveDocTarget(target, locale);
-      }
-    },
-  );
+  it("maps every legacy fragment redirect to a live page and anchor", () => {
+    for (const [legacy, target] of Object.entries(LEGACY_DOCS_FRAGMENT_REDIRECTS)) {
+      const [legacyPath, legacyHash] = legacy.split("#");
+      expect(getLegacyDocsFragmentRedirect(legacyPath!, `#${legacyHash!}`)).toBe(target);
+      expectLiveDocTarget(target, "en");
+    }
+  });
 
-  it.each(["en", "zh-CN"] as const)(
-    "preserves external deep-link anchors and legacy bookmarks across %s docs",
-    (locale) => {
-      const expectedDirect = [
-        "/docs/configuration#password-authentication",
-        "/docs/security#direct-connections",
-        "/docs/reference/plugins#authentication-sources",
-        "/docs/reference/cli#paseo-auth",
-        "/docs/reference/cli#paseo-hooks",
-      ];
-      for (const target of expectedDirect) {
-        expectLiveDocTarget(target, locale);
-      }
+  it("preserves external deep-link anchors and legacy bookmarks across docs", () => {
+    const expectedDirect = [
+      "/docs/configuration#password-authentication",
+      "/docs/security#direct-connections",
+      "/docs/reference/plugins#authentication-sources",
+      "/docs/reference/cli#paseo-auth",
+      "/docs/reference/cli#paseo-hooks",
+    ];
+    for (const target of expectedDirect) {
+      expectLiveDocTarget(target, "en");
+    }
 
-      // Independent legacy bookmarks checked end-to-end through server + fragment redirects.
-      const legacyBookmarks: readonly (readonly [string, string])[] = [
-        ["/docs/cli#quick-reference", "/docs/reference/cli"],
-        ["/docs/cli#running-agents", "/docs/reference/cli#paseo-run"],
-        ["/docs/cli#viewing-logs", "/docs/reference/cli#paseo-logs"],
-        ["/docs/cli#schedules", "/docs/reference/cli#paseo-schedule"],
-        ["/docs/cli#global-options", "/docs/reference/cli#global-options"],
-        ["/docs/cli#waiting-for-agents", "/docs/reference/cli#paseo-wait"],
-        ["/docs/mcp#mental-model", "/docs/mcp#built-in-paseo-tools"],
-        ["/docs/browser-tools#interacting", "/docs/reference/mcp#browser-tools"],
-        [
-          "/docs/worktrees/worktreeinclude#copy-your-local-configuration",
-          "/docs/worktrees#copy-local-files-with-worktreeinclude",
-        ],
-        [
-          "/docs/worktrees/worktreeinclude#run-commands-during-setup",
-          "/docs/worktrees#setup-and-teardown",
-        ],
-      ];
-      for (const [bookmark, expectedTarget] of legacyBookmarks) {
-        const [rawPath, rawHash] = bookmark.split("#");
-        const pathAfterServerRedirect = getLegacyDocsRedirect(rawPath!) ?? rawPath!;
-        const finalTarget =
-          getLegacyDocsFragmentRedirect(pathAfterServerRedirect, `#${rawHash!}`) ??
-          `${pathAfterServerRedirect}#${rawHash!}`;
-        expect(finalTarget).toBe(expectedTarget);
-        expectLiveDocTarget(finalTarget, locale);
-      }
-    },
-  );
+    // Independent legacy bookmarks checked end-to-end through server + fragment redirects.
+    const legacyBookmarks: readonly (readonly [string, string])[] = [
+      ["/docs/cli#quick-reference", "/docs/reference/cli"],
+      ["/docs/cli#running-agents", "/docs/reference/cli#paseo-run"],
+      ["/docs/cli#viewing-logs", "/docs/reference/cli#paseo-logs"],
+      ["/docs/cli#schedules", "/docs/reference/cli#paseo-schedule"],
+      ["/docs/cli#global-options", "/docs/reference/cli#global-options"],
+      ["/docs/cli#waiting-for-agents", "/docs/reference/cli#paseo-wait"],
+      ["/docs/mcp#mental-model", "/docs/mcp#built-in-paseo-tools"],
+      ["/docs/browser-tools#interacting", "/docs/reference/mcp#browser-tools"],
+      [
+        "/docs/worktrees/worktreeinclude#copy-your-local-configuration",
+        "/docs/worktrees#copy-local-files-with-worktreeinclude",
+      ],
+      [
+        "/docs/worktrees/worktreeinclude#run-commands-during-setup",
+        "/docs/worktrees#setup-and-teardown",
+      ],
+    ];
+    for (const [bookmark, expectedTarget] of legacyBookmarks) {
+      const [rawPath, rawHash] = bookmark.split("#");
+      const pathAfterServerRedirect = getLegacyDocsRedirect(rawPath!) ?? rawPath!;
+      const finalTarget =
+        getLegacyDocsFragmentRedirect(pathAfterServerRedirect, `#${rawHash!}`) ??
+        `${pathAfterServerRedirect}#${rawHash!}`;
+      expect(finalTarget).toBe(expectedTarget);
+      expectLiveDocTarget(finalTarget, "en");
+    }
+  });
 });
 
 describe("internal docs links and anchors", () => {
-  it.each(["en", "zh-CN"] as const)(
-    "resolves every internal /docs link and #anchor across all %s docs",
-    (locale) => {
-      const docs = getDocs(locale);
-      const anchorsByHref = new Map(docs.map((doc) => [doc.href, parseAnchorIds(doc.content)]));
-      const broken: string[] = [];
+  it("resolves every internal /docs link and #anchor across all docs", () => {
+    const docs = getDocs("en");
+    const anchorsByHref = new Map(docs.map((doc) => [doc.href, parseAnchorIds(doc.content)]));
+    const broken: string[] = [];
 
-      for (const doc of docs) {
-        // Strip fenced code blocks so example snippets do not look like live Markdown links.
-        const prose = doc.content.replace(/```[\s\S]*?```/gu, "");
-        for (const match of prose.matchAll(/\]\((\/docs[^)\s]*|#[^)\s]+)\)/gu)) {
-          const target = match[1] ?? "";
-          if (target.startsWith("#")) {
-            const hash = target.slice(1);
-            const ownAnchors = anchorsByHref.get(doc.href)!;
-            if (!ownAnchors.has(hash)) {
-              broken.push(`${doc.sourcePath} -> missing same-page anchor ${target}`);
-            }
-            continue;
+    for (const doc of docs) {
+      // Strip fenced code blocks so example snippets do not look like live Markdown links.
+      const prose = doc.content.replace(/```[\s\S]*?```/gu, "");
+      for (const match of prose.matchAll(/\]\((\/docs[^)\s]*|#[^)\s]+)\)/gu)) {
+        const target = match[1] ?? "";
+        if (target.startsWith("#")) {
+          const hash = target.slice(1);
+          const ownAnchors = anchorsByHref.get(doc.href)!;
+          if (!ownAnchors.has(hash)) {
+            broken.push(`${doc.sourcePath} -> missing same-page anchor ${target}`);
           }
+          continue;
+        }
 
-          const [rawPath, hash] = target.split("#");
-          const cleanPath = (rawPath ?? "").replace(/\/$/u, "");
-          if (cleanPath.endsWith(".md")) continue;
-          const anchors = anchorsByHref.get(cleanPath);
-          if (!anchors) {
-            broken.push(`${doc.sourcePath} -> missing page ${target}`);
-          } else if (hash && !anchors.has(hash)) {
-            broken.push(`${doc.sourcePath} -> missing anchor ${target}`);
-          }
+        const [rawPath, hash] = target.split("#");
+        const cleanPath = (rawPath ?? "").replace(/\/$/u, "");
+        if (cleanPath.endsWith(".md")) continue;
+        const anchors = anchorsByHref.get(cleanPath);
+        if (!anchors) {
+          broken.push(`${doc.sourcePath} -> missing page ${target}`);
+        } else if (hash && !anchors.has(hash)) {
+          broken.push(`${doc.sourcePath} -> missing anchor ${target}`);
         }
       }
+    }
 
-      expect(broken).toEqual([]);
-    },
-  );
+    expect(broken).toEqual([]);
+  });
 });

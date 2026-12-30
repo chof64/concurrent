@@ -132,18 +132,6 @@ describe("NightlyDownloadContent mobile card", () => {
     expect(html).toContain(">TestFlight<");
     expect(html).toContain("No Nightly yet");
   });
-
-  it("renders Chinese mobile Nightly copy and localized thanks href on /zh-CN", async () => {
-    const html = await renderOnPage(
-      <NightlyDownloadContent nightly={FULL_NIGHTLY} />,
-      "/zh-CN/download",
-    );
-
-    expect(html).toContain(">移动端<");
-    expect(html).toContain("作为 Concurrent Nightly 并行安装");
-    expect(html).toContain("会覆盖 App Store 版 Concurrent");
-    expect(html).toContain("/zh-CN/download/thanks?");
-  });
 });
 
 /** The text a reader sees, without the versions that also appear inside link addresses. */
@@ -183,15 +171,5 @@ describe("NativeDesktopSection", () => {
 
     const none = await renderOnPage(<NativeDesktopSection nightly={NO_NATIVE_NIGHTLY} />);
     expect(none).toBe("");
-  });
-
-  it("is translated on /zh-CN", async () => {
-    const html = await renderOnPage(
-      <NativeDesktopSection nightly={FULL_NIGHTLY} />,
-      "/zh-CN/download",
-    );
-
-    expect(html).toContain("原生桌面端（实验性）");
-    expect(html).toContain("/zh-CN/download/thanks?");
   });
 });

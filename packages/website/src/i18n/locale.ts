@@ -1,27 +1,14 @@
 /**
  * The site's languages and how a language shows in a URL. English pages keep their unprefixed
- * paths; every other language lives under its tag, so `/docs` and `/zh-CN/docs` are the same page.
+ * paths.
  */
-export const LOCALES = ["en", "zh-CN"] as const;
+export const LOCALES = ["en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
-
-/** Each language named in itself, for the language selector. */
-export const LANGUAGE_NAMES: Record<Locale, string> = {
-  en: "English",
-  "zh-CN": "简体中文",
-};
-
-/** Each language abbreviated, for the closed language selector. */
-export const LANGUAGE_ABBREVIATIONS: Record<Locale, string> = {
-  en: "EN",
-  "zh-CN": "ZH",
-};
 
 /** `og:locale` values, which use an underscore and a region. */
 export const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   en: "en_US",
-  "zh-CN": "zh_CN",
 };
 
 export function isLocale(value: unknown): value is Locale {

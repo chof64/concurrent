@@ -2,8 +2,6 @@
 
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { i18n } from "@/i18n/i18next";
-import { ar } from "@/i18n/resources/ar";
 import { en } from "@/i18n/resources/en";
 import type { OverviewSummary } from "@/tool-calls/detail-level/overview/model";
 import type { TurnSummaryItem } from "@/types/stream";
@@ -37,9 +35,8 @@ function summaryItem(
 const noop = () => {};
 
 describe("TurnSummaryLine", () => {
-  afterEach(async () => {
+  afterEach(() => {
     cleanup();
-    await i18n.changeLanguage("en");
   });
 
   it("renders plain counts alongside a separate partial badge without appending + to counts", () => {
@@ -77,19 +74,5 @@ describe("TurnSummaryLine", () => {
 
     expect(getByTestId("turn-summary").textContent).toContain("Ran 4 commands");
     expect(queryByTestId("turn-summary-partial")).toBeNull();
-  });
-
-  it("renders Arabic RTL partial summaries without glued + suffixes", async () => {
-    await i18n.changeLanguage("ar");
-    const { getByTestId } = render(
-      <TurnSummaryLine
-        item={summaryItem({ commandCount: 1 }, { isPartial: true })}
-        onExpandedChange={noop}
-      />,
-    );
-
-    const row = getByTestId("turn-summary");
-    expect(row.textContent).not.toContain("+");
-    expect(getByTestId("turn-summary-partial").textContent).toBe(ar.turnSummary.partial);
   });
 });

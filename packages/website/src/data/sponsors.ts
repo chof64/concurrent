@@ -6,8 +6,7 @@
  * not deliver:
  *
  * 1. Add the entry below and drop both logo inks in `public/sponsors/`.
- * 2. In the sponsors table after the intro of `README.md`, `README.zh-CN.md`,
- *    `README.ja.md` and `README.ko.md`, put the logo and its description in
+ * 2. In the sponsors table after the intro of `README.md`, put the logo and its description in
  *    the "become a sponsor" cell, or in a new row when there is none, two cells
  *    to a row and in this same order. A "become a sponsor" cell fills a row left
  *    with one sponsor. Link the logo to `sponsorHref(sponsor, "readme")`

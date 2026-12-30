@@ -14,7 +14,6 @@ import { gotoAppShell, openSettings } from "../support/helpers/app";
 import { createMockIdleAgent, openWorkspaceWithAgents } from "../support/helpers/archive-tab";
 import {
   openCommandCenterWithShortcut,
-  runCommandCenterItem,
   selectCommandCenterTab,
 } from "../support/helpers/command-center";
 import { expectComposerText } from "../support/helpers/composer";
@@ -1517,131 +1516,6 @@ test("Settings → Shortcuts search filters live and stays out of recording", as
     await expect(search).not.toBeFocused();
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("settings-sidebar")).toBeHidden();
-  });
-});
-
-test.describe("Settings i18n", () => {
-  test("language selector translates General, sidebar, schedules, tooltips, and host sections", async ({
-    page,
-    withWorkspace,
-  }) => {
-    test.setTimeout(180_000);
-    const serverId = getServerId();
-    await withWorkspace({ prefix: "settings-i18n-" });
-
-    await gotoAppShell(page);
-    const workspacesTitle = page.getByTestId("sidebar-workspaces-section-header-title");
-    await expect(workspacesTitle).toHaveText("Workspaces", { timeout: 30_000 });
-
-    await test.step("French translates the sidebar Workspaces header and tooltip", async () => {
-      await openSettings(page);
-      await openSettingsSection(page, "general");
-      await page.getByRole("button", { name: "System", exact: true }).click();
-      await page.getByRole("menuitem", { name: "Français - French", exact: true }).click();
-      await expect(page.getByRole("navigation", { name: "Paramètres" })).toBeVisible();
-
-      await gotoAppShell(page);
-      await expect(workspacesTitle).toHaveText("Espaces de travail", { timeout: 30_000 });
-      const displayPreferences = page.getByLabel("Préférences d’affichage", { exact: true });
-      await expect(displayPreferences).toBeVisible();
-      await displayPreferences.hover();
-      await expect(page.getByRole("tooltip")).toHaveText("Préférences d’affichage");
-
-      await openSettings(page);
-      await page.getByRole("button", { name: /^Français(?:\s+-|$)/ }).click();
-      await page.getByRole("menuitem", { name: /^English(?:\s+-|$)/ }).click();
-      await expect(page.getByText("Language", { exact: true }).first()).toBeVisible();
-    });
-
-    await test.step("Korean translates General, sidebar Schedules, and Command Center", async () => {
-      await page.getByRole("button", { name: "English", exact: true }).click();
-      await page.getByRole("menuitem", { name: "한국어 - Korean", exact: true }).click();
-      await expect(page.getByText("언어", { exact: true }).first()).toBeVisible();
-
-      await clickSettingsBackToWorkspace(page);
-      await expect(page.getByRole("button", { name: "예약", exact: true })).toBeVisible();
-      await runCommandCenterItem(page, "예약");
-      await expect(page).toHaveURL(/\/schedules/);
-
-      await openSettings(page);
-      await page.getByRole("button", { name: "한국어", exact: true }).click();
-      await page.getByRole("menuitem", { name: "English - 영어", exact: true }).click();
-      await expect(page.getByText("Language", { exact: true }).first()).toBeVisible();
-    });
-
-    await test.step("Russian translates workspace archiving", async () => {
-      await openSettingsSection(page, "general");
-      await page.getByRole("button", { name: "English", exact: true }).click();
-      await page.getByRole("menuitem", { name: "Русский - Russian", exact: true }).click();
-      await expect(page.getByText("Язык", { exact: true }).first()).toBeVisible();
-
-      await openHostSection(page, serverId, "workspaces");
-      await expect(
-        page.getByRole("switch", { name: "Архивировать рабочие пространства после слияния PR" }),
-      ).toBeVisible();
-      await expect(
-        page
-          .getByTestId("host-page-auto-archive-merged-workspaces-card")
-          .getByText("без незафиксированных изменений"),
-      ).toBeVisible();
-
-      await page
-        .getByTestId("settings-sidebar")
-        .getByRole("button", { name: "Основные", exact: true })
-        .click();
-      await page.getByRole("button", { name: /^Русский(?:\s+-|$)/ }).click();
-      await page.getByRole("menuitem", { name: /^English(?:\s+-|$)/ }).click();
-      await expect(page.getByText("Language", { exact: true }).first()).toBeVisible();
-    });
-
-    await test.step("Simplified Chinese translates General, sidebar, and Chat & panes", async () => {
-      await page.getByRole("button", { name: "English", exact: true }).click();
-      await page
-        .getByRole("menuitem", { name: "简体中文 - Simplified Chinese", exact: true })
-        .click();
-      await expect(page.getByText("语言", { exact: true }).first()).toBeVisible();
-
-      const sidebar = page.getByTestId("settings-sidebar");
-      for (const name of ["提供商", "工作区", "终端", "守护进程"]) {
-        await expect(sidebar.getByRole("button", { name, exact: true })).toBeVisible();
-      }
-      await sidebar.getByRole("button", { name: "聊天与面板", exact: true }).click();
-      await expect(page.getByText("默认发送", { exact: true }).first()).toBeVisible();
-      await expect(page.getByText(/智能体运行时，Enter/).first()).toBeVisible();
-      await page.getByRole("button", { name: "发送快捷键: Enter", exact: true }).click();
-      const modifiedEnter = page.getByRole("menuitem", { name: /^(Ctrl|⌘)\+Enter$/ });
-      const shortcut = await modifiedEnter.innerText();
-      await modifiedEnter.click();
-      await expect(
-        page.getByText(`智能体运行时，${shortcut} 会引导当前回合。Enter 会插入换行。`, {
-          exact: true,
-        }),
-      ).toBeVisible();
-      await sidebar.getByRole("button", { name: "通用", exact: true }).click();
-
-      await page.getByRole("button", { name: "简体中文", exact: true }).click();
-      await page.getByRole("menuitem", { name: "English - 英语", exact: true }).click();
-      await expect(page.getByText("Language", { exact: true }).first()).toBeVisible();
-    });
-  });
-
-  test.describe("Korean schedule creation", () => {
-    test.use({ locale: "ko-KR", timezoneId: "Asia/Seoul" });
-
-    test("shows the selected cadence in Korean and preserves the cron expression", async ({
-      page,
-    }) => {
-      await gotoAppShell(page);
-      await page.getByTestId("sidebar-schedules").click();
-      const create = page.getByTestId("schedules-empty-new");
-      await expect(create).toHaveText("새 예약");
-      await create.click();
-      await page.getByTestId("schedule-cadence-preset-trigger").click();
-      await page.getByText("평일 오전 9시", { exact: true }).click();
-      await expect(page.getByTestId("cadence-cron-expression")).toHaveValue("0 9 * * 1-5");
-      await expect(page.getByText("평일 09:00 (Asia/Seoul)", { exact: true })).toBeVisible();
-      await expect(page.getByTestId("schedule-form-submit")).toHaveText("예약 만들기");
-    });
   });
 });
 

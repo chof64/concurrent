@@ -6,7 +6,6 @@ import { DISCORD_URL } from "~/community";
 import { DiscordIcon, GitHubIcon } from "~/components/brand-icons";
 import { ghostControlClass, MenuRowContent, menuRowClass } from "~/components/controls";
 import { SlideOverDrawer } from "~/components/drawer";
-import { LanguageSelector } from "~/components/language-selector";
 import { PaseoLockup } from "~/components/paseo-brand";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { splitLocalePath, useLocalizePath } from "~/i18n";
@@ -106,7 +105,6 @@ export function SiteHeader() {
 
       {/* The last control's glyph, not its hover box, sits on the right rail. */}
       <div className="-mr-2 hidden items-center gap-0.5 justify-self-end lg:flex">
-        <LanguageSelector />
         <ThemeToggle />
         <a
           href={DISCORD_URL}
@@ -170,7 +168,6 @@ export function SiteHeader() {
 
         <DrawerSection title={t("nav.preferences")}>
           <ThemeToggle variant="row" />
-          <LanguageSelector appearance="row" />
         </DrawerSection>
 
         <DrawerSection title={t("nav.community")}>

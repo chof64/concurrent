@@ -64,13 +64,4 @@ describe("plan price copy", () => {
     expect(formatPlanPrice(plans.paid.price, "en")).toBe("$15");
     expect(planPriceQualifier(plans.paid, t)).toBe("per seat / month");
   });
-
-  it("describes the same prices in Chinese around the catalog's unit label", () => {
-    const plans = parseHubPlansResponse(documentedResponse);
-    const t = getTranslator("zh-CN");
-
-    expect(formatPlanPrice(plans.paid.price, "zh-CN")).toBe("US$15");
-    expect(planPriceQualifier(plans.free, t)).toBe("/ 月");
-    expect(planPriceQualifier(plans.paid, t)).toBe("每席位 / 月");
-  });
 });

@@ -90,13 +90,10 @@ describe("dynamic plugin categories", () => {
     expect(findCategory("workflows", DYNAMIC_CATEGORIES)).toEqual(DYNAMIC_CATEGORIES[1]);
   });
 
-  it("uses site translations for known categories and registry copy for new ones", () => {
+  it("uses site copy for known categories and registry copy for new ones", () => {
     const en = getTranslator("en");
-    const zh = getTranslator("zh-CN");
     expect(categoryLabel(DYNAMIC_CATEGORIES[0], en)).toBe("Themes");
-    expect(categoryLabel(DYNAMIC_CATEGORIES[0], zh)).toBe("主题");
     expect(categoryLabel(DYNAMIC_CATEGORIES[1], en)).toBe("Workflows");
-    expect(categoryLabel(DYNAMIC_CATEGORIES[1], zh)).toBe("Workflows");
     expect(categoryDescription(DYNAMIC_CATEGORIES[1], en)).toBe(
       "Automate multi-step tasks across workspaces.",
     );

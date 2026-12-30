@@ -54,33 +54,30 @@ describe("Hub public documentation examples", () => {
     expect(markdown).not.toContain("paseo hub deploy [file]");
   });
 
-  it.each(["en", "zh-CN"] as const)(
-    "resolves every internal /docs/hub link and heading anchor in %s",
-    (locale) => {
-      const docs = getDocs(locale);
-      const headingsByHref = new Map(docs.map((doc) => [doc.href, headingIds(doc.content)]));
-      const hubPages = docs.filter(
-        (doc) => doc.href === "/docs/hub" || doc.href.startsWith("/docs/hub/"),
-      );
-      expect(hubPages.length).toBeGreaterThanOrEqual(25);
+  it("resolves every internal /docs/hub link and heading anchor", () => {
+    const docs = getDocs("en");
+    const headingsByHref = new Map(docs.map((doc) => [doc.href, headingIds(doc.content)]));
+    const hubPages = docs.filter(
+      (doc) => doc.href === "/docs/hub" || doc.href.startsWith("/docs/hub/"),
+    );
+    expect(hubPages.length).toBeGreaterThanOrEqual(25);
 
-      const broken: string[] = [];
-      for (const doc of hubPages) {
-        for (const match of doc.content.matchAll(/\]\((\/docs\/hub[^)\s]*)\)/gu)) {
-          const target = match[1] ?? "";
-          const [rawPath, hash] = target.split("#");
-          const cleanPath = (rawPath ?? "").replace(/\/$/u, "");
-          const headings = headingsByHref.get(cleanPath);
-          if (!headings) {
-            broken.push(`${doc.sourcePath} -> missing page ${target}`);
-          } else if (hash && !headings.has(hash)) {
-            broken.push(`${doc.sourcePath} -> missing anchor ${target}`);
-          }
+    const broken: string[] = [];
+    for (const doc of hubPages) {
+      for (const match of doc.content.matchAll(/\]\((\/docs\/hub[^)\s]*)\)/gu)) {
+        const target = match[1] ?? "";
+        const [rawPath, hash] = target.split("#");
+        const cleanPath = (rawPath ?? "").replace(/\/$/u, "");
+        const headings = headingsByHref.get(cleanPath);
+        if (!headings) {
+          broken.push(`${doc.sourcePath} -> missing page ${target}`);
+        } else if (hash && !headings.has(hash)) {
+          broken.push(`${doc.sourcePath} -> missing anchor ${target}`);
         }
       }
-      expect(broken).toEqual([]);
-    },
-  );
+    }
+    expect(broken).toEqual([]);
+  });
 
   it("redirects removed legacy Hub workflow and hub-yml paths to current pages", () => {
     const redirects = [
@@ -90,7 +87,6 @@ describe("Hub public documentation examples", () => {
 
     for (const [legacyPath, targetPath] of redirects) {
       expect(getDoc(targetPath.slice("/docs/".length), "en")).toBeDefined();
-      expect(getDoc(targetPath.slice("/docs/".length), "zh-CN")).toBeDefined();
       for (const extension of ["", ".md"]) {
         expect(getLegacyDocsRedirect(`${legacyPath}${extension}`)).toBe(
           `${targetPath}${extension}`,

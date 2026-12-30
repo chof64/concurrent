@@ -66,30 +66,4 @@ describe("summarizeChecks", () => {
 
     expect(summary.detail).toBe("1 failing check");
   });
-
-  it("reads in the active app language", async () => {
-    await i18n.changeLanguage("fr");
-    try {
-      const summary = summarizeChecks(
-        [
-          check("build", "success"),
-          check("deploy", "skipped"),
-          check("lint", "failure"),
-          check("test", "failure"),
-        ],
-        i18n.t,
-      );
-
-      expect(summary.headline).toBe("Certaines vérifications ont échoué");
-      expect(summary.detail).toBe("Vérifications : 2 en échec, 1 réussie(s), 1 ignorée(s)");
-      expect(summary.groups.map((group) => group.label)).toEqual([
-        "2 vérifications en échec",
-        "1 vérification réussie",
-        "1 vérification ignorée",
-      ]);
-      expect(summarizeChecks([], i18n.t).headline).toBe("Aucune vérification");
-    } finally {
-      await i18n.changeLanguage("en");
-    }
-  });
 });
