@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -143,7 +144,7 @@ async function createListedPlugin(root: string, commitMessage: string) {
     name: LISTING.name,
     description: LISTING.description,
     license: "MIT",
-    requirements: { paseo: ">=0.8.0" },
+    requirements: pluginRequirements,
     categories: ["tools"],
     author: {
       github: "acme",
