@@ -1,6 +1,6 @@
 {
   "name": "@getpaseo/cli",
-  "version": "0.23.1",
+  "version": "0.0.1",
   "description": "Concurrent CLI - control your AI coding agents from the command line",
   "license": "Apache-2.0",
   "repository": {
@@ -35,9 +35,9 @@
   },
   "dependencies": {
     "@clack/prompts": "1.1.0",
-    "@getpaseo/client": "0.23.1",
-    "@getpaseo/protocol": "0.23.1",
-    "@getpaseo/server": "0.23.1",
+    "@getpaseo/client": "0.0.1",
+    "@getpaseo/protocol": "0.0.1",
+    "@getpaseo/server": "0.0.1",
     "chalk": "5.6.2",
     "commander": "12.1.0",
     "mime-types": "2.1.35",
