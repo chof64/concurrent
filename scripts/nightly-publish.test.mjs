@@ -43,22 +43,22 @@ function writeManifest(filePath, version, extra = "") {
 function writeDesktopArtifact(dir, name, version = VERSION) {
   mkdirSync(dir, { recursive: true });
   if (name === "desktop-macos-arm64") {
-    writeFileSync(path.join(dir, `Paseo-${version}-arm64.dmg`), "mac-arm64-dmg");
+    writeFileSync(path.join(dir, `Concurrent-${version}-arm64.dmg`), "mac-arm64-dmg");
     writeManifest(path.join(dir, "nightly-mac.yml"), version, "minimumSystemVersion: 22.0.0\n");
   } else if (name === "desktop-macos-x64") {
-    writeFileSync(path.join(dir, `Paseo-${version}-x64.dmg`), "mac-x64-dmg");
+    writeFileSync(path.join(dir, `Concurrent-${version}-x64.dmg`), "mac-x64-dmg");
     writeManifest(path.join(dir, "nightly-mac.yml"), version, "minimumSystemVersion: 22.0.0\n");
   } else if (name === "desktop-windows") {
-    writeFileSync(path.join(dir, `Paseo-Setup-${version}-x64.exe`), "win-x64-exe");
-    writeFileSync(path.join(dir, `Paseo-Setup-${version}-arm64.exe`), "win-arm64-exe");
+    writeFileSync(path.join(dir, `Concurrent-Setup-${version}-x64.exe`), "win-x64-exe");
+    writeFileSync(path.join(dir, `Concurrent-Setup-${version}-arm64.exe`), "win-arm64-exe");
     writeManifest(path.join(dir, "nightly.yml"), version);
   } else if (name === "desktop-linux") {
-    writeFileSync(path.join(dir, "Paseo-x86_64.AppImage"), "linux-appimage");
-    writeFileSync(path.join(dir, `Paseo-${version}-amd64.deb`), "linux-deb");
-    writeFileSync(path.join(dir, `Paseo-${version}-x86_64.rpm`), "linux-rpm");
+    writeFileSync(path.join(dir, "Concurrent-x86_64.AppImage"), "linux-appimage");
+    writeFileSync(path.join(dir, `Concurrent-${version}-amd64.deb`), "linux-deb");
+    writeFileSync(path.join(dir, `Concurrent-${version}-x86_64.rpm`), "linux-rpm");
     writeManifest(path.join(dir, "nightly-linux.yml"), version);
   } else if (name === "android-nightly-apk") {
-    writeFileSync(path.join(dir, `Paseo-${version}-android.apk`), "android-apk");
+    writeFileSync(path.join(dir, `Concurrent-${version}-android.apk`), "android-apk");
   }
 }
 
@@ -371,13 +371,13 @@ test("publishes Electron + Android atomically to v<version>, prunes beyond 5 wit
     assert.equal(fake.targetRelease.target_commitish, COMMIT);
     assert.equal(fake.targetRelease.make_latest, "false");
 
-    // Uses unversioned Paseo-x86_64.AppImage (no Paseo-nightly-x86_64.AppImage duplication).
-    assert.ok(fake.targetAssets.has("Paseo-x86_64.AppImage"));
-    assert.ok(!fake.targetAssets.has("Paseo-nightly-x86_64.AppImage"));
+    // Uses unversioned Concurrent-x86_64.AppImage (no Concurrent-nightly-x86_64.AppImage duplication).
+    assert.ok(fake.targetAssets.has("Concurrent-x86_64.AppImage"));
+    assert.ok(!fake.targetAssets.has("Concurrent-nightly-x86_64.AppImage"));
     assert.ok(fake.targetAssets.has("nightly-mac.yml"));
     assert.ok(fake.targetAssets.has("nightly.yml"));
     assert.ok(fake.targetAssets.has("nightly-linux.yml"));
-    assert.ok(fake.targetAssets.has(`Paseo-${VERSION}-android.apk`));
+    assert.ok(fake.targetAssets.has(`Concurrent-${VERSION}-android.apk`));
 
     assert.doesNotMatch(fake.targetRelease.body, /Source code archives below are not this Nightly/);
 

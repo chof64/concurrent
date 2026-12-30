@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { act, cleanup, render } from "@testing-library/react";
 import React from "react";
@@ -150,7 +151,7 @@ function installPanelPlugin(context: "workspace" | "agent") {
     [
       catalogFixture({
         id: PLUGIN_ID,
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: `(function(require) {
           const React = require("react");
           const { Text } = require("react-native");

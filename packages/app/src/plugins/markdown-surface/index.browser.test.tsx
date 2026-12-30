@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, { act, useContext } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Text } from "react-native";
@@ -48,7 +49,7 @@ function installCodeBlockPlugin(
       [
         catalogFixture({
           id: pluginId,
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function() {
             return { default: function(client) {
               var hook = globalThis[${JSON.stringify(`__surfaceHook_${key}`)}];

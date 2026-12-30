@@ -7,13 +7,8 @@
  * not deliver:
  *
  * 1. Add the entry below and drop both logo inks in `public/sponsors/`.
- * 2. In the sponsors table after the intro of `README.md`, put the logo and its description in
- *    the "become a sponsor" cell, or in a new row when there is none, two cells
- *    to a row and in this same order. A "become a sponsor" cell fills a row left
- *    with one sponsor. Link the logo to `sponsorHref(sponsor, "readme")`
- *    with both inks referenced from `packages/website/public`, so the README
- *    renders from the repository and never waits on a site deploy.
- *    `sponsors.test.ts` fails until they match.
+ * 2. Concurrent's `README.md` carries no sponsors table, so there is no README
+ *    copy to keep in sync (upstream kept one after the intro).
  * 3. Remove all of it when the subscription ends.
  *
  * The Stripe payment link caps itself at `SPONSOR_SPOT_COUNT` completed

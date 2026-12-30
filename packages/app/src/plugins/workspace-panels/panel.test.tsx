@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -102,7 +103,7 @@ function installPluginWithBundle(bundleCode: string) {
     [
       catalogFixture({
         id: "test-plugin",
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: bundleCode,
       }),
     ],

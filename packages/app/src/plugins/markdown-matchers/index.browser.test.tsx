@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, { act, useContext, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { View } from "react-native";
@@ -127,7 +128,7 @@ function install(serverId: string, ids: string[] = ["tracker"]): void {
     pluginRegistry.installCatalog(
       serverId,
       ids.map((id) =>
-        catalogFixture({ id, requirements: { paseo: ">=0.8.0" }, clientBundle: BUNDLE }),
+        catalogFixture({ id, requirements: { paseo: ">=0.0.1" }, clientBundle: BUNDLE }),
       ),
       { audio: { play: async () => 0 } },
     );

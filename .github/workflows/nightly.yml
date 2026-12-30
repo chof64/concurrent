@@ -135,7 +135,7 @@ jobs:
           else
             gh release create "$TAG" nightly/nightly.json \
               --draft --prerelease --latest=false --target "$COMMIT" \
-              --title "Paseo Nightly $TAG" --notes-file nightly/notes.md \
+              --title "Concurrent Nightly $TAG" --notes-file nightly/notes.md \
               --repo "$GH_REPO"
           fi
 

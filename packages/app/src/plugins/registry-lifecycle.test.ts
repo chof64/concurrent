@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Session } from "node:inspector/promises";
 import { getPluginClientApi } from "./client-state/api";
 import { filePanelTitle } from "@/file-panels/choice/presentation";
@@ -92,7 +93,7 @@ function registry(
 function catalog(id: string, body = "return function() {};") {
   return catalogFixture({
     id,
-    requirements: { paseo: ">=0.8.0" },
+    requirements: { paseo: ">=0.0.1" },
     clientBundle: `(function() { return { default: function(plugin) { plugin.paseo.observeEvents(["${id}"]); ${body} } }; })`,
   });
 }
