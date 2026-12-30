@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 name: NPM Release
 run-name: ${{ github.event_name == 'workflow_dispatch' && 'NPM Release (manual)' || format('NPM Release {0}', github.ref_name) }}
 

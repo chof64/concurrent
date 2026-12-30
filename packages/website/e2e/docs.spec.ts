@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { copiedText, expect, recordClipboard, test, waitForHydration, type Page } from "./fixtures";
 
 function sidebar(page: Page) {

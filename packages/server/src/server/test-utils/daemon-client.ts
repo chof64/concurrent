@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { connect } from "node:net";
 import { WebSocket } from "ws";
 import {

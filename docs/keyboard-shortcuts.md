@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Keyboard Shortcuts
 
 Actions live in `@/actions`; keybindings live in `@/keyboard` (importing `@/actions`).

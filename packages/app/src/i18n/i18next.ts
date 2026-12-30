@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { brandPostProcessor } from "./brand-post-processor";

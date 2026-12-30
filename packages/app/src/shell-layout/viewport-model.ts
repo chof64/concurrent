@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { EdgeInsets } from "react-native-safe-area-context";
 import {
   resolveSafeAreaInsets,

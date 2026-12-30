@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 name: Nightly
 # Builds main once a day as the next Stable patch plus -nightly.YYYYMMDD.N and
 # publishes it to its own `v<version>` GitHub prerelease (Electron desktop,

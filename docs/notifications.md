@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Notifications
 
 Use `notification-open` for OS notification taps (module-scope router, process-local dedup, startup readiness, native acknowledgement).

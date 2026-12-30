@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 npmRebuild: false
 appId: com.madebydev.concurrent.desktop
 productName: Concurrent
@@ -36,6 +37,10 @@ extraResources:
     to: app-dist
   - from: assets/editor-targets
     to: editor-target-icons
+  - from: ../../LICENSE
+    to: LICENSE
+  - from: ../../NOTICE
+    to: NOTICE
 publish:
   provider: github
   owner: chof64

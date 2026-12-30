@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export interface HistoryPresentationInput {
   isNative: boolean;
   isInitialHistoryLoading: boolean;

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Writes the Pierre engine's WebAssembly, language names and scopes into a source module, so no
 // runtime has to locate a `.wasm` file: standalone Bun binaries, app.asar, and Metro web load
 // it as code. This is the one place that knows how the package lays out its files.

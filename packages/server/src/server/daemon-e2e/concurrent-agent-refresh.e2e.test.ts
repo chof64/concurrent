@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, expect, test } from "vitest";
 import { createTempDirSync } from "../../test-utils/temp-dir.js";
 import type { AgentClient, AgentSession } from "../agent/agent-sdk-types.js";

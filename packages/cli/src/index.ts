@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { enableCompileCache } from "@getpaseo/server/compile-cache";
 
 enableCompileCache(process.env);

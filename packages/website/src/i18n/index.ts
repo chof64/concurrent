@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export {
   DEFAULT_LOCALE,
   OPEN_GRAPH_LOCALES,

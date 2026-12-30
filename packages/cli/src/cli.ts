@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Command, Option } from "commander";
 import { withOutput } from "./output/with-output.js";
 import {

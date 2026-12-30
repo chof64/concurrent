@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { AppReleaseChannel } from "./app-update-types.js";
 
 const REPOSITORY = { owner: "chof64", repo: "concurrent" } as const;

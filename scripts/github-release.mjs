@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync as nodeExecFileSync } from "node:child_process";
 import { isMainModule } from "./is-main-module.mjs";
 

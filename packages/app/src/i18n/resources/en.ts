@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mcpServer } from "./mcp-server";
 import { pluginGallery } from "./plugin-gallery";
 

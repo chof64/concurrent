@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";

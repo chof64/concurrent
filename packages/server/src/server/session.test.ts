@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createFixedRelayControl } from "./test-utils/relay-control.js";
 import { createTerminalManager } from "../terminal/terminal-manager.js";
 import {

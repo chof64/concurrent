@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useSwitchDestination } from "@/mobile-panels/switch-cover";
 import { watchdog } from "@/watchdog";
 import {

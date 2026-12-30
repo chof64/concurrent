@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import os from "node:os";

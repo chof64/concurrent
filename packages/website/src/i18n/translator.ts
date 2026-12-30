@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createInstance, type i18n, type TFunction } from "i18next";
 import { brandPostProcessor } from "./brand-post-processor";
 import en from "./resources/en.json";

@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Concurrent
 
 An opinionated fork of [Paseo](https://github.com/getpaseo/paseo) for running and orchestrating local and remote AI coding agents, focused on simpler workflows and a leaner codebase.

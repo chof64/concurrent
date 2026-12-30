@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import { connectToDaemon } from "../../utils/client.js";
 import type { AgentDeepLinkTarget } from "@getpaseo/protocol/agent-deep-link";

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { WorkspaceArchiveOperations } from "./workspace-archive-operations.js";
 import { normalizePathForIdentity } from "../utils/path.js";
 import { AgentProjector } from "./agent/agent-projections.js";

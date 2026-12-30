@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import { detectLanguageForFile, shouldSoftWrapFile, WRAPPED_EXTENSIONS } from "./detect";
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /** Plugins: the installed list, the directory and a plugin's page. */
 export const pluginGallery = {
   en: {

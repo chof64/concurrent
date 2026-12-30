@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * Company sponsors. This file is the inventory: the homepage, the docs and every
  * page footer show these logos, and the open spots invite the next sponsor.

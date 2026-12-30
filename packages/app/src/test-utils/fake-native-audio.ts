@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { NativeAudioEngineDeps } from "@/audio/native-audio-engine";
 
 type Listener<T> = (event: T) => void;

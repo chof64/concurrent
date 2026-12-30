@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import pino from "pino";
 import {

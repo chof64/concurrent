@@ -1,0 +1,38 @@
+Concurrent
+https://github.com/chof64/concurrent
+
+This software is a derivative work forked from Paseo
+(https://github.com/getpaseo/paseo), Copyright (c) 2025-present Mohamed Boudra,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components incorporated into this repository remain licensed under
+the terms provided by their respective copyright holders.
+
+Modification notices (Apache License, Version 2.0, Section 4(b)):
+
+Modified source, script, configuration, markup, and documentation files carry
+an inline "Modified in 2026 for Concurrent (@chof64/concurrent)" header notice.
+
+The following modified files use formats that do not support inline comments
+(JSON manifests, lockfiles, localization data, and plain-text store metadata)
+and were modified in 2026 for Concurrent (@chof64/concurrent):
+
+- fastlane/metadata/android/en-US/full_description.txt
+- package-lock.json
+- package.json
+- packages/app/package.json
+- packages/app/public/manifest.json
+- packages/app/tsconfig.json
+- packages/cli/package.json
+- packages/client/package.json
+- packages/desktop/package.json
+- packages/expo-two-way-audio/package.json
+- packages/highlight/package.json
+- packages/plugin/package.json
+- packages/protocol/package.json
+- packages/react-native-enriched-markdown/package.json
+- packages/relay/package.json
+- packages/server/package.json
+- packages/website/package.json
+- packages/website/src/i18n/resources/en.json
+- plugins/package.json

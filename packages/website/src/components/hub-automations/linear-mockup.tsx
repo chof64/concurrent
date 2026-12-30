@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Check, ChevronRight, GitPullRequest, SignalHigh } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { LinearIcon } from "~/components/brand-icons";

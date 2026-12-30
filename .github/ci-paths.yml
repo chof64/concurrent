@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 # Pull-request checks are routed by the behavior they prove. Package consumers
 # do not inherit their dependencies' test suites, except where noted below; main
 # and manual runs execute every contract regardless of these paths.

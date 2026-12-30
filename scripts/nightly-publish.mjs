@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Publishes built Nightly Electron desktop, Android APK, iOS TestFlight, and
 // npm results to a dedicated `v<version>` GitHub prerelease. Owns staging,
 // checksums, manifest validation, atomic draft-to-publish promotion for the

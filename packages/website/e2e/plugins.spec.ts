@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import securityPlugin from "./overview.fixture.json" with { type: "json" };
 import {
   copiedText,
