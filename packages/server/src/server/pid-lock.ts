@@ -1,7 +1,9 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { open, readFile, stat, unlink, utimes } from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
 import { ensurePrivateDirectory } from "./private-files.js";
+import { readProductEnv } from "./product-env.js";
 import { join } from "node:path";
 import { uptime } from "node:os";
 import { getHostName } from "./host-name.js";
@@ -166,7 +168,28 @@ export function isStampedProcessRunning(stamp: {
 }
 
 function getPidFilePath(paseoHome: string): string {
-  return join(paseoHome, "paseo.pid");
+  return join(paseoHome, "concurrent.pid");
+}
+
+/**
+ * Refuse a home whose legacy `paseo.pid` still names a live Paseo daemon. A Paseo daemon
+ * pointed at the same home holds that lock instead of this one, so acquiring here would
+ * run two daemons against one config, database, and workspace tree.
+ */
+async function assertNoLiveLegacyPidLock(paseoHome: string): Promise<void> {
+  let legacyLock: PidLockInfo | null;
+  try {
+    legacyLock = await readPidLock(join(paseoHome, "paseo.pid"));
+  } catch {
+    // Unreadable legacy state names no live owner; the fresh lock still guards this home.
+    return;
+  }
+  if (legacyLock && isPidLockOwnerRunning(legacyLock)) {
+    throw new PidLockError(
+      `A Paseo daemon is already running in this home (PID ${legacyLock.pid}, started ${legacyLock.startedAt}). Stop it first, or use a separate home so the two daemons never share state.`,
+      legacyLock,
+    );
+  }
 }
 
 async function touchPidLockFile(pidPath: string): Promise<void> {
@@ -219,7 +242,7 @@ export function isSamePidLock(left: PidLockInfo, right: PidLockInfo): boolean {
 
 function createLockHeldError(lock: PidLockInfo): PidLockError {
   return new PidLockError(
-    `Another Paseo daemon is already running (PID ${lock.pid}, started ${lock.startedAt})`,
+    `Another Concurrent daemon is already running (PID ${lock.pid}, started ${lock.startedAt})`,
     lock,
   );
 }
@@ -289,6 +312,8 @@ export async function acquirePidLock(
 
   ensurePrivateDirectory(paseoHome);
 
+  await assertNoLiveLegacyPidLock(paseoHome);
+
   // Try to read existing lock
   const existingLock = await readPidLock(pidPath);
 
@@ -313,7 +338,7 @@ export async function acquirePidLock(
     listen,
     heartbeat: true,
     ...(bootId ? { bootId } : {}),
-    ...(process.env.PASEO_DESKTOP_MANAGED === "1" ? { desktopManaged: true } : {}),
+    ...(readProductEnv(process.env, "DESKTOP_MANAGED") === "1" ? { desktopManaged: true } : {}),
   };
 
   await writeNewPidLock(pidPath, lockInfo);

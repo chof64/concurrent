@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { strict as assert } from "node:assert";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -347,7 +348,7 @@ legacy_multistep:
     [
       problem(401, "unauthorized", "Authentication required"),
       "HUB_REQUEST_FAILED",
-      /paseo hub login http/u,
+      /concurrent hub login http/u,
     ],
     [
       problem(409, "dispatch_conflict", "Run not dispatched"),
@@ -408,7 +409,7 @@ legacy_multistep:
     await rejectsWith(
       cli.run("deploy", undefined),
       "HUB_API_KEY_REQUIRED",
-      /paseo hub login https:\/\/hub\.test/u,
+      /concurrent hub login https:\/\/hub\.test/u,
     );
   });
 
@@ -425,7 +426,7 @@ legacy_multistep:
       await rejectsWith(
         cli.run(undefined, undefined),
         "HUB_TRIGGER_REQUIRED",
-        /paseo hub run <trigger>/u,
+        /concurrent hub run <trigger>/u,
       );
     }
     assert.deepEqual(hub.requests, []);
@@ -562,7 +563,7 @@ legacy_multistep:
 
     await assert.rejects(cli.run("deploy", undefined, { input: ["a=b"] }), (error) => {
       assert.ok(error instanceof HubCommandError);
-      assert.match(error.details ?? "", /paseo hub login http/u);
+      assert.match(error.details ?? "", /concurrent hub login http/u);
       return true;
     });
     assert.deepEqual(hub.dispatches(), []);

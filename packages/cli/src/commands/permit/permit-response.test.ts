@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { setImmediate as waitForCommandContinuations } from "node:timers/promises";
 import { Command } from "commander";
 import type {
@@ -165,7 +166,7 @@ for (const action of actions) {
       const failure = expect(command).rejects.toMatchObject({
         code: "PERMISSION_RESPONSE_UNCONFIRMED",
         message: expect.stringContaining(requests[0].id),
-        details: 'Use "paseo permit ls" to check whether the request is still pending',
+        details: 'Use "concurrent permit ls" to check whether the request is still pending',
       });
       await client.waitForResponses(1);
       client.fail(requests[0].id, new Error("Timeout waiting for message (15000ms)"));

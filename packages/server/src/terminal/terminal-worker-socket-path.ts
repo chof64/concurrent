@@ -1,8 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { ensurePrivateDirectory } from "../server/private-files.js";
+import { IPC_NAMESPACE } from "../server/product-env.js";
 import { terminalWorkerDirectory } from "./terminal-worker-record.js";
 
 // `sun_path` holds 104 bytes on macOS and 108 on Linux, NUL included. Dev homes under
@@ -68,7 +70,7 @@ export function terminalWorkerSocketId(paseoHome: string, workerPid: number): st
 
 /**
  * Picks (and creates) the socket path a worker listens on. Windows uses a named pipe; POSIX
- * tries $PASEO_HOME/terminal-worker/sock, then <tmpdir>/paseo-<uid>, then /tmp/paseo-<uid>.
+ * tries $CONCURRENT_HOME/terminal-worker/sock, then <tmpdir>/concurrent-<uid>, then /tmp/concurrent-<uid>.
  * A shared root is never chmodded: an existing directory there is used only when it is a real
  * directory owned by this user with mode 0700. It does not bind; the worker listens through
  * `listenOnTerminalWorkerSocket`, which also skips directories that refuse a socket.
@@ -118,7 +120,7 @@ export async function listenOnTerminalWorkerSocket<T>(
 }
 
 function windowsPipePath(input: TerminalWorkerSocketPathInput): string {
-  return `\\\\.\\pipe\\paseo-tw-${socketFileId(input)}`;
+  return `\\\\.\\pipe\\${IPC_NAMESPACE}-tw-${socketFileId(input)}`;
 }
 
 function socketFileId(input: TerminalWorkerSocketPathInput): string {
@@ -147,7 +149,7 @@ function* eligibleUnixSocketPaths(
       },
     },
     ...[input.tmpDir ?? tmpdir(), "/tmp"].map((root) => {
-      const directory = path.join(root, `paseo-${uid}`);
+      const directory = path.join(root, `${IPC_NAMESPACE}-${uid}`);
       return {
         directory,
         prepare: () => prepareSharedRootDirectory(directory, uid),

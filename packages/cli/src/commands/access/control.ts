@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type {
   AccessAccountEntry,
   AccessAccountSummary,
@@ -53,10 +54,10 @@ export interface RevokeTarget {
 
 /**
  * The owner's view of one daemon's access state, whether the daemon is running (reached over its
- * socket or a `--host` address) or stopped (read straight from `paseo.db`).
+ * socket or a `--host` address) or stopped (read straight from `concurrent.db`).
  */
 export interface AccessControl {
-  /** True when the daemon is stopped and these operations edit `paseo.db` directly. */
+  /** True when the daemon is stopped and these operations edit `concurrent.db` directly. */
   readonly offline: boolean;
   getStatus(): Promise<AccessStatus>;
   setPolicy(input: {
@@ -87,7 +88,7 @@ export function parseRevokeTarget(id: string): RevokeTarget {
   throw accessCommandError(
     "INVALID_ID",
     `Cannot tell what "${id}" is`,
-    "Use an account id (acc_...), device id (cred_...), or invite id (inv_...) from paseo access ls.",
+    "Use an account id (acc_...), device id (cred_...), or invite id (inv_...) from concurrent access ls.",
   );
 }
 

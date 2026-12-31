@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -28,7 +29,7 @@ async function withRecordingServer(
   }
 }
 
-describe("paseo hooks (deprecated compat no-op)", () => {
+describe("concurrent hooks (deprecated compat no-op)", () => {
   it("exits 0 silently with zero HTTP requests even when legacy hook env vars are set", async () => {
     await withRecordingServer(async ({ url, requests }) => {
       const result = await execFileAsync(process.execPath, [CLI_ENTRY, "hooks", "claude", "Stop"], {

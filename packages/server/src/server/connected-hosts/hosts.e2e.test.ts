@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { ensureAgentLoaded } from "../agent/agent-loading.js";
 import { channel as diagnosticsChannel } from "node:diagnostics_channel";
 import { randomBytes } from "node:crypto";
@@ -34,7 +35,7 @@ import {
 const cleanup: (() => Promise<unknown>)[] = [];
 
 function readSavedSubscriptions(home: string) {
-  const dbPath = join(home, "paseo.db");
+  const dbPath = join(home, "concurrent.db");
   if (!existsSync(dbPath)) return Promise.resolve([]);
   const db = openDaemonDatabase({
     path: dbPath,

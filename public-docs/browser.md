@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Browser
 description: Give agents access to real browser tabs inside the Paseo desktop app to navigate, interact, inspect logs, and verify web changes.
 nav: Browser
@@ -24,7 +25,7 @@ Browser tools allow agents to read and control Paseo browser tabs, including log
 Browser tools are off by default and configured per host:
 
 - **In the app:** open **Settings → Host → Tools & prompts**, turn on **Enable tools**, expand it, and turn on **Browser**.
-- **In `config.json`** (`~/.paseo/config.json`):
+- **In `config.json`** (`~/.concurrent/config.json`):
 
 ```json
 {
@@ -39,7 +40,7 @@ Browser tools are off by default and configured per host:
 }
 ```
 
-Run `paseo reload` after editing `config.json` directly. Start a new agent session or reload an existing session so it picks up the enabled tools.
+Run `concurrent reload` after editing `config.json` directly. Start a new agent session or reload an existing session so it picks up the enabled tools.
 
 ## Desktop-only architecture
 

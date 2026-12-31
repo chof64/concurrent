@@ -1,4 +1,5 @@
-export const DEFAULT_SSH_DAEMON_PORT = 6767;
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+export const DEFAULT_SSH_DAEMON_PORT = 6777;
 
 export interface SshTransportTarget {
   host: string;

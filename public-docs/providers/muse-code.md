@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Muse Code
 description: Run Meta's Muse Code in Paseo with your installed muse CLI.
 nav: Muse Code
@@ -43,7 +44,7 @@ By default, Paseo launches Muse with the sandbox disabled (`--disable-sandbox`) 
 | `sandbox.network` | `"proxy-only"` | Sandbox network policy: `"proxy-only"`, `"restricted"`, or `"enabled"`. With sandbox disabled, Muse allows full network access. |
 | `trustWorkspace`  | `true`         | Lets Muse load project rules, skills, and configuration.                                                                        |
 
-To change defaults for every Muse agent, configure `agents.providers.muse.options` in `~/.paseo/config.json` on your daemon host:
+To change defaults for every Muse agent, configure `agents.providers.muse.options` in `~/.concurrent/config.json` on your daemon host:
 
 ```json
 {

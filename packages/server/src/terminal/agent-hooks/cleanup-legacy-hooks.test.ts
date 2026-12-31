@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -170,7 +171,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
                 command:
                   'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks codex Stop; fi',
                 commandWindows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (paseo hooks codex Stop)) else (exit /b 0)',
+                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
                 timeout: 10,
               },
             ],
@@ -187,7 +188,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command_windows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex PermissionRequest) else (paseo hooks codex PermissionRequest))',
+                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex PermissionRequest) else (concurrent hooks codex PermissionRequest))',
               },
             ],
           },
@@ -271,7 +272,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
                 type: "command",
                 command: "echo custom-posix",
                 commandWindows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (paseo hooks codex Stop)) else (exit /b 0)',
+                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
               },
             ],
           },
@@ -336,7 +337,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
     expect(existsSync(pluginPath)).toBe(false);
 
     const customMentioningPaseo =
-      '// Inspired by paseo hooks opencode\n// Bun.spawn(["paseo", "hooks", "opencode", event])\nexport default { id: "custom-user-plugin" };\n';
+      '// Inspired by concurrent hooks opencode\n// Bun.spawn(["paseo", "hooks", "opencode", event])\nexport default { id: "custom-user-plugin" };\n';
     writeFileSync(pluginPath, customMentioningPaseo, "utf8");
     await cleanupLegacyTerminalAgentHooks({ homeDir, env: {} });
     expect(readFileSync(pluginPath, "utf8")).toBe(customMentioningPaseo);

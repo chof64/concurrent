@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test, vi } from "vitest";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -2494,7 +2495,7 @@ describe("OpenCode adapter startTurn error handling", () => {
     ]);
   });
 
-  test("leaves agent unregistered with no paseo.db row when session.messages fails, then imports on retry", async () => {
+  test("leaves agent unregistered with no concurrent.db row when session.messages fails, then imports on retry", async () => {
     const cwd = mkdtempSync(path.join(os.tmpdir(), "opencode-history-retry-"));
     const database = openTestTimelineDatabase();
     const timeline = createStoredAgentTimeline(database);

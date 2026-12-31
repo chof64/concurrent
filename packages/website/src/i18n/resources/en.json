@@ -446,7 +446,7 @@
       "mcpDescription": "Agents start and manage other agents with Paseo's MCP tools.",
       "mcpDocs": "MCP docs",
       "cliTitle": "From the terminal",
-      "cliDescription": "Start, list and follow agents on any host with the paseo command.",
+      "cliDescription": "Start, list and follow agents on any host with the concurrent command.",
       "cliDocs": "CLI docs",
       "sdkTitle": "From code",
       "sdkDescription": "The TypeScript client talks to the same server the apps use.",

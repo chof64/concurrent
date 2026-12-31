@@ -92,7 +92,7 @@ const en = {
     name: "Name",
     namePlaceholder: "My app",
     create: "Create token",
-    copyNow: "Copy this token now. Paseo keeps only a fingerprint and cannot show it again.",
+    copyNow: "Copy this token now. Concurrent keeps only a fingerprint and cannot show it again.",
     failed: "Could not create the token: {{message}}",
   },
   approval: {
@@ -126,37 +126,38 @@ const en = {
     tokenSteps: {
       hermes:
         "Create a token below.\nAdd the setup below to ~/.hermes/config.yaml.\nIn Hermes, run /reload mcp or start a new session.",
-      openclaw: "Create a token below.\nRun the command below to save Paseo with the token.",
+      openclaw: "Create a token below.\nRun the command below to save Concurrent with the token.",
       "claude-code": "Create a token below.\nRun the command below in a terminal.",
       codex:
-        "Create a token below.\nRun the commands below in a terminal.\nCodex reads the token from PASEO_MCP_TOKEN when it starts, so set that variable in your shell profile too.",
+        "Create a token below.\nRun the commands below in a terminal.\nCodex reads the token from CONCURRENT_MCP_TOKEN when it starts, so set that variable in your shell profile too.",
       cursor: "Create a token below.\nAdd the setup below to ~/.cursor/mcp.json.",
       other:
         "Create a token below.\nAdd a remote MCP server with the MCP URL, and send the token in the Authorization header as Bearer <token>.",
     },
     signInSteps: {
       hermes:
-        "Add the setup below to ~/.hermes/config.yaml.\nRun hermes mcp login paseo in a terminal, then approve the sign-in in Paseo.\nIn Hermes, run /reload mcp or start a new session.",
-      claude: "Choose Open Claude, then Add.\nChoose Connect, then approve the sign-in in Paseo.",
+        "Add the setup below to ~/.hermes/config.yaml.\nRun hermes mcp login concurrent in a terminal, then approve the sign-in in Concurrent.\nIn Hermes, run /reload mcp or start a new session.",
+      claude:
+        "Choose Open Claude, then Add.\nChoose Connect, then approve the sign-in in Concurrent.",
       chatgpt:
-        "Copy the MCP URL, then choose Open ChatGPT.\nChoose +, then Add custom MCP server. Paste the URL and choose OAuth.\nCreate it as a plugin, install it, then approve the sign-in in Paseo.",
-      poke: "Choose Open Poke, then add the integration.\nApprove the sign-in in Paseo.",
-      grok: "Copy the message, then choose Open Grok Bot.\nSend the message to any of your Grok Bots, then approve the sign-in in Paseo.\nAll your Grok Bots share the connection.",
+        "Copy the MCP URL, then choose Open ChatGPT.\nChoose +, then Add custom MCP server. Paste the URL and choose OAuth.\nCreate it as a plugin, install it, then approve the sign-in in Concurrent.",
+      poke: "Choose Open Poke, then add the integration.\nApprove the sign-in in Concurrent.",
+      grok: "Copy the message, then choose Open Grok Bot.\nSend the message to any of your Grok Bots, then approve the sign-in in Concurrent.\nAll your Grok Bots share the connection.",
       "claude-code":
-        "Run the command below in a terminal.\nIn Claude Code, run /mcp, choose paseo, and sign in.\nApprove the sign-in in Paseo.",
+        "Run the command below in a terminal.\nIn Claude Code, run /mcp, choose concurrent, and sign in.\nApprove the sign-in in Concurrent.",
       cursor:
-        "Add the setup below to ~/.cursor/mcp.json.\nIn Cursor's MCP settings, sign in to paseo.\nApprove the sign-in in Paseo.",
+        "Add the setup below to ~/.cursor/mcp.json.\nIn Cursor's MCP settings, sign in to concurrent.\nApprove the sign-in in Concurrent.",
       openclaw:
-        "Run the commands where OpenClaw runs.\nApprove the sign-in in Paseo when the login opens.",
+        "Run the commands where OpenClaw runs.\nApprove the sign-in in Concurrent when the login opens.",
       codex:
-        "Run the commands below in a terminal.\nThe login command opens a browser. Sign in there, then approve the sign-in in Paseo.",
+        "Run the commands below in a terminal.\nThe login command opens a browser. Sign in there, then approve the sign-in in Concurrent.",
       other:
-        "Add a remote MCP server with the MCP URL.\nSign in when the app asks, then approve the sign-in in Paseo.",
+        "Add a remote MCP server with the MCP URL.\nSign in when the app asks, then approve the sign-in in Concurrent.",
     },
     noAuthSteps: {
       hermes:
         "Add the setup below to ~/.hermes/config.yaml.\nIn Hermes, run /reload mcp or start a new session.",
-      openclaw: "Run the command below to save Paseo.",
+      openclaw: "Run the command below to save Concurrent.",
       "claude-code": "Run the command below in a terminal.",
       codex: "Run the command below in a terminal.",
       cursor: "Add the setup below to ~/.cursor/mcp.json.",

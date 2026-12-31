@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -179,7 +180,7 @@ describe("canonical CLI surface", () => {
   });
 
   it.each(["wait", "agent archive", "worktree archive"])(
-    "rejects `paseo %s` without its required argument",
+    "rejects `concurrent %s` without its required argument",
     async (line) => {
       const argv = line.split(" ");
       const cli = await createCliForArgv(argv);

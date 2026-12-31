@@ -1,4 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
+  CONCURRENT_LINK_SCHEME,
   PASEO_LINK_SCHEME,
   parseInternalLink,
   type PaseoInternalLinkTarget,
@@ -48,7 +50,7 @@ export function isHardBlockedExternalProtocol(protocol: string): boolean {
 
 /**
  * Validates a persisted user-approved external protocol entry (e.g. `"vscode:"`).
- * Rejects web schemes, `paseo:`, hard-blocked schemes, and malformed values.
+ * Rejects web schemes, internal schemes, hard-blocked schemes, and malformed values.
  */
 export function normalizePersistedExternalProtocol(raw: string): string | null {
   const trimmed = raw.trim().toLowerCase();
@@ -57,6 +59,7 @@ export function normalizePersistedExternalProtocol(raw: string): string | null {
   }
   if (
     trimmed === PASEO_LINK_SCHEME ||
+    trimmed === CONCURRENT_LINK_SCHEME ||
     ALWAYS_ALLOWED_WEB_PROTOCOLS.has(trimmed) ||
     HARD_BLOCKED_EXTERNAL_PROTOCOLS.has(trimmed)
   ) {
@@ -86,12 +89,12 @@ export function classifyLink(rawUrl: unknown): LinkClassification {
     return { kind: "block", protocol: null, reason: "invalid" };
   }
 
-  if (protocol === PASEO_LINK_SCHEME) {
+  if (protocol === PASEO_LINK_SCHEME || protocol === CONCURRENT_LINK_SCHEME) {
     const target = parseInternalLink(rawUrl);
     if (target) {
       return { kind: "internal", url: parsed.href, target };
     }
-    return { kind: "block", protocol: PASEO_LINK_SCHEME, reason: "unroutable-internal" };
+    return { kind: "block", protocol, reason: "unroutable-internal" };
   }
 
   if (ALWAYS_ALLOWED_WEB_PROTOCOLS.has(protocol)) {

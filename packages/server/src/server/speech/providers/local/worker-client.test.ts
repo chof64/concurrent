@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { once } from "node:events";
 import { fork, type ChildProcess, type ForkOptions } from "node:child_process";
@@ -386,7 +387,9 @@ describe("LocalSpeechWorkerClient", () => {
       const pending = client.synthesizeSpeech("hello");
       Object.defineProperty(process, "platform", { value: platform });
       workers[0].emit("close", null, "SIGKILL");
-      await expect(pending).rejects.toThrow("Check " + logs + " for Paseo Voice crash details.");
+      await expect(pending).rejects.toThrow(
+        "Check " + logs + " for Concurrent Voice crash details.",
+      );
     } finally {
       Object.defineProperty(process, "platform", { value: original });
       client.shutdown();

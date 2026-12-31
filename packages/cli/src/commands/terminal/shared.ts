@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 import type { PaseoTerminalActions } from "@getpaseo/client";
 import { createTerminalActions } from "@getpaseo/client/node/lean";
@@ -52,7 +53,7 @@ export async function connectTerminalClient(target: DaemonTarget) {
     const error: CommandError = {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
-      details: "Start the daemon with: paseo daemon start",
+      details: "Start the daemon with: concurrent daemon start",
     };
     throw error;
   }

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -178,7 +179,9 @@ describe("Agent MCP per-agent capability token authentication", () => {
 
     // Stored agent records must never contain capability tokens or internal paseo MCP server.
     await daemon.daemon.agentStorage.flush();
-    const database = new DatabaseSync(path.join(daemon.paseoHome, "paseo.db"), { readOnly: true });
+    const database = new DatabaseSync(path.join(daemon.paseoHome, "concurrent.db"), {
+      readOnly: true,
+    });
     const stored = database.prepare("SELECT record_json FROM agents").all();
     database.close();
     expect(stored.length).toBeGreaterThanOrEqual(2);

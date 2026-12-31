@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Discord triggers
 description: Start Hub agents from Discord mentions and reply in the channel or thread.
 nav: Discord
@@ -68,4 +69,4 @@ To read or post to Discord channels and forums from a schedule, webhook, or anot
 
 In Discord, turn on **Settings → Advanced → Developer Mode**. Right-click a server and choose **Copy Server ID** for `guild`, right-click a channel and choose **Copy Channel ID** for `channels`, and right-click a user and choose **Copy User ID** for `from_users`.
 
-`paseo hub init` selects your connected Discord server automatically and asks for your user ID.
+`concurrent hub init` selects your connected Discord server automatically and asks for your user ID.

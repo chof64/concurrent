@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import { userInfo } from "node:os";
 import { basename } from "node:path";
 import { stripLinuxDesktopRuntimeEnv } from "@getpaseo/server/process";
+import { readProductEnv } from "@getpaseo/server/daemon-files";
 import defaultLog from "electron-log/main";
 
 const DEFAULT_RESOLVE_TIMEOUT_MS = 30_000;
@@ -160,7 +161,7 @@ interface ResolveShellEnvInput {
 }
 
 function timeoutMsFromEnv(env: NodeJS.ProcessEnv): number {
-  const rawTimeoutMs = env[TIMEOUT_ENV_KEY];
+  const rawTimeoutMs = readProductEnv(env, "SHELL_ENV_TIMEOUT_MS") ?? env[TIMEOUT_ENV_KEY];
   if (!rawTimeoutMs) return DEFAULT_RESOLVE_TIMEOUT_MS;
 
   const timeoutMs = Number.parseInt(rawTimeoutMs, 10);

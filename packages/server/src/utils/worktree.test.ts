@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import {
   createWorktree as createWorktreePrimitive,
@@ -114,7 +115,7 @@ async function startSilentRemote(): Promise<{
   };
 }
 
-describe("paseo worktree manager", () => {
+describe("concurrent worktree manager", () => {
   let tempDir: string;
   let repoDir: string;
   let paseoHome: string;

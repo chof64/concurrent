@@ -1,7 +1,16 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { parseHostTarget } from "@getpaseo/protocol/host-target";
-import { resolvePaseoHome } from "@getpaseo/server/daemon-files";
+import { readProductEnv, resolvePaseoHome } from "@getpaseo/server/daemon-files";
 
 export type DaemonTarget = { kind: "instance"; home: string } | { kind: "endpoint"; host: string };
+
+function targetHome(env: NodeJS.ProcessEnv): string | undefined {
+  return readProductEnv(env, "HOME");
+}
+
+function targetHost(env: NodeJS.ProcessEnv): string | undefined {
+  return readProductEnv(env, "HOST");
+}
 
 export function selectDaemonTarget(
   options: { home?: string; host?: string },
@@ -22,19 +31,20 @@ export function selectDaemonTarget(
       };
     return {
       kind: "instance",
-      home: resolvePaseoHome({ PASEO_HOME: options.home ?? env.PASEO_HOME }),
+      home: resolvePaseoHome({ CONCURRENT_HOME: options.home ?? targetHome(env) }),
     };
   }
   if (options.home !== undefined)
-    return { kind: "instance", home: resolvePaseoHome({ PASEO_HOME: options.home }) };
+    return { kind: "instance", home: resolvePaseoHome({ CONCURRENT_HOME: options.home }) };
   if (options.host !== undefined) return { kind: "endpoint", host: options.host };
-  if (env.PASEO_HOME && env.PASEO_HOST)
+  if (targetHome(env) && targetHost(env))
     throw {
       code: "TARGET_AMBIGUOUS",
-      message: "PASEO_HOME and PASEO_HOST are both set. Choose --home or --host explicitly.",
+      message:
+        "CONCURRENT_HOME and CONCURRENT_HOST are both set. Choose --home or --host explicitly.",
     };
-  if (env.PASEO_HOST) return { kind: "endpoint", host: env.PASEO_HOST };
-  return { kind: "instance", home: resolvePaseoHome({ PASEO_HOME: env.PASEO_HOME }) };
+  if (targetHost(env)) return { kind: "endpoint", host: targetHost(env)! };
+  return { kind: "instance", home: resolvePaseoHome({ CONCURRENT_HOME: targetHome(env) }) };
 }
 
 export function describeDaemonTarget(target: DaemonTarget): string {

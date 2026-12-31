@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // POSIX-only: git worktree and teardown shell fixtures
 /* eslint-disable max-nested-callbacks */
 import { validateWorktreePath } from "./worktree-path.js";
@@ -1834,7 +1835,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
     });
   });
 
-  describe("paseo worktree manager", () => {
+  describe("concurrent worktree manager", () => {
     let tempDir: string;
     let repoDir: string;
     let paseoHome: string;
@@ -1977,7 +1978,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       ).toEqual([paseoWorktree.worktreePath]);
     });
 
-    it("deletes a paseo worktree even when given a subdirectory path", async () => {
+    it("deletes a concurrent worktree even when given a subdirectory path", async () => {
       const created = await createLegacyWorktreeForTest({
         branchName: "main",
         cwd: repoDir,

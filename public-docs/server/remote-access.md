@@ -1,6 +1,7 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Remote access
-description: Connect a Paseo client to your daemon through SSH, the Paseo relay, or Tailscale.
+description: Connect a Concurrent client to your daemon through SSH, the Paseo relay, or Tailscale.
 nav: Remote access
 order: 62
 category: Server
@@ -30,24 +31,24 @@ Before connecting:
 Pass an `ssh://` URI to `--host` in the CLI:
 
 ```bash
-paseo --host ssh://user@host ls -a
+concurrent --host ssh://user@host ls -a
 ```
 
-Paseo expects the remote daemon at `127.0.0.1:6767`. The port in the SSH URL is the SSH server port:
+Concurrent expects the remote daemon at `127.0.0.1:6777`. The port in the SSH URL is the SSH server port:
 
 ```bash
-paseo --host ssh://user@host:2222 ls -a
+concurrent --host ssh://user@host:2222 ls -a
 ```
 
 Set a non-default remote daemon port with `daemonPort`:
 
 ```bash
-paseo --host 'ssh://user@host?daemonPort=7777' ls -a
+concurrent --host 'ssh://user@host?daemonPort=7777' ls -a
 ```
 
-Place `--host` before the subcommand. `paseo daemon status` inspects the local home, so run `paseo --host ssh://user@host daemon status` to inspect a remote daemon. Commands such as `paseo --host ssh://user@host run --cwd /path/on/remote ...` require a working directory that exists on the remote host.
+Place `--host` before the subcommand. `concurrent daemon status` inspects the local home, so run `concurrent --host ssh://user@host daemon status` to inspect a remote daemon. Commands such as `concurrent --host ssh://user@host run --cwd /path/on/remote ...` require a working directory that exists on the remote host.
 
-In Paseo Desktop, open **Settings → Add host → Remote SSH** and enter the same `ssh://` destination, including `:port` or `?daemonPort=` when they differ from the defaults.
+In Concurrent Desktop, open **Settings → Add host → Remote SSH** and enter the same `ssh://` destination, including `:port` or `?daemonPort=` when they differ from the defaults.
 
 If the remote daemon has a password, enter it in **Daemon password**. Paseo saves it with the host profile and sends it on each connection, matching direct TCP connections. SSH authentication remains key-based, and Paseo never prompts for an SSH password.
 
@@ -62,19 +63,19 @@ Relay is disabled on new installations until you enable it.
 1. Open **Settings → your host → Devices**.
 2. Under **Ways to connect**, turn on **Relay**.
 3. Select **Connect another device**.
-4. Scan the QR code with Paseo on your phone, or copy the pairing link and paste it into the phone app.
+4. Scan the QR code with the mobile app on your phone, or copy the pairing link and paste it into the phone app.
 
-Turning **Relay** off disconnects the devices that use it. Paseo lists them and asks first.
+Turning **Relay** off disconnects the devices that use it. Concurrent lists them and asks first.
 
 ### Enable relay from the CLI
 
 Enable relay and print the pairing QR code and link:
 
 ```bash
-paseo daemon pair --relay
+concurrent daemon pair --relay
 ```
 
-Once relay is enabled, run `paseo daemon pair` at any time to print the QR code and pairing link again. Scan the QR code with Paseo on your phone, or select **Paste pairing link** in the phone app.
+Once relay is enabled, run `concurrent daemon pair` at any time to print the QR code and pairing link again. Scan the QR code with the mobile app on your phone, or select **Paste pairing link** in the phone app.
 
 Treat the pairing link and QR code like a secret. To require additional authentication beyond possession of the pairing link, configure a [daemon password](/docs/server/access-and-permissions#daemon-password) or enable [access control](/docs/server/access-and-permissions#access-control).
 
@@ -83,15 +84,15 @@ Treat the pairing link and QR code like a secret. To require additional authenti
 If you run your own Paseo relay, point the daemon at it:
 
 ```bash
-paseo daemon config set daemon.relay.endpoint wss://relay.example.com
-paseo daemon pair --relay
+concurrent daemon config set daemon.relay.endpoint wss://relay.example.com
+concurrent daemon pair --relay
 ```
 
 The daemon applies the address without a restart and disconnects clients that are connected through the old relay. Devices paired with the old address cannot follow the daemon to the new one, so pair them again with the new link. The relay must answer at `/ws` on the root of its host; an address with any other path is refused.
 
-`paseo daemon status` shows whether the daemon is connected to the relay, and the error when it is not.
+`concurrent daemon status` shows whether the daemon is connected to the relay, and the error when it is not.
 
-To edit `config.json` yourself instead, set the address and run `paseo daemon reload`:
+To edit `config.json` yourself instead, set the address and run `concurrent daemon reload`:
 
 ```json
 {
@@ -104,7 +105,7 @@ To edit `config.json` yourself instead, set the address and run `paseo daemon re
 }
 ```
 
-For a container or a service that you configure through the environment, set `PASEO_RELAY_ENDPOINT=wss://relay.example.com` for `paseo daemon run`. A setting that comes from the environment wins over `config.json`, and `paseo daemon config` refuses to change it while the daemon runs.
+For a container or a service that you configure through the environment, set `CONCURRENT_RELAY_ENDPOINT=wss://relay.example.com` for `concurrent daemon run`. A setting that comes from the environment wins over `config.json`, and `concurrent daemon config` refuses to change it while the daemon runs.
 
 #### TLS
 
@@ -112,23 +113,23 @@ A `wss://` or `https://` address uses TLS, and a `ws://` or `http://` address do
 
 Use `wss://` with a certificate that your devices trust. The web app at `https://app.paseo.sh` cannot connect to a plain `ws://` relay, so keep `ws://` for testing.
 
-`PASEO_RELAY_USE_TLS`, then `daemon.relay.useTls` in `config.json`, override what the address implies. Check them if `PASEO_RELAY_ENDPOINT` does not use the TLS setting you expect.
+`CONCURRENT_RELAY_USE_TLS`, then `daemon.relay.useTls` in `config.json`, override what the address implies. Check them if `CONCURRENT_RELAY_ENDPOINT` does not use the TLS setting you expect.
 
 #### A different address for other devices
 
 Behind Docker or a reverse proxy, the daemon and your phone may reach the same relay at different addresses. Set the address that your phone uses as the public endpoint:
 
 ```bash
-paseo daemon config set daemon.relay.endpoint ws://relay:8787
-paseo daemon config set daemon.relay.publicEndpoint wss://relay.example.com
+concurrent daemon config set daemon.relay.endpoint ws://relay:8787
+concurrent daemon config set daemon.relay.publicEndpoint wss://relay.example.com
 ```
 
-The environment variable is `PASEO_RELAY_PUBLIC_ENDPOINT`. Pairing links carry the public endpoint. See the [`daemon.relay` settings](/docs/reference/configuration) for every option.
+The environment variable is `CONCURRENT_RELAY_PUBLIC_ENDPOINT`. Pairing links carry the public endpoint. See the [`daemon.relay` settings](/docs/reference/configuration) for every option.
 
 #### Return to the hosted relay
 
 ```bash
-paseo daemon config unset daemon.relay.endpoint
+concurrent daemon config unset daemon.relay.endpoint
 ```
 
 This also removes the public endpoint and both TLS settings, so the daemon uses `relay.paseo.sh:443` again. Pair your devices again.
@@ -149,8 +150,8 @@ To open Paseo in a browser over HTTPS on your tailnet or a public domain, config
 ## Troubleshooting
 
 - **SSH authentication failed**: Run `ssh user@host` in a terminal and fix the key, SSH agent, host key, or `~/.ssh/config` entry there. Paseo does not prompt for SSH passwords.
-- **SSH connects, but Paseo is refused**: Run `paseo daemon status` on the remote host. SSH transport does not start the daemon automatically.
+- **SSH connects, but Paseo is refused**: Run `concurrent daemon status` on the remote host. SSH transport does not start the daemon automatically.
 - **SSH connects, but Paseo reports "Password required"**: The remote daemon requires a password. Remove the SSH connection from the host and add it again with the password in **Daemon password**.
 - **Connection timed out**: Confirm Tailscale is connected on both devices and that you entered the daemon machine's Tailscale IP address.
-- **Connection refused**: Run `paseo daemon status` on the host and confirm the daemon is listening on the expected IP address and port.
-- **Configuration change has no effect**: Run `paseo daemon reload`. If the command reports that a changed setting requires a restart (such as `daemon.listen`), run `paseo daemon restart`.
+- **Connection refused**: Run `concurrent daemon status` on the host and confirm the daemon is listening on the expected IP address and port.
+- **Configuration change has no effect**: Run `concurrent daemon reload`. If the command reports that a changed setting requires a restart (such as `daemon.listen`), run `concurrent daemon restart`.

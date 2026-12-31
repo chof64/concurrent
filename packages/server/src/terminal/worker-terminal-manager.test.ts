@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
 import { encodeTerminalKeyInput } from "@getpaseo/protocol/terminal-key-input";
 import type { SubscribeTerminalRequest } from "@getpaseo/protocol/messages";
@@ -1980,7 +1981,7 @@ it("preserves palettes on draining and current terminal workers", async () => {
   ).toEqual([8, 10]);
 }, 30000);
 
-it("leaves a worker from a newer Paseo running, reports it incompatible, and closes it on a kill stop", async () => {
+it("leaves a worker from a newer Concurrent running, reports it incompatible, and closes it on a kill stop", async () => {
   const paseoHome = createTemporaryHome();
   const newerProtocol = TERMINAL_WORKER_PROTOCOL_VERSION + 1;
   const newer = await leaveWorkerWithTerminal(paseoHome, newerProtocol);

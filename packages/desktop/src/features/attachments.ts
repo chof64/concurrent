@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getPaseoHome } from "../paseo-home.js";
@@ -141,7 +142,7 @@ function parseReferencedIds(value: unknown): Set<string> {
 }
 
 /**
- * Owns `~/.paseo/desktop-attachments/` across all Electron renderer windows.
+ * Owns `<home>/desktop-attachments/` across all Electron renderer windows.
  * Each window reports only what lives in its own renderer memory; pruning deletes
  * a file only when every live window has reported and none reference or touched it.
  */

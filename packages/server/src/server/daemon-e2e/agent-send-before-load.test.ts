@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, expect, test } from "vitest";
@@ -15,7 +16,7 @@ afterEach(async () => {
 
 /** The queued messages on disk, which are what survives a crash. */
 function savedMessages(paseoHome: string): string {
-  const database = new DatabaseSync(join(paseoHome, "paseo.db"), {
+  const database = new DatabaseSync(join(paseoHome, "concurrent.db"), {
     readOnly: true,
   });
   try {

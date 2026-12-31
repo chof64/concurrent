@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { mkdir, readdir, utimes, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -24,7 +25,7 @@ async function fixture() {
 
 /** Receipts in a database file, which `shutDown` closes so the next call reads it from disk. */
 function startDaemon(directory: string) {
-  const database = openTestReceiptDatabase(path.join(directory, "paseo.db"));
+  const database = openTestReceiptDatabase(path.join(directory, "concurrent.db"));
   const requests = closeAfterTest(
     new MessageReceipts({
       database,

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,10 +25,10 @@ afterEach(() => {
 });
 
 describe("daemon-files config readers", () => {
-  it("defaults configured listen to 127.0.0.1:6767 only when config.json is missing", async () => {
+  it("defaults configured listen to 127.0.0.1:6777 only when config.json is missing", async () => {
     const home = createTempHome();
     await expect(readDaemonConfigSummary(home)).resolves.toEqual({
-      configuredListen: "127.0.0.1:6767",
+      configuredListen: "127.0.0.1:6777",
       logPath: path.join(home, "daemon.log"),
     });
     await expect(daemonLogPath(home)).resolves.toBe(path.join(home, "daemon.log"));
@@ -109,7 +110,7 @@ describe("readDaemonInstance under a supervisor that does not publish ownerEndpo
   function writeSupervisorLock(home: string, fields: Record<string, unknown> = {}) {
     const bootId = currentBootId();
     writeFileSync(
-      path.join(home, "paseo.pid"),
+      path.join(home, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { compare } from "bcryptjs";
 import {
@@ -38,7 +39,7 @@ export interface DaemonPasswordChangeEvent {
 }
 
 /**
- * Opaque immutable credential derived from `PASEO_PASSWORD` at config load time.
+ * Opaque immutable credential derived from `CONCURRENT_PASSWORD` at config load time.
  * Keeps its ephemeral HMAC verification material private inside this module so
  * configuration objects hold no mutable verification state or runtime limiters.
  */
@@ -178,7 +179,7 @@ export class DaemonPasswordStore {
   /**
    * Names the password in force, so a stored login can tell whether it changed since, even across
    * restarts. Safe to store: it is a digest of the salted hash. Null when no password is set.
-   * `PASEO_PASSWORD` is hashed afresh at every start, so its epoch changes with every start.
+   * `CONCURRENT_PASSWORD` is hashed afresh at every start, so its epoch changes with every start.
    */
   getEpoch(): string | null {
     if (!this.passwordHash) return null;
@@ -321,7 +322,7 @@ export class DaemonPasswordStore {
     if (this.managedByEnv) {
       throw new DaemonPasswordError(
         "managed_by_env",
-        "Host password is controlled by PASEO_PASSWORD",
+        "Host password is controlled by CONCURRENT_PASSWORD",
       );
     }
 

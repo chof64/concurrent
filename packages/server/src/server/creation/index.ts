@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import { createHash, randomUUID } from "node:crypto";
 import type {
@@ -46,7 +47,7 @@ export type CreationInput = CreationRequest &
   );
 export interface CreationServiceOptions {
   database: DaemonDatabase;
-  /** The JSON receipts of daemons from before `paseo.db`, imported once. */
+  /** The JSON receipts of daemons from before `concurrent.db`, imported once. */
   legacyDirectory: string;
   logger: Logger;
   /** Looks up an agent created before creation had its own store. */

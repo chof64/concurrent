@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * E2E Test: Agent Lifecycle
@@ -8,12 +9,12 @@
  *
  * Test flow:
  * 1. Start daemon on random port
- * 2. Create agent with `paseo run "say hello" --provider claude`
- * 3. List agents with `paseo ls`
- * 4. Wait for agent with `paseo wait <id>`
- * 5. Inspect agent with `paseo inspect <id>`
- * 6. Stop agent with `paseo stop <id>` and verify it remains inspectable
- * 7. Delete agent with `paseo delete <id>`
+ * 2. Create agent with `concurrent run "say hello" --provider claude`
+ * 3. List agents with `concurrent ls`
+ * 4. Wait for agent with `concurrent wait <id>`
+ * 5. Inspect agent with `concurrent inspect <id>`
+ * 6. Stop agent with `concurrent stop <id>` and verify it remains inspectable
+ * 7. Delete agent with `concurrent delete <id>`
  * 8. Cleanup: stop daemon, remove temp dirs
  *
  * CRITICAL RULES:

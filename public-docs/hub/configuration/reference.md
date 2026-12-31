@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Trigger YAML reference
 description: Complete field reference for Hub self-contained trigger documents in .paseo/triggers/*.yml.
 nav: Trigger YAML reference
@@ -28,7 +29,7 @@ Each key under `on` is an event name:
 - Provider events (`github.*`, `linear.*`, `slack.mention`, `discord.mention`) accept optional `connection` (integration slug) and `filters`. See [Triggers](/docs/hub/triggers#events) for the full event and filter tables.
 - `schedule.tick` requires `recurrence` (`start`, `rule`, `timezone`) and rejects `connection` and `filters`. See [Scheduled triggers](/docs/hub/triggers/schedules).
 - `webhook.received` accepts an empty object `{}` and rejects `connection` and `filters`. See [Inbound webhooks](/docs/hub/triggers/webhooks).
-- `manual.run` accepts `{}` or `filters.from_users` for runs started with `paseo hub run` or the API. See [Hub public API](/docs/hub/api#manual-run-dispatch).
+- `manual.run` accepts `{}` or `filters.from_users` for runs started with `concurrent hub run` or the API. See [Hub public API](/docs/hub/api#manual-run-dispatch).
 
 One trigger document can list more than one event under `on`. The dashboard visual form edits single-event triggers, and multi-event triggers stay editable in YAML view.
 

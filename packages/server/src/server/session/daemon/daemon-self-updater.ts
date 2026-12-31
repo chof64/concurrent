@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { getErrorMessage } from "@getpaseo/protocol/error-utils";
 import { isNightlyVersion } from "@getpaseo/protocol/release-track";
 import {
@@ -46,7 +47,7 @@ const defaultRuntime: DaemonSelfUpdateRuntime = {
 };
 
 const DESKTOP_MANAGED_UPDATE_ERROR =
-  "This daemon is managed by Paseo Desktop. Update Paseo Desktop on the host.";
+  "This daemon is managed by Concurrent Desktop. Update Concurrent Desktop on the host.";
 
 export class DaemonSelfUpdater {
   private inProgress = false;

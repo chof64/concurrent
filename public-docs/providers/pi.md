@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Pi
 description: Install Pi and run it in Paseo.
 nav: Pi
@@ -32,4 +33,4 @@ Paseo waits 60 seconds for Pi to answer a control request, such as a request for
 ## See also
 
 - [Oh My Pi](/docs/providers/omp), a separate provider with its own permission modes.
-- [Pi-compatible forks](https://github.com/getpaseo/paseo/blob/main/docs/custom-providers.md#omp-profiles-and-pi-compatible-forks) on GitHub, for a provider that keeps Pi's RPC mode under another command.
+- [Pi-compatible forks](https://github.com/chof64/concurrent/blob/main/docs/custom-providers.md#omp-profiles-and-pi-compatible-forks) on GitHub, for a provider that keeps Pi's RPC mode under another command.

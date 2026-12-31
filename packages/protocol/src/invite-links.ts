@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { encodeConnectionOffer, parseConnectionOfferFromUrl } from "./connection-offer.js";
 import {
   isLoopbackHostname,
@@ -18,7 +19,7 @@ export interface DirectEndpoint {
 export interface InviteLinks {
   /** Opens the Paseo app already paired, through the relay. */
   app?: string;
-  /** Pairs a CLI or SDK client through the relay: `paseo --host <this> ...`. */
+  /** Pairs a CLI or SDK client through the relay: `concurrent --host <this> ...`. */
   relay?: string;
   /** Pairs a client over the daemon's own TCP address, for LAN, Tailscale or another VPN. */
   direct?: string;

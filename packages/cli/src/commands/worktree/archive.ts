@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "path";
 import type { Command } from "commander";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -64,7 +65,7 @@ export async function runArchiveCommandWithDeps(
     const error: CommandError = {
       code: "MISSING_WORKTREE_NAME",
       message: "Worktree name is required",
-      details: "Usage: paseo worktree archive <name>",
+      details: "Usage: concurrent worktree archive <name>",
     };
     throw error;
   }
@@ -78,7 +79,7 @@ export async function runArchiveCommandWithDeps(
     const error: CommandError = {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${host}: ${message}`,
-      details: "Start the daemon with: paseo daemon start",
+      details: "Start the daemon with: concurrent daemon start",
     };
     throw error;
   }
@@ -166,7 +167,7 @@ async function resolveWorktreePath(
     const error: CommandError = {
       code: "WORKTREE_NOT_FOUND",
       message: `Worktree not found: ${name}`,
-      details: 'Use "paseo worktree ls" to list available worktrees',
+      details: 'Use "concurrent worktree ls" to list available worktrees',
     };
     throw error;
   }

@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Orca Alternative for Agentic Development
 description: Paseo is an open source agentic development environment with parallel worktrees, an editor, terminals, diffs, pull requests, and a built-in browser.
 nav: Orca
@@ -72,11 +73,11 @@ Paseo has diff review with comments that go to the agent and opens pull requests
 Paseo exposes workspace and agent operations through its CLI, TypeScript SDK, and MCP server:
 
 ```bash
-paseo run --provider codex "implement OAuth"
-paseo --host ssh://user@devbox run --cwd /srv/app "run the test suite"
-paseo ls
-paseo send <agent-id> "add tests"
-paseo schedule create --cron "0 9 * * 1" "audit the codebase"
+concurrent run --provider codex "implement OAuth"
+concurrent --host ssh://user@devbox run --cwd /srv/app "run the test suite"
+concurrent ls
+concurrent send <agent-id> "add tests"
+concurrent schedule create --cron "0 9 * * 1" "audit the codebase"
 ```
 
 Orca's CLI creates worktrees, drives its browser, and manages automations. Orca installs skills so agents can call the same commands.

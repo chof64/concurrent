@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /** Relay status and `daemon config` relay settings against a real daemon. */
 
@@ -36,7 +37,11 @@ async function startControlRelay() {
 
 async function ok(context: Context, args: string[]): Promise<string> {
   const result = await context.paseo(args);
-  assert.equal(result.exitCode, 0, `paseo ${args.join(" ")}\n${result.stdout}${result.stderr}`);
+  assert.equal(
+    result.exitCode,
+    0,
+    `concurrent ${args.join(" ")}\n${result.stdout}${result.stderr}`,
+  );
   return result.stdout;
 }
 

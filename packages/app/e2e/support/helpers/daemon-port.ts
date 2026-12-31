@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   ownerRequest,
   readOwnerEndpointFromHome,
@@ -34,9 +35,11 @@ export function getE2EDaemonHome(): string {
 }
 
 export function getE2EMcpRequestInit(): RequestInit {
-  const paseoHome = process.env.E2E_PASEO_HOME;
+  const paseoHome = process.env.E2E_CONCURRENT_HOME;
   if (!paseoHome) {
-    throw new Error("E2E_PASEO_HOME is not set (expected from the Playwright worker fixture).");
+    throw new Error(
+      "E2E_CONCURRENT_HOME is not set (expected from the Playwright worker fixture).",
+    );
   }
   const endpoint = readOwnerEndpointFromHome(paseoHome);
   if (!endpoint) {

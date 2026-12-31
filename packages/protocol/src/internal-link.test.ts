@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   buildInternalLink,
@@ -7,52 +8,52 @@ import {
   type PaseoInternalLinkTarget,
 } from "./internal-link.js";
 
-describe("internal Paseo links", () => {
+describe("internal links", () => {
   it("round-trips agent, workspace, and static top-level targets", () => {
     const cases: Array<{ target: PaseoInternalLinkTarget; link: string; route: string }> = [
       {
         target: { kind: "agent", serverId: "server/main", agentId: "agent 123" },
-        link: "paseo://h/server%2Fmain/agent/agent%20123",
+        link: "concurrent://h/server%2Fmain/agent/agent%20123",
         route: "/h/server%2Fmain/agent/agent%20123",
       },
       {
         target: { kind: "workspace", serverId: "srv-1", workspaceId: "ws-42" },
-        link: "paseo://h/srv-1/workspace/ws-42",
+        link: "concurrent://h/srv-1/workspace/ws-42",
         route: "/h/srv-1/workspace/ws-42",
       },
       {
         target: { kind: "route", route: "/settings" },
-        link: "paseo://settings",
+        link: "concurrent://settings",
         route: "/settings",
       },
       {
         target: { kind: "route", route: "/settings/general" },
-        link: "paseo://settings/general",
+        link: "concurrent://settings/general",
         route: "/settings/general",
       },
       {
         target: { kind: "route", route: "/settings/notifications" },
-        link: "paseo://settings/notifications",
+        link: "concurrent://settings/notifications",
         route: "/settings/notifications",
       },
       {
         target: { kind: "route", route: "/sessions" },
-        link: "paseo://sessions",
+        link: "concurrent://sessions",
         route: "/sessions",
       },
       {
         target: { kind: "route", route: "/schedules" },
-        link: "paseo://schedules",
+        link: "concurrent://schedules",
         route: "/schedules",
       },
       {
         target: { kind: "route", route: "/open-project" },
-        link: "paseo://open-project",
+        link: "concurrent://open-project",
         route: "/open-project",
       },
       {
         target: { kind: "route", route: "/new" },
-        link: "paseo://new",
+        link: "concurrent://new",
         route: "/new",
       },
     ];
@@ -61,6 +62,9 @@ describe("internal Paseo links", () => {
       expect(buildInternalLink(entry.target)).toBe(entry.link);
       expect(buildInternalLinkRoute(entry.target)).toBe(entry.route);
       expect(parseInternalLink(entry.link)).toEqual(entry.target);
+      expect(parseInternalLink(entry.link.replace("concurrent://", "paseo://"))).toEqual(
+        entry.target,
+      );
       expect(isPaseoInternalLinkTarget(entry.target)).toBe(true);
     }
   });

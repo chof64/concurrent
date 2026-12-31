@@ -53,9 +53,9 @@ export interface ConnectApp {
   docsUrl?: string;
 }
 
-const SERVER_NAME = "paseo";
+const SERVER_NAME = "concurrent";
 const DISPLAY_NAME = "Concurrent";
-const CODEX_TOKEN_VARIABLE = "PASEO_MCP_TOKEN";
+const CODEX_TOKEN_VARIABLE = "CONCURRENT_MCP_TOKEN";
 const TOKEN_PLACEHOLDER = "<token>";
 
 /** Characters a POSIX shell reads literally outside quotes. */

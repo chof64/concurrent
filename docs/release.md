@@ -47,8 +47,8 @@ npm dist-tags are independent pointers:
 - **Unchanged days:** Skips publishing when the newest Nightly already matches `main`'s commit. If `pendingPlatforms.ios` is set, a quiet-day run still calls App Store Connect (`check_only=true`) to backfill approved builds.
 - **Tag isolation:** Version is next Stable patch plus `-nightly.YYYYMMDD.N`. Every `v*` release workflow excludes `!v*-nightly.*`, so Nightly tags never start production workflows.
 - **Atomic Electron promotion:** Draft promotes to a published prerelease only when macOS, Windows, and Linux and their `nightly*.yml` manifests are all present. Failures in Android, iOS, or npm never block Electron publication.
-- **Android Nightly:** Uses `nightly-apk` (`sh.paseo.nightly`, secret `GOOGLE_SERVICES_FILE_NIGHTLY`), side-by-side with Stable `sh.paseo`.
-- **iOS Nightly:** `packages/app/.eas/workflows/nightly-ios.yml` uses `nightly-ios` (`sh.paseo`), pinned marketing version `0.999.0` (reserved minor `999`, blocked from App Store review), and build `YYYYMMDDNN`, distributing to `Paseo Beta`.
+- **Android Nightly:** Uses `nightly-apk` (`com.madebydev.concurrent.nightly`, secret `GOOGLE_SERVICES_FILE_NIGHTLY`), side-by-side with Stable `com.madebydev.concurrent`.
+- **iOS Nightly:** `packages/app/.eas/workflows/nightly-ios.yml` uses `nightly-ios` (`com.madebydev.concurrent`), pinned marketing version `0.999.0` (reserved minor `999`, blocked from App Store review), and build `YYYYMMDDNN`, distributing to `Concurrent Beta`.
   - If a retry targets a build already uploaded as `PROCESSING` or `VALID`, `distribute_existing_nightly_build` distributes it instead of rebuilding (`ITMS-90189`). Commits predating that helper still run the old preflight.
   - Builds queued for Beta App Review sit under `pendingPlatforms.ios` and count as zero exposure until approved.
   - If a `0.999.0` build sticks in `WAITING_FOR_REVIEW`, dispatch `nightly-ios.yml` with `replace_pending_review=true`.

@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Relay encryption
 description: How Paseo encrypts remote relay sessions end to end with Noise NK, prevents replay and downgrade attacks, and limits what the relay server can observe.
 nav: Relay encryption
@@ -10,23 +11,23 @@ category: Security & Privacy
 
 When a Paseo client cannot reach your daemon directly over a LAN, VPN, or SSH tunnel, both sides meet through the [remote access](/docs/server/remote-access) relay server. The relay is designed to be untrusted. Every application message between your client and daemon is encrypted and authenticated end to end, so a compromised relay cannot read your code, modify commands, forge replies, or replay old traffic.
 
-The official relay is the open-source Elixir service at [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay). Local daemon trust boundaries, `$PASEO_HOME` secret protection, and DNS rebinding checks are covered in the [Security overview](/docs/security).
+The official relay is the open-source Elixir service at [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay). Local daemon trust boundaries, `$CONCURRENT_HOME` secret protection, and DNS rebinding checks are covered in the [Security overview](/docs/security).
 
 ## Cryptographic primitives
 
 Updated daemons and clients secure every relay session with the Noise Protocol Framework (revision 34):
 
-| Component            | Specification                                                           |
-| -------------------- | ----------------------------------------------------------------------- |
-| Handshake pattern    | `Noise_NK_25519_ChaChaPoly_SHA256`                                      |
-| Key agreement        | X25519 (`@noble/curves`)                                                |
-| Authenticated cipher | ChaCha20-Poly1305 AEAD, 16-byte authentication tag (`@noble/ciphers`)   |
-| Hash and KDF         | SHA-256 and HKDF-SHA256 (`@noble/hashes`)                               |
-| Protocol prologue    | ASCII bytes `"paseo-relay-e2ee/1"`                                      |
-| Daemon static key    | Persistent X25519 keypair in `$PASEO_HOME/daemon-keypair.json` (`0600`) |
-| Key fingerprint      | `sha256:<hex>` of the daemon static public key                          |
+| Component            | Specification                                                                |
+| -------------------- | ---------------------------------------------------------------------------- |
+| Handshake pattern    | `Noise_NK_25519_ChaChaPoly_SHA256`                                           |
+| Key agreement        | X25519 (`@noble/curves`)                                                     |
+| Authenticated cipher | ChaCha20-Poly1305 AEAD, 16-byte authentication tag (`@noble/ciphers`)        |
+| Hash and KDF         | SHA-256 and HKDF-SHA256 (`@noble/hashes`)                                    |
+| Protocol prologue    | ASCII bytes `"paseo-relay-e2ee/1"`                                           |
+| Daemon static key    | Persistent X25519 keypair in `$CONCURRENT_HOME/daemon-keypair.json` (`0600`) |
+| Key fingerprint      | `sha256:<hex>` of the daemon static public key                               |
 
-On first run, the daemon generates its persistent X25519 static keypair and writes it to `$PASEO_HOME/daemon-keypair.json` with mode `0600` on POSIX systems. No second daemon identity exists.
+On first run, the daemon generates its persistent X25519 static keypair and writes it to `$CONCURRENT_HOME/daemon-keypair.json` with mode `0600` on POSIX systems. No second daemon identity exists.
 
 ## Key exchange via URL fragments
 
@@ -85,11 +86,11 @@ Current daemons enforce Noise `NK` by default via `daemon.relay.requireProtected
 
 - **Default (`true`)**: The daemon rejects legacy relay handshakes with close code `1008` (`protected endpoint security required`) and includes `minimumSecurityMode: "protected"` in pairing offers.
 - **Downgrade prevention**: Clients pin `minimumSecurityMode: "protected"` to the daemon public key after the first protected handshake (or when the pairing offer includes it), so pinned clients reject a legacy handshake before sending application `hello` credentials. Every updated daemon also advertises `server_info.features.relayProtectedSecurity: true` after processing `hello`: if an unpinned client lands in legacy mode against a daemon advertising that capability, the client closes immediately with code `4002` before marking itself connected, restoring subscriptions, or flushing queued commands.
-- **Live reload**: Toggling `daemon.relay.requireProtectedSecurity` in `config.json` and running `paseo daemon reload` applies immediately to all new relay admissions without restarting.
+- **Live reload**: Toggling `daemon.relay.requireProtectedSecurity` in `config.json` and running `concurrent daemon reload` applies immediately to all new relay admissions without restarting.
 
 ### Temporarily allowing legacy clients
 
-If you must connect an older Paseo client while upgrading, you can opt out temporarily in `$PASEO_HOME/config.json`:
+If you must connect an older Paseo client while upgrading, you can opt out temporarily in `$CONCURRENT_HOME/config.json`:
 
 ```json
 {
@@ -101,4 +102,4 @@ If you must connect an older Paseo client while upgrading, you can opt out tempo
 }
 ```
 
-Apply the change with `paseo daemon reload`. While `requireProtectedSecurity` is `false`, a recorded legacy session transcript can be replayed against the daemon. Once all clients are updated, set the flag back to `true`, reload configuration, and restart the daemon (or disconnect existing legacy sessions) so every active session requires Noise `NK`.
+Apply the change with `concurrent daemon reload`. While `requireProtectedSecurity` is `false`, a recorded legacy session transcript can be replayed against the daemon. Once all clients are updated, set the flag back to `true`, reload configuration, and restart the daemon (or disconnect existing legacy sessions) so every active session requires Noise `NK`.

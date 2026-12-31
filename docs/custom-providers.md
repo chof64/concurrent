@@ -1,6 +1,8 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Custom provider configuration
 
-Field reference for `agents.providers` in `$PASEO_HOME/config.json`. Start with the [custom providers guide](../public-docs/providers/custom.md). This page holds what that guide does not.
+Field reference for `agents.providers` in `$CONCURRENT_HOME/config.json`. Start with the [custom providers guide](../public-docs/providers/custom.md). This page holds what that guide does not.
 
 ## Provider options
 
@@ -48,7 +50,7 @@ OMP is built in and off by default. A second OMP profile extends `omp`. A fork t
 
 ## Multiple instances of one provider
 
-Each entry that extends a provider is an instance. In the app, choose **Duplicate** on a provider's page. Secret settings live in `$PASEO_HOME/paseo.db`, never in `config.json`.
+Each entry that extends a provider is an instance. In the app, choose **Duplicate** on a provider's page. Secret settings live in `$CONCURRENT_HOME/concurrent.db`, never in `config.json`.
 
 ## Adding a generic ACP provider
 

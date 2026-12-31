@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonDatabase } from "../../../database/index.js";
 import { ProviderInstanceConfigurationError } from "./hook-adapter.js";
 import { createInstanceDirectories, type InstanceDirectories } from "./directories.js";
@@ -46,7 +47,7 @@ export interface InstanceState {
   retire(work: (owned: OwnedInstanceAccess) => Promise<void>): Promise<void>;
 }
 
-/** The daemon-home state instances own: `providers/<id>/` and rows in `paseo.db`. */
+/** The daemon-home state instances own: `providers/<id>/` and rows in `concurrent.db`. */
 export interface ProviderInstanceStorage {
   /** The state of instance `id` when it runs as `baseProvider`. Throws on an invalid ID. */
   forInstance(id: string, baseProvider: string): InstanceState;

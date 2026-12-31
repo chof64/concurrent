@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -43,7 +44,7 @@ test("openProject preserves a worktree's exact-root project without rehoming it"
 
     const paseoHome = path.join(paseoHomeRoot, ".paseo");
     const projectsPath = path.join(paseoHome, "projects", "projects.json");
-    // Seeded as a legacy registry file; the daemon imports it into paseo.db on start.
+    // Seeded as a legacy registry file; the daemon imports it into concurrent.db on start.
     const workspacesPath = path.join(paseoHome, "projects", "workspaces.json");
     const timestamp = "2026-04-24T09:46:43.146Z";
 

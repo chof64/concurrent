@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import { parseAgentSelection } from "../../utils/agent-directory.js";
 import { connectToDaemon } from "../../utils/client.js";
@@ -73,7 +74,7 @@ export async function runDeleteCommand(
         const error: CommandError = {
           code: "AGENT_NOT_FOUND",
           message: `No agent found matching: ${selection.id}`,
-          details: "Use `paseo ls` to list available agents",
+          details: "Use `concurrent ls` to list available agents",
         };
         throw error;
       }

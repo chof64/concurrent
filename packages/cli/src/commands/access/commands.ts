@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import {
   ACCESS_PERMISSION_PRESETS,
@@ -52,7 +53,7 @@ export interface AccessPolicyView {
   relayRequiresAuth: boolean;
   updatedAt: string;
   account: AccessStatus["account"];
-  /** The daemon is stopped; the policy was read or written in `paseo.db`. */
+  /** The daemon is stopped; the policy was read or written in `concurrent.db`. */
   offline: boolean;
   /** Remote sessions closed because the policy changed. Set by commands that change it. */
   disconnectedSessionCount?: number;
@@ -73,7 +74,7 @@ function describeAccessControl(view: AccessPolicyView, hostPasswordConfigured: b
 }
 
 const PASSWORD_NOTE =
-  "A host password also admits its holder and keeps access control on. Manage it with: paseo daemon set-password";
+  "A host password also admits its holder and keeps access control on. Manage it with: concurrent daemon set-password";
 
 /** The host's answer words the output without being part of it: `--json` is the same on every host. */
 function policySchema(
@@ -98,7 +99,7 @@ function policySchema(
         `Access control: ${accessControl}`,
         `Account:        ${view.account.label} (${view.account.id})`,
         view.offline
-          ? "Daemon:         stopped, editing paseo.db directly; the next start picks this up"
+          ? "Daemon:         stopped, editing concurrent.db directly; the next start picks this up"
           : "Daemon:         running",
       ];
       if (!independentHostPassword) {
@@ -212,12 +213,12 @@ const inviteSchema: OutputSchema<AccessInviteView> = {
       `Token:  ${view.token}`,
     ];
     if (view.links.app) lines.push(`App:    ${view.links.app}`);
-    if (view.links.relay) lines.push(`Relay:  paseo --host '${view.links.relay}' ls`);
-    if (view.links.direct) lines.push(`Direct: paseo --host '${view.links.direct}' ls`);
+    if (view.links.relay) lines.push(`Relay:  concurrent --host '${view.links.relay}' ls`);
+    if (view.links.direct) lines.push(`Direct: concurrent --host '${view.links.direct}' ls`);
     if (!view.links.app && !view.links.direct) {
       lines.push(
         "",
-        "No shareable address found. Enable relay (paseo daemon pair --relay) or expose the daemon's",
+        "No shareable address found. Enable relay (concurrent daemon pair --relay) or expose the daemon's",
         "TCP port, then append ?invite=<token> to the address you share.",
       );
     }
@@ -481,7 +482,7 @@ export async function runRevokeCommand(
       throw accessCommandError(
         "NOT_FOUND",
         `No active ${revokeKindLabel(target.kind)} ${target.id}`,
-        "List what exists with: paseo access ls",
+        "List what exists with: concurrent access ls",
       );
     }
     return single({ ...target, revoked: true }, revokeSchema);

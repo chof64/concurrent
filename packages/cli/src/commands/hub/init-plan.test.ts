@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import YAML from "yaml";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,9 +12,9 @@ import { githubRepositoryFromRemote } from "./init.js";
 describe("Hub init planning", () => {
   it("prints direct resumable commands for declined login continuations", () => {
     expect(hubLoginResumeCommand("connect", "https://hub.test")).toBe(
-      "paseo hub connect https://hub.test",
+      "concurrent hub connect https://hub.test",
     );
-    expect(hubLoginResumeCommand("init", "https://hub.test")).toBe("paseo hub init");
+    expect(hubLoginResumeCommand("init", "https://hub.test")).toBe("concurrent hub init");
   });
   it("reuses a connected daemon, waits for reconnect, and rejects a different Hub", () => {
     const status = {

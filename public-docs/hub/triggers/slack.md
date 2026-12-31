@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Slack triggers
 description: Start Hub agents from Slack channel and thread mentions and reply in thread.
 nav: Slack
@@ -78,4 +79,4 @@ To read or post to Slack channels from a schedule, webhook, or another trigger, 
 | `from_users` | Open your avatar, then **Profile**, then **⋮**, then **Copy member ID** (starts with `U`). |
 | `channels`   | Open the channel name, then **About**. The channel ID is at the bottom (starts with `C`).  |
 
-`paseo hub init` reads the Slack connection automatically and prompts only for your member ID.
+`concurrent hub init` reads the Slack connection automatically and prompts only for your member ID.

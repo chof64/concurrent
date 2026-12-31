@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub quickstart
 description: Run Hub locally and answer a Slack mention with an agent on your machine.
 nav: Quickstart
@@ -43,7 +44,7 @@ You can set up GitHub, Linear, and Discord later under **Apps**.
 Open the repository where the agent will work, then log in to your local Hub:
 
 ```sh
-paseo hub login http://localhost:3000
+concurrent hub login http://localhost:3000
 ```
 
 Approve the login in your browser. In the terminal, answer **Yes** to connect this daemon to Paseo Hub and **Yes** to allow Hub automations to run agents on it.
@@ -51,17 +52,17 @@ Approve the login in your browser. In the terminal, answer **Yes** to connect th
 Execution permission defaults to no. If you answered no, grant it from the machine later:
 
 ```sh
-paseo hub permissions grant hub.execute
+concurrent hub permissions grant hub.execute
 ```
 
 ## 4. Create the starter trigger
 
-Use a repository directory whose absolute path starts with `/`. Hub rejects Windows drive paths such as `C:\work\project` when `paseo hub init` validates the trigger. See [target and worktree](/docs/hub/configuration/reference#target-and-worktree).
+Use a repository directory whose absolute path starts with `/`. Hub rejects Windows drive paths such as `C:\work\project` when `concurrent hub init` validates the trigger. See [target and worktree](/docs/hub/configuration/reference#target-and-worktree).
 
 From that repository directory, generate and deploy a starter trigger.
 
 ```sh
-paseo hub init
+concurrent hub init
 ```
 
 Choose your local Hub endpoint (`http://localhost:3000`) and select your Slack connection if prompted. Setup asks three questions:
@@ -72,11 +73,11 @@ Choose your local Hub endpoint (`http://localhost:3000`) and select your Slack c
 | Your Slack member ID                    | Your Slack ID, such as `U01234567`. Only listed users can trigger the bot.                                                       |
 | Deploy now?                             | Yes, to validate and install the trigger in Hub.                                                                                 |
 
-Providers that advertise zero execution modes (such as Pi) are skipped by `paseo hub init`, but you can configure them in the Hub dashboard or in `.paseo/triggers/*.yml` and deploy with `paseo hub deploy`.
+Providers that advertise zero execution modes (such as Pi) are skipped by `concurrent hub init`, but you can configure them in the Hub dashboard or in `.paseo/triggers/*.yml` and deploy with `concurrent hub deploy`.
 
 See [Find your Slack IDs](/docs/hub/triggers/slack#find-your-slack-ids) to copy your member ID.
 
-Setup validates the agent configuration against your connected daemon, writes `.paseo/triggers/slack-help.yml`, and deploys it. If you skip deployment during setup, run `paseo hub deploy` from the repository root when ready.
+Setup validates the agent configuration against your connected daemon, writes `.paseo/triggers/slack-help.yml`, and deploys it. If you skip deployment during setup, run `concurrent hub deploy` from the repository root when ready.
 
 You can also create and edit triggers directly in the Hub dashboard under **Triggers**.
 

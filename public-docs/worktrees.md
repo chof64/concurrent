@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Git worktrees
 description: Run agents in isolated git worktrees with .worktreeinclude, setup and teardown hooks, scripts, long-running services, and terminals.
 nav: Git worktrees
@@ -14,10 +15,10 @@ This page covers where worktrees live, how branches and pull requests are checke
 
 ## Layout and workflow
 
-By default, Paseo creates worktrees under `$PASEO_HOME/worktrees/`, grouped by a hash of the source checkout path. You can override the base directory with `worktrees.root` in `config.json`. Each worktree receives a slug and a branch when its workspace is created.
+By default, Paseo creates worktrees under `$CONCURRENT_HOME/worktrees/`, grouped by a hash of the source checkout path. You can override the base directory with `worktrees.root` in `config.json`. Each worktree receives a slug and a branch when its workspace is created.
 
 ```text
-~/.paseo/worktrees/
+~/.concurrent/worktrees/
 └── 1vnnm9k3/               # hash of source checkout path
     ├── tidy-fox/           # worktree slug
     └── bold-owl/
@@ -33,7 +34,7 @@ With a custom root, Paseo keeps the same hashed directory layout underneath it:
 }
 ```
 
-Plugins can place worktrees anywhere on disk with [`worktree.create.before`](/docs/reference/plugins#worktreecreatebefore). The [worktree-placement example](https://github.com/getpaseo/paseo/tree/main/plugin-examples/worktree-placement) places worktrees beside the source checkout. Paseo validates the path, refuses an existing destination, and manages listing, archiving, and removal at that path. Recovery uses the recorded path without running creation hooks.
+Plugins can place worktrees anywhere on disk with [`worktree.create.before`](/docs/reference/plugins#worktreecreatebefore). The [worktree-placement example](https://github.com/chof64/concurrent/tree/main/plugin-examples/worktree-placement) places worktrees beside the source checkout. Paseo validates the path, refuses an existing destination, and manages listing, archiving, and removal at that path. Recovery uses the recorded path without running creation hooks.
 
 Typical worktree lifecycle:
 
@@ -60,7 +61,7 @@ The CLI examples below use the current directory as the source checkout. Pass `-
 Branch off from a base branch:
 
 ```bash
-paseo workspace create \
+concurrent workspace create \
   --isolation worktree \
   --mode branch-off \
   --new-branch feature/auth \
@@ -73,7 +74,7 @@ Use `origin/main` to start from the remote tracking branch explicitly. Paseo res
 Check out an existing branch:
 
 ```bash
-paseo workspace create \
+concurrent workspace create \
   --isolation worktree \
   --mode checkout-branch \
   --branch feature/existing \
@@ -83,7 +84,7 @@ paseo workspace create \
 Open a pull request in its own workspace:
 
 ```bash
-paseo workspace create \
+concurrent workspace create \
   --isolation worktree \
   --mode checkout-pr \
   --pr-number 2186
@@ -98,7 +99,7 @@ To work in a git worktree that already exists on disk, set **Isolation** to **Ex
 From the CLI, create a local workspace pointing at the worktree directory:
 
 ```bash
-paseo workspace create --isolation local --path ~/dev/my-app-feature
+concurrent workspace create --isolation local --path ~/dev/my-app-feature
 ```
 
 ## Copy local files with .worktreeinclude
@@ -233,10 +234,10 @@ Omit `port` to let Paseo allocate one automatically. Bind your server to `$PASEO
 
 ### Dynamic port allocation
 
-By default, Paseo requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.paseo/config.json` or per project in `paseo.json`:
+By default, Paseo requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.concurrent/config.json` or per project in `paseo.json`:
 
 ```json
-// ~/.paseo/config.json
+// ~/.concurrent/config.json
 {
   "worktrees": {
     "servicePorts": { "range": "3000-4000" }
@@ -324,21 +325,21 @@ Services additionally receive:
 List, run agents in, rename, and archive workspaces with the CLI ([CLI workspace commands](/docs/reference/cli#paseo-workspace)):
 
 ```bash
-paseo workspace ls
-paseo run --workspace <workspace-id> "implement auth"
-paseo workspace rename <workspace-id> "Auth rework"
+concurrent workspace ls
+concurrent run --workspace <workspace-id> "implement auth"
+concurrent workspace rename <workspace-id> "Auth rework"
 ```
 
 Archiving can delete ignored files even without `--force`. Before running this command, check [what archiving removes](#what-archiving-removes).
 
 ```bash
-paseo workspace archive <workspace-id>
+concurrent workspace archive <workspace-id>
 ```
 
 To create a worktree-backed workspace and start its first agent session in one command:
 
 ```bash
-paseo run \
+concurrent run \
   --new-workspace worktree \
   --worktree-mode branch-off \
   --new-branch feature/auth \

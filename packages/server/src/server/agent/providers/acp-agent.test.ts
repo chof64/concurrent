@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { type ChildProcess, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { EventEmitter, once } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -916,7 +917,7 @@ describe("ACPAgentSession terminal tools", () => {
 
       await session.createTerminal({
         sessionId: "session-1",
-        command: "paseo heartbeat create --every 5m",
+        command: "concurrent heartbeat create --every 5m",
         cwd: "/repo",
       });
 

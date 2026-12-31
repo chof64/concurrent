@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { withHomeAgentStorage } from "../test-utils/agent-storage.js";
 import { createTempDir, createTempDirSync } from "../../test-utils/temp-dir.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";
@@ -362,7 +363,7 @@ async function connectClient(port: number): Promise<DaemonClient> {
   return client;
 }
 async function readSavedSubscriptions(paseoHome: string) {
-  const dbPath = path.join(paseoHome, "paseo.db");
+  const dbPath = path.join(paseoHome, "concurrent.db");
   if (!existsSync(dbPath)) return [];
   const database = openDaemonDatabase({
     path: dbPath,
@@ -379,7 +380,7 @@ async function readSavedQueue(
   paseoHome: string,
   agentId: string,
 ): Promise<Array<{ text: string; held: boolean; attachments: unknown[] }>> {
-  const dbPath = path.join(paseoHome, "paseo.db");
+  const dbPath = path.join(paseoHome, "concurrent.db");
   if (!existsSync(dbPath)) return [];
   const database = openDaemonDatabase({
     path: dbPath,
@@ -509,7 +510,7 @@ async function saveInterruptedDispatch(
   message: { recipientId: string; id: string; text: string },
 ): Promise<void> {
   const database = openDaemonDatabase({
-    path: path.join(paseoHome, "paseo.db"),
+    path: path.join(paseoHome, "concurrent.db"),
     modules: [agentMessageQueueSchema],
     logger: createTestLogger(),
   });

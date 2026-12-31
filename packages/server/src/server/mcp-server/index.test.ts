@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { createServer, request as httpRequest, type Server } from "node:http";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -113,7 +114,7 @@ describe("PaseoMcpServer", () => {
 
   function openDatabase(): DaemonDatabase {
     return openDaemonDatabase({
-      path: path.join(home, "paseo.db"),
+      path: path.join(home, "concurrent.db"),
       modules: [mcpServerSchema],
       logger: pino({ level: "silent" }),
     });
@@ -854,7 +855,7 @@ describe("PaseoMcpServer", () => {
     await mcpServer.start();
 
     expect(await listTools(daemonMcpUrl(), token)).toEqual(["tool_daemon_read"]);
-    // The signing key lives in paseo.db, so the client ID registered before the restart is valid.
+    // The signing key lives in concurrent.db, so the client ID registered before the restart is valid.
     const base = `http://127.0.0.1:${daemonAddress.port}`;
     const query = new URLSearchParams({
       response_type: "code",

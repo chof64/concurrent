@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub public API
 description: Authenticate with organization credentials to validate and install triggers, rotate webhook secrets, dispatch manual runs, and enroll daemons.
 nav: Public API
@@ -8,7 +9,7 @@ category: Reference
 
 # Hub public API
 
-The Hub public API lets scripts and CI pipelines manage triggers, webhook secrets, manual runs, and daemon enrollment for one organization. Set `PASEO_HUB_URL` to your Hub origin, such as `https://hub.example.com`.
+The Hub public API lets scripts and CI pipelines manage triggers, webhook secrets, manual runs, and daemon enrollment for one organization. Set `CONCURRENT_HUB_URL` to your Hub origin, such as `https://hub.example.com`.
 
 ## API reference
 
@@ -19,7 +20,7 @@ A self-hosted Hub serves the same `/api/reference` and `/api/openapi.json` endpo
 
 ## Authentication
 
-For interactive CLI access, run `paseo hub login [origin]`. Paseo stores a revocable organization credential under `PASEO_HOME` for that exact origin.
+For interactive CLI access, run `concurrent hub login [origin]`. Paseo stores a revocable organization credential under `CONCURRENT_HOME` for that exact origin.
 
 For automation, create an organization API key in Hub under **Settings → API keys**. Send either credential as a Bearer token:
 
@@ -81,7 +82,7 @@ Both endpoints ask the target daemon to validate `run.agent`, so that daemon mus
 }
 ```
 
-Invalid YAML, unknown integrations, or rejected agent settings return `422` with field issues. `paseo hub deploy --dry-run` and `paseo hub deploy` call these endpoints for `.paseo/triggers/*.yml`.
+Invalid YAML, unknown integrations, or rejected agent settings return `422` with field issues. `concurrent hub deploy --dry-run` and `concurrent hub deploy` call these endpoints for `.paseo/triggers/*.yml`.
 
 ## Webhook secrets
 
@@ -110,11 +111,11 @@ Each call replaces any previous secret immediately and shows the new secret only
 
 `POST /api/v1/manual-runs` (`runs:dispatch`) starts a configured `manual.run` trigger. `actor` must match that trigger's `filters.from_users` allowlist (or `*` when omitted).
 
-From a terminal or CI, use [`paseo hub run`](/docs/reference/cli#paseo-hub) instead of calling the endpoint yourself:
+From a terminal or CI, use [`concurrent hub run`](/docs/reference/cli#paseo-hub) instead of calling the endpoint yourself:
 
 ```bash
-paseo hub run manual-task "investigate the failed sync"
-paseo hub run deploy -i environment=staging "ship the hotfix"
+concurrent hub run manual-task "investigate the failed sync"
+concurrent hub run deploy -i environment=staging "ship the hotfix"
 ```
 
 The endpoint accepts this body:
@@ -154,8 +155,8 @@ On success, Hub returns `200`:
 
 ```bash
 curl --fail-with-body -sS -X POST \
-  "$PASEO_HUB_URL/api/v1/daemons/enrollment-tokens" \
-  -H "Authorization: Bearer $PASEO_HUB_API_KEY"
+  "$CONCURRENT_HUB_URL/api/v1/daemons/enrollment-tokens" \
+  -H "Authorization: Bearer $CONCURRENT_HUB_API_KEY"
 ```
 
 Response (`201`):
@@ -167,7 +168,7 @@ Response (`201`):
 }
 ```
 
-`paseo hub connect [origin]` calls this endpoint automatically and exchanges the token for the daemon's own long-lived relationship credential. Revoking the API key immediately blocks new API calls and expires any unconsumed enrollment tokens it issued.
+`concurrent hub connect [origin]` calls this endpoint automatically and exchanges the token for the daemon's own long-lived relationship credential. Revoking the API key immediately blocks new API calls and expires any unconsumed enrollment tokens it issued.
 
 ## Keys and audit trails
 

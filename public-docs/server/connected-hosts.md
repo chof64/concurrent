@@ -1,6 +1,7 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Connected hosts
-description: Register remote Paseo daemons on a local daemon so agents, SDK clients, and plugins can run work across machines.
+description: Register remote Concurrent daemons on a local daemon so agents, SDK clients, and plugins can run work across machines.
 nav: Connected hosts
 order: 63
 category: Server
@@ -8,9 +9,9 @@ category: Server
 
 # Connected hosts
 
-A connected host lets one Paseo daemon (daemon A) maintain a persistent link to another Paseo daemon (daemon B). Agents, CLI commands, SDK clients using [`client.hosts`](/docs/reference/sdk#clienthosts), and server plugins using the [Plugin API](/docs/reference/plugins) can talk to daemon A to create workspaces, launch agent sessions, and subscribe to remote activity on daemon B without holding separate credentials for every machine.
+A connected host lets one Concurrent daemon (daemon A) maintain a persistent link to another Concurrent daemon (daemon B). Agents, CLI commands, SDK clients using [`client.hosts`](/docs/reference/sdk#clienthosts), and server plugins using the [Plugin API](/docs/reference/plugins) can talk to daemon A to create workspaces, launch agent sessions, and subscribe to remote activity on daemon B without holding separate credentials for every machine.
 
-Saved connected hosts belong to the daemon that stores them in `$PASEO_HOME/hosts.json` (mode `0600` on POSIX systems). This list is separate from the host profiles saved in Paseo Desktop or the mobile app.
+Saved connected hosts belong to the daemon that stores them in `$CONCURRENT_HOME/hosts.json` (mode `0600` on POSIX systems). This list is separate from the host profiles saved in Concurrent Desktop or the mobile app.
 
 ## Register a connected host
 
@@ -28,19 +29,19 @@ paseo host add ssh://dev@gpu-box --label "GPU box" --meta gpu=a100 --meta region
 
 ### Supported connection targets
 
-Daemon A connects to daemon B using any standard Paseo daemon endpoint:
+Daemon A connects to daemon B using any standard Concurrent daemon endpoint:
 
-| Target format              | Example                                         |
-| -------------------------- | ----------------------------------------------- |
-| `host:port`                | `100.64.0.12:6767`                              |
-| `tcp://`                   | `tcp://100.64.0.12:6767`                        |
-| `ws://` or `wss://`        | `wss://paseo.example.com/ws`                    |
-| Unix socket / Windows pipe | `/run/paseo/daemon.sock` or `\\.\pipe\paseo`    |
-| `ssh://`                   | `ssh://dev@buildbox:2222?daemonPort=6767`       |
-| `relay://`                 | `relay://...` (from `paseo daemon pair --json`) |
-| Pairing URL                | `https://app.paseo.sh/#offer=...`               |
+| Target format              | Example                                              |
+| -------------------------- | ---------------------------------------------------- |
+| `host:port`                | `100.64.0.12:6777`                                   |
+| `tcp://`                   | `tcp://100.64.0.12:6777`                             |
+| `ws://` or `wss://`        | `wss://paseo.example.com/ws`                         |
+| Unix socket / Windows pipe | `/run/paseo/daemon.sock` or `\\.\pipe\paseo`         |
+| `ssh://`                   | `ssh://dev@buildbox:2222?daemonPort=6777`            |
+| `relay://`                 | `relay://...` (from `concurrent daemon pair --json`) |
+| Pairing URL                | `https://app.paseo.sh/#offer=...`                    |
 
-Credentials supplied in a connection URI are stored inside `$PASEO_HOME/hosts.json` and are never returned by read APIs. Keep `$PASEO_HOME/hosts.json` private when backing up daemon state or collecting diagnostics.
+Credentials supplied in a connection URI are stored inside `$CONCURRENT_HOME/hosts.json` and are never returned by read APIs. Keep `$CONCURRENT_HOME/hosts.json` private when backing up daemon state or collecting diagnostics.
 
 ## Manage saved hosts
 

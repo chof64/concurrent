@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { createServer, request as httpRequest, type Server } from "node:http";
@@ -65,7 +66,7 @@ describe("MCP Server routes", () => {
     oauth = { kind: "ready", server: new OAuthServer(Buffer.alloc(32, 7), now) };
     const logger = pino({ level: "silent" });
     database = openDaemonDatabase({
-      path: path.join(home, "paseo.db"),
+      path: path.join(home, "concurrent.db"),
       modules: [mcpServerSchema],
       logger,
     });

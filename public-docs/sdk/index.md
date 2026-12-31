@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: TypeScript SDK
 description: Connect to a Paseo daemon from TypeScript, run coding agents, and read their replies.
 nav: TypeScript SDK
@@ -28,7 +29,7 @@ Use the SDK to:
 npx @getpaseo/cli
 ```
 
-By default, the local daemon listens on `ws://127.0.0.1:6767/ws`.
+By default, the local daemon listens on `ws://127.0.0.1:6777/ws`.
 
 ## Install
 
@@ -41,7 +42,7 @@ npm install @getpaseo/client
 ```ts
 import { createPaseoClient } from "@getpaseo/client";
 
-const client = createPaseoClient({ url: "ws://127.0.0.1:6767/ws" });
+const client = createPaseoClient({ url: "ws://127.0.0.1:6777/ws" });
 await client.connect();
 ```
 

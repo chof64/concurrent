@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub triggers
 description: Connect events, schedules, and webhooks to agents running on your Paseo daemons.
 nav: Overview
@@ -10,7 +11,7 @@ category: Triggers
 
 A trigger defines what starts an agent on your daemon, who is allowed to invoke it, which agent runs, and what tools or replies it can use.
 
-You can author triggers in the Hub dashboard under **Triggers** (in Form or YAML view), or store them in `.paseo/triggers/*.yml` and deploy with `paseo hub deploy`.
+You can author triggers in the Hub dashboard under **Triggers** (in Form or YAML view), or store them in `.paseo/triggers/*.yml` and deploy with `concurrent hub deploy`.
 
 `.paseo/triggers/github-issue.yml`:
 
@@ -58,7 +59,7 @@ run.agent.mode: Mode 'default' is not available for provider 'opencode'
 
 If the target and agent settings stay the same, you can save edits through the dashboard while the daemon is offline. For example, you can edit only the prompt, filters, or limits. Creating a trigger or changing its daemon, working directory, or agent settings requires a connected target daemon.
 
-Hub always validates agent settings against a connected target daemon for `paseo hub deploy` and direct API installs (`POST /api/v1/triggers/install`). This applies even if you change only the prompt. When `paseo hub init` validates a trigger, it also requires a connected target daemon.
+Hub always validates agent settings against a connected target daemon for `concurrent hub deploy` and direct API installs (`POST /api/v1/triggers/install`). This applies even if you change only the prompt. When `concurrent hub init` validates a trigger, it also requires a connected target daemon.
 
 ## Continue the same agent
 
@@ -110,7 +111,7 @@ Hub includes an `executionId` in each prompt. On a continuing agent, pass that `
 | `discord.mention`                      | The bot is mentioned in a Discord channel or thread.                    |
 | `schedule.tick`                        | A recurring calendar schedule fires in your timezone.                   |
 | `webhook.received`                     | An authenticated HTTP `POST` arrives at the trigger's webhook endpoint. |
-| `manual.run`                           | A run is started with `paseo hub run` or the Hub API.                   |
+| `manual.run`                           | A run is started with `concurrent hub run` or the Hub API.              |
 
 Read the guide for each trigger source:
 

@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Sidebar views
 description: Replace Paseo's sidebar content with your own React Native view.
 nav: Sidebar views
@@ -10,7 +11,7 @@ category: Extend
 
 A sidebar view replaces the content between Paseo's header and footer. You receive theme tokens,
 active entity refs and navigation methods, then render your own React Native UI. Install the
-[sidebar-views example](https://github.com/getpaseo/paseo/tree/main/plugin-examples/sidebar-views)
+[sidebar-views example](https://github.com/chof64/concurrent/tree/main/plugin-examples/sidebar-views)
 to try projects, task-based agents, nested agents and label folders.
 
 ## Register a view

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHook } from "node:async_hooks";
 import {
   chmodSync,
@@ -81,7 +82,7 @@ async function measureConfigRead(directory: string) {
   };
 }
 
-describe("paseo config file substrate", () => {
+describe("concurrent config file substrate", () => {
   let tempDir: string;
   let store: ProjectConfigStore;
 

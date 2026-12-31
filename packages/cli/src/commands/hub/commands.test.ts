@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { strict as assert } from "node:assert";
 import { describe, it } from "vitest";
 import { render } from "../../output/render.js";
@@ -339,7 +340,7 @@ describe("Hub commands", () => {
       {
         code: "HUB_API_KEY_REQUIRED",
         message:
-          "No stored Hub login matches https://hub.paseo.sh. Run `paseo hub login https://hub.paseo.sh`, pass --api-key <secret>, or set PASEO_HUB_API_KEY.",
+          "No stored Hub login matches https://hub.paseo.sh. Run `concurrent hub login https://hub.paseo.sh`, pass --api-key <secret>, or set CONCURRENT_HUB_API_KEY.",
       },
     );
 

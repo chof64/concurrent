@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test } from "../../app/e2e/support/fixtures";
 import { gotoAppShell, openSettings } from "../../app/e2e/support/helpers/app";
 import { getServerId } from "../../app/e2e/support/helpers/server-id";
@@ -221,7 +222,7 @@ test.describe("Desktop daemon management", () => {
     }) => {
       const serverId = getServerId();
       const realState = await loadRealDaemonState();
-      const daemonHome = process.env.E2E_PASEO_HOME!;
+      const daemonHome = process.env.E2E_CONCURRENT_HOME!;
       await installDesktopRuntime(page, {
         serverId,
         daemonPid: realState.pid,

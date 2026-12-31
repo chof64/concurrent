@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { hostname, tmpdir } from "node:os";
@@ -130,7 +131,7 @@ describe("daemon-manager commands", () => {
   let originalPaseoHome: string | undefined;
 
   beforeEach(() => {
-    fixtureRoot = mkdtempSync(path.join(tmpdir(), "paseo daemon manager "));
+    fixtureRoot = mkdtempSync(path.join(tmpdir(), "concurrent daemon manager "));
     originalPaseoHome = process.env.PASEO_HOME;
     mocks.paseoHome = path.join(fixtureRoot, "home");
     process.env.PASEO_HOME = mocks.paseoHome;
@@ -223,7 +224,7 @@ describe("daemon-manager commands", () => {
       listen: "0.0.0.0:6799",
       ownerEndpoint: "/run/user/1000/paseo/owner-0123456789abcdef.sock",
     };
-    writeFileSync(path.join(mocks.paseoHome, "paseo.pid"), JSON.stringify(instance));
+    writeFileSync(path.join(mocks.paseoHome, "concurrent.pid"), JSON.stringify(instance));
     mocks.runExternalCliJsonCommand.mockResolvedValue({ ...instance, localDaemon: "running" });
     const status = await createDaemonCommandHandlers({
       outputMute: noopOutputMute,
@@ -243,7 +244,7 @@ describe("daemon-manager commands", () => {
   });
   it("reports an errored daemon when the local daemon state cannot be read", async () => {
     mkdirSync(mocks.paseoHome);
-    writeFileSync(path.join(mocks.paseoHome, "paseo.pid"), "garbage");
+    writeFileSync(path.join(mocks.paseoHome, "concurrent.pid"), "garbage");
 
     const status = await createDaemonCommandHandlers({
       outputMute: noopOutputMute,
@@ -313,7 +314,7 @@ describe("daemon-manager commands", () => {
       listen: "127.0.0.1:6799",
       desktopManaged: true,
     };
-    writeFileSync(path.join(mocks.paseoHome, "paseo.pid"), JSON.stringify(instance));
+    writeFileSync(path.join(mocks.paseoHome, "concurrent.pid"), JSON.stringify(instance));
 
     const events: string[] = [];
     let markRestoreStarted!: () => void;
@@ -401,7 +402,7 @@ describe("starting the built-in daemon", () => {
   };
 
   beforeEach(() => {
-    fixtureRoot = mkdtempSync(path.join(tmpdir(), "paseo daemon start "));
+    fixtureRoot = mkdtempSync(path.join(tmpdir(), "concurrent daemon start "));
     originalPaseoHome = process.env.PASEO_HOME;
     home = path.join(fixtureRoot, "home");
     mkdirSync(home);
@@ -454,7 +455,7 @@ describe("starting the built-in daemon", () => {
     }
   }
 
-  // Stands in for the supervisor: publishes a ready paseo.pid and keeps running. Like the real
+  // Stands in for the supervisor: publishes a ready concurrent.pid and keeps running. Like the real
   // one it deletes a stale lock and creates its own, because Windows can refuse to rename over a
   // file the launcher is reading. A held one waits for releaseSupervisor() first, a failing one
   // exits instead of publishing, and a booting one never gets a listen address.
@@ -468,8 +469,8 @@ describe("starting the built-in daemon", () => {
       appendFileSync(join(home, "spawned.pids"), process.pid + "\\n");
       function publish() {
         if (${input.fails === true}) process.exit(1);
-        rmSync(join(home, "paseo.pid"), { force: true });
-        writeFileSync(join(home, "paseo.pid"), JSON.stringify({
+        rmSync(join(home, "concurrent.pid"), { force: true });
+        writeFileSync(join(home, "concurrent.pid"), JSON.stringify({
           ...${JSON.stringify(input.booting ? { ...publishedLock, listen: null } : publishedLock)},
           pid: ${input.lockPid ?? "process.pid"},
           startedAt: new Date().toISOString(),
@@ -499,7 +500,7 @@ describe("starting the built-in daemon", () => {
   }
 
   function readLock(): { pid: number; startedAt: string } {
-    return JSON.parse(readFileSync(path.join(home, "paseo.pid"), "utf8"));
+    return JSON.parse(readFileSync(path.join(home, "concurrent.pid"), "utf8"));
   }
 
   function commandHandlers() {
@@ -521,7 +522,7 @@ describe("starting the built-in daemon", () => {
 
   function writeRunningDaemon(): void {
     writeFileSync(
-      path.join(home, "paseo.pid"),
+      path.join(home, "concurrent.pid"),
       JSON.stringify({
         ...publishedLock,
         pid: process.pid,
@@ -549,7 +550,7 @@ describe("starting the built-in daemon", () => {
     };
   }
 
-  it("reports a daemon it started from paseo.pid without running the CLI", async () => {
+  it("reports a daemon it started from concurrent.pid without running the CLI", async () => {
     useFakeSupervisor();
 
     const status = await startDesktopDaemon();
@@ -567,14 +568,14 @@ describe("starting the built-in daemon", () => {
       serverId: "srv_older",
       desktopManaged: true,
     };
-    writeFileSync(path.join(home, "paseo.pid"), JSON.stringify(older));
+    writeFileSync(path.join(home, "concurrent.pid"), JSON.stringify(older));
     mocks.runExternalCliJsonCommand.mockResolvedValue({
       ...older,
       localDaemon: "running",
       daemonVersion: "1.2.2",
     });
     mocks.stopDaemonInstance.mockImplementation(async () => {
-      rmSync(path.join(home, "paseo.pid"));
+      rmSync(path.join(home, "concurrent.pid"));
       return { action: "stopped", pid: older.pid, forced: false, usedLifecycleRpc: true };
     });
     useFakeSupervisor();
@@ -705,7 +706,7 @@ describe("starting the built-in daemon", () => {
     expect(isAlive(second)).toBe(true);
   });
 
-  it("cancels a start in flight when settings turn management off before paseo.pid exists", async () => {
+  it("cancels a start in flight when settings turn management off before concurrent.pid exists", async () => {
     useFakeSupervisor({ held: true });
     const cancelled = expect(startDesktopDaemon()).rejects.toThrow("management was turned off");
     await supervisorSpawned();
@@ -768,7 +769,7 @@ describe("starting the built-in daemon", () => {
       };
     }
 
-    it("stops a daemon that has not written paseo.pid yet, and starts no other", async () => {
+    it("stops a daemon that has not written concurrent.pid yet, and starts no other", async () => {
       useFakeSupervisor({ held: true });
       const session = await openSession();
       const prestart = session.prestart();
@@ -777,7 +778,7 @@ describe("starting the built-in daemon", () => {
       await session.quit();
 
       expect(isAlive(spawnedPids()[0])).toBe(false);
-      expect(existsSync(path.join(home, "paseo.pid"))).toBe(false);
+      expect(existsSync(path.join(home, "concurrent.pid"))).toBe(false);
       await prestart;
       await expect(session.requestStart()).rejects.toThrow("quitting");
       expect(spawnedPids()).toHaveLength(1);

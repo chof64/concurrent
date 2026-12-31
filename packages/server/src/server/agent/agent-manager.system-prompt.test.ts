@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
@@ -13,11 +14,11 @@ import type { AgentSessionConfig } from "./agent-sdk-types.js";
 import { BUILTIN_TOOL_METADATA } from "./tools/tool-metadata.js";
 
 const BASE =
-  "You are running in Paseo, a graphical user interface for agents. Paseo supports Markdown with Mermaid diagrams, images, links, and tables.";
+  "You are running in Concurrent, a graphical user interface for agents. Concurrent supports Markdown with Mermaid diagrams, images, links, and tables.";
 const ORCHESTRATION =
-  "Paseo orchestration tools are enabled for managing agents, workspaces, worktrees, and terminals. For details on using them, read the `paseo` skill.";
+  "Concurrent orchestration tools are enabled for managing agents, workspaces, worktrees, and terminals. For details on using them, read the `paseo` skill.";
 const BROWSER =
-  "Paseo browser tools are enabled. You can open a browser tab that the user can view and share with you.";
+  "Concurrent browser tools are enabled. You can open a browser tab that the user can view and share with you.";
 
 interface Host {
   manager: AgentManager;
@@ -150,7 +151,7 @@ describe("default system prompt", () => {
     expect(record?.config?.systemPrompt).toBe("Saved instructions.");
     for (const saved of [record, toAgentPayload(host.manager.getAgent(agent.id)!)]) {
       expect(JSON.stringify(saved)).not.toContain("Host instructions.");
-      expect(JSON.stringify(saved)).not.toContain("running in Paseo");
+      expect(JSON.stringify(saved)).not.toContain("running in Concurrent");
     }
   });
 

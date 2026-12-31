@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Open Source Conductor Alternative With Linux, Windows, and Mobile
 description: Paseo is an open source Conductor alternative with Linux, Windows, native mobile apps, a self-hosted daemon, and an extensible client.
 nav: Conductor
@@ -53,13 +54,13 @@ Paseo has a CLI that mirrors the app:
 
 ```bash
 paseo run --provider codex "implement OAuth"
-paseo run --host devbox:6767 "run the test suite"
+concurrent run --host devbox:6777 "run the test suite"
 paseo ls
 paseo send <agent-id> "add tests"
 paseo schedule create --cron "0 9 * * 1" "audit the codebase"
 ```
 
-`paseo run --host` connects to a remote daemon. `paseo schedule` runs an agent on a cron.
+`concurrent run --host` connects to a remote daemon. `concurrent schedule` runs an agent on a cron.
 
 Conductor lists its API as a Pro feature but does not document a user-facing CLI comparable to Paseo's.
 

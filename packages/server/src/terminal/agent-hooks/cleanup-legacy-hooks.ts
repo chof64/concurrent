@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFile, rm } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -32,7 +33,7 @@ function buildShellCommandPatterns(provider: "claude" | "codex"): readonly RegEx
 
 function buildWindowsCommandPatterns(provider: "claude" | "codex"): readonly RegExp[] {
   const hookArgs = `hooks ${provider} [A-Za-z0-9_./:-]+`;
-  const inner = `if defined PASEO_TERMINAL_ID \\(if defined PASEO_HOOK_CLI \\("%PASEO_HOOK_CLI%" ${hookArgs}\\) else \\(paseo ${hookArgs}\\)\\)`;
+  const inner = `if defined PASEO_TERMINAL_ID \\(if defined PASEO_HOOK_CLI \\("%PASEO_HOOK_CLI%" ${hookArgs}\\) else \\(concurrent ${hookArgs}\\)\\)`;
   return [new RegExp(`^${inner} else \\(exit /b 0\\)$`), new RegExp(`^${inner}$`)];
 }
 

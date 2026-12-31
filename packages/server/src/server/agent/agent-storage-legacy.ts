@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { promises as fs, type Dirent } from "node:fs";
 import path from "node:path";
 import type { Logger } from "pino";
@@ -10,7 +11,7 @@ const IMPORT_BATCH_SIZE = 2000;
 const READ_CONCURRENCY = 64;
 
 /**
- * Imports the JSON records agents lived in before `paseo.db`: `<id>.json` in the directory or one
+ * Imports the JSON records agents lived in before `concurrent.db`: `<id>.json` in the directory or one
  * directory below it. A file that does not parse is skipped; a file that cannot be read throws, so
  * the import is retried instead of leaving the agent out for good. Renaming the directory, skipped
  * files included, is the caller's step, once the marker says it is `pending`.
@@ -75,7 +76,7 @@ export async function importLegacyAgentRecords(input: {
   table.importLegacy(last, marker);
   logger.info(
     { records: found.size, skipped: skippedCount },
-    "Imported agent records into paseo.db",
+    "Imported agent records into concurrent.db",
   );
   return marker;
 }

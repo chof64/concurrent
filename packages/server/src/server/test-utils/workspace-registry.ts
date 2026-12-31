@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import type { Logger } from "pino";
 
@@ -41,7 +42,7 @@ export function explainQuery(
 
 /** The workspaces a daemon has stored in `paseoHome`, read without disturbing it. */
 export function readStoredWorkspaces(paseoHome: string): PersistedWorkspaceRecord[] {
-  const databasePath = path.join(paseoHome, "paseo.db");
+  const databasePath = path.join(paseoHome, "concurrent.db");
   const records = readStoredWorkspaceJson(databasePath);
   if (!records) throw new Error(`No stored workspaces at ${databasePath}`);
   return records.map((record) => JSON.parse(record));

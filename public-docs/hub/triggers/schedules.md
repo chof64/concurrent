@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Scheduled triggers
 description: Run Hub agents on a recurring calendar schedule in your timezone.
 nav: Schedules
@@ -18,7 +19,7 @@ When a trigger uses a custom RFC 5545 RRULE that does not match a preset, the fo
 
 ## Author a schedule in YAML
 
-Save this as `.paseo/triggers/daily-ci-digest.yml` and deploy with `paseo hub deploy`:
+Save this as `.paseo/triggers/daily-ci-digest.yml` and deploy with `concurrent hub deploy`:
 
 ```yaml
 name: daily-ci-digest

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { test } from "vitest";
 import assert from "node:assert";
 import { execFile, spawn } from "node:child_process";
@@ -131,7 +132,7 @@ test.concurrent("logs --since filters history and live output through the CLI an
 
       for (const command of [["logs"], ["agent", "logs"]]) {
         const result = await logs([...command, agent.id, "--since", "2100-01-01T00:00:00Z"]);
-        console.log(`paseo ${command.join(" ")} <id> --since 2100-01-01T00:00:00Z`);
+        console.log(`concurrent ${command.join(" ")} <id> --since 2100-01-01T00:00:00Z`);
         console.log(`exit=${result.exitCode}\nstdout:\n${result.stdout}stderr:\n${result.stderr}`);
         assert.strictEqual(result.exitCode, 0, result.stderr);
         assert.strictEqual(result.stdout, "No activity to display.\n");
@@ -453,7 +454,7 @@ test.concurrent("one-shot logs preserve history order across pages and exit when
           : [...stdout.matchAll(/row-\d{3}/g)].map((match) => match[0]);
         const expected = entry.expected.map((i) => `row-${String(i).padStart(3, "0")}`);
         console.log(
-          `paseo agent logs <id> ${entry.flags.join(" ")}: exit=0 count=${rows.length} first=${rows[0] ?? "-"} last=${rows.at(-1) ?? "-"} requests=${JSON.stringify(requests)} stderr=${JSON.stringify(stderr)}`,
+          `concurrent agent logs <id> ${entry.flags.join(" ")}: exit=0 count=${rows.length} first=${rows[0] ?? "-"} last=${rows.at(-1) ?? "-"} requests=${JSON.stringify(requests)} stderr=${JSON.stringify(stderr)}`,
         );
         assert.deepStrictEqual(rows, expected);
         assert.strictEqual(stderr, "");
@@ -648,7 +649,7 @@ test("text tail retains older items when curation merges across turns", async ()
       timeout: 30_000,
     });
     console.log(
-      `paseo logs <id> --tail 2: exit=0 stdout=${JSON.stringify(stdout)} stderr=${JSON.stringify(stderr)}`,
+      `concurrent logs <id> --tail 2: exit=0 stdout=${JSON.stringify(stdout)} stderr=${JSON.stringify(stderr)}`,
     );
     assert.strictEqual(stdout, "[User] u1\n[Thought] r1r2\n");
     assert.strictEqual(stderr, "");

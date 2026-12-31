@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { classifyLink, normalizePersistedExternalProtocol } from "./link-classification.js";
 
@@ -48,6 +49,20 @@ describe("link classification", () => {
         reason: "unroutable-internal",
       });
     }
+  });
+
+  it("classifies concurrent:// URLs exactly like legacy paseo:// URLs", () => {
+    expect(classifyLink("concurrent://settings/general")).toEqual({
+      kind: "internal",
+      url: "concurrent://settings/general",
+      target: { kind: "route", route: "/settings/general" },
+    });
+    expect(classifyLink("concurrent://pair#offer=secret")).toEqual({
+      kind: "block",
+      protocol: "concurrent:",
+      reason: "unroutable-internal",
+    });
+    expect(normalizePersistedExternalProtocol("concurrent:")).toBeNull();
   });
 
   it("hard-blocks dangerous schemes across Desktop, Web, and Mobile", () => {

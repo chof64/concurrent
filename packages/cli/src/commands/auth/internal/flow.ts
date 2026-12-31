@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { isCancel, password, text } from "@clack/prompts";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { isAuthAttemptInProgress, readAuthStep } from "@getpaseo/protocol/authentication";
@@ -18,11 +19,11 @@ export function receipt(attempt: AuthAttempt, outcome?: AttemptReceipt["outcome"
     attempt,
     ...(outcome ? { outcome } : {}),
     next: {
-      observe: `paseo auth observe ${attempt.id} --wait`,
+      observe: `concurrent auth observe ${attempt.id} --wait`,
       ...(attempt.prompt
-        ? { input: `paseo auth input ${attempt.id} --prompt ${attempt.prompt.id} --stdin` }
+        ? { input: `concurrent auth input ${attempt.id} --prompt ${attempt.prompt.id} --stdin` }
         : {}),
-      cancel: `paseo auth cancel ${attempt.id}`,
+      cancel: `concurrent auth cancel ${attempt.id}`,
     },
   };
 }
@@ -121,7 +122,10 @@ export async function observeFlow(
       ? receipt(current)
       : {
           attemptId: id,
-          next: { observe: `paseo auth observe ${id} --wait`, cancel: `paseo auth cancel ${id}` },
+          next: {
+            observe: `concurrent auth observe ${id} --wait`,
+            cancel: `concurrent auth cancel ${id}`,
+          },
         };
   // Capture the change signal before starting work. A change wins even when the
   // operation also settles in that turn; only the next loop decides what to do.

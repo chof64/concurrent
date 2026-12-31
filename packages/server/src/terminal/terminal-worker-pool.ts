@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
 import { withTimeout } from "../utils/promise-timeout.js";
 import type { CaptureTerminalLinesResult } from "./terminal-capture.js";
@@ -30,7 +31,7 @@ export class TerminalWorkerIncompatibleError extends Error {
 
   constructor(input: { paseoVersion: string; protocolVersion: unknown }) {
     super(
-      `Terminals are held by a newer Paseo (v${input.paseoVersion}, worker protocol ${String(input.protocolVersion)}). Update Paseo to v${input.paseoVersion} or later to use them, or run \`paseo daemon stop\` to close them.`,
+      `Terminals are held by a newer Concurrent (v${input.paseoVersion}, worker protocol ${String(input.protocolVersion)}). Update Concurrent to v${input.paseoVersion} or later to use them, or run \`concurrent daemon stop\` to close them.`,
     );
     this.name = "TerminalWorkerIncompatibleError";
     this.paseoVersion = input.paseoVersion;

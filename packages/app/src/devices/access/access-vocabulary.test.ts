@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -261,11 +262,11 @@ describe("access vocabulary (retired words check)", () => {
     }
     expect(internalViolations).toEqual([]);
 
-    // CLI reference doc: scan the entire `paseo access` entry block and the `set-password` row.
+    // CLI reference doc: scan the entire `concurrent access` entry block and the `set-password` row.
     const rawCliDoc = readRepoFile("public-docs/reference/cli.md");
     const rawCliLines = rawCliDoc.split("\n");
     const accessBlockStart = rawCliLines.findIndex((line) =>
-      line.startsWith(":::entry[`paseo access "),
+      line.startsWith(":::entry[`concurrent access "),
     );
     expect(accessBlockStart).toBeGreaterThanOrEqual(0);
     const accessBlockEnd = rawCliLines.findIndex(
@@ -279,7 +280,7 @@ describe("access vocabulary (retired words check)", () => {
     }
     for (let i = 0; i < rawCliLines.length; i += 1) {
       const line = rawCliLines[i] ?? "";
-      if (line.includes("paseo daemon set-password")) {
+      if (line.includes("concurrent daemon set-password")) {
         cliAccessLines.push({ num: i + 1, text: line });
       }
     }

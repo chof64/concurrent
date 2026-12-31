@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { chmodSync, existsSync, realpathSync, writeFileSync } from "node:fs";
 import { mkdtemp, open, readFile, rm, writeFile } from "node:fs/promises";
@@ -33,7 +34,7 @@ async function removeFixtureHome(home: string): Promise<void> {
 }
 
 async function writeLock(paseoHome: string, lock: PidLockInfo): Promise<void> {
-  await writeFile(join(paseoHome, "paseo.pid"), JSON.stringify(lock));
+  await writeFile(join(paseoHome, "concurrent.pid"), JSON.stringify(lock));
 }
 
 function lockFor(pid: number, startedAt: Date): PidLockInfo {
@@ -109,7 +110,7 @@ describe("daemon instance identity across a reboot", () => {
 
     expect(existsSync(signalMarker)).toBe(false);
     expect(exited).toBe(false);
-    await expect(readFile(join(paseoHome, "paseo.pid"), "utf-8")).rejects.toThrow(/ENOENT/);
+    await expect(readFile(join(paseoHome, "concurrent.pid"), "utf-8")).rejects.toThrow(/ENOENT/);
   });
 });
 
@@ -198,7 +199,7 @@ describe.runIf(process.platform === "linux")("daemon instance identity on Linux"
     expect(await isLocked(paseoHome)).toMatchObject({ locked: true });
     await expect(
       acquirePidLock(paseoHome, null, { ownerPid: process.pid + 10_000 }),
-    ).rejects.toThrow("Another Paseo daemon is already running");
+    ).rejects.toThrow("Another Concurrent daemon is already running");
   });
 
   test("a lock written during another boot has no running owner", async () => {
@@ -291,7 +292,7 @@ describe("cancelling a start", () => {
     }
   }
 
-  test("ends the supervisor and its worker before paseo.pid exists", async () => {
+  test("ends the supervisor and its worker before concurrent.pid exists", async () => {
     const abort = new AbortController();
     const started = startDaemonInstance({
       home: paseoHome,
@@ -313,7 +314,7 @@ describe("cancelling a start", () => {
     expect(pids.filter(isAlive)).toEqual([]);
   });
 
-  // A named pipe holds the launcher's read of paseo.pid open until the test writes the lock.
+  // A named pipe holds the launcher's read of concurrent.pid open until the test writes the lock.
   test.skipIf(process.platform === "win32")(
     "rejects when the read in progress returns a ready daemon after the cancel",
     async () => {
@@ -326,7 +327,7 @@ describe("cancelling a start", () => {
         process.on("exit", () => writeFileSync(join(home, "exited"), ""));
         process.on("SIGTERM", () => setTimeout(() => process.exit(0), 500));
         writeFileSync(join(home, "spawned.pid"), String(process.pid));
-        execFileSync("mkfifo", [join(home, "paseo.pid")]);
+        execFileSync("mkfifo", [join(home, "concurrent.pid")]);
         setTimeout(() => {}, 60_000);
       `;
       const abort = new AbortController();
@@ -339,7 +340,7 @@ describe("cancelling a start", () => {
         signal: abort.signal,
       });
       const cancelled = expect(started).rejects.toThrow("cancelled by the test");
-      const pidPath = join(paseoHome, "paseo.pid");
+      const pidPath = join(paseoHome, "concurrent.pid");
       await vi.waitFor(() => expect(existsSync(pidPath)).toBe(true), { timeout: 10_000 });
       const pid = Number(await readFile(join(paseoHome, "spawned.pid"), "utf8"));
 
@@ -380,18 +381,18 @@ describe("waiting for a started daemon to become ready", () => {
     const { join } = require("node:path");
     const home = process.env.PASEO_HOME;
     writeFileSync(join(home, "spawned.pid"), String(process.pid));
-    writeFileSync(join(home, "paseo.pid.tmp"), JSON.stringify({
+    writeFileSync(join(home, "concurrent.pid.tmp"), JSON.stringify({
       pid: process.pid,
       startedAt: new Date().toISOString(),
       hostname: "test-host",
       uid: process.getuid?.() ?? 0,
       listen: null,
     }));
-    renameSync(join(home, "paseo.pid.tmp"), join(home, "paseo.pid"));
+    renameSync(join(home, "concurrent.pid.tmp"), join(home, "concurrent.pid"));
     setTimeout(() => {}, 60_000);
   `;
 
-  test("rereads paseo.pid 10 ms after finding the daemon still booting", async () => {
+  test("rereads concurrent.pid 10 ms after finding the daemon still booting", async () => {
     const waits: number[] = [];
     let endWait = () => {};
     let markAcquired = () => {};
@@ -406,7 +407,7 @@ describe("waiting for a started daemon to become ready", () => {
       mode: "managed",
       onAcquired: (booting) => {
         writeFileSync(
-          join(paseoHome, "paseo.pid"),
+          join(paseoHome, "concurrent.pid"),
           JSON.stringify({ ...booting, listen: "127.0.0.1:6799" }),
         );
         // From here on a wait ends only when the test ends it.

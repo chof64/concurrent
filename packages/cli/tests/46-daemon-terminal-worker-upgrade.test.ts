@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * A terminal worker survives an upgrade of the installation that started it. Two disposable
@@ -219,7 +220,7 @@ async function paseo(
   assert.equal(
     result.exitCode,
     0,
-    `paseo ${args.join(" ")} (${installation.name}) failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
+    `concurrent ${args.join(" ")} (${installation.name}) failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
   );
   return result;
 }
@@ -514,17 +515,17 @@ try {
     console.log("✓ obsolete closed, current usable, copies cleaned up\n");
   }
 
-  console.log("Test 5: a worker from a newer Paseo is left running and reported");
+  console.log("Test 5: a worker from a newer Concurrent is left running and reported");
   const newer = await leaveWorkerWithProtocol(a, currentProtocolVersion + 1, "newer");
   await startDaemon(b);
   const listed = await run(b, ["terminal", "ls", "--all", "--json"]);
   assert.notEqual(listed.exitCode, 0, "terminal ls fails");
-  assert.match(listed.stdout + listed.stderr, /held by a newer Paseo \(v0\.98\.0/);
+  assert.match(listed.stdout + listed.stderr, /held by a newer Concurrent \(v0\.98\.0/);
   const created = await run(b, ["terminal", "create", "--cwd", workDir, "--json"]);
   assert.notEqual(created.exitCode, 0, "terminal create fails");
-  assert.match(created.stdout + created.stderr, /held by a newer Paseo/);
+  assert.match(created.stdout + created.stderr, /held by a newer Concurrent/);
   const status = await paseo(b, ["daemon", "status", "--home", paseoHome]);
-  assert.match(status.stdout, /terminals: Terminals are held by a newer Paseo/);
+  assert.match(status.stdout, /terminals: Terminals are held by a newer Concurrent/);
   assert(isAlive(newer.terminal.pid), "its program keeps running");
   assert.deepEqual(
     workerRecords().map((record) => record.pid),

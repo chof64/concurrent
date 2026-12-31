@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, renameSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -596,7 +597,7 @@ export class HubRelationshipController implements HubRelationshipManagement {
     if (generation !== this.generation) return;
     if (code === 4403 && reason === "daemon session permissions do not match enrollment") {
       this.lastError =
-        "Hub and daemon permissions differ. Run `paseo hub permissions grant <permission>` or `paseo hub permissions revoke <permission>` on this daemon to reapply your intended permissions.";
+        "Hub and daemon permissions differ. Run `concurrent hub permissions grant <permission>` or `concurrent hub permissions revoke <permission>` on this daemon to reapply your intended permissions.";
       this.scheduleSocket(true);
       return;
     }

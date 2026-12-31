@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { EventEmitter } from "node:events";
 import {
@@ -25,7 +26,7 @@ import { isOwnerSocket, removeStaleUnixSocket, startOwnerListener } from "./owne
 
 describe("owner-ipc", () => {
   test.skipIf(process.platform === "win32")(
-    "Unix uses XDG_RUNTIME_DIR/paseo with 0700 dir and 0600 socket without chmodding PASEO_HOME",
+    "Unix uses XDG_RUNTIME_DIR/concurrent with 0700 dir and 0600 socket without chmodding the daemon home",
     async () => {
       const root = await mkdtemp(join("/tmp", "p-own-xdg-"));
       const xdgRuntimeDir = join(root, "xdg");
@@ -48,7 +49,7 @@ describe("owner-ipc", () => {
       try {
         expect(listener).not.toBeNull();
         const endpoint = listener!.endpoint;
-        expect(dirname(endpoint)).toBe(join(xdgRuntimeDir, "paseo"));
+        expect(dirname(endpoint)).toBe(join(xdgRuntimeDir, "concurrent"));
         expect(endpoint).toMatch(/\/owner-[0-9a-f]{16}\.sock$/);
 
         expect((await stat(dirname(endpoint))).mode & 0o777).toBe(0o700);
@@ -80,7 +81,7 @@ describe("owner-ipc", () => {
   );
 
   test.skipIf(process.platform === "win32")(
-    "Unix falls back to os.tmpdir()/paseo-<uid> when XDG_RUNTIME_DIR is unset and tolerates ENOENT on close",
+    "Unix falls back to os.tmpdir()/concurrent-<uid> when XDG_RUNTIME_DIR is unset and tolerates ENOENT on close",
     async () => {
       const root = await mkdtemp(join("/tmp", "p-own-tmp-"));
       const customTmp = join(root, "tmp");
@@ -96,7 +97,7 @@ describe("owner-ipc", () => {
       try {
         expect(listener).not.toBeNull();
         const uid = process.getuid!();
-        expect(dirname(listener!.endpoint)).toBe(join(customTmp, `paseo-${uid}`));
+        expect(dirname(listener!.endpoint)).toBe(join(customTmp, `concurrent-${uid}`));
         expect((await stat(dirname(listener!.endpoint))).mode & 0o777).toBe(0o700);
         expect((await stat(listener!.endpoint)).mode & 0o777).toBe(0o600);
 
@@ -124,13 +125,13 @@ describe("owner-ipc", () => {
         const decoy = join(root, "decoy");
         await mkdir(decoy, { recursive: true });
         await mkdir(xdgRuntimeDir, { recursive: true });
-        await symlink(decoy, join(xdgRuntimeDir, "paseo"));
+        await symlink(decoy, join(xdgRuntimeDir, "concurrent"));
         await expect(
           startOwnerListener(paseoHome, createHttpServer(), {
             env: { XDG_RUNTIME_DIR: xdgRuntimeDir },
           }),
         ).rejects.toThrow("Unsafe local IPC directory");
-        await rm(join(xdgRuntimeDir, "paseo"));
+        await rm(join(xdgRuntimeDir, "concurrent"));
 
         // Non-socket file at socket path is refused without deletion.
         const first = await startOwnerListener(paseoHome, createHttpServer(), {
@@ -168,7 +169,7 @@ describe("owner-ipc", () => {
   );
 
   test.skipIf(process.platform === "win32")(
-    "Unix switches to /tmp/paseo-<uid> when XDG_RUNTIME_DIR or tmpDir would exceed the 103-byte sun_path limit",
+    "Unix switches to /tmp/concurrent-<uid> when XDG_RUNTIME_DIR or tmpDir would exceed the 103-byte sun_path limit",
     async () => {
       const root = await mkdtemp(join("/tmp", "p-own-long-"));
       const longXdg = join(
@@ -187,7 +188,7 @@ describe("owner-ipc", () => {
       await mkdir(paseoHomeB, { recursive: true });
 
       const uid = process.getuid!();
-      const expectedDir = join("/tmp", `paseo-${uid}`);
+      const expectedDir = join("/tmp", `concurrent-${uid}`);
       let listenerA: Awaited<ReturnType<typeof startOwnerListener>> = null;
       let listenerB: Awaited<ReturnType<typeof startOwnerListener>> = null;
 
@@ -266,8 +267,8 @@ describe("owner-ipc", () => {
 
     expect(listenerA).not.toBeNull();
     expect(listenerB).not.toBeNull();
-    expect(listenerA!.endpoint).toMatch(/^\\\\\.\\pipe\\paseo-owner-[0-9a-f]{32}$/);
-    expect(listenerB!.endpoint).toMatch(/^\\\\\.\\pipe\\paseo-owner-[0-9a-f]{32}$/);
+    expect(listenerA!.endpoint).toMatch(/^\\\\\.\\pipe\\concurrent-owner-[0-9a-f]{32}$/);
+    expect(listenerB!.endpoint).toMatch(/^\\\\\.\\pipe\\concurrent-owner-[0-9a-f]{32}$/);
     expect(listenerA!.endpoint).not.toBe(listenerB!.endpoint);
 
     expect(listenCalls).toEqual([
@@ -294,12 +295,12 @@ describe("owner-ipc", () => {
   test.runIf(process.platform === "win32")(
     "Windows real named pipe accepts owner connections and closes cleanly",
     async () => {
-      const root = await mkdtemp(join(tmpdir(), "paseo-owner-win-"));
+      const root = await mkdtemp(join(tmpdir(), "concurrent-owner-win-"));
       const httpServer = createHttpServer();
       const listener = await startOwnerListener(root, httpServer);
       try {
         expect(listener).not.toBeNull();
-        expect(listener!.endpoint).toMatch(/^\\\\\.\\pipe\\paseo-owner-[0-9a-f]{32}$/);
+        expect(listener!.endpoint).toMatch(/^\\\\\.\\pipe\\concurrent-owner-[0-9a-f]{32}$/);
 
         const observedOwner = new Promise<boolean>((resolve) => {
           httpServer.once("connection", (socket) => resolve(isOwnerSocket(socket)));

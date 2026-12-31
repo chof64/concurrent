@@ -1,5 +1,7 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { setImmediate as scheduleImmediate } from "node:timers";
 import pThrottle from "p-throttle";
+import { readProductEnv } from "../server/product-env.js";
 
 export interface GitProcessPolicy {
   maxProcessesPerSecond: number;
@@ -35,13 +37,13 @@ export function resolveGitProcessPolicy(input: {
 }): GitProcessPolicy {
   return {
     maxProcessesPerSecond:
-      parsePositiveInteger(input.env.PASEO_GIT_MAX_PROCESSES_PER_SECOND) ??
+      parsePositiveInteger(readProductEnv(input.env, "GIT_MAX_PROCESSES_PER_SECOND")) ??
       input.persisted?.maxProcessesPerSecond ??
       DEFAULT_GIT_PROCESS_POLICY.maxProcessesPerSecond,
     maxProcessConcurrency:
-      parsePositiveInteger(input.env.PASEO_GIT_MAX_PROCESS_CONCURRENCY) ??
+      parsePositiveInteger(readProductEnv(input.env, "GIT_MAX_PROCESS_CONCURRENCY")) ??
       // COMPAT(gitConcurrencyEnv): renamed in v0.2.6; remove after 2027-02-02.
-      parsePositiveInteger(input.env.PASEO_GIT_CONCURRENCY) ??
+      parsePositiveInteger(readProductEnv(input.env, "GIT_CONCURRENCY")) ??
       input.persisted?.maxProcessConcurrency ??
       DEFAULT_GIT_PROCESS_POLICY.maxProcessConcurrency,
   };

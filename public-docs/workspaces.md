@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Workspaces
 description: Group working directories, agent sessions, terminals, diffs, and browser tabs into workspaces, and run parallel tasks in isolated worktrees.
 nav: Workspaces
@@ -44,13 +45,13 @@ Multiple workspaces can share the same worktree. Paseo removes a worktree that i
 Create a workspace from the **New workspace** screen in the app, or with the [CLI workspace commands](/docs/reference/cli#paseo-workspace):
 
 ```bash
-paseo workspace create --isolation local --path ~/dev/my-app --title main
-paseo workspace create --isolation worktree --path ~/dev/my-app --base origin/main
+concurrent workspace create --isolation local --path ~/dev/my-app --title main
+concurrent workspace create --isolation worktree --path ~/dev/my-app --base origin/main
 ```
 
 You can create a workspace without starting an agent session right away. Its directory is ready immediately, so you can open terminals, start services, or browse files first and add an agent session later.
 
-Creating a workspace and starting an agent session are separate operations. [The CLI](/docs/cli#context-and-targets) covers how `paseo run` picks or creates a workspace based on flags and caller context.
+Creating a workspace and starting an agent session are separate operations. [The CLI](/docs/cli#context-and-targets) covers how `concurrent run` picks or creates a workspace based on flags and caller context.
 
 ## Run parallel tasks
 

@@ -1,8 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 
 import { z } from "zod";
 
 import type { PersistedConfig } from "../../../persisted-config.js";
+import { readProductEnv } from "../../../product-env.js";
 import type { RequestedSpeechProviders } from "../../speech-types.js";
 import {
   DEFAULT_LOCAL_STT_MODEL,
@@ -98,7 +100,7 @@ function shouldIncludeLocalProviderConfig(params: {
 
   return (
     localRequestedByFeature ||
-    params.env.PASEO_LOCAL_MODELS_DIR !== undefined ||
+    readProductEnv(params.env, "LOCAL_MODELS_DIR") !== undefined ||
     params.persisted.providers?.local?.modelsDir !== undefined
   );
 }
@@ -129,12 +131,12 @@ function buildLocalSpeechLanguageResolutionInput(params: {
   const { env, persisted } = params;
   return {
     dictationLanguage: firstNonEmptyString([
-      env.PASEO_DICTATION_LANGUAGE,
+      readProductEnv(env, "DICTATION_LANGUAGE"),
       persisted.features?.dictation?.stt?.language,
     ]),
     voiceLanguage: firstNonEmptyString([
-      env.PASEO_VOICE_LANGUAGE,
-      env.PASEO_DICTATION_LANGUAGE,
+      readProductEnv(env, "VOICE_LANGUAGE"),
+      readProductEnv(env, "DICTATION_LANGUAGE"),
       persisted.features?.voiceMode?.stt?.language,
       persisted.features?.dictation?.stt?.language,
       DEFAULT_STT_LANGUAGE,
@@ -155,12 +157,12 @@ function buildLocalSpeechResolutionInput(params: {
   return {
     includeProviderConfig,
     modelsDir: firstDefinedValue<string>([
-      env.PASEO_LOCAL_MODELS_DIR,
+      readProductEnv(env, "LOCAL_MODELS_DIR"),
       persisted.providers?.local?.modelsDir,
       path.join(paseoHome, DEFAULT_LOCAL_MODELS_SUBDIR),
     ]),
     dictationLocalSttModel: firstDefinedValue<string>([
-      env.PASEO_DICTATION_LOCAL_STT_MODEL,
+      readProductEnv(env, "DICTATION_LOCAL_STT_MODEL"),
       persistedLocalFeatureModel(
         providers.dictationStt.provider,
         providers.dictationStt.enabled,
@@ -169,7 +171,7 @@ function buildLocalSpeechResolutionInput(params: {
       DEFAULT_LOCAL_STT_MODEL,
     ]),
     voiceLocalSttModel: firstDefinedValue<string>([
-      env.PASEO_VOICE_LOCAL_STT_MODEL,
+      readProductEnv(env, "VOICE_LOCAL_STT_MODEL"),
       persistedLocalFeatureModel(
         providers.voiceStt.provider,
         providers.voiceStt.enabled,
@@ -178,7 +180,7 @@ function buildLocalSpeechResolutionInput(params: {
       DEFAULT_LOCAL_STT_MODEL,
     ]),
     voiceLocalTtsModel: firstDefinedValue<string>([
-      env.PASEO_VOICE_LOCAL_TTS_MODEL,
+      readProductEnv(env, "VOICE_LOCAL_TTS_MODEL"),
       persistedLocalFeatureModel(
         providers.voiceTts.provider,
         providers.voiceTts.enabled,
@@ -188,11 +190,11 @@ function buildLocalSpeechResolutionInput(params: {
     ]),
     ...buildLocalSpeechLanguageResolutionInput({ env, persisted }),
     voiceLocalTtsSpeakerId: firstDefinedValue<string | number>([
-      env.PASEO_VOICE_LOCAL_TTS_SPEAKER_ID,
+      readProductEnv(env, "VOICE_LOCAL_TTS_SPEAKER_ID"),
       localTts?.speakerId,
     ]),
     voiceLocalTtsSpeed: firstDefinedValue<string | number>([
-      env.PASEO_VOICE_LOCAL_TTS_SPEED,
+      readProductEnv(env, "VOICE_LOCAL_TTS_SPEED"),
       localTts?.speed,
     ]),
   };

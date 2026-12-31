@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Security overview
 description: Trust boundaries, local secret protection, DNS rebinding checks, desktop sandboxing, and credential isolation in Paseo.
 nav: Security overview
@@ -14,9 +15,9 @@ Remote sessions are protected by [relay encryption](/docs/security/relay-encrypt
 
 ## Trust boundary
 
-By default, the daemon listens on `127.0.0.1:6767` and runs as your OS user. Without authentication configured, any local process that can reach that socket can control the daemon. If you expose the daemon beyond localhost (such as binding `0.0.0.0`, publishing a Docker port, or adding a reverse proxy), configure a [daemon password](/docs/server/access-and-permissions#daemon-password) or [access control](/docs/server/access-and-permissions#access-control) and terminate TLS in front of direct connections.
+By default, the daemon listens on `127.0.0.1:6777` and runs as your OS user. Without authentication configured, any local process that can reach that socket can control the daemon. If you expose the daemon beyond localhost (such as binding `0.0.0.0`, publishing a Docker port, or adding a reverse proxy), configure a [daemon password](/docs/server/access-and-permissions#daemon-password) or [access control](/docs/server/access-and-permissions#access-control) and terminate TLS in front of direct connections.
 
-Local CLI commands and Paseo Desktop reach the local daemon over a separate user-private IPC socket (`ownerEndpoint`): a mode `0600` Unix socket inside a `0700` user-owned runtime directory, or a random 128-bit Windows named pipe restricted to the current user, `Administrators`, and `SYSTEM`. Processes that can reach `ownerEndpoint` authenticate as owner without the daemon password. Keep `$PASEO_HOME` private and never forward this socket.
+Local CLI commands and Concurrent Desktop reach the local daemon over a separate user-private IPC socket (`ownerEndpoint`): a mode `0600` Unix socket inside a `0700` user-owned runtime directory, or a random 128-bit Windows named pipe restricted to the current user, `Administrators`, and `SYSTEM`. Processes that can reach `ownerEndpoint` authenticate as owner without the daemon password. Keep `$CONCURRENT_HOME` private and never forward this socket.
 
 ### Direct connections {#direct-connections}
 
@@ -24,12 +25,12 @@ When the relay is disabled, clients connect directly over localhost, a LAN, Tail
 
 ### Daemon state protection
 
-Connected clients act with the daemon user's filesystem access for regular files outside `$PASEO_HOME`. Inside `$PASEO_HOME`, the daemon file API enforces two tiers of protection after resolving `..` segments and symlinks (including symlinks from a workspace pointing into `$PASEO_HOME`):
+Connected clients act with the daemon user's filesystem access for regular files outside `$CONCURRENT_HOME`. Inside `$CONCURRENT_HOME`, the daemon file API enforces two tiers of protection after resolving `..` segments and symlinks (including symlinks from a workspace pointing into `$CONCURRENT_HOME`):
 
 - **Blocked for every client, including owners**: Reads, writes, directory listings, file watches, downloads, and path suggestions are always refused for `terminal-worker/`, `local-credential*`, `daemon-keypair.json*`, `client-keypair.json*`, `hub-relationship*`, `hub-credentials.json*`, and `hosts.json*` (including atomic temp files).
-- **Scoped principals**: Clients without both `daemon.manage` and `access.manage` can access only six user-content folders inside `$PASEO_HOME`: `worktrees/` (or `worktrees.root` when placed inside `$PASEO_HOME`), `uploads/`, `paseo-attachments/`, `desktop-attachments/`, `plans/`, and `workspaces/`. Owners can still read non-secret daemon files such as `config.json` and `daemon.log`.
+- **Scoped principals**: Clients without both `daemon.manage` and `access.manage` can access only six user-content folders inside `$CONCURRENT_HOME`: `worktrees/` (or `worktrees.root` when placed inside `$CONCURRENT_HOME`), `uploads/`, `paseo-attachments/`, `desktop-attachments/`, `plans/`, and `workspaces/`. Owners can still read non-secret daemon files such as `config.json` and `daemon.log`.
 
-This guard applies to client file API requests. Coding agents and terminals execute directly as the daemon OS user and can read `$PASEO_HOME` unless isolated in a separate OS user, container, or VM.
+This guard applies to client file API requests. Coding agents and terminals execute directly as the daemon OS user and can read `$CONCURRENT_HOME` unless isolated in a separate OS user, container, or VM.
 
 ### External change requests and HTML previews
 
@@ -40,7 +41,7 @@ This guard applies to client file API requests. Coding agents and terminals exec
 
 CORS controls which browser origins can read responses, but it does not stop a malicious site from pointing its domain name at `127.0.0.1` (DNS rebinding).
 
-The daemon validates the `Host` header on every HTTP request and every WebSocket upgrade against an allowlist (`daemon.hostnames` in `config.json`, or `PASEO_HOSTNAMES` in foreground deployments).
+The daemon validates the `Host` header on every HTTP request and every WebSocket upgrade against an allowlist (`daemon.hostnames` in `config.json`, or `CONCURRENT_HOSTNAMES` in foreground deployments).
 
 - **Default (`[]`)**: Accepts `localhost`, `*.localhost`, and any literal IPv4 or IPv6 address.
 - **Custom domains**: Add exact hostnames or dot-prefixed entries such as `[".example.com"]` to allow `example.com` and any subdomain alongside the defaults.
@@ -81,16 +82,16 @@ The daemon does the stripping, so every daemon you connect must run a version th
 
 ### Docker isolation boundary
 
-The official [Docker](/docs/server/docker) image runs the daemon and launched agents as the non-root `paseo` user (uid/gid `1000:1000`). The container is the isolation boundary: agents can access every repository mounted into `/workspace` and every credential or configuration file inside `/home/paseo`, so configure authentication and TLS before exposing container ports beyond localhost.
+The official [Docker](/docs/server/docker) image runs the daemon and launched agents as the non-root `paseo` user (uid/gid `1000:1000`). The container is the isolation boundary: agents can access every repository mounted into `/workspace` and every credential or configuration file inside `/home/concurrent`, so configure authentication and TLS before exposing container ports beyond localhost.
 
 ### Hub credential boundary
 
-Paseo Hub separates CLI login from daemon enrollment into two independent identities under `$PASEO_HOME`:
+Paseo Hub separates CLI login from daemon enrollment into two independent identities under `$CONCURRENT_HOME`:
 
-- **CLI login (`hub-credentials.json`)**: Organization-scoped bearer credential created by `paseo hub login [origin]` and locked to that exact origin over HTTPS (cleartext HTTP is allowed only on loopback).
-- **Daemon enrollment (`hub-relationship.json`)**: Independent long-lived relationship credential obtained by exchanging a short-lived enrollment token during `paseo hub connect [origin]`.
+- **CLI login (`hub-credentials.json`)**: Organization-scoped bearer credential created by `concurrent hub login [origin]` and locked to that exact origin over HTTPS (cleartext HTTP is allowed only on loopback).
+- **Daemon enrollment (`hub-relationship.json`)**: Independent long-lived relationship credential obtained by exchanging a short-lived enrollment token during `concurrent hub connect [origin]`.
 
-Logging out of the CLI does not silently remove daemon enrollment unless you explicitly pass `--disconnect-daemon`. Enrolling a daemon does not grant execution authority automatically: `hub.execute` is opt-in and can be revoked from the machine at any time with `paseo hub permissions revoke hub.execute`. GitHub, Slack, and Discord integration tokens remain on Hub and are never copied to the daemon. [Hub security](/docs/hub/security) covers untrusted trigger input, allowlists, and provider-native sandbox controls.
+Logging out of the CLI does not silently remove daemon enrollment unless you explicitly pass `--disconnect-daemon`. Enrolling a daemon does not grant execution authority automatically: `hub.execute` is opt-in and can be revoked from the machine at any time with `concurrent hub permissions revoke hub.execute`. GitHub, Slack, and Discord integration tokens remain on Hub and are never copied to the daemon. [Hub security](/docs/hub/security) covers untrusted trigger input, allowlists, and provider-native sandbox controls.
 
 ## Reporting vulnerabilities
 

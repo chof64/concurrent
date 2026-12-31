@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 
 import { DatabaseClosedError, type DaemonDatabase } from "./database/index.js";
@@ -33,7 +34,7 @@ import {
 export { workspaceRegistrySchema } from "./workspace-registry-table.js";
 
 /**
- * The workspace registry in `paseo.db`. Only unarchived records are held in memory; archived ones
+ * The workspace registry in `concurrent.db`. Only unarchived records are held in memory; archived ones
  * are read when asked for, so the cost of a change does not grow with the history.
  */
 export class SqliteWorkspaceRegistry implements WorkspaceRegistry, WorkspaceLabelRegistry {
@@ -56,7 +57,7 @@ export class SqliteWorkspaceRegistry implements WorkspaceRegistry, WorkspaceLabe
   private readonly settlingPublicationCounts = new Map<string, number>();
   private readonly deferredWaiters = new Map<string, Set<() => void>>();
 
-  /** `paseoHome` locates the JSON files imported on the first start with `paseo.db`. */
+  /** `paseoHome` locates the JSON files imported on the first start with `concurrent.db`. */
   constructor(options: { database: DaemonDatabase; paseoHome: string; logger: Logger }) {
     this.table = new WorkspaceRegistryTable(options.database);
     this.legacyFiles = workspaceRegistryFiles(options.paseoHome);
@@ -517,7 +518,7 @@ export class SqliteWorkspaceRegistry implements WorkspaceRegistry, WorkspaceLabe
     if (legacy.found) {
       this.logger.info(
         { records: records.length },
-        "Imported the workspace registry into paseo.db",
+        "Imported the workspace registry into concurrent.db",
       );
     }
     return marker;

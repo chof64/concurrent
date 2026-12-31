@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import type { Logger } from "pino";
 import type { DaemonDatabase } from "../database/index.js";
@@ -44,7 +45,7 @@ export interface LegacyAgentCreation {
 
 export interface MessageReceiptsOptions {
   database: DaemonDatabase;
-  /** The JSON receipts of daemons from before `paseo.db`, imported once. */
+  /** The JSON receipts of daemons from before `concurrent.db`, imported once. */
   legacyDirectory: string;
   logger: Logger;
 }

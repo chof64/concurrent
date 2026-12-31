@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Orchestration
 description: Coordinate agents across providers and machines, delegate work in parallel worktrees, and keep tasks moving with schedules and heartbeats.
 nav: Orchestration
@@ -36,12 +37,12 @@ Configure tool groups and provider policies on the [MCP server](/docs/mcp) page,
 Agents with shell access can use [The CLI](/docs/cli) without enabling built-in tools. With Paseo installed, a running daemon, and Codex configured:
 
 ```bash
-paseo run --provider codex --no-wait \
+concurrent run --provider codex --no-wait \
   "Review this branch without changing files"
-paseo ls -a
+concurrent ls -a
 ```
 
-The first command starts a worker and returns immediately. The second lists archived and background agents as well. When an agent inside Paseo runs `paseo run` against its own daemon, Paseo validates `PASEO_AGENT_ID` and creates the worker as a subagent in the same workspace. From your own terminal, `paseo run` starts in a new local workspace.
+The first command starts a worker and returns immediately. The second lists archived and background agents as well. When an agent inside Paseo runs `concurrent run` against its own daemon, Paseo validates `PASEO_AGENT_ID` and creates the worker as a subagent in the same workspace. From your own terminal, `concurrent run` starts in a new local workspace.
 
 ## Pick settings once with agent profiles
 
@@ -88,15 +89,15 @@ Agents can prompt each other by **agent ID**, including agents in other workspac
 
 > Use Paseo to send this prompt to agent [paste agent ID here]: "Review the parser changes in your workspace and report any missing test cases."
 
-The receiving agent gets the prompt in its existing conversation. Underneath, the sending agent calls [`send_agent_prompt`](/docs/reference/mcp#send_agent_prompt) or [`paseo send`](/docs/reference/cli#paseo-send). Agents can also discover IDs with `list_agents` or `paseo ls`.
+The receiving agent gets the prompt in its existing conversation. Underneath, the sending agent calls [`send_agent_prompt`](/docs/reference/mcp#send_agent_prompt) or [`concurrent send`](/docs/reference/cli#paseo-send). Agents can also discover IDs with `list_agents` or `concurrent ls`.
 
-When an agent sends a prompt to a recipient that is currently running a turn (via `send_agent_prompt` or `paseo send` with `PASEO_AGENT_ID` set), Paseo defaults to `steer`. Pass MCP `activeTurnBehavior` or CLI `--behavior` to override how an active turn handles the prompt:
+When an agent sends a prompt to a recipient that is currently running a turn (via `send_agent_prompt` or `concurrent send` with `PASEO_AGENT_ID` set), Paseo defaults to `steer`. Pass MCP `activeTurnBehavior` or CLI `--behavior` to override how an active turn handles the prompt:
 
 | Value       | Behavior when the receiving agent is mid-turn                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------------------------------- |
 | `steer`     | Adds the prompt to the running turn. Default for agent senders, falling back to `queue` if the provider cannot steer. |
 | `queue`     | Holds the prompt until the current turn finishes.                                                                     |
-| `interrupt` | Stops the running turn and starts a new turn with the prompt. Default for `paseo send` from a human shell.            |
+| `interrupt` | Stops the running turn and starts a new turn with the prompt. Default for `concurrent send` from a human shell.       |
 
 **Warning:** If you use `queue`, a later `steer` from an agent can carry your message into the running turn. If the turn stops or is interrupted before the recipient reads the steer, both messages can be lost. Wait for the turn to finish before steering again. For immediate delivery, use `interrupt`.
 
@@ -148,4 +149,4 @@ Open the **Subagents track** near the composer to inspect delegated work.
 | Conversation | Full agent session you can talk to             | Read-only timeline                             |
 | Controls     | Follow up, change settings, archive, or detach | Lifecycle managed by the provider              |
 
-A Paseo subagent placed in another workspace still belongs to its parent's track and also opens as a tab in its own workspace. To make a subagent a top-level agent without stopping it, detach it in the app or run [`paseo agent detach <id>`](/docs/reference/cli#paseo-agent).
+A Paseo subagent placed in another workspace still belongs to its parent's track and also opens as a tab in its own workspace. To make a subagent a top-level agent without stopping it, detach it in the app or run [`concurrent agent detach <id>`](/docs/reference/cli#paseo-agent).

@@ -1,9 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { chmod, lstat, mkdir, unlink } from "node:fs/promises";
 import type { Server as HttpServer } from "node:http";
 import { createConnection, createServer, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
+import { IPC_NAMESPACE } from "./product-env.js";
 
 export interface OwnerListener {
   endpoint: string;
@@ -40,14 +42,16 @@ function resolveUnixOwnerSocketPath(
   const env = options?.env ?? process.env;
   const xdg = env.XDG_RUNTIME_DIR?.trim();
   const preferredDirectory =
-    xdg && isAbsolute(xdg) ? join(xdg, "paseo") : join(options?.tmpDir ?? tmpdir(), `paseo-${uid}`);
+    xdg && isAbsolute(xdg)
+      ? join(xdg, IPC_NAMESPACE)
+      : join(options?.tmpDir ?? tmpdir(), `${IPC_NAMESPACE}-${uid}`);
   const homeHash = createHash("sha256").update(resolve(paseoHome)).digest("hex").slice(0, 16);
   const fileName = `owner-${homeHash}.sock`;
   const candidate = join(preferredDirectory, fileName);
   if (Buffer.byteLength(candidate) <= MAX_UNIX_SOCKET_PATH_BYTES) {
     return { directory: preferredDirectory, socketPath: candidate, uid };
   }
-  const shortDirectory = join("/tmp", `paseo-${uid}`);
+  const shortDirectory = join("/tmp", `${IPC_NAMESPACE}-${uid}`);
   return { directory: shortDirectory, socketPath: join(shortDirectory, fileName), uid };
 }
 
@@ -120,7 +124,7 @@ export async function removeStaleUnixSocket(socketPath: string): Promise<void> {
  * Starts the local owner IPC listener and forwards accepted sockets to `httpServer`.
  *
  * - Unix: binds a mode 0600 socket inside a 0700 user-owned runtime directory
- *   (`$XDG_RUNTIME_DIR/paseo/` or `os.tmpdir()/paseo-<uid>/`) without mutating `$PASEO_HOME`.
+ *   (`$XDG_RUNTIME_DIR/concurrent/` or `os.tmpdir()/concurrent-<uid>/`) without mutating the daemon home.
  * - Windows: binds a fresh 128-bit random named pipe using libuv's default pipe DACL
  *   (`readableAll: false, writableAll: false`), which grants Full Control only to the
  *   current user, Administrators, and SYSTEM and denies write/connect from other users,
@@ -135,7 +139,7 @@ export async function startOwnerListener(
   let endpoint: string;
   let unixUid: number | undefined;
   if (windows) {
-    endpoint = `\\\\.\\pipe\\paseo-owner-${randomBytes(16).toString("hex")}`;
+    endpoint = `\\\\.\\pipe\\${IPC_NAMESPACE}-owner-${randomBytes(16).toString("hex")}`;
   } else {
     const resolved = resolveUnixOwnerSocketPath(paseoHome, options);
     endpoint = resolved.socketPath;

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import {
   type AgentLookupClient,
@@ -133,7 +134,7 @@ async function runningAgentIds(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `No agent found matching: ${selection.id}`,
-        details: "Use `paseo ls` to list available agents",
+        details: "Use `concurrent ls` to list available agents",
       };
       throw error;
     }

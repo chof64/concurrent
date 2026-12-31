@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir } from "node:fs/promises";
 import { createTempDir, removeTempDir } from "../test-utils/temp-dir.js";
 import { request as httpRequest } from "node:http";
@@ -945,7 +946,7 @@ describe("daemon accounts & admission integration", () => {
     const daemon = await bootDaemon({ daemonVersion: version });
     const owner = makeOwnerIpcClient(daemon.ownerEndpoint!, version, "owner");
     let device: DaemonClient | undefined;
-    const database = new DatabaseSync(join(daemon.paseoHome, "paseo.db"), { timeout: 5_000 });
+    const database = new DatabaseSync(join(daemon.paseoHome, "concurrent.db"), { timeout: 5_000 });
     try {
       await owner.connect();
       await owner.setAccessPolicy({ mode: "protected" });

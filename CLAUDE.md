@@ -6,8 +6,8 @@ Paseo monitors and controls local AI coding agents from mobile, web, desktop, an
 
 ## Guardrails
 
-- **Never restart the main daemon (`6767`)** without permission; it hosts running agents, including yours.
-- Dev uses `.dev/paseo-home` (`6768`); desktop and prod use `~/.paseo` (`6767`). See [docs/development.md](docs/development.md).
+- **Never restart the main daemon (Paseo `6767` / Concurrent `6777`)** without permission; it hosts running agents, including yours.
+- Dev uses `.dev/concurrent-home` (`6778`); desktop and prod use `~/.concurrent` (`6777`). See [docs/development.md](docs/development.md).
 - **Never run the full test suite locally.** Run single files: `npx vitest run <file> --bail=1`. Never add auth checks to tests.
 - **Cross-package type errors:** rebuild `dist` declarations first: `npm run build:client` (protocol, client) or `npm run build:server` (highlight, relay, protocol, client, server, CLI).
 - **Formatting/lint (`oxlint`, `oxfmt`):** use `npm run typecheck`, `npm run lint`, `npm run format`, `npm run format:check` (file paths after `--`). Never call `oxfmt`, `oxlint`, or `eslint` directly.
@@ -15,7 +15,7 @@ Paseo monitors and controls local AI coding agents from mobile, web, desktop, an
 - **Releases:** merge normal PRs into `main`; see [release base and source](docs/release.md#release-base-and-source).
 - **Protocol:** keep wire compatibility both ways, gate features on `server_info.features.*`, tag shims `COMPAT(name)`. Read [docs/protocol-compatibility.md](docs/protocol-compatibility.md) before touching `packages/protocol`.
 - **Routing:** read [docs/expo-router.md](docs/expo-router.md) before changing routes, startup restore, or workspace selection.
-- **Daemon logs:** `$PASEO_HOME/daemon.log`.
+- **Daemon logs:** `$CONCURRENT_HOME/daemon.log`.
 - **Modification notices (Apache-2.0 §4(b)):** When modifying an upstream Paseo file (or copying and editing one), add `Modified in [Year] for Concurrent (@chof64/concurrent)` at line 1 using the file's comment syntax (or line 2 immediately after a required line-1 directive such as `#!`, `# syntax=`, `<!doctype html>`, `@echo off`, `"use strict";`, or `// @vitest-environment`). For formats that do not support inline comments (e.g. JSON, plain text), list the file in [NOTICE](NOTICE). See [NOTICE](NOTICE) for format equivalents and upstream cherry-pick attribution rules.
 
 ## Platform gating and hover

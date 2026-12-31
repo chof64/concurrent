@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 
 import {
@@ -37,41 +38,45 @@ describe("voice mode prompt instructions", () => {
     const prompt = buildVoiceModeSystemPrompt("Base system prompt", true);
 
     expect(prompt).toContain("Base system prompt");
-    expect(prompt).toContain("<paseo_voice_mode>");
-    expect(prompt).toContain("Paseo voice mode is now on.");
+    expect(prompt).toContain("<concurrent_voice_mode>");
+    expect(prompt).toContain("Concurrent voice mode is now on.");
     expect(prompt).toContain("Always use the speak tool for all user-facing communication.");
-    expect(prompt).toContain("</paseo_voice_mode>");
+    expect(prompt).toContain("</concurrent_voice_mode>");
   });
 
   test("builds disabled voice instructions and supersedes previous voice block", () => {
     const existing = [
       "Base system prompt",
-      "<paseo_voice_mode>",
+      "<concurrent_voice_mode>",
       "legacy voice instruction",
-      "</paseo_voice_mode>",
+      "</concurrent_voice_mode>",
     ].join("\n\n");
 
     const prompt = buildVoiceModeSystemPrompt(existing, false);
 
     expect(prompt).toContain("Base system prompt");
-    expect(prompt).toContain("Paseo voice mode is now off.");
-    expect(prompt).toContain("Ignore any earlier Paseo voice mode instructions in this thread.");
-    expect(prompt.match(/<paseo_voice_mode>/g)?.length ?? 0).toBe(1);
+    expect(prompt).toContain("Concurrent voice mode is now off.");
+    expect(prompt).toContain(
+      "Ignore any earlier Concurrent voice mode instructions in this thread.",
+    );
+    expect(prompt.match(/<concurrent_voice_mode>/g)?.length ?? 0).toBe(1);
     expect(prompt).not.toContain("legacy voice instruction");
   });
 
   test("strips voice blocks from persisted prompt", () => {
     const existing = [
       "Base system prompt",
-      "<paseo_voice_mode>",
+      "<concurrent_voice_mode>",
       "legacy voice instruction",
-      "</paseo_voice_mode>",
+      "</concurrent_voice_mode>",
     ].join("\n\n");
 
     expect(stripVoiceModeSystemPrompt(existing)).toBe("Base system prompt");
     expect(
       stripVoiceModeSystemPrompt(
-        ["<paseo_voice_mode>", "legacy voice instruction", "</paseo_voice_mode>"].join("\n\n"),
+        ["<concurrent_voice_mode>", "legacy voice instruction", "</concurrent_voice_mode>"].join(
+          "\n\n",
+        ),
       ),
     ).toBeUndefined();
   });

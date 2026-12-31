@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: How Hub works
 description: How events, schedules, and webhooks match a trigger and start an agent on your Paseo daemon.
 nav: How it works
@@ -44,7 +45,7 @@ GitHub / Linear / Slack / Discord / Schedule / Webhook
 You can create and edit triggers in two ways:
 
 - In the Hub dashboard under **Triggers**, using the visual form or the YAML editor.
-- As `.paseo/triggers/*.yml` files in your repository, deployed with `paseo hub deploy`.
+- As `.paseo/triggers/*.yml` files in your repository, deployed with `concurrent hub deploy`.
 
 Both paths use the same YAML schema. When you save or deploy, Hub validates the YAML and looks up the connections for event routing and the target daemon.
 

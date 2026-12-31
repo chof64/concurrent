@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -104,7 +105,7 @@ async function fixture() {
     });
     for (const home of homes) {
       try {
-        const lock = JSON.parse(await readFile(path.join(home, "paseo.pid"), "utf8"));
+        const lock = JSON.parse(await readFile(path.join(home, "concurrent.pid"), "utf8"));
         owned.set(home, lock);
       } catch {
         /* No acquired launch. */
@@ -144,7 +145,7 @@ async function fixture() {
   async function close() {
     for (const [home, captured] of owned) {
       try {
-        const lock = JSON.parse(await readFile(path.join(home, "paseo.pid"), "utf8"));
+        const lock = JSON.parse(await readFile(path.join(home, "concurrent.pid"), "utf8"));
         if (lock.pid === captured.pid && lock.startedAt === captured.startedAt) {
           await run(["daemon", "stop", "--home", home, "--force", "--timeout", "2"]);
         }
@@ -267,7 +268,7 @@ describe.concurrent("daemon lifecycle", () => {
         connectedDaemon: "reachable",
         serverId: authenticated.serverId,
       });
-      const lock = JSON.parse(await readFile(path.join(home, "paseo.pid"), "utf8"));
+      const lock = JSON.parse(await readFile(path.join(home, "concurrent.pid"), "utf8"));
       expect(lock.ownerEndpoint).toEqual(expect.any(String));
       await f.ok(["daemon", "stop", "--home", home, "--timeout", "15"]);
       expect(existsSync(path.join(home, "worker-owner-endpoint.json"))).toBe(false);
@@ -416,7 +417,7 @@ runSupervisor({
         timeoutMs: 30_000,
         onAcquired: (lock) => f.adopt(home, lock),
       });
-      const lock = JSON.parse(await readFile(path.join(home, "paseo.pid"), "utf8"));
+      const lock = JSON.parse(await readFile(path.join(home, "concurrent.pid"), "utf8"));
       expect(lock.listen).toEqual(expect.any(String));
       expect(lock.ownerEndpoint).toBeUndefined();
 
@@ -461,9 +462,9 @@ runSupervisor({
         const beforeA = await f.liveStatus(a);
         expect((await f.liveStatus(b)).serverId).toBe("live-b");
         await f.ok(["restart", "--home", b, "--timeout", "30"]);
-        const bLock = JSON.parse(await readFile(path.join(b, "paseo.pid"), "utf8"));
+        const bLock = JSON.parse(await readFile(path.join(b, "concurrent.pid"), "utf8"));
         await writeFile(
-          path.join(b, "paseo.pid"),
+          path.join(b, "concurrent.pid"),
           JSON.stringify({ ...bLock, listen: beforeA.listen }),
         );
         await writeFile(path.join(b, "server-id"), beforeA.serverId);
@@ -561,7 +562,7 @@ runSupervisor({
         expect(refused.code).toBe(1);
         expect(refused.stderr).toContain("TARGET_INVALID");
         expect((await f.liveStatus(home)).workerPid).toBe(before.workerPid);
-        expect(existsSync(path.join(f.root, "paseo.pid"))).toBe(false);
+        expect(existsSync(path.join(f.root, "concurrent.pid"))).toBe(false);
         expect(existsSync(path.join(f.root, "config.json"))).toBe(false);
       }
     } finally {

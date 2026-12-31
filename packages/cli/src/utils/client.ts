@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { hostname } from "node:os";
 import path from "node:path";
@@ -14,6 +15,7 @@ import {
   readDaemonInstance,
   waitForDaemonReady,
   resolvePaseoHome,
+  readProductEnv,
   type DaemonInstance,
 } from "@getpaseo/server/daemon-files";
 import { describeDaemonTarget, type DaemonTarget } from "./daemon-target.js";
@@ -84,17 +86,17 @@ const HELLO_REJECTION_CODES: Readonly<Record<string, string>> = {
 
 function describeConnectionRemedy(code: string, target: DaemonTarget, message: string): string {
   if (code === "AUTH_REQUIRED")
-    return "The daemon requires a password. Set PASEO_PASSWORD and retry.";
+    return "The daemon requires a password. Set CONCURRENT_PASSWORD and retry.";
   if (code === "PAIRING_REQUIRED")
-    return "This host requires an invite. Ask its owner to run paseo access invite, then connect once with the full link it prints: paseo --host '<link>' ls.";
+    return "This host requires an invite. Ask its owner to run concurrent access invite, then connect once with the full link it prints: concurrent --host '<link>' ls.";
   if (code === "INVITE_REJECTED")
     return "The invite was already used, has expired, or was revoked. Ask the owner for a new one.";
   if (code === "ACCOUNT_REVOKED")
     return "This account was revoked by the daemon's owner. Ask for a new invite.";
   if (code === "AUTH_FAILED")
-    return "The daemon rejected the password. Check PASEO_PASSWORD and retry.";
+    return "The daemon rejected the password. Check CONCURRENT_PASSWORD and retry.";
   if (target.kind === "instance")
-    return `Start with: paseo daemon start --home ${JSON.stringify(target.home)}`;
+    return `Start with: concurrent daemon start --home ${JSON.stringify(target.home)}`;
   const tlsUrl =
     message === "Unexpected server response: 400" ? tlsUrlForBareHost(target.host.trim()) : null;
   if (tlsUrl)
@@ -125,7 +127,8 @@ function resolveDaemonPasswordFromTarget(
   target: ReturnType<typeof parseHostTarget>,
 ): string | undefined {
   if (target.password) return target.password;
-  const fromEnv = process.env.PASEO_PASSWORD;
+  // COMPAT(paseoEnvFallback): readProductEnv prefers CONCURRENT_PASSWORD over PASEO_PASSWORD.
+  const fromEnv = readProductEnv(process.env, "PASSWORD");
   return fromEnv && fromEnv.length > 0 ? fromEnv : undefined;
 }
 
@@ -140,7 +143,7 @@ export function shouldAttachCliDeviceKeyStore(input: {
 
 // COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
 // Client-only fallback for authenticating against an already-running pre-IPC daemon
-// whose paseo.pid publishes `listen` with no `ownerEndpoint` (status, stop --keep-terminals,
+// whose concurrent.pid publishes `listen` with no `ownerEndpoint` (status, stop --keep-terminals,
 // restart, and Desktop auto-upgrade version probing). New daemons never accept this token.
 const LEGACY_LOCAL_CREDENTIAL_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 

@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Schedules & heartbeats
 description: Run new agent sessions on a cron schedule or wake an existing agent session with a heartbeat.
 nav: Schedules & heartbeats
@@ -40,12 +41,12 @@ The agent chooses the cadence, settings, and prompt from your request and report
 
 ## Create and manage from the CLI
 
-Use [`paseo schedule`](/docs/reference/cli#paseo-schedule) on headless machines and in scripts.
+Use [`concurrent schedule`](/docs/reference/cli#paseo-schedule) on headless machines and in scripts.
 
 Watch a release build every 5 minutes, stopping after 24 runs:
 
 ```bash
-paseo schedule create \
+concurrent schedule create \
   --every 5m \
   --name build-watch \
   --provider claude/opus-4.7 \
@@ -57,7 +58,7 @@ paseo schedule create \
 Run weekday morning triage at 9:00 AM in New York across daylight saving time changes:
 
 ```bash
-paseo schedule create \
+concurrent schedule create \
   --cron "0 9 * * 1-5" \
   --timezone America/New_York \
   --name morning-triage \
@@ -69,29 +70,29 @@ paseo schedule create \
 Inspect and control existing schedules:
 
 ```bash
-paseo schedule ls
-paseo schedule inspect <id>
-paseo schedule pause <id>
-paseo schedule resume <id>
-paseo schedule run-once <id>
-paseo schedule delete <id>
+concurrent schedule ls
+concurrent schedule inspect <id>
+concurrent schedule pause <id>
+concurrent schedule resume <id>
+concurrent schedule run-once <id>
+concurrent schedule delete <id>
 ```
 
-Inside a running Paseo agent session, manage a heartbeat for that same conversation with [`paseo heartbeat`](/docs/reference/cli#paseo-heartbeat):
+Inside a running Paseo agent session, manage a heartbeat for that same conversation with [`concurrent heartbeat`](/docs/reference/cli#paseo-heartbeat):
 
 ```bash
-paseo heartbeat create \
+concurrent heartbeat create \
   --cron "*/20 * * * *" \
   --name heartbeat \
   "Check the current task state and continue with the next useful step."
 
-paseo heartbeat update <id> --cron "*/10 * * * *"
-paseo heartbeat delete <id>
+concurrent heartbeat update <id> --cron "*/10 * * * *"
+concurrent heartbeat delete <id>
 ```
 
 Heartbeat CLI commands require `PASEO_AGENT_ID`, which Paseo sets automatically inside agent sessions, and require a raw `--cron` expression.
 
-When targeting a remote daemon, prefix commands with `paseo --host <target> schedule ...` and pass `--cwd` explicitly so the daemon does not assume your local working directory exists remotely.
+When targeting a remote daemon, prefix commands with `concurrent --host <target> schedule ...` and pass `--cwd` explicitly so the daemon does not assume your local working directory exists remotely.
 
 ## Cadence and time zones
 
@@ -108,7 +109,7 @@ Each schedule run creates a workspace. **Archive on finish** is on by default: w
 To keep run workspaces active until you archive them yourself, turn off **Archive on finish**:
 
 - **In the app:** open the schedule in the **Schedules** view, turn off **Archive on finish**, and save.
-- **In the CLI:** pass `--no-archive-on-finish` to `paseo schedule create` or `paseo schedule update`.
+- **In the CLI:** pass `--no-archive-on-finish` to `concurrent schedule create` or `concurrent schedule update`.
 - **Over MCP:** pass `archiveOnFinish: false` to [`create_schedule`](/docs/reference/mcp#create_schedule) or `update_schedule`.
 
 Runs that fail before creating an agent session are still cleaned up. With **Project directory** isolation, archiving the workspace leaves the project directory untouched.

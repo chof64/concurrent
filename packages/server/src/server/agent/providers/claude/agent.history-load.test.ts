@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { measureMainThreadWork } from "../../../../test-utils/main-thread-work.js";
 import fs, { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { open } from "node:fs/promises";
@@ -22,7 +23,7 @@ import { collectSessionTurnEvents } from "../test-utils/session-stream-adapter.j
 /**
  * A resumed Claude agent whose transcript is missing (`ENOENT`) opens with an empty timeline.
  * An unreadable transcript (`EISDIR`, `EACCES`, I/O error) must reject so `AgentManager` does not
- * latch an empty timeline into `paseo.db`, while logging where it looked.
+ * latch an empty timeline into `concurrent.db`, while logging where it looked.
  */
 
 const SESSION_ID = "history-load-session";
@@ -786,7 +787,7 @@ describe("ClaudeAgentSession persisted history load", () => {
     );
   });
 
-  test("leaves agent unregistered with no paseo.db row on unreadable transcript, then imports full history on retry", async () => {
+  test("leaves agent unregistered with no concurrent.db row on unreadable transcript, then imports full history on retry", async () => {
     const database = openTestTimelineDatabase();
     const timeline = createStoredAgentTimeline(database);
     const client = new ClaudeAgentClient({

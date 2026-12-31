@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import type {
   AgentClient,
@@ -29,7 +30,7 @@ const OPENCODE_INSTALL_URL = "https://opencode.ai/docs/";
 // Agents share a long-lived OpenCode server, and this client keeps the protocol it chose for the
 // version it found. Neither changes until the daemon restarts.
 const OPENCODE_UPDATED =
-  "OpenCode is updated. Restart the Paseo daemon to use the new version; agents keep the running OpenCode server until then.";
+  "OpenCode is updated. Restart the Concurrent daemon to use the new version; agents keep the running OpenCode server until then.";
 
 // Keep the minimum aligned with the SDK and binary exercised by CI.
 const MINIMUM_V2: readonly [number, number] = [0, 10];

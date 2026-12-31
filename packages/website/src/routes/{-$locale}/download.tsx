@@ -209,7 +209,7 @@ function Download() {
 
         <div className="divide-y divide-border">
           <PlatformRow icon={TerminalIcon} label="npm">
-            <CodeBlock size="sm">npm install -g @getpaseo/cli && paseo</CodeBlock>
+            <CodeBlock size="sm">npm install -g @chof64/concurrent-cli && concurrent</CodeBlock>
           </PlatformRow>
         </div>
       </section>

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { CreationSnapshotSchema } from "@getpaseo/protocol/messages";
 import { z } from "zod";
 
@@ -38,7 +39,7 @@ export const creationStoreSchema: SchemaModule = {
   migrations: [{ up: (sql) => sql.exec(SCHEMA_V1) }],
 };
 
-/** Also the shape of the JSON file each receipt had before `paseo.db`. */
+/** Also the shape of the JSON file each receipt had before `concurrent.db`. */
 export const CreationReceiptSchema = z.object({
   fingerprint: z.string(),
   snapshot: CreationSnapshotSchema,
@@ -63,7 +64,7 @@ export interface ResourceClaim {
   identity: string;
 }
 
-/** Creation receipts, and the resource IDs each one holds, as rows of `paseo.db`. */
+/** Creation receipts, and the resource IDs each one holds, as rows of `concurrent.db`. */
 export class CreationReceiptsTable {
   constructor(private readonly database: DaemonDatabase) {}
 

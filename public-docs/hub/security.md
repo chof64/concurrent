@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub security
 description: Security boundaries, untrusted input, scoped tools, and provider-native controls in Paseo Hub.
 nav: Security
@@ -22,7 +23,7 @@ Enrolling a daemon does not allow Hub to run agents. Grant `hub.execute` only on
 
 `hub.execute` allows Hub to create and continue agents, inspect their state and timelines, configure their model, thinking, and provider permission mode, and archive or unarchive workspaces on that daemon. Provider modes can bypass interactive approval prompts. The permission applies to the daemon as a whole rather than isolating Hub-created workspaces from existing ones.
 
-Daemon administration, terminal control, and credential permission management require separate permissions. You can revoke `hub.execute` from the machine at any time with `paseo hub permissions revoke hub.execute`.
+Daemon administration, terminal control, and credential permission management require separate permissions. You can revoke `hub.execute` from the machine at any time with `concurrent hub permissions revoke hub.execute`.
 
 ## Treat external input as untrusted
 

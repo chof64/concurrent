@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Linear triggers
 description: Start Hub agents from Linear issue comments, assignments, and project scope changes.
 nav: Linear
@@ -57,8 +58,8 @@ run:
 Deploy the trigger from the repository root:
 
 ```sh
-paseo hub deploy --dry-run
-paseo hub deploy
+concurrent hub deploy --dry-run
+concurrent hub deploy
 ```
 
 From an allowed Linear account, post an issue comment such as `/paseo summarize this request`. Hub matches the prefix, runs the agent on `devbox`, and posts the reply as a comment on that Linear issue.

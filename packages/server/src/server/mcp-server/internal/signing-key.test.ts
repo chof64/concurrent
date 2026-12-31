@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -16,7 +17,7 @@ describe("loadSigningKey", () => {
 
   beforeEach(async () => {
     home = await mkdtemp(path.join(os.tmpdir(), "paseo-signing-key-"));
-    file = path.join(home, "paseo.db");
+    file = path.join(home, "concurrent.db");
     database = openDaemonDatabase({ path: file, modules: [mcpServerSchema], logger });
   });
 

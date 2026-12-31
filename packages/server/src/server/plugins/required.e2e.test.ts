@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -303,13 +304,15 @@ test("supervised daemon exits non-zero without boot-looping when a required plug
   });
 
   try {
-    // Wait for paseo.pid to publish the bound listen address.
+    // Wait for concurrent.pid to publish the bound listen address.
     let listen = "";
     await expect
       .poll(
         async () => {
           try {
-            const raw = JSON.parse(await readFile(path.join(paseoHome, "paseo.pid"), "utf8")) as {
+            const raw = JSON.parse(
+              await readFile(path.join(paseoHome, "concurrent.pid"), "utf8"),
+            ) as {
               listen?: string | null;
             };
             if (raw.listen) {
@@ -410,7 +413,7 @@ test("supervised daemon refuses startup without boot-looping when a required plu
     expect(exitCode).toBe(1);
     expect(output).not.toContain("Restarting worker");
     expect(output).toContain("broken-guard");
-    expect(output).toContain("paseo plugin unrequire broken-guard --offline");
+    expect(output).toContain("concurrent plugin unrequire broken-guard --offline");
   } finally {
     if (supervisor.exitCode === null) supervisor.kill("SIGKILL");
     await rm(root, { recursive: true, force: true });

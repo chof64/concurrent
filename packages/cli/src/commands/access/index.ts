@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { withOutput } from "../../output/index.js";
 import { addJsonAndDaemonHostOptions } from "../../utils/command-options.js";
@@ -65,7 +66,7 @@ export function createAccessCommand(): Command {
     access
       .command("revoke")
       .description("Revoke an account (acc_), a device (cred_), or an invite (inv_)")
-      .argument("<id>", "Account, device, or invite id from paseo access ls"),
+      .argument("<id>", "Account, device, or invite id from concurrent access ls"),
   ).action(withOutput(runRevokeCommand));
 
   return access;

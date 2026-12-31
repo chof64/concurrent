@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Antigravity
 description: Run Antigravity in Paseo through the official agy CLI over ACP.
 nav: Antigravity
@@ -102,7 +103,7 @@ If the row shows `SSH session: no`, do these steps in a terminal on the daemon h
 
 If the row shows `SSH session: yes`, do the same steps in a terminal that is not an SSH session. Use `SSH_CONNECTION=1 agy models` in step 1 and `SSH_CONNECTION=1 agy` in step 2.
 
-To keep both sign-ins and make Paseo use the one from your SSH terminal, set an SSH variable for the provider in `~/.paseo/config.json`:
+To keep both sign-ins and make Paseo use the one from your SSH terminal, set an SSH variable for the provider in `~/.concurrent/config.json`:
 
 ```json
 {
@@ -116,11 +117,11 @@ To keep both sign-ins and make Paseo use the one from your SSH terminal, set an 
 }
 ```
 
-Run `paseo reload`, then select **Refresh**. The row then shows `SSH session: yes (SSH_CONNECTION)`.
+Run `concurrent reload`, then select **Refresh**. The row then shows `SSH session: yes (SSH_CONNECTION)`.
 
 ### Keyring errors on headless Linux or SSH hosts
 
-When the OS keyring is locked or unavailable on a headless Linux or SSH host, `agy` can fail to read or save its sign-in. Set `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` to `1` for the provider in `~/.paseo/config.json` so `agy` uses file-based token storage instead:
+When the OS keyring is locked or unavailable on a headless Linux or SSH host, `agy` can fail to read or save its sign-in. Set `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` to `1` for the provider in `~/.concurrent/config.json` so `agy` uses file-based token storage instead:
 
 ```json
 {
@@ -134,4 +135,4 @@ When the OS keyring is locked or unavailable on a headless Linux or SSH host, `a
 }
 ```
 
-Run `paseo reload`, sign in again with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 agy`, and select **Refresh** in Paseo.
+Run `concurrent reload`, sign in again with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 agy`, and select **Refresh** in Paseo.

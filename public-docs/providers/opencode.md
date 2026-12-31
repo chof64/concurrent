@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: OpenCode
 description: Install OpenCode and run it in Paseo.
 nav: OpenCode
@@ -61,5 +62,5 @@ Follow the [profile instructions](/docs/agent-profiles#use-a-custom-mode) to kee
 
 ## See also
 
-- [OpenCode with an existing v2 server](https://github.com/getpaseo/paseo/blob/main/docs/custom-providers.md#opencode-with-an-existing-v2-server) on GitHub, to make Paseo use an OpenCode server that is already running.
+- [OpenCode with an existing v2 server](https://github.com/chof64/concurrent/blob/main/docs/custom-providers.md#opencode-with-an-existing-v2-server) on GitHub, to make Paseo use an OpenCode server that is already running.
 - [Provider options](/docs/reference/sdk#opencode), to set OpenCode permission rules for agents created from the SDK.

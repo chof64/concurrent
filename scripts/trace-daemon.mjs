@@ -2,12 +2,12 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 // Emit the set of files the daemon and CLI need at runtime, computed by
 // static module-graph tracing (@vercel/nft) from the daemon entry points.
-// Used by docker/base/Dockerfile's closure stage to materialize /opt/paseo
+// Used by docker/base/Dockerfile's closure stage to materialize /opt/concurrent
 // with only the bytes the daemon actually loads — no Expo, RN, Metro,
 // Electron, ML stacks, or other non-daemon workspace bloat.
 //
 // Output: newline-separated repo-relative file paths on stdout. The Docker
-// closure stage copies each path to /opt/paseo/<path>, preserving the
+// closure stage copies each path to /opt/concurrent/<path>, preserving the
 // directory structure node's module resolution expects.
 //
 // Run from the repo root, after `npm run build:server`. Requires
@@ -166,7 +166,7 @@ async function main() {
   // manifests and workspace symlinks used by Node's resolution.
   const runtimeDependencies = new Map([
     ["packages/cli/dist/index.js", ["@getpaseo/server"]],
-    [terminalModule, ["@getpaseo/cli/bin/paseo", "node-pty/package.json"]],
+    [terminalModule, ["@getpaseo/cli/bin/concurrent", "node-pty/package.json"]],
     [sherpaModule, ["sherpa-onnx-node"]],
     [sherpaEnvModule, [`${sherpaPlatformPackageName()}/package.json`]],
   ]);

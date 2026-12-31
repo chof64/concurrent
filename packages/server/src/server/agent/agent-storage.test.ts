@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import os from "node:os";
 import path from "node:path";
@@ -1255,7 +1256,7 @@ describe("AgentStorage", () => {
   });
 
   test("upgrades a database an older daemon made and leaves it readable by one", async () => {
-    const file = path.join(tmpDir, "paseo.db");
+    const file = path.join(tmpDir, "concurrent.db");
     const older = { name: "agents", migrations: agentStorageSchema.migrations.slice(0, 1) };
     async function idsIn(schema: typeof agentStorageSchema, write?: string) {
       const database = openDaemonDatabase({ path: file, modules: [schema], logger });

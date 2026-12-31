@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -171,7 +172,7 @@ export async function archiveHost(
 
   async function open(): Promise<HostState> {
     const database = openDaemonDatabase({
-      path: path.join(home, "paseo.db"),
+      path: path.join(home, "concurrent.db"),
       modules: [workspaceRegistrySchema, agentStorageSchema],
       logger,
     });

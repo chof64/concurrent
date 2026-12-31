@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import {
   chmodSync,
@@ -31,6 +32,7 @@ describe("getOrCreateServerId", () => {
   beforeEach(() => {
     process.env = { ...originalEnv };
     delete process.env.PASEO_SERVER_ID;
+    delete process.env.CONCURRENT_SERVER_ID;
     home = tmpHome();
   });
 
@@ -57,6 +59,16 @@ describe("getOrCreateServerId", () => {
 
     const idPath = path.join(home, "server-id");
     expect(existsSync(idPath)).toBe(true);
+    expect(readFileSync(idPath, "utf8").trim()).toBe("test-daemon-id");
+  });
+
+  it("prefers CONCURRENT_SERVER_ID over the legacy override", () => {
+    process.env.PASEO_SERVER_ID = "legacy-daemon-id";
+    process.env.CONCURRENT_SERVER_ID = "test-daemon-id";
+    const id = getOrCreateServerId(home);
+    expect(id).toBe("test-daemon-id");
+
+    const idPath = path.join(home, "server-id");
     expect(readFileSync(idPath, "utf8").trim()).toBe("test-daemon-id");
   });
 

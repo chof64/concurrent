@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Open Source Claude Desktop Alternative With Native Mobile and Multi-Provider Support
 description: Paseo is an open source Claude Desktop alternative that runs on your machines without a required Paseo account, telemetry, or cloud service.
 nav: Claude Desktop
@@ -72,13 +73,13 @@ Paseo's CLI controls the same daemon as the app:
 ```bash
 paseo run --provider claude "implement OAuth"
 paseo run --provider codex --worktree refactor-auth "refactor auth"
-paseo run --host devbox:6767 "run the test suite"
+concurrent run --host devbox:6777 "run the test suite"
 paseo ls
 paseo send <agent-id> "add tests"
 paseo schedule create --cron "0 9 * * 1" "audit the codebase"
 ```
 
-`paseo run --host` connects to a remote daemon. `paseo schedule` runs an agent on a cron. The MCP server lets other agents create worktrees, launch agents, open terminals, and send prompts.
+`concurrent run --host` connects to a remote daemon. `concurrent schedule` runs an agent on a cron. The MCP server lets other agents create worktrees, launch agents, open terminals, and send prompts.
 
 ## Worktrees and services
 

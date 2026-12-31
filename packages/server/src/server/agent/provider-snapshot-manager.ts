@@ -1,4 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { normalizeAgentModelCatalog, type ProviderOptions } from "@getpaseo/protocol/agent-types";
+import { readProductEnv } from "../product-env.js";
 import { createHash } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { stat } from "node:fs/promises";
@@ -101,7 +103,7 @@ const DEFAULT_DIAGNOSTIC_TIMEOUT_MS = 120_000;
 const USAGE_PROVIDER_ACTIVITY_TIMEOUT_MS = 5_000;
 const USAGE_PROVIDER_ACTIVITY_TTL_MS = 300_000;
 const CHANGE_COALESCE_MS = 25;
-const PROVIDER_REFRESH_DEADLINE_ENV = "PASEO_PROVIDER_REFRESH_TIMEOUT_MS";
+const PROVIDER_REFRESH_DEADLINE_ENV_SUFFIX = "PROVIDER_REFRESH_TIMEOUT_MS";
 /** How long shutdown waits for aborted probes; a provider ignoring the abort must not hang it. */
 const PROBE_SHUTDOWN_GRACE_MS = 10_000;
 /**
@@ -124,8 +126,9 @@ function providerRefreshDeadline(configured: number | undefined): number {
   const explicit = validRefreshDeadline(configured);
   if (explicit !== undefined) return explicit;
   return (
-    validRefreshDeadline(Number(process.env[PROVIDER_REFRESH_DEADLINE_ENV])) ??
-    DEFAULT_REFRESH_TIMEOUT_MS
+    validRefreshDeadline(
+      Number(readProductEnv(process.env, PROVIDER_REFRESH_DEADLINE_ENV_SUFFIX)),
+    ) ?? DEFAULT_REFRESH_TIMEOUT_MS
   );
 }
 

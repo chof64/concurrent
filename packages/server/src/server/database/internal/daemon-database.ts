@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DatabaseSync, SQLInputValue, StatementSync } from "node:sqlite";
 import type { Logger } from "pino";
 import { createPrivateFileIfMissing, ensurePrivateFile } from "../../private-files.js";
@@ -79,7 +80,7 @@ export class DatabaseSchemaTooNewError extends Error {
     super(
       `The Paseo database at ${path} was changed by a newer Paseo: store '${module}' needs ` +
         `schema version ${minReaderVersion}, this daemon knows version ${knownVersion}. ` +
-        "Update Paseo to use it.",
+        "Update Concurrent to use it.",
     );
     this.name = "DatabaseSchemaTooNewError";
   }

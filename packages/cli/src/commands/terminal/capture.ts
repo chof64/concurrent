@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { parseSafeInteger } from "../../utils/integer.js";
 import type { Command } from "commander";
 import { renderErrorAsync, toCommandError } from "../../output/render-async.js";
@@ -56,7 +57,7 @@ async function executeCaptureCommand(
       throw {
         code: "TERMINAL_NOT_FOUND",
         message: `No terminal found matching: ${terminalId}`,
-        details: "Use `paseo terminal ls --all` to list available terminals.",
+        details: "Use `concurrent terminal ls --all` to list available terminals.",
       };
     }
 

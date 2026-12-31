@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: MCP server
 description: Configure built-in Paseo agent tools, provider tool policies, and the external HTTP MCP server with Bearer tokens, OAuth 2.1, and isolated tunnels.
 nav: MCP server
@@ -70,7 +71,7 @@ Use `agents.providers.<id>.paseoTools` when different provider configurations sh
 }
 ```
 
-Run `paseo reload` after editing [`config.json`](/docs/reference/configuration#configjson), then start a new agent or reload an existing agent. Running sessions keep the catalog they received at launch.
+Run `concurrent reload` after editing [`config.json`](/docs/reference/configuration#configjson), then start a new agent or reload an existing agent. Running sessions keep the catalog they received at launch.
 
 - Omitting `paseoTools` exposes the full enabled catalog.
 - Setting `enabled: false` removes built-in Paseo tools for that provider ID.
@@ -84,11 +85,11 @@ This setting limits the tool catalog presented to an agent. It is not a security
 
 The external MCP server exposes Paseo's top-level tools over stateless JSON-RPC HTTP so clients outside Paseo (such as Claude, ChatGPT, Claude Code, Codex, Cursor, or custom scripts) can read state and orchestrate agents. It is off by default (`daemon.mcpServer.enabled: false`).
 
-When enabled, the server mounts `POST /mcp` on the daemon's HTTP address (`http://127.0.0.1:6767/mcp` by default, with `/mcp/agents` aliased to `/mcp` on the daemon port for older client configurations). Non-`POST` requests return `405`. Requests to `/mcp` carrying a browser `Origin` header are rejected with `403` even when authentication is off, so web pages cannot call the endpoint.
+When enabled, the server mounts `POST /mcp` on the daemon's HTTP address (`http://127.0.0.1:6777/mcp` by default, with `/mcp/agents` aliased to `/mcp` on the daemon port for older client configurations). Non-`POST` requests return `405`. Requests to `/mcp` carrying a browser `Origin` header are rejected with `403` even when authentication is off, so web pages cannot call the endpoint.
 
 The external server exposes up to 40 top-level tools filtered strictly by caller permissions. It does not depend on `daemon.tools.enabled` and never exposes agent-only tools such as `browser_*`, heartbeats, durable agent subscriptions, `speak`, or plugin tools.
 
-There is no `paseo mcp` CLI command. Configure the external server in **Settings → Host → MCP Server**, or edit `daemon.mcpServer` in [`config.json`](/docs/reference/configuration#configjson) and run `paseo reload`.
+There is no `concurrent mcp` CLI command. Configure the external server in **Settings → Host → MCP Server**, or edit `daemon.mcpServer` in [`config.json`](/docs/reference/configuration#configjson) and run `concurrent reload`.
 
 ### Isolated ephemeral tunnel and custom URL
 
@@ -102,7 +103,7 @@ Every active URL shown under **URLs** in **Settings → Host → MCP Server** wo
 
 `daemon.mcpServer.auth` provides two independent authentication switches:
 
-- **Bearer tokens** (`daemon.mcpServer.auth.bearerTokens`, default `true`): clients send `Authorization: Bearer <token>`. Tokens use the `pmcp_...` format, are displayed once when created, and are stored only as SHA-256 hashes in `$PASEO_HOME/paseo.db`. Revoking a token ends its access on the next request.
+- **Bearer tokens** (`daemon.mcpServer.auth.bearerTokens`, default `true`): clients send `Authorization: Bearer <token>`. Tokens use the `pmcp_...` format, are displayed once when created, and are stored only as SHA-256 hashes in `$CONCURRENT_HOME/concurrent.db`. Revoking a token ends its access on the next request.
 - **OAuth 2.1 with PKCE (`S256`)** (`daemon.mcpServer.auth.oauth`, default `false`): exposes OAuth discovery metadata at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` and stateless RFC 7591 dynamic client registration at `POST /oauth/register`. When a client opens `/oauth/authorize`, the browser displays a 6-digit verification code (`ddd-ddd`, pending for 3 minutes) that the owner matches and approves in any connected Paseo client under **Waiting for approval**. Alternatively, generate a single-use 10-character approval code (`XXXXX-XXXXX`, 10-minute TTL) from **OAuth → Create approval code** and enter it on the browser sign-in page. Token exchange issues a non-expiring Bearer token with no refresh tokens. Revoke the sign-in to end access.
 - **Default access** (`daemon.mcpServer.auth.defaultPermissions`): applies only when both `bearerTokens` and `oauth` are `false`, and starts empty (exposing no tools). Presented tokens are ignored in this mode, and tunnels cannot run while both switches are off.
 
@@ -131,12 +132,12 @@ Supported setup guides include:
 For Claude Code with a Bearer token:
 
 ```bash
-claude mcp add --transport http paseo http://127.0.0.1:6767/mcp --header 'Authorization: Bearer <token>'
+claude mcp add --transport http paseo http://127.0.0.1:6777/mcp --header 'Authorization: Bearer <token>'
 ```
 
 For Codex, store the token in an environment variable so it stays out of `config.toml` (also add `PASEO_MCP_TOKEN` to your shell profile):
 
 ```bash
 export PASEO_MCP_TOKEN='<token>'
-codex mcp add paseo --url http://127.0.0.1:6767/mcp --bearer-token-env-var PASEO_MCP_TOKEN
+codex mcp add paseo --url http://127.0.0.1:6777/mcp --bearer-token-env-var PASEO_MCP_TOKEN
 ```

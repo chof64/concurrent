@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -221,7 +222,7 @@ describe("AgentSubscriptions integrated daemon regressions", () => {
   ) {
     const logger = createTestLogger();
     const database = openDaemonDatabase({
-      path: join(home, "paseo.db"),
+      path: join(home, "concurrent.db"),
       modules: [agentMessageQueueSchema, agentSubscriptionsSchema],
       logger,
     });

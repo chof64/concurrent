@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * Phase 11: Agent Archive Command Tests
@@ -160,7 +161,7 @@ console.log("=== Agent Archive Command Tests ===\n");
         error: {
           code: "AGENT_NOT_FOUND",
           message: "Agent not found: no-such-agent",
-          details: 'Use "paseo ls" to list available agents',
+          details: 'Use "concurrent ls" to list available agents',
         },
       });
     } finally {

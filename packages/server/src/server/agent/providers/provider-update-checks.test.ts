@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -258,7 +259,7 @@ const selfUpdatingClis = [
     version: "1.19.5",
     updateArgs: ["upgrade"],
     // OpenCode runs one server for every agent, which keeps the old version until restarted.
-    successMessage: expect.stringContaining("Restart the Paseo daemon"),
+    successMessage: expect.stringContaining("Restart the Concurrent daemon"),
     client: (argv: [string, string]) =>
       new OpenCodeRuntimeClient(createTestLogger(), { command: { mode: "replace", argv } }),
   },

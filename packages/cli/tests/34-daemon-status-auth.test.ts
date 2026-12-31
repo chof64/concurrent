@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import { existsSync } from "node:fs";
 import { connect, createServer } from "node:net";
@@ -27,7 +28,7 @@ console.log("=== Daemon Status Auth Tests Passed ===");
 async function testStatus() {
   // Status probes every provider CLI on the daemon's PATH, and local status gives the probe 1.5 s.
   // Keep host-installed provider CLIs out so a slow runner cannot time out these checks.
-  const emptyPath = await mkdtemp(join(tmpdir(), "paseo status empty path "));
+  const emptyPath = await mkdtemp(join(tmpdir(), "concurrent status empty path "));
   const daemon = await startTestDaemon({
     env: { PASEO_PASSWORD: "shared-secret", PATH: emptyPath },
   });
@@ -77,7 +78,7 @@ async function testStatus() {
     }
 
     {
-      console.log("Test 3b: a client outside the daemon home is asked for PASEO_PASSWORD");
+      console.log("Test 3b: a client outside the daemon home is asked for CONCURRENT_PASSWORD");
       // A missing or wrong password must never be answered with "start the daemon".
       for (const { password, code, message } of [
         { password: "", code: "AUTH_REQUIRED", message: /Password required/ },
@@ -91,7 +92,7 @@ async function testStatus() {
         const { error } = JSON.parse(result.stderr);
         assert.strictEqual(error.code, code);
         assert.match(error.message, message);
-        assert.match(error.details, /PASEO_PASSWORD/);
+        assert.match(error.details, /CONCURRENT_PASSWORD/);
         assert.doesNotMatch(error.details, /daemon start/);
       }
     }
@@ -111,7 +112,7 @@ async function testStatus() {
           args: ["--host", `127.0.0.1:${daemon.port}`],
           code: "AUTH_FAILED",
           message: /: Incorrect password$/,
-          remedy: "The daemon rejected the password. Check PASEO_PASSWORD and retry.",
+          remedy: "The daemon rejected the password. Check CONCURRENT_PASSWORD and retry.",
         },
         {
           args: ["--host", endpoint],
@@ -203,29 +204,32 @@ async function testStatus() {
 
   // POSIX executable probing executes --version; Windows resolves executables differently.
   if (process.platform !== "win32") {
-    return withSlowProviderDaemon("paseo status slow provider local ", async ({ home, marker }) => {
-      console.log("Test 4: local status separates authenticated reachability from slow details");
-      const local = await runLocalPaseo(["daemon", "status", "--home", home, "--json"], {
-        PASEO_PASSWORD: "shared-secret",
-      });
-      assert.strictEqual(local.exitCode, 0, local.stderr);
-      const status = JSON.parse(local.stdout);
+    return withSlowProviderDaemon(
+      "concurrent status slow provider local ",
+      async ({ home, marker }) => {
+        console.log("Test 4: local status separates authenticated reachability from slow details");
+        const local = await runLocalPaseo(["daemon", "status", "--home", home, "--json"], {
+          PASEO_PASSWORD: "shared-secret",
+        });
+        assert.strictEqual(local.exitCode, 0, local.stderr);
+        const status = JSON.parse(local.stdout);
 
-      assert.strictEqual(status.localDaemon, "running");
-      assert.strictEqual(status.connectedDaemon, "reachable", JSON.stringify(status));
-      assert.strictEqual(typeof status.serverId, "string");
-      assert.match(status.note, /DAEMON_REQUEST_TIMEOUT/);
-      assert.match(status.note, /Status details unavailable/);
-      assert(!("workerPid" in status), "must not invent worker facts");
-      assert(!("providers" in status), "must not invent provider facts");
-      assert.match(
-        await readFile(marker, "utf8"),
-        /\["--version"\]/,
-        "the public provider executable was actually probed",
-      );
-      console.log("✓ local authenticated connection remains reachable when details time out\n");
-      return status.serverId;
-    });
+        assert.strictEqual(status.localDaemon, "running");
+        assert.strictEqual(status.connectedDaemon, "reachable", JSON.stringify(status));
+        assert.strictEqual(typeof status.serverId, "string");
+        assert.match(status.note, /DAEMON_REQUEST_TIMEOUT/);
+        assert.match(status.note, /Status details unavailable/);
+        assert(!("workerPid" in status), "must not invent worker facts");
+        assert(!("providers" in status), "must not invent provider facts");
+        assert.match(
+          await readFile(marker, "utf8"),
+          /\["--version"\]/,
+          "the public provider executable was actually probed",
+        );
+        console.log("✓ local authenticated connection remains reachable when details time out\n");
+        return status.serverId;
+      },
+    );
   }
 }
 
@@ -277,7 +281,7 @@ import('node:fs').then(({appendFileSync}) => {
 
 async function testRemoteTimeout() {
   return withSlowProviderDaemon(
-    "paseo status slow provider remote ",
+    "concurrent status slow provider remote ",
     async ({ daemon: remoteDaemon, marker }) => {
       console.log("Test 5: explicit endpoint status remains an error when details time out");
       const remote = await runStatusWithReplyHeld({ port: remoteDaemon.port, marker });

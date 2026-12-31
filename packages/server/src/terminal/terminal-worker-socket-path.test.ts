@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it } from "vitest";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { createServer, type Server } from "node:net";
@@ -74,7 +75,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
     expect(socketPath.startsWith(path.join(home, "terminal-worker", "sock"))).toBe(true);
   });
 
-  it("falls to /tmp/paseo-<uid> when the home and TMPDIR are too long, within the byte budget", () => {
+  it("falls to /tmp/concurrent-<uid> when the home and TMPDIR are too long, within the byte budget", () => {
     const root = makeDir("tw-sock-long-");
     const home = longHome(root);
     const tmpDir = path.join(root, "tmp-ñandú-".repeat(6));
@@ -87,7 +88,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
       platform: "darwin",
       tmpDir,
     });
-    expect(path.dirname(socketPath)).toBe(`/tmp/paseo-${uid}`);
+    expect(path.dirname(socketPath)).toBe(`/tmp/concurrent-${uid}`);
     expect(Buffer.byteLength(socketPath, "utf8")).toBeLessThanOrEqual(103);
   });
 
@@ -98,9 +99,9 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
     const tmpDir = makeDir("tw-");
     const target = makeDir("tw-target-");
     chmodSync(target, 0o700);
-    symlinkSync(target, path.join(tmpDir, `paseo-${uid}`));
+    symlinkSync(target, path.join(tmpDir, `concurrent-${uid}`));
     // A budget check alone would accept the long-home fallback through the symlink; it must
-    // also be refused, and /tmp/paseo-<uid> takes over.
+    // also be refused, and /tmp/concurrent-<uid> takes over.
     const socketPath = resolveTerminalWorkerSocketPath({
       paseoHome: home,
       recordId: "test",
@@ -108,11 +109,11 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
       platform: "darwin",
       tmpDir,
     });
-    expect(path.dirname(socketPath)).toBe(`/tmp/paseo-${uid}`);
+    expect(path.dirname(socketPath)).toBe(`/tmp/concurrent-${uid}`);
 
     const wideTmp = makeDir("tw-");
-    mkdirSync(path.join(wideTmp, `paseo-${uid}`), { mode: 0o755 });
-    chmodSync(path.join(wideTmp, `paseo-${uid}`), 0o755);
+    mkdirSync(path.join(wideTmp, `concurrent-${uid}`), { mode: 0o755 });
+    chmodSync(path.join(wideTmp, `concurrent-${uid}`), 0o755);
     expect(
       path.dirname(
         resolveTerminalWorkerSocketPath({
@@ -123,7 +124,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
           tmpDir: wideTmp,
         }),
       ),
-    ).toBe(`/tmp/paseo-${uid}`);
+    ).toBe(`/tmp/concurrent-${uid}`);
   });
 
   it("names every rejected candidate with its byte length when none fits", () => {
@@ -139,7 +140,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
         workerPid: 7,
         platform: "darwin",
         tmpDir,
-        // Another uid's /tmp/paseo-<uid> directory does not exist or is not ours; with a uid
+        // Another uid's /tmp/concurrent-<uid> directory does not exist or is not ours; with a uid
         // nobody owns, the /tmp candidate's directory is created by us but owned by our real
         // uid, so it is rejected for its owner.
         uid: 2_000_000_000,
@@ -147,7 +148,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket path", () => {
     } catch (error) {
       caught = error;
     }
-    rmSync("/tmp/paseo-2000000000", { recursive: true, force: true });
+    rmSync("/tmp/concurrent-2000000000", { recursive: true, force: true });
     expect(caught).toBeInstanceOf(TerminalWorkerSocketPathError);
     const rejected = (caught as TerminalWorkerSocketPathError).rejected;
     expect(rejected).toHaveLength(3);
@@ -184,7 +185,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket listen", () => {
       tmpDir,
       listen: refuseBindUnder(homeSocketDirectory, "EPERM"),
     });
-    expect(path.dirname(socketPath)).toBe(path.join(tmpDir, `paseo-${process.getuid!()}`));
+    expect(path.dirname(socketPath)).toBe(path.join(tmpDir, `concurrent-${process.getuid!()}`));
     expect(listener.address()).toBe(socketPath);
   });
 
@@ -225,7 +226,7 @@ describe.skipIf(isPlatform("win32"))("terminal worker socket listen", () => {
         reason: "cannot bind a socket here (EPERM)",
       }),
       expect.objectContaining({
-        path: expect.stringContaining(path.join(tmpDir, `paseo-${process.getuid!()}`)),
+        path: expect.stringContaining(path.join(tmpDir, `concurrent-${process.getuid!()}`)),
         reason: "cannot bind a socket here (EPERM)",
       }),
     ]);

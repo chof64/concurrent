@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import os from "node:os";
 import path from "node:path";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -752,7 +753,7 @@ describe("bootstrapWorkspaceRegistries", () => {
     });
   });
 
-  test("does not rebuild workspaces from agents when they are stored in paseo.db only", async () => {
+  test("does not rebuild workspaces from agents when they are stored in concurrent.db only", async () => {
     await projectRegistry.upsert(
       createPersistedProjectRecord({
         projectId: "prj_stored",

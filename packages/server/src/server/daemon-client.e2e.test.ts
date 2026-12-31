@@ -1,4 +1,5 @@
-import { test, expect, beforeAll, afterAll } from "vitest";
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+import { test, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdirSync, mkdtempSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { tmpdir, homedir } from "node:os";
@@ -788,7 +789,7 @@ test("listing commands after importing archived history does not call the provid
     await daemon.close();
 
     // Simulate an archived record from before timelines were stored in SQLite.
-    rmSync(path.join(daemon.paseoHome, "paseo.db"));
+    rmSync(path.join(daemon.paseoHome, "concurrent.db"));
     daemon = await startDaemon();
     client = connectClient(daemon.port);
     await client.connect();

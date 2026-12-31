@@ -1,8 +1,9 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { $, ProcessPromise } from "zx";
 import { join } from "node:path";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { envWithoutPaseo } from "./daemon-env.ts";
+import { envWithoutDaemonEnv } from "./daemon-env.ts";
 
 const cliHome = mkdtempSync(join(tmpdir(), "paseo-test-cli-os-home-"));
 process.once("exit", () => rmSync(cliHome, { recursive: true, force: true }));
@@ -18,7 +19,7 @@ export function runLocalPaseo(
   return $({
     cwd,
     env: {
-      ...envWithoutPaseo(),
+      ...envWithoutDaemonEnv(),
       ...env,
       HOME: cliHome,
       USERPROFILE: cliHome,

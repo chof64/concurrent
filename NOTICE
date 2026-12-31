@@ -53,6 +53,7 @@ metadata) and were modified in 2026 for Concurrent (@chof64/concurrent):
 - fastlane/metadata/android/en-US/full_description.txt
 - package-lock.json
 - package.json
+- paseo.json
 - packages/app/package.json
 - packages/app/public/manifest.json
 - packages/app/tsconfig.json

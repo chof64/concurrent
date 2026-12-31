@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import {
   chmodSync,
@@ -123,11 +124,13 @@ describe("runCli", () => {
   }, 30_000);
 
   it.each([
-    ["empty", ""],
-    ["whitespace", "   "],
+    ["CONCURRENT_HOME", "empty", ""],
+    ["CONCURRENT_HOME", "whitespace", "   "],
+    ["PASEO_HOME", "empty", ""],
+    ["PASEO_HOME", "whitespace", "   "],
   ])(
-    "leaves the working directory alone when PASEO_HOME is %s",
-    async (_label, paseoHome) => {
+    "leaves the working directory alone when %s is %s",
+    async (envKey, _label, homeValue) => {
       const root = mkdtempSync(path.join(tmpdir(), "paseo-cli-blank-home-"));
       const userHome = path.join(root, "user");
       const workingDirectory = path.join(root, "project");
@@ -137,14 +140,21 @@ describe("runCli", () => {
 
       try {
         // The client ID is written before the connection attempt, so no daemon is needed.
-        // The helper also uses `paseoHome` as the child's HOME.
+        // The helper also uses `paseoHome` as the child's HOME, and presets a non-blank
+        // legacy PASEO_HOME that must be blanked too when the primary variable is under test.
         const result = await runPaseoCli(
           { paseoHome: userHome, workDir: workingDirectory },
           ["ls", "--host", "127.0.0.1:1"],
-          { env: { PASEO_HOME: paseoHome }, timeout: 25_000 },
+          {
+            env: {
+              [envKey]: homeValue,
+              ...(envKey === "CONCURRENT_HOME" ? { PASEO_HOME: homeValue } : {}),
+            },
+            timeout: 25_000,
+          },
         );
 
-        expect(existsSync(path.join(userHome, ".paseo", "cli-client-id")), result.stderr).toBe(
+        expect(existsSync(path.join(userHome, ".concurrent", "cli-client-id")), result.stderr).toBe(
           true,
         );
         expect(readdirSync(workingDirectory)).toEqual([]);

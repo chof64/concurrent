@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Voice Assistant
 
 A voice-controlled terminal assistant that runs as a single local service.
@@ -79,14 +81,14 @@ DEEPGRAM_API_KEY=your-deepgram-key-here  # Streaming STT
 STT_MODEL=gpt-transcribe   # Optional: official OpenAI default; custom base URLs default to whisper-1
 STT_CONFIDENCE_THRESHOLD=-3.0  # Optional: reject low-confidence clips
 STT_DEBUG_AUDIO_DIR=.stt-debug # Optional: persist raw dictation audio for debugging
-PASEO_HOME=~/.paseo        # Runtime state directory (agents/, etc.)
-PASEO_LISTEN=127.0.0.1:6767  # Listen address (host:port or /path/to/socket)
+CONCURRENT_HOME=~/.concurrent        # Runtime state directory (agents/, etc.)
+CONCURRENT_LISTEN=127.0.0.1:6777  # Listen address (host:port or /path/to/socket)
 ```
 
-`PASEO_HOME` defaults to `~/.paseo` and isolates runtime artifacts like `agents/`. `PASEO_LISTEN` controls the daemon listen address. For blue/green testing you can run a parallel server without touching production state:
+`CONCURRENT_HOME` defaults to `~/.concurrent` and isolates runtime artifacts like `agents/`. `CONCURRENT_LISTEN` controls the daemon listen address. For blue/green testing you can run a parallel server without touching production state:
 
 ```bash
-PASEO_HOME=~/.paseo-blue PASEO_LISTEN=127.0.0.1:7777 npm run dev
+CONCURRENT_HOME=~/.concurrent-blue CONCURRENT_LISTEN=127.0.0.1:7777 npm run dev
 ```
 
 ## Tech Stack

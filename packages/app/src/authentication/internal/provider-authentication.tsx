@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -358,7 +359,9 @@ function Step({ model, attempt, size, disabled }: ViewProps & { attempt: AuthAtt
   return (
     <>
       <Text style={styles.text}>{attempt.step?.message}</Text>
-      {needsUpdate ? <Text style={styles.muted}>Update Paseo to continue this sign-in</Text> : null}
+      {needsUpdate ? (
+        <Text style={styles.muted}>Update Concurrent to continue this sign-in</Text>
+      ) : null}
       {actions.map((action, index) => (
         <StepAction
           key={actionKey(action, index)}

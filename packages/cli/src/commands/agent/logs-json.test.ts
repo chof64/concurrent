@@ -1,10 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { resolve } from "node:path";
 import { connectToDaemon } from "../../utils/client.js";
 import { runPaseoCli, startTestDaemon } from "../../../tests/helpers/test-daemon.js";
 
-describe("paseo logs JSON output", () => {
+describe("concurrent logs JSON output", () => {
   let daemon: Awaited<ReturnType<typeof startTestDaemon>>;
   let agentId: string;
   let host: string;

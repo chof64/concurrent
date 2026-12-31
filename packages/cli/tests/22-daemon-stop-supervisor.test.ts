@@ -1,7 +1,8 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
- * Regression: `paseo daemon stop` must stop supervised dev daemons
+ * Regression: `concurrent daemon stop` must stop supervised dev daemons
  * without allowing the supervisor entrypoint to respawn a new worker process.
  */
 
@@ -26,7 +27,7 @@ async function readDaemonStatus(): Promise<{ localDaemon?: string; pid?: number 
 
 async function readLockPid(): Promise<number | null> {
   try {
-    return JSON.parse(await readFile(join(paseoHome, "paseo.pid"), "utf-8")).pid;
+    return JSON.parse(await readFile(join(paseoHome, "concurrent.pid"), "utf-8")).pid;
   } catch {
     return null;
   }
@@ -48,7 +49,7 @@ try {
   );
   console.log(`✓ dev daemon started with daemon pid ${supervisor.pid}\n`);
 
-  console.log("Test 2: `paseo daemon stop` should stop without respawn");
+  console.log("Test 2: `concurrent daemon stop` should stop without respawn");
   const stopResult = await runLocalPaseo(["daemon", "stop", "--home", paseoHome, "--json"]);
   assert.strictEqual(stopResult.exitCode, 0, `stop should succeed: ${stopResult.stderr}`);
   assert.strictEqual(JSON.parse(stopResult.stdout).action, "stopped");

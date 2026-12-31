@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, readFileSync } from "node:fs";
 import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -87,7 +88,7 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
 
   /**
    * Installs a shell whose `body` runs in place of the user's startup files. `$command` is the
-   * command Paseo asked for, and `$1` is `-i` only in the interactive attempt.
+   * command Concurrent asked for, and `$1` is `-i` only in the interactive attempt.
    */
   async function useShell(body: string): Promise<void> {
     const shell = path.join(home, "test-shell");
@@ -234,7 +235,7 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
 
     loginShellEnv.cancel();
 
-    await expect(ready).rejects.toThrow("Paseo is quitting");
+    await expect(ready).rejects.toThrow("Concurrent is quitting");
     await waitUntilExited(pids);
     expect(readFileSync(path.join(home, "attempts"), "utf8")).toBe("-i\n");
     expect(env.PATH).toBe(basePath);

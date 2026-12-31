@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { Logger } from "pino";
@@ -42,7 +43,7 @@ export async function withHomeAgentStorage<T>(
   mkdirSync(paseoHome, { recursive: true });
   const logger = createTestLogger();
   const database = openDaemonDatabase({
-    path: path.join(paseoHome, "paseo.db"),
+    path: path.join(paseoHome, "concurrent.db"),
     modules: [agentStorageSchema],
     logger,
   });
