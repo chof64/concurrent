@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import type { HostConnection, HostProfile } from "@/types/host-connection";
 import { defaultHostAppearance } from "@/hosts/appearance";
@@ -63,7 +64,7 @@ describe("classifyHostBrowserRouting", () => {
     type: "remoteSsh",
     host: "devbox",
     sshPort: 2222,
-    daemonPort: 6767,
+    daemonPort: 6777,
   };
   const relayConn: HostConnection = {
     id: "relay:relay.paseo.sh",

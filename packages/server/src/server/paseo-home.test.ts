@@ -18,9 +18,9 @@ describe("resolvePaseoHome", () => {
 
   test("prefers CONCURRENT_HOME over the legacy PASEO_HOME fallback", () => {
     expect(resolvePaseoHome({ CONCURRENT_HOME: "/tmp/concurrent", PASEO_HOME: "/tmp/paseo" })).toBe(
-      "/tmp/concurrent",
+      path.resolve("/tmp/concurrent"),
     );
-    expect(resolvePaseoHome({ PASEO_HOME: "/tmp/paseo" })).toBe("/tmp/paseo");
+    expect(resolvePaseoHome({ PASEO_HOME: "/tmp/paseo" })).toBe(path.resolve("/tmp/paseo"));
   });
 
   test("resolves an explicit relative CONCURRENT_HOME against the working directory", () => {

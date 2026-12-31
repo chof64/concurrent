@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Providers
 description: Run installed coding agents in Paseo with native integrations, the ACP catalog, custom providers, and provider plugins.
 nav: Providers
@@ -20,7 +21,7 @@ Paseo connects to coding agents in three ways:
 - **ACP catalog agents**: Paseo runs any agent that speaks the [Agent Client Protocol](https://agentclientprotocol.com) (ACP) through a generic adapter. The in-app catalog lists 37+ ACP agents that you can add from Settings.
 - **Custom providers and provider plugins**: Configure extra provider entries, alternative API endpoints, custom binaries, or unlisted ACP agents in [Custom providers](/docs/providers/custom), or build and install [provider plugins](/docs/plugins/providers).
 
-In every case, you install and authenticate the underlying CLI on your daemon host, and Paseo launches it. Save reusable provider, model, and permission presets with [agent profiles](/docs/agent-profiles). If an installed CLI does not appear, inspect the daemon `PATH` and diagnostic output under [troubleshooting missing providers](/docs/troubleshooting#paseo-cannot-find-a-provider).
+In every case, you install and authenticate the underlying CLI on your daemon host, and Paseo launches it. Save reusable provider, model, and permission presets with [agent profiles](/docs/agent-profiles). If an installed CLI does not appear, inspect the daemon `PATH` and diagnostic output under [troubleshooting missing providers](/docs/troubleshooting#concurrent-cannot-find-a-provider).
 
 ## Native providers
 

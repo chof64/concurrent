@@ -395,7 +395,7 @@ try {
       const { error } = JSON.parse(refused.stderr);
       assert.strictEqual(error.code, "PASSWORD_TTY_REQUIRED");
       assert.match(error.message, /needs a terminal/);
-      assert.match(error.details, /PASEO_PASSWORD/);
+      assert.match(error.details, /CONCURRENT_PASSWORD/);
       assert.strictEqual(existsSync(join(pipedHome, "config.json")), false);
     } finally {
       await rm(pipedHome, { recursive: true, force: true });

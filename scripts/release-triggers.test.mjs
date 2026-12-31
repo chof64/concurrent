@@ -264,11 +264,11 @@ test("Nightly publishes through nightly-publish.mjs without git pushes or workfl
   );
 });
 
-test("nightly-ios.yml is workflow_dispatch-only and distributes to the Paseo Beta TestFlight group", () => {
+test("nightly-ios.yml is workflow_dispatch-only and distributes to the Concurrent Beta TestFlight group", () => {
   const path = "packages/app/.eas/workflows/nightly-ios.yml";
   const workflow = workflows.get(path);
   assert.deepEqual(Object.keys(triggersOf(workflow)), ["workflow_dispatch"]);
-  assert.deepEqual(workflow.jobs.distribute_ios.params.external_groups, ["Paseo Beta"]);
+  assert.deepEqual(workflow.jobs.distribute_ios.params.external_groups, ["Concurrent Beta"]);
   assert.equal(workflow.jobs.distribute_ios.params.wait_processing_timeout_seconds, 3600);
   for (const tag of ["v0.21.4", "v0.21.4-beta.1", NIGHTLY_TAG]) {
     assert.ok(!startedWorkflows({ name: "push", tag }).includes(path), tag);
