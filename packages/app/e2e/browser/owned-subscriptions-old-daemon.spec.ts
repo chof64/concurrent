@@ -30,22 +30,10 @@ interface PublishedDaemonAgent {
   close(): Promise<void>;
 }
 
-// Published upstream Paseo daemons before 0.8.0 hide non-legacy providers (including `mock`)
-// from clients advertising appVersion < 0.1.45, which rejects Concurrent's reset 0.0.1 version.
-const PUBLISHED_PASEO_COMPAT_APP_VERSION = "0.23.1";
-
-function rewriteHelloAppVersion(frame: string | Buffer): string | Buffer {
-  if (typeof frame !== "string") return frame;
-  try {
-    const parsed = JSON.parse(frame) as Record<string, unknown>;
-    if (parsed.type === "hello") {
-      return JSON.stringify({ ...parsed, appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION });
-    }
-  } catch {
-    // Pass non-JSON frames through untouched.
-  }
-  return frame;
-}
+import {
+  PUBLISHED_PASEO_COMPAT_APP_VERSION,
+  rewriteHelloAppVersion,
+} from "../support/helpers/published-daemon-compat";
 
 async function startPublishedDaemonAgent(options: {
   publishedVersion: string;
