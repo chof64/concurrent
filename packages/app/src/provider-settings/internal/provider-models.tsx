@@ -11,6 +11,7 @@ import { compareMatchScores, scoreTextFields } from "@chof64/concurrent-protocol
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import {
   SettingsIconButton,
+  SettingsHeadingText,
   SettingsIconButtons,
   SettingsRow,
   SettingsSection,
@@ -139,7 +140,7 @@ export function ProviderModels({
     () => (
       <View style={styles.headerTrailing}>
         {additionalModels.length > 0 ? (
-          <Text style={settingsStyles.sectionHeaderTitle}>{additionalModels.length}</Text>
+          <SettingsHeadingText>{additionalModels.length}</SettingsHeadingText>
         ) : null}
         <SettingsIconButtons>
           <SettingsIconButton
@@ -273,9 +274,9 @@ function DiscoveredTrailing({ count, refresh }: { count: number; refresh: Provid
   return (
     <View style={styles.headerTrailing}>
       {facts ? (
-        <Text style={[settingsStyles.sectionHeaderTitle, styles.headerFacts]} numberOfLines={1}>
+        <SettingsHeadingText style={styles.headerFacts} numberOfLines={1}>
           {facts}
-        </Text>
+        </SettingsHeadingText>
       ) : null}
       <SettingsIconButtons>
         <ProviderRefreshButton refresh={refresh} />
@@ -287,7 +288,7 @@ function DiscoveredTrailing({ count, refresh }: { count: number; refresh: Provid
 function MutedRow({ children }: { children: string }) {
   return (
     <View style={styles.modelRow}>
-      <Text style={settingsStyles.sectionHeaderTitle}>{children}</Text>
+      <Text style={styles.mutedRowText}>{children}</Text>
     </View>
   );
 }
@@ -532,6 +533,10 @@ const styles = StyleSheet.create((theme) => ({
   // A touch-sized hit area; the row's text keeps its rails.
   shownModelRow: {
     minHeight: bySizing({ touch: TOUCH_TARGET, pointer: 0 }),
+  },
+  mutedRowText: {
+    color: theme.colors.foregroundMuted,
+    fontSize: theme.fontSize.sm,
   },
   modelTitle: {
     color: theme.colors.foreground,
