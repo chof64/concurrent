@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -717,7 +718,7 @@ test.describe("Sidebar project grouping and naming", () => {
       await expect(
         page.getByTestId(`sidebar-project-row-${projectEquivalenceViewKey(project.projectKey)}`),
       ).toBeVisible({ timeout: 60_000 });
-      await expect(page.getByText("Paseo crashed")).toHaveCount(0);
+      await expect(page.getByText("Concurrent crashed")).toHaveCount(0);
     } finally {
       await project.cleanup();
     }

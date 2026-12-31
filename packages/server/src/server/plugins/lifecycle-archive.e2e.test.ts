@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -87,7 +88,7 @@ test("daemon shutdown lets agent close hooks finish before stopping plugins", as
   try {
     await writeFile(
       path.join(directory, "paseo-plugin.json"),
-      JSON.stringify({ id: "close-hook-shutdown", requirements: { paseo: ">=0.14.0-beta.1" } }),
+      JSON.stringify({ id: "close-hook-shutdown", requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(
       path.join(directory, "index.server.ts"),

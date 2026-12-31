@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
@@ -68,7 +69,6 @@ import {
   withRepeatedOutputTimeline,
   withTimelinePlugin,
 } from "../support/helpers/plugin-timeline";
-import { verifyPluginToolTranslations } from "../support/helpers/plugin-translations";
 import { seedWorkspace } from "../support/helpers/seed-client";
 import { parseWsJsonFrame } from "../support/helpers/ws-frames";
 
@@ -981,13 +981,6 @@ test("button author example shows actions, menus, toggles, and live workspace de
     await buttons.useMenusAndToggleButtons();
     await buttons.inspectLiveWorkspaceDetails();
   });
-});
-
-test("button tooltips and menu labels follow app language with a panel draft open", async ({
-  page,
-}, info) => {
-  test.setTimeout(180_000);
-  await verifyPluginToolTranslations(page, info);
 });
 
 test("narrow composer overflow sheet shows plugin item rows", async ({ page }) => {

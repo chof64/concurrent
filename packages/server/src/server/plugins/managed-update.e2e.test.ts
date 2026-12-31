@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -25,7 +26,7 @@ test("a plugin update that cannot save its source keeps the previous plugin runn
     const id = "managed-update-test";
     await writeFile(
       path.join(repository, "paseo-plugin.json"),
-      JSON.stringify({ id, requirements: { paseo: ">=0.19.2" } }),
+      JSON.stringify({ id, requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(
       path.join(repository, "index.server.ts"),

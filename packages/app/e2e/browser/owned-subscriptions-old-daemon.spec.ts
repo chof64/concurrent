@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import {
   focusTerminalSurface,
@@ -29,17 +30,27 @@ interface PublishedDaemonAgent {
   close(): Promise<void>;
 }
 
+import {
+  PUBLISHED_PASEO_COMPAT_APP_VERSION,
+  rewriteHelloAppVersion,
+} from "../support/helpers/published-daemon-compat";
+
 async function startPublishedDaemonAgent(options: {
   publishedVersion: string;
   serverIdPrefix: string;
   repoPrefix: string;
   title: string;
+  rewriteBrowserHello?: boolean;
 }): Promise<PublishedDaemonAgent> {
   const serverId = `${options.serverIdPrefix}${randomUUID().replaceAll("-", "").slice(0, 12)}`;
   const daemon = await startIsolatedHostDaemon(serverId, {
     publishedVersion: options.publishedVersion,
   });
-  const workspace = await seedWorkspace({ repoPrefix: options.repoPrefix, port: daemon.port });
+  const workspace = await seedWorkspace({
+    repoPrefix: options.repoPrefix,
+    port: daemon.port,
+    appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION,
+  });
   const createdAgent = await workspace.client.createAgent({
     provider: "mock",
     cwd: workspace.repoPath,
@@ -60,6 +71,13 @@ async function startPublishedDaemonAgent(options: {
     daemon,
     agent,
     async seedBrowser(page, appSettings) {
+      if (options.rewriteBrowserHello) {
+        await page.routeWebSocket(new RegExp(`:${daemon.port}/ws`), (browser) => {
+          const server = browser.connectToServer();
+          browser.onMessage((frame) => server.send(rewriteHelloAppVersion(frame)));
+          server.onMessage((frame) => browser.send(frame));
+        });
+      }
       const host = buildSeededHost({
         serverId,
         endpoint: `127.0.0.1:${daemon.port}`,
@@ -106,6 +124,7 @@ test("loads history across browser reconnection while retaining old-daemon conne
     serverIdPrefix: "srv_old_pagination_",
     repoPrefix: "timeline-old-daemon-pagination-",
     title: "Published daemon pagination regression",
+    rewriteBrowserHello: true,
   });
   const { agent, serverId } = published;
 

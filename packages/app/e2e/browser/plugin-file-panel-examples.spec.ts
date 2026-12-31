@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -150,7 +151,9 @@ async function expectRichMarkdownPickerAndSave(
   repoPath: string,
 ) {
   await openFile(page, "notes.md");
-  await expect(page.getByRole("radio", { name: "Markdown — Paseo", exact: true })).toBeChecked();
+  await expect(
+    page.getByRole("radio", { name: "Markdown — Concurrent", exact: true }),
+  ).toBeChecked();
   await expect(
     page.getByRole("radio", { name: "Rich Markdown — markdown-panel", exact: true }),
   ).toBeVisible();
@@ -224,9 +227,9 @@ async function runDirectoryExamplesJourney(page: Page) {
     });
 
     await test.step("switches between built-in Source and Rich Markdown, handles conflicts, and remembers association", async () => {
-      // "Open with…" switches to Paseo's Markdown panel; its Source view is the editor, with the
+      // "Open with…" switches to Concurrent's Markdown panel; its Source view is the editor, with the
       // cursor and vim mode in the panel's toolbar.
-      await openWithFromTabMenu(page, "notes.md", "Markdown — Paseo");
+      await openWithFromTabMenu(page, "notes.md", "Markdown — Concurrent");
       await expect(page.getByRole("heading", { name: "Edited by Rich Markdown" })).toBeVisible();
       await selectFileView(page, "Source");
       const source = page.getByTestId("file-source-editor").filter({ visible: true });

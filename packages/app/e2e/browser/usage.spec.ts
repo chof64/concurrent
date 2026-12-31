@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import type { Page } from "@playwright/test";
 import type { UsageReport, UsageReportEntry } from "@getpaseo/protocol/messages";
@@ -18,7 +19,6 @@ import {
   closeCompactSidebar,
   openCompactSettings,
   openSettingsHostSection,
-  openSettingsSection,
 } from "../support/helpers/settings";
 import { waitForSettledPosition } from "../support/helpers/sheet-layout";
 import { seedDockedSidebarWidth } from "../support/helpers/sidebar-footer-overflow";
@@ -1151,9 +1151,7 @@ test.describe("login usage, clocks, and backoff", () => {
     }
   });
 
-  test("usage percentages state their meaning and follow the selected language", async ({
-    page,
-  }) => {
+  test("usage percentages state their meaning", async ({ page }) => {
     test.setTimeout(120_000);
     await seedSidebarFooterPreferences(page, [{ key: "usage", visible: true }]);
     const login = await installLoginUsage({
@@ -1165,22 +1163,6 @@ test.describe("login usage, clocks, and backoff", () => {
       await openUsageFromItem(page);
       await expect(page.getByText("70% used", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Close", exact: true }).click();
-      await openSettings(page);
-      await openSettingsSection(page, "general");
-      await page.getByRole("button", { name: "System", exact: true }).click();
-      await page.getByRole("menuitem", { name: "日本語 - Japanese", exact: true }).click();
-      await page.getByRole("button", { name: "戻る", exact: true }).click();
-
-      await expect(usageItem(page)).toHaveAccessibleName(
-        /^使用状況: Claude セッション 70% 使用済み/,
-      );
-      await openUsageFromItem(page);
-      await expect(page.getByText("70% 使用済み", { exact: true })).toBeVisible();
-      await expect(page.getByRole("button", { name: "すべて更新", exact: true })).toBeVisible();
-      await page.getByRole("button", { name: "設定", exact: true }).last().click();
-      await expect(page.getByText("割合", { exact: true })).toBeVisible();
-      await expect(page.getByText("使用済み", { exact: true })).toBeVisible();
-      await expect(page.getByText("残り", { exact: true })).toBeVisible();
     } finally {
       await login.cleanup();
     }

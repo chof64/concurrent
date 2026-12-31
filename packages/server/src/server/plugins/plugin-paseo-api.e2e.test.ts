@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { measureMainThreadWork } from "../../test-utils/main-thread-work.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -596,7 +597,7 @@ test("plugin host APIs and observations recover after repeated daemon-side socke
   const workspaceDirectory = await createTempDir("paseo-reconnecting-workspace-");
   await writeFile(
     path.join(pluginDirectory, "paseo-plugin.json"),
-    JSON.stringify({ id: "reconnecting", requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id: "reconnecting", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
@@ -257,12 +258,13 @@ export interface SeedDaemonClient {
 
 export async function connectSeedClient(options?: {
   port?: number;
+  appVersion?: string;
   /** Use only with a private host whose teardown removes its entire PASEO_HOME. */
   projectOwnership?: "client" | "host";
 }): Promise<SeedDaemonClient> {
   const client = await connectDaemonClient<SeedDaemonClient>({
     clientIdPrefix: "seed",
-    appVersion: loadAppVersion(),
+    appVersion: options?.appVersion ?? loadAppVersion(),
     port: options?.port,
   });
   return options?.projectOwnership === "host" ? client : withProjectOwnership(client);
@@ -295,6 +297,7 @@ export async function seedWorkspace(options: {
   title?: string;
   background?: boolean;
   port?: number;
+  appVersion?: string;
   /** Repo fixture options; only applies to git projects (the default). */
   repo?: Parameters<typeof createTempGitRepo>[1];
   /** Set to false to seed a plain non-git directory instead of a git repo. */
@@ -304,7 +307,10 @@ export async function seedWorkspace(options: {
     options.git === false
       ? await createTempDirectory(options.repoPrefix)
       : await createTempGitRepo(options.repoPrefix, options.repo);
-  const client = await connectSeedClient({ port: options.port });
+  const client = await connectSeedClient({
+    port: options.port,
+    appVersion: options.appVersion,
+  });
   try {
     const created = await client.createWorkspace({
       source: { kind: "directory", path: project.path },

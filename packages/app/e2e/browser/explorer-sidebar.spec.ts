@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { writeFile } from "node:fs/promises";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
@@ -418,7 +419,7 @@ async function expectNewLauncher(page: Page): Promise<void> {
   ).toBeVisible();
   await expect(draftTabChip(page)).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "Message agent..." })).toHaveCount(0);
-  await expect(page.getByText("Paseo crashed", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Concurrent crashed", { exact: true })).toHaveCount(0);
 }
 
 async function openAgentDraftFromLauncher(page: Page): Promise<void> {

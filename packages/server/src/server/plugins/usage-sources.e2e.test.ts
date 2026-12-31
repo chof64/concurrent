@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -198,7 +199,7 @@ test("a packaged daemon serves usage from external built-in resources", async ()
   await mkdir(path.join(directory, "server"), { recursive: true });
   await writeFile(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "listed", requirements: { paseo: ">=0.9.2" } }),
+    JSON.stringify({ id: "listed", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(directory, "server", "contract.d.ts"),
@@ -429,7 +430,7 @@ test("a killed discovery subprocess logs kimi once and produces no provider card
   try {
     await writeFile(
       path.join(root, "paseo-plugin.json"),
-      JSON.stringify({ id: "crashing-usage", requirements: { paseo: ">=0.9.2" } }),
+      JSON.stringify({ id: "crashing-usage", requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(
       path.join(root, "index.server.ts"),
@@ -471,7 +472,7 @@ test("a plugin's manual usage source is fetched only when a client refreshes it"
   try {
     await writeFile(
       path.join(root, "paseo-plugin.json"),
-      JSON.stringify({ id: "manual-usage", requirements: { paseo: ">=0.9.2" } }),
+      JSON.stringify({ id: "manual-usage", requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(
       path.join(root, "index.server.ts"),
@@ -609,7 +610,7 @@ test("resolves a plugin provider launch for cold usage discovery", async () => {
   await mkdir(directory, { recursive: true });
   await writeFile(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "launch-source", requirements: { paseo: ">=0.9.2" } }),
+    JSON.stringify({ id: "launch-source", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(directory, "index.server.ts"),
@@ -932,7 +933,7 @@ test("#3589: host usage lists each enabled custom provider with strict source sc
   await mkdir(spyPluginDir, { recursive: true });
   await writeFile(
     path.join(spyPluginDir, "paseo-plugin.json"),
-    JSON.stringify({ id: "spy-usage", requirements: { paseo: ">=0.9.2" } }),
+    JSON.stringify({ id: "spy-usage", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(spyPluginDir, "index.server.ts"),
@@ -1271,7 +1272,7 @@ test("live Claude and Codex rate-limit observations push status.usage_report_cha
   await mkdir(pluginDir, { recursive: true });
   await writeFile(
     path.join(pluginDir, "paseo-plugin.json"),
-    JSON.stringify({ id: "live-usage-fixture", requirements: { paseo: ">=0.18.0" } }),
+    JSON.stringify({ id: "live-usage-fixture", requirements: { paseo: ">=0.0.1" } }),
   );
   const fetchCountFile = path.join(root, "fetch-counts.json");
   await writeFile(fetchCountFile, JSON.stringify({ claude: 0, codex: 0 }));

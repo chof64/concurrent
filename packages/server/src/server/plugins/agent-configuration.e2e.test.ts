@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -189,7 +190,7 @@ test("Claude sends the current plugin system prompt after refreshing a session",
     await mkdir(configDir);
     await writeFile(
       path.join(directory, "paseo-plugin.json"),
-      JSON.stringify({ id: pluginId, requirements: { paseo: ">=0.17.0" } }),
+      JSON.stringify({ id: pluginId, requirements: { paseo: ">=0.0.1" } }),
     );
     await writeHook("PASEO-APPEND-ALPHA");
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -302,7 +303,7 @@ test("session-open entrypoint contributions are optional and rederived for exist
   try {
     await writeFile(
       path.join(directory, "paseo-plugin.json"),
-      JSON.stringify({ id: "entrypoint-test", requirements: { paseo: ">=0.14.0-beta.2" } }),
+      JSON.stringify({ id: "entrypoint-test", requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(
       path.join(directory, "index.server.ts"),
@@ -352,7 +353,7 @@ test("a create hook reads launch-wrap support for a plugin provider that never c
   try {
     await writeFile(
       path.join(directory, "paseo-plugin.json"),
-      JSON.stringify({ id: "launch-wrap-snapshot", requirements: { paseo: ">=0.14.0-beta.2" } }),
+      JSON.stringify({ id: "launch-wrap-snapshot", requirements: { paseo: ">=0.0.1" } }),
     );
     // connect() always fails, so nothing negotiated over a connection can reach the snapshot.
     await writeFile(

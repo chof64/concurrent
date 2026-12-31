@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { verifyAttachedDaemonControls } from "./daemon-lifecycle-renderer.electron.mjs";
 import { once } from "node:events";
 import assert from "node:assert/strict";
@@ -236,7 +237,7 @@ if (process.argv[1]?.endsWith("daemon-worker.js")) {
   const workerPid = Number(await readFile(heldWorkerPid, "utf8"));
   captured = await readDaemonInstance(home);
   await desktop.evaluate(() => global.lifecycle.endDesktopDaemonStarts());
-  assert.match(await interrupted, /cancelled because Paseo is quitting/);
+  assert.match(await interrupted, /cancelled because Concurrent is quitting/);
   assert.throws(() => process.kill(captured.pid, 0), "quit left a starting supervisor running");
   assert.throws(() => process.kill(workerPid, 0), "quit left a starting worker running");
   assert.equal(await readDaemonInstance(home), null);

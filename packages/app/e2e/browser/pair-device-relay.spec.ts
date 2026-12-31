@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHostClient } from "@getpaseo/client/node";
 import { expect } from "@playwright/test";
 import { gotoAppShell, openSettings } from "../support/helpers/app";
@@ -231,7 +232,7 @@ test("hides Invite someone while access control is off, and shows honest role ca
     await submitInvite(page);
     await expect(page.getByTestId("pair-or-invite-sheet")).toContainText("Invite Alex");
     await expect(page.getByTestId("pair-or-invite-share-hint")).toHaveText(
-      "Alex can scan this with Paseo or open the link",
+      "Alex can scan this with Concurrent or open the link",
     );
     await expectPairingOffer(page, daemon);
     await closePairOrInviteSheet(page);

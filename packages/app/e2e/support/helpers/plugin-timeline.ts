@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -622,5 +623,5 @@ export async function expectOldestPluginReplacementReadable(page: Page): Promise
       .getByText("First replacement 0", { exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Message agent..." }).first()).toBeVisible();
-  await expect(page.getByText("Paseo crashed", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Concurrent crashed", { exact: true })).toHaveCount(0);
 }
