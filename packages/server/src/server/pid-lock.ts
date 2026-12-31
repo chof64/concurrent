@@ -176,7 +176,7 @@ function getPidFilePath(paseoHome: string): string {
  * pointed at the same home holds that lock instead of this one, so acquiring here would
  * run two daemons against one config, database, and workspace tree.
  */
-async function assertNoLiveLegacyPidLock(paseoHome: string): Promise<void> {
+export async function assertNoLiveLegacyPidLock(paseoHome: string): Promise<void> {
   let legacyLock: PidLockInfo | null;
   try {
     legacyLock = await readPidLock(join(paseoHome, "paseo.pid"));

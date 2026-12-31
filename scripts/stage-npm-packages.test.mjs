@@ -1,5 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -91,6 +92,10 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
         writeFileSync(path.join(target, "index.js"), 'export const ref = "@getpaseo/server";\n');
         writeFileSync(path.join(target, "index.js.map"), "{}");
       }
+      if (pkg.slug === "cli") {
+        writeFileSync(path.join(pkgRoot, "bin", "paseo"), "#!/usr/bin/env node\n");
+        writeFileSync(path.join(pkgRoot, "bin", "concurrent"), "#!/usr/bin/env node\n");
+      }
       if (pkg.slug === "server") {
         mkdirSync(path.join(pkgRoot, "dist/server/web-ui"), { recursive: true });
         writeFileSync(
@@ -113,6 +118,10 @@ test("stages packages, rewrites JS imports, drops sourcemaps, and writes manifes
 
     const cliJs = readFileSync(path.join(outDir, "cli/dist/index.js"), "utf8");
     assert.equal(cliJs, 'export const ref = "@chof64/concurrent-server";\n');
+
+    // The staged CLI ships only the `concurrent` bin; the dev-only `paseo` shim stays out.
+    assert.equal(existsSync(path.join(outDir, "cli", "bin", "concurrent")), true);
+    assert.equal(existsSync(path.join(outDir, "cli", "bin", "paseo")), false);
 
     for (const pkg of STAGED_PACKAGES) {
       assert.equal(readFileSync(path.join(outDir, pkg.slug, "NOTICE"), "utf8"), "Concurrent\n");

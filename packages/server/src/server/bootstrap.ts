@@ -1,4 +1,5 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
+import { adoptLegacyDatabase } from "./adopt-legacy-database.js";
 import { createRealpathAwarePathMatcher } from "../utils/path.js";
 import { unarchiveWorkspaceAgents } from "./workspace-archive-service.js";
 import { createRestartRecovery, createResumeDispatch } from "./agent/restart-recovery/index.js";
@@ -634,6 +635,7 @@ export async function createPaseoDaemon(
       );
     });
     await mkdir(config.paseoHome, { recursive: true });
+    await adoptLegacyDatabase(config.paseoHome, logger);
     database = openDaemonDatabase({
       path: path.join(config.paseoHome, "concurrent.db"),
       modules: [
