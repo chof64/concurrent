@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   DaemonConnectionRegistrationError,
@@ -14,7 +15,7 @@ describe("getDaemonManagementErrorPresentation", () => {
 
     expect(presentation).toEqual({
       message:
-        "Built-in daemon started, but Paseo could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
+        "Built-in daemon started, but Concurrent could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
       refreshStatus: true,
     });
   });
@@ -23,7 +24,7 @@ describe("getDaemonManagementErrorPresentation", () => {
     const presentation = getDaemonManagementErrorPresentation(new Error("stop failed"), true);
 
     expect(presentation).toEqual({
-      message: "Built-in daemon management was paused, but Paseo could not stop the daemon.",
+      message: "Built-in daemon management was paused, but Concurrent could not stop the daemon.",
       refreshStatus: false,
     });
   });
@@ -35,7 +36,7 @@ describe("getDaemonManagementErrorPresentation", () => {
     );
 
     expect(presentation).toEqual({
-      message: "Built-in daemon management was paused, but Paseo could not stop the daemon.",
+      message: "Built-in daemon management was paused, but Concurrent could not stop the daemon.",
       refreshStatus: false,
     });
   });

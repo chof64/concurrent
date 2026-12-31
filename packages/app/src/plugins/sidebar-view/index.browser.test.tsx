@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -152,7 +153,7 @@ describe("SidebarViewSlot cold-start skeleton", () => {
         [
           catalogFixture({
             id: PLUGIN_ID,
-            requirements: { paseo: ">=0.8.0" },
+            requirements: { paseo: ">=0.0.1" },
             clientBundle: `(function(require) {
               const React = require("react");
               const { Text } = require("react-native");
@@ -304,7 +305,7 @@ describe("SidebarViewSlot bottom inset", () => {
       [
         catalogFixture({
           id: PLUGIN_ID,
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function(require) {
             const React = require("react");
             const { Text, View } = require("react-native");

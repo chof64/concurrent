@@ -17,7 +17,7 @@ on:
           - "false"
           - "true"
       publish_latest:
-        description: "Also publish ghcr.io/chof64/concurrent:latest. Ignored for prereleases."
+        description: "Also publish the <image>:latest tag. Ignored for prereleases."
         required: false
         default: "false"
         type: choice

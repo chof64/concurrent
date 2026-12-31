@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PortalProvider } from "@gorhom/portal";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -350,7 +351,7 @@ function installTestPlugin(client: DaemonClient, versionLabel = "v1") {
     [
       catalogFixture({
         id: PLUGIN_ID,
-        requirements: { paseo: ">=0.8.0" },
+        requirements: { paseo: ">=0.0.1" },
         clientBundle: buildBundle(versionLabel),
       }),
     ],

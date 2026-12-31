@@ -1,7 +1,7 @@
 {
   "id": "modal-ui-example",
   "requirements": {
-    "paseo": ">=0.13.0"
+    "paseo": ">=0.0.1"
   },
   "description": "Interactive modal forms, scrolling lists, and clipboard examples"
 }

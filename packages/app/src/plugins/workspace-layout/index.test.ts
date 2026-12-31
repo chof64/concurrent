@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import {
   PluginWorkspaceUnavailableError,
@@ -93,7 +94,7 @@ function createFakeDaemon() {
 function bundle(id: string, register: string) {
   return catalogFixture({
     id,
-    requirements: { paseo: ">=0.8.0" },
+    requirements: { paseo: ">=0.0.1" },
     clientBundle: `(function(require) { return { default: function(plugin) {
       const Component = function() { return null; };
       ${register}

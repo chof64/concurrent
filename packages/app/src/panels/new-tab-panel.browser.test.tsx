@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act } from "react";
@@ -101,7 +102,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
       [
         catalogFixture({
           id: "launcher-plugin",
-          requirements: { paseo: ">=0.8.0" },
+          requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function() {
             const Component = () => null;
             return { default: function(client) {
