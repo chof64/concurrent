@@ -1814,14 +1814,15 @@ async function workerRecords(paseoHome: string): Promise<TerminalWorkerRecord[]>
 async function startManagerWithWorkerProtocol(
   paseoHome: string,
   protocolVersion: number,
+  envKey: string = TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV,
 ): Promise<DaemonTerminalManager> {
-  const previous = process.env[TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV];
-  process.env[TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV] = String(protocolVersion);
+  const previous = process.env[envKey];
+  process.env[envKey] = String(protocolVersion);
   try {
     return await startRealWorkerManager({ paseoHome });
   } finally {
-    if (previous === undefined) delete process.env[TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV];
-    else process.env[TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV] = previous;
+    if (previous === undefined) delete process.env[envKey];
+    else process.env[envKey] = previous;
   }
 }
 
@@ -1979,6 +1980,27 @@ it("preserves palettes on draining and current terminal workers", async () => {
   expect(
     workers.map((record) => record.protocolVersion).sort((a, b) => Number(a) - Number(b)),
   ).toEqual([8, 10]);
+}, 30000);
+
+it("reports the protocol version from the override's Concurrent spelling", async () => {
+  const paseoHome = createTemporaryHome();
+  const newerProtocol = TERMINAL_WORKER_PROTOCOL_VERSION + 1;
+  manager = await startManagerWithWorkerProtocol(
+    paseoHome,
+    newerProtocol,
+    "CONCURRENT_TERMINAL_WORKER_PROTOCOL_OVERRIDE",
+  );
+  const cwd = createTrackedTempDir("worker-terminal-manager-concurrent-override-");
+  trackTerminal(
+    await manager.createTerminal({
+      workspaceId: "ws-override",
+      cwd,
+      ...nodeTerminalCommand("setInterval(() => {}, 1000);"),
+    }),
+  );
+  const [record, ...others] = await workerRecords(paseoHome);
+  expect(others).toEqual([]);
+  expect(record!.protocolVersion).toBe(newerProtocol);
 }, 30000);
 
 it("leaves a worker from a newer Concurrent running, reports it incompatible, and closes it on a kill stop", async () => {

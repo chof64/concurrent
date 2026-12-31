@@ -123,35 +123,41 @@ function Download() {
             <div className="flex flex-col items-start gap-2 sm:items-end">
               <PillGroup>
                 <DownloadPill href={thanks(urls.macAppleSilicon)} label="Apple Silicon" />
-                <DownloadPill href={thanks(urls.macIntel)} label="Intel" />
+                {urls.macIntel && <DownloadPill href={thanks(urls.macIntel)} label="Intel" />}
               </PillGroup>
               <span className="text-xs text-muted-foreground">{t("download.macRequirement")}</span>
             </div>
           </PlatformRow>
 
           <PlatformRow icon={TerminalIcon} label="Homebrew">
-            <CodeBlock size="sm">brew install --cask paseo</CodeBlock>
+            <CodeBlock size="sm">brew install --cask concurrent</CodeBlock>
           </PlatformRow>
 
-          <PlatformRow icon={WindowsIcon} label="Windows">
-            <PillGroup>
-              <DownloadPill
-                href={thanks(urls.windowsExeX64)}
-                label={urls.windowsExeArm64 ? "Intel / x64" : t("download.download")}
-              />
-              {urls.windowsExeArm64 && (
-                <DownloadPill href={thanks(urls.windowsExeArm64)} label="ARM64" />
-              )}
-            </PillGroup>
-          </PlatformRow>
+          {(urls.windowsExeX64 || urls.windowsExeArm64) && (
+            <PlatformRow icon={WindowsIcon} label="Windows">
+              <PillGroup>
+                {urls.windowsExeX64 && (
+                  <DownloadPill
+                    href={thanks(urls.windowsExeX64)}
+                    label={urls.windowsExeArm64 ? "Intel / x64" : t("download.download")}
+                  />
+                )}
+                {urls.windowsExeArm64 && (
+                  <DownloadPill href={thanks(urls.windowsExeArm64)} label="ARM64" />
+                )}
+              </PillGroup>
+            </PlatformRow>
+          )}
 
-          <PlatformRow icon={LinuxIcon} label="Linux">
-            <PillGroup>
-              <DownloadPill href={thanks(urls.linuxAppImage)} label="AppImage" />
-              <DownloadPill href={thanks(urls.linuxDeb)} label="DEB" />
-              <DownloadPill href={thanks(urls.linuxRpm)} label="RPM" />
-            </PillGroup>
-          </PlatformRow>
+          {urls.linuxAppImage && (
+            <PlatformRow icon={LinuxIcon} label="Linux">
+              <PillGroup>
+                <DownloadPill href={thanks(urls.linuxAppImage)} label="AppImage" />
+                {urls.linuxDeb && <DownloadPill href={thanks(urls.linuxDeb)} label="DEB" />}
+                {urls.linuxRpm && <DownloadPill href={thanks(urls.linuxRpm)} label="RPM" />}
+              </PillGroup>
+            </PlatformRow>
+          )}
         </div>
       </section>
 

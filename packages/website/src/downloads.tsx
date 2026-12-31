@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import * as React from "react";
 import { type Locale, localizePath } from "~/i18n";
 import type { DesktopPlatform, MobilePlatform } from "~/platform";
@@ -8,7 +9,8 @@ export function releaseBase(version: string) {
 
 export interface ReleaseAssetInfo {
   version: string;
-  linuxAppImageAsset: string;
+  macIntelDmgAsset: string | null;
+  linuxAppImageAsset: string | null;
   windowsX64Asset: string | null;
   windowsArm64Asset: string | null;
 }
@@ -29,15 +31,18 @@ export function downloadUrls(release: ReleaseAssetInfo | null) {
       androidApk: LATEST_RELEASE_URL,
     };
   }
-  const { version, linuxAppImageAsset, windowsX64Asset, windowsArm64Asset } = release;
+  const { version, macIntelDmgAsset, linuxAppImageAsset, windowsX64Asset, windowsArm64Asset } =
+    release;
   const base = releaseBase(version);
+  // A null asset means the release has no such file, so the platform stays unlinkable
+  // instead of pointing at a 404. Only the Apple Silicon disk image is guaranteed.
   return {
     macAppleSilicon: `${base}/Concurrent-${version}-arm64.dmg`,
-    macIntel: `${base}/Concurrent-${version}-x64.dmg`,
-    linuxAppImage: `${base}/${linuxAppImageAsset}`,
-    linuxDeb: `${base}/Concurrent-${version}-amd64.deb`,
-    linuxRpm: `${base}/Concurrent-${version}-x86_64.rpm`,
-    windowsExeX64: `${base}/${windowsX64Asset ?? `Concurrent-Setup-${version}-x64.exe`}`,
+    macIntel: macIntelDmgAsset ? `${base}/${macIntelDmgAsset}` : null,
+    linuxAppImage: linuxAppImageAsset ? `${base}/${linuxAppImageAsset}` : null,
+    linuxDeb: linuxAppImageAsset ? `${base}/Concurrent-${version}-amd64.deb` : null,
+    linuxRpm: linuxAppImageAsset ? `${base}/Concurrent-${version}-x86_64.rpm` : null,
+    windowsExeX64: windowsX64Asset ? `${base}/${windowsX64Asset}` : null,
     windowsExeArm64: windowsArm64Asset ? `${base}/${windowsArm64Asset}` : null,
     androidApk: `${base}/concurrent-v${version}-android.apk`,
   };
@@ -89,11 +94,15 @@ export function getDesktopDownload(
     case "windows":
       return {
         label: "Windows",
-        href: thanksPageHref(urls.windowsExeX64, locale),
+        href: thanksPageHref(urls.windowsExeX64 ?? LATEST_RELEASE_URL, locale),
         icon: WindowsIcon,
       };
     case "linux":
-      return { label: "Linux", href: thanksPageHref(urls.linuxAppImage, locale), icon: LinuxIcon };
+      return {
+        label: "Linux",
+        href: thanksPageHref(urls.linuxAppImage ?? LATEST_RELEASE_URL, locale),
+        icon: LinuxIcon,
+      };
     case "mac":
       return { label: "Mac", href: thanksPageHref(urls.macAppleSilicon, locale), icon: AppleIcon };
   }
