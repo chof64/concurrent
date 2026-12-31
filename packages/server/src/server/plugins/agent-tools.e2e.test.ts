@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -115,7 +116,7 @@ async function setup(
     await mkdir(pluginDirectory);
     await writeFile(
       path.join(pluginDirectory, "paseo-plugin.json"),
-      JSON.stringify({ id, requirements: { paseo: ">=0.14.0-beta.1" } }),
+      JSON.stringify({ id, requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(path.join(pluginDirectory, "index.server.ts"), code);
     await client.installDirectoryPlugin(pluginDirectory);
@@ -520,7 +521,7 @@ test("built-in plugins attach and execute tools while configured plugins are dis
   await mkdir(directory);
   await writeFile(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "builtin-tools", requirements: { paseo: ">=0.14.0-beta.1" } }),
+    JSON.stringify({ id: "builtin-tools", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(path.join(directory, "index.server.ts"), pluginSource);
   const recorder = recordingProvider(true);
@@ -2127,7 +2128,7 @@ export default function contribute(server) {
     await mkdir(pluginDir);
     await writeFile(
       path.join(pluginDir, "paseo-plugin.json"),
-      JSON.stringify({ id: "cap-observer", requirements: { paseo: ">=0.18.0" } }),
+      JSON.stringify({ id: "cap-observer", requirements: { paseo: ">=0.0.1" } }),
     );
     await writeFile(path.join(pluginDir, "index.server.ts"), capPlugin);
     await client.installDirectoryPlugin(pluginDir);

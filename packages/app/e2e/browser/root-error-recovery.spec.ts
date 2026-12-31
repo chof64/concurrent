@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createServer, type Server } from "node:http";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { acquireDevMetroPort, type DevMetroLease } from "../support/fixtures";
@@ -61,7 +62,7 @@ async function openBrokenStartup(page: Page) {
     );
   });
   await page.goto(appUrl);
-  await expect(page.getByText("Paseo crashed", { exact: true })).toBeVisible();
+  await expect(page.getByText("Concurrent crashed", { exact: true })).toBeVisible();
 }
 async function readSavedWorkspaceState(page: Page) {
   return page.evaluate(() => ({
@@ -73,7 +74,7 @@ async function reloadToPicker(page: Page) {
   await page.getByRole("button", { name: "Reload", exact: true }).click();
   await expect(page).toHaveURL(`${appUrl}/new`);
   await expect(page.getByText("Project picker", { exact: true })).toBeVisible();
-  await expect(page.getByText("Paseo crashed", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Concurrent crashed", { exact: true })).toHaveCount(0);
 }
 async function openHealthyWorkspace(page: Page) {
   await page.getByRole("link", { name: "Open healthy workspace" }).click();
@@ -81,7 +82,7 @@ async function openHealthyWorkspace(page: Page) {
 }
 async function breakCurrentWorkspace(page: Page) {
   await page.getByRole("button", { name: "Break this workspace" }).click();
-  await expect(page.getByText("Paseo crashed", { exact: true })).toBeVisible();
+  await expect(page.getByText("Concurrent crashed", { exact: true })).toBeVisible();
 }
 async function captureRecoveryScreen(page: Page, testInfo: TestInfo, name: string) {
   const path = testInfo.outputPath(`${name}.png`);

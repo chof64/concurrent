@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -57,7 +58,7 @@ test("a failing built-in does not stop the daemon or the next built-in", async (
   await mkdir(failingDirectory);
   await writeFile(
     path.join(failingDirectory, "paseo-plugin.json"),
-    JSON.stringify({ id: "failing-builtin", requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id: "failing-builtin", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(failingDirectory, "index.server.ts"),

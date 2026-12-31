@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "../support/fixtures";
@@ -88,10 +89,10 @@ export default function contribute(client) {
 
 const MARKDOWN_PANEL_PLUGIN_ID = "file-panel-picker-e2e";
 const MARKDOWN_PANEL_ID = `plugin:${MARKDOWN_PANEL_PLUGIN_ID}/rich-markdown`;
-const BUILTIN_MARKDOWN_OPTION = "Markdown — Paseo";
+const BUILTIN_MARKDOWN_OPTION = "Markdown — Concurrent";
 const PLUGIN_MARKDOWN_OPTION = `Rich Markdown — ${MARKDOWN_PANEL_PLUGIN_ID}`;
 const ASK_EVERY_TIME = "Ask every time";
-const SOURCE_OPTION = "Source — Paseo";
+const SOURCE_OPTION = "Source — Concurrent";
 
 const MARKDOWN_PICKER_SOURCE = `import React from "react";
 import { Text, View } from "react-native";
@@ -305,7 +306,7 @@ async function runDirectoryPluginFilePanelsJourney(page: Page) {
       await page.getByRole("menuitem", { name: "Close", exact: true }).click();
       await expect.poll(() => closePrompt).toContain("discard");
 
-      await openWithFromTabMenu(page, "notes.md", "Markdown — Paseo");
+      await openWithFromTabMenu(page, "notes.md", "Markdown — Concurrent");
       await selectFileView(page, "Source");
       await expect(
         page.getByTestId("file-source-editor").filter({ visible: true }).locator(".cm-content"),

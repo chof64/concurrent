@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -150,7 +151,9 @@ async function expectRichMarkdownPickerAndSave(
   repoPath: string,
 ) {
   await openFile(page, "notes.md");
-  await expect(page.getByRole("radio", { name: "Markdown — Paseo", exact: true })).toBeChecked();
+  await expect(
+    page.getByRole("radio", { name: "Markdown — Concurrent", exact: true }),
+  ).toBeChecked();
   await expect(
     page.getByRole("radio", { name: "Rich Markdown — markdown-panel", exact: true }),
   ).toBeVisible();

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect } from "@playwright/test";
 import { buildSettingsHostSectionRoute } from "@/utils/host-routes";
 import { test } from "../support/fixtures";
@@ -118,13 +119,13 @@ test.describe("MCP Server settings", () => {
     await captureMcpScreenshot(page, "desktop-mcp-connect-clients");
     await page.getByTestId("mcp-server-connect-codex").click();
     const snippet = page.getByTestId("mcp-server-connect-snippet");
-    await expect(snippet).toContainText("export PASEO_MCP_TOKEN='<token>'");
+    await expect(snippet).toContainText("export CONCURRENT_MCP_TOKEN='<token>'");
 
     await page.getByTestId("mcp-server-token-create").click();
     const token = (await page.getByTestId("mcp-server-token-value").textContent()) ?? "";
     expect(token).toMatch(/^pmcp_/);
     await expect(snippet).toHaveText(
-      `export PASEO_MCP_TOKEN=${token}\ncodex mcp add paseo --url ${mcpUrl} --bearer-token-env-var PASEO_MCP_TOKEN`,
+      `export CONCURRENT_MCP_TOKEN=${token}\ncodex mcp add concurrent --url ${mcpUrl} --bearer-token-env-var CONCURRENT_MCP_TOKEN`,
     );
     const codexDocs = page.getByRole("link", { name: "Codex MCP docs" });
     await expect(codexDocs).toBeVisible();
@@ -136,7 +137,7 @@ test.describe("MCP Server settings", () => {
     await page.getByTestId("mcp-server-token-create").click();
     const hermesToken = (await page.getByTestId("mcp-server-token-value").textContent()) ?? "";
     await expect(snippet).toHaveText(
-      `mcp_servers:\n  paseo:\n    url: "${mcpUrl}"\n    headers:\n      Authorization: "Bearer ${hermesToken}"`,
+      `mcp_servers:\n  concurrent:\n    url: "${mcpUrl}"\n    headers:\n      Authorization: "Bearer ${hermesToken}"`,
     );
     const hermesDocs = page.getByRole("link", { name: "Hermes Agent MCP docs" });
     await expect(hermesDocs).toBeVisible();
@@ -181,7 +182,7 @@ test.describe("MCP Server settings", () => {
 
       await test.step("Paseo asks the owner with the same code", async () => {
         await page.bringToFront();
-        await expect(page.getByText("E2E App wants to use Paseo tools on")).toBeVisible();
+        await expect(page.getByText("E2E App wants to use Concurrent tools on")).toBeVisible();
         await expect(page.getByTestId("mcp-server-approval-redirect")).toHaveText(
           signIn.redirectHost,
         );

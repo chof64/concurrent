@@ -19,7 +19,7 @@ async function writePlugin(root: string, id: string, serverSource: string): Prom
   await mkdir(dir, { recursive: true });
   await writeFile(
     path.join(dir, "paseo-plugin.json"),
-    JSON.stringify({ id, requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id, requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(path.join(dir, "index.server.ts"), serverSource);
   return dir;

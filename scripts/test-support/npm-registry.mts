@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execCommand } from "../../packages/server/src/utils/spawn.js";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -131,7 +132,7 @@ export function npmPluginPackages() {
     "paseo-plugin.json": JSON.stringify({
       id: "npm-review",
       description: "Installed from the npm fixture registry",
-      requirements: { paseo: ">=0.4.0" },
+      requirements: { paseo: ">=0.0.1" },
     }),
     "index.server.ts": `import value from "paseo-fixture-dependency";
 export default function contribute() {

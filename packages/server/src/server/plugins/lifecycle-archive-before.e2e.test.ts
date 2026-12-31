@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -34,7 +35,7 @@ function writePlugin(input: { id: string; name?: string; source: string }): stri
     JSON.stringify({
       id: input.id,
       ...(input.name ? { name: input.name } : {}),
-      requirements: { paseo: ">=0.14.0" },
+      requirements: { paseo: ">=0.0.1" },
     }),
   );
   writeFileSync(path.join(directory, "index.server.ts"), input.source);

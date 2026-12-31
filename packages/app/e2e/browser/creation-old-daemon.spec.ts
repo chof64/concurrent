@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /* eslint-disable no-empty-pattern -- Playwright reads fixture dependencies from destructured parameters. */
 import { randomUUID } from "node:crypto";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -19,6 +20,23 @@ import { fillComposerDraft } from "../support/helpers/composer";
 import { pressSubmitBeforeTheNextRender } from "../support/helpers/creation";
 import { createAgentTabFromMenu } from "../support/helpers/workspace-tabs";
 
+// Published upstream Paseo daemons before 0.8.0 hide non-legacy providers (including `mock`)
+// from clients advertising appVersion < 0.1.45, which rejects Concurrent's reset 0.0.1 version.
+const PUBLISHED_PASEO_COMPAT_APP_VERSION = "0.23.1";
+
+function rewriteHelloAppVersion(frame: string | Buffer): string | Buffer {
+  if (typeof frame !== "string") return frame;
+  try {
+    const parsed = JSON.parse(frame) as Record<string, unknown>;
+    if (parsed.type === "hello") {
+      return JSON.stringify({ ...parsed, appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION });
+    }
+  } catch {
+    // Pass non-JSON frames through untouched.
+  }
+  return frame;
+}
+
 for (const version of ["0.2.5", "0.7.2", "0.8.0"]) {
   let daemon: Awaited<ReturnType<typeof startIsolatedHostDaemon>>;
   const test = metroTest.extend<{
@@ -37,6 +55,7 @@ for (const version of ["0.2.5", "0.7.2", "0.8.0"]) {
         await connectDaemonClient<DaemonClient>({
           clientIdPrefix: "legacy-creation",
           port: daemon.port,
+          appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION,
         }),
       );
       await provide(client);
@@ -48,7 +67,11 @@ for (const version of ["0.2.5", "0.7.2", "0.8.0"]) {
       await repo.cleanup();
     },
     project: async ({}, provide) => {
-      const project = await seedWorkspace({ repoPrefix: "legacy-app-", port: daemon.port });
+      const project = await seedWorkspace({
+        repoPrefix: "legacy-app-",
+        port: daemon.port,
+        appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION,
+      });
       await provide(project);
       await project.cleanup();
     },
@@ -215,13 +238,14 @@ async function holdLegacyAgentCreation(page: Page, port: number) {
   await page.routeWebSocket(new RegExp(`:${port}/ws`), (browser) => {
     const server = browser.connectToServer();
     browser.onMessage((frame) => {
-      const message = readers.client(frame);
+      const outgoing = rewriteHelloAppVersion(frame);
+      const message = readers.client(outgoing);
       if (message?.type === "create_agent_request") createRequestId = message.requestId;
       if (holding && message?.type === "create_agent_request") {
         holding = false;
-        release = () => server.send(frame);
+        release = () => server.send(outgoing);
         arrived.resolve();
-      } else server.send(frame);
+      } else server.send(outgoing);
     });
     server.onMessage((frame) => {
       const message = readers.server(frame);

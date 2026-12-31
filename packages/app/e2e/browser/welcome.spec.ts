@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, metroTest as test } from "../support/fixtures";
 import { startupScenario } from "../support/helpers/startup-dsl";
 import {
@@ -20,13 +21,13 @@ test("a new user in the browser installs Paseo and connects", async ({ page, con
 
   await test.step("npm is the first way to install", async () => {
     await expectInstallSteps(page, "npm", [
-      "Install Paseo on your computer",
+      "Install Concurrent on your computer",
       "Start it",
       "Enable the relay to get an invite link",
     ]);
     await expectConnectButtons(page, BROWSER_CONNECTIONS);
-    expect(await copyInstallCommand(page, "npm", 1)).toBe("npm install -g @getpaseo/cli");
-    expect(await copyInstallCommand(page, "npm", 2)).toBe("paseo");
+    expect(await copyInstallCommand(page, "npm", 1)).toBe("npm install -g @chof64/concurrent-cli");
+    expect(await copyInstallCommand(page, "npm", 2)).toBe("concurrent");
   });
 
   await test.step("Docker shows its command and links the guide", async () => {
@@ -37,8 +38,8 @@ test("a new user in the browser installs Paseo and connects", async ({ page, con
     ]);
     await expectConnectButtons(page, BROWSER_CONNECTIONS);
     const command = await copyInstallCommand(page, "docker", 1);
-    expect(command).toContain("docker run -d --name paseo \\\n");
-    expect(command).toContain("ghcr.io/getpaseo/paseo:latest");
+    expect(command).toContain("docker run -d --name concurrent \\\n");
+    expect(command).toContain("ghcr.io/chof64/concurrent:latest");
     expect(await followExternalLink(page, /Guide/)).toBe("https://paseo.sh/docs/server/docker");
   });
 

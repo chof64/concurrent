@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import fs from "node:fs";
 import path from "node:path";
 import { expect } from "@playwright/test";
@@ -18,7 +19,7 @@ export function seedPluginLinks(paseoHome, workspaceId, url, remoteWorkspaceId) 
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "link-check", requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id: "link-check", requirements: { paseo: ">=0.0.1" } }),
   );
   fs.writeFileSync(
     path.join(directory, "index.client.tsx"),

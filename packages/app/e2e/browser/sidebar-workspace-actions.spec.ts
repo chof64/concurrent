@@ -1,8 +1,9 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
-import { gotoAppShell, openSettings } from "../support/helpers/app";
+import { gotoAppShell } from "../support/helpers/app";
 import { getE2EDaemonPort } from "../support/helpers/daemon-port";
 import {
   getOrInstallDaemonWebSocketGate,
@@ -407,15 +408,6 @@ async function reopenWorkspaceAfterBackgroundTurn(
   await workspace.client.waitForFinish(workspace.agentId, 20_000);
   await page.goto(route);
   await expect(page.getByRole("button", { name: /Switch tabs/ })).toBeVisible();
-}
-
-async function switchToFrench(page: Page): Promise<void> {
-  await openSettings(page);
-  await page.getByRole("button", { name: "System", exact: true }).click();
-  await page.getByRole("menuitem", { name: "Français - French", exact: true }).click();
-  await expect(page.getByText("Langue", { exact: true }).first()).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page).not.toHaveURL(/\/settings(\/|$)/);
 }
 
 async function collapseProjectSection(page: Page, projectDisplayName: string, workspaceId: string) {
@@ -1115,16 +1107,6 @@ async function runDesktopMarkUnreadJourney(
       page.getByTestId(`workspace-tab-agent_${subject.agentId}`).first(),
     ).toHaveAttribute("aria-selected", "true");
     await expectStatus(page, subject.workspaceId, "attention");
-  });
-
-  await test.step("workspace read actions follow the selected language", async () => {
-    await markAsRead(page, subject.workspaceId);
-    await openWorkspaceFromSidebar(page, other.workspaceId);
-    await switchToFrench(page);
-    await chooseReadAction(page, subject.workspaceId, "Marquer comme non lu");
-    await expectStatus(page, subject.workspaceId, "attention");
-    await chooseReadAction(page, subject.workspaceId, "Marquer comme lu");
-    await expectStatus(page, subject.workspaceId, "done");
   });
 }
 

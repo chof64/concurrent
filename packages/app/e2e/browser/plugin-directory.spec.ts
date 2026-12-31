@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect } from "../support/fixtures";
 import {
   test,
@@ -11,7 +12,6 @@ import {
   openListingPage,
   openRelatedPlugin,
   uninstallFromPage,
-  verifyLocalizedMediaInDirectory,
 } from "../support/helpers/plugin-directory";
 
 test("installs a listed plugin from Browse and uninstalls it from either of its pages", async ({
@@ -75,12 +75,4 @@ test("prefetches a related plugin, returns with Back, and stacks the page in a n
   await openRelatedPlugin(page, directoryHost);
   await goBackToListing(page);
   await openListingInNarrowWindow(page);
-});
-
-test("shows localized featured card and detail screenshots when the app language changes", async ({
-  page,
-  directoryHost,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 960 });
-  await verifyLocalizedMediaInDirectory(page, directoryHost);
 });

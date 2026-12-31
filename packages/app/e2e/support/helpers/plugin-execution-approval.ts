@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -205,7 +206,7 @@ export async function expectChangedPluginCodePrompt(
   ).toBeVisible();
   await expect(
     page.getByText(
-      "The app code this host sends for this plugin is different from what you allowed. This happens when the plugin is updated, and sometimes when Paseo is updated on the host.",
+      "The app code this host sends for this plugin is different from what you allowed. This happens when the plugin is updated, and sometimes when Concurrent is updated on the host.",
       { exact: true },
     ),
   ).toBeVisible();

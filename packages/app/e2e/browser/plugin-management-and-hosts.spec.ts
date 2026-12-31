@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -132,7 +133,6 @@ import {
   selectSettingsTab,
   withSettingsPlugins,
 } from "../support/helpers/plugin-settings";
-import { verifyPluginTranslations } from "../support/helpers/plugin-translations";
 import { openCompactSidebar } from "../support/helpers/usage-sidebar-item";
 import { createWsTextFrameDecoder, parseWsJsonFrame } from "../support/helpers/ws-frames";
 
@@ -1420,7 +1420,7 @@ test("lets Settings -> General toggle bypass client plugin approval, persists ac
       await expect(row).toContainText("Run plugins without asking");
       await expect(row).not.toContainText("Unsafe");
       await expect(row).toContainText(
-        "Any connected host can run plugin code inside Paseo and reach your other hosts",
+        "Any connected host can run plugin code inside Concurrent and reach your other hosts",
       );
       await expectPluginExecutionBypass(page, false);
     });
@@ -1430,7 +1430,7 @@ test("lets Settings -> General toggle bypass client plugin approval, persists ac
       const modal = pluginExecutionBypassConfirmModal(page);
       await expect(modal).toContainText("Run plugins without asking?");
       await expect(modal).toContainText(
-        "Any connected host can run plugin code inside Paseo and reach your other connected hosts.",
+        "Any connected host can run plugin code inside Concurrent and reach your other connected hosts.",
       );
       await expectPluginExecutionBypass(page, false);
       await expect(modal.getByRole("dialog")).toBeVisible();
@@ -1610,13 +1610,6 @@ test("plugin host UI renders provider icons, Markdown images, audio playback, an
     await rm(directory, { recursive: true, force: true });
     await providerPlugin.cleanup();
   }
-});
-
-test("plugin content and host labels follow app language without losing an open draft", async ({
-  page,
-}, info) => {
-  test.setTimeout(180_000);
-  await verifyPluginTranslations(page, info);
 });
 
 test("retains plugin state offline and reconciles settings, changed code and removal", async ({

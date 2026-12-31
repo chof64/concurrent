@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "../support/fixtures";
@@ -451,7 +452,7 @@ test.describe("Assistant link context menus and URL classification", () => {
 
       // Right-click menu labels match the unified link classification.
       await internalLink.click({ button: "right" });
-      await expectMenuItems(page, ["Open in Paseo", "Copy link"]);
+      await expectMenuItems(page, ["Open in Concurrent", "Copy link"]);
       await dismissMenu(page);
 
       const editorLink = replyLink(page, "editor link");

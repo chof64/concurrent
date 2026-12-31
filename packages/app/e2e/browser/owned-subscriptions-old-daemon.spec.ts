@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import {
   focusTerminalSurface,
@@ -29,17 +30,39 @@ interface PublishedDaemonAgent {
   close(): Promise<void>;
 }
 
+// Published upstream Paseo daemons before 0.8.0 hide non-legacy providers (including `mock`)
+// from clients advertising appVersion < 0.1.45, which rejects Concurrent's reset 0.0.1 version.
+const PUBLISHED_PASEO_COMPAT_APP_VERSION = "0.23.1";
+
+function rewriteHelloAppVersion(frame: string | Buffer): string | Buffer {
+  if (typeof frame !== "string") return frame;
+  try {
+    const parsed = JSON.parse(frame) as Record<string, unknown>;
+    if (parsed.type === "hello") {
+      return JSON.stringify({ ...parsed, appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION });
+    }
+  } catch {
+    // Pass non-JSON frames through untouched.
+  }
+  return frame;
+}
+
 async function startPublishedDaemonAgent(options: {
   publishedVersion: string;
   serverIdPrefix: string;
   repoPrefix: string;
   title: string;
+  rewriteBrowserHello?: boolean;
 }): Promise<PublishedDaemonAgent> {
   const serverId = `${options.serverIdPrefix}${randomUUID().replaceAll("-", "").slice(0, 12)}`;
   const daemon = await startIsolatedHostDaemon(serverId, {
     publishedVersion: options.publishedVersion,
   });
-  const workspace = await seedWorkspace({ repoPrefix: options.repoPrefix, port: daemon.port });
+  const workspace = await seedWorkspace({
+    repoPrefix: options.repoPrefix,
+    port: daemon.port,
+    appVersion: PUBLISHED_PASEO_COMPAT_APP_VERSION,
+  });
   const createdAgent = await workspace.client.createAgent({
     provider: "mock",
     cwd: workspace.repoPath,
@@ -60,6 +83,13 @@ async function startPublishedDaemonAgent(options: {
     daemon,
     agent,
     async seedBrowser(page, appSettings) {
+      if (options.rewriteBrowserHello) {
+        await page.routeWebSocket(new RegExp(`:${daemon.port}/ws`), (browser) => {
+          const server = browser.connectToServer();
+          browser.onMessage((frame) => server.send(rewriteHelloAppVersion(frame)));
+          server.onMessage((frame) => browser.send(frame));
+        });
+      }
       const host = buildSeededHost({
         serverId,
         endpoint: `127.0.0.1:${daemon.port}`,
@@ -106,6 +136,7 @@ test("loads history across browser reconnection while retaining old-daemon conne
     serverIdPrefix: "srv_old_pagination_",
     repoPrefix: "timeline-old-daemon-pagination-",
     title: "Published daemon pagination regression",
+    rewriteBrowserHello: true,
   });
   const { agent, serverId } = published;
 

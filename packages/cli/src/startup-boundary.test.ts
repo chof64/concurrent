@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -92,7 +93,7 @@ describe("CLI startup import boundary", () => {
       });
 
       expect(run.status, run.stderr).toBe(0);
-      expect(run.stdout).toContain("Usage: paseo");
+      expect(run.stdout).toContain("Usage: concurrent");
     },
   );
 
@@ -114,7 +115,7 @@ describe("CLI startup import boundary", () => {
             writeSync(2, loaded.map((url) => "LOAD:" + url + "\\n").join(""));
           }
         });
-        process.argv = ["node", "paseo", "--version"];
+        process.argv = ["node", "concurrent", "--version"];
         await import(${JSON.stringify(distEntry)});
       `;
       const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
@@ -129,8 +130,9 @@ describe("CLI startup import boundary", () => {
         .map((line) => line.slice("LOAD:".length))
         .filter((url) => url.startsWith("file://"));
       expect(loadedFileUrls.length).toBeGreaterThan(0);
-      // The entry resolves the Paseo home for the compile cache before it loads run.js.
-      expect(loadedFileUrls.length).toBeLessThan(13);
+      // The entry resolves the Concurrent home (via paseo-home + product-env) for the compile cache
+      // before it loads run.js.
+      expect(loadedFileUrls.length).toBeLessThan(14);
       const forbiddenLoaded = loadedFileUrls.filter(isForbiddenImport);
       expect(forbiddenLoaded).toEqual([]);
     },

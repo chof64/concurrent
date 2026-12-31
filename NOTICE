@@ -72,3 +72,6 @@ metadata) and were modified in 2026 for Concurrent (@chof64/concurrent):
 - plugins/package.json
 - plugins/*/paseo-plugin.json and plugin-examples/*/paseo-plugin.json (58 manifests;
   requirements.paseo/app lowered to the fork baseline >=0.0.1)
+- packages/app/e2e/support/fixtures/*/paseo-plugin.json and
+  packages/server/src/server/plugins/test-fixtures/*/paseo-plugin.json (7 test fixture
+  manifests; requirements.paseo lowered to >=0.0.1)
