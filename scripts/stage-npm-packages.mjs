@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   cpSync,
   existsSync,
@@ -178,6 +179,14 @@ function assertSafeOutDir(outDir, repoRoot) {
   }
 }
 
+/** Drops staged files the published manifest does not expose. */
+function removeDevOnlyPackageFiles(pkg, destRoot) {
+  if (pkg.slug !== "cli") return;
+  // The staged manifest exposes only the `concurrent` bin; drop the dev-only
+  // `paseo` shim so the tarball never carries a second, unlinked entry point.
+  rmSync(path.join(destRoot, "bin", "paseo"), { force: true });
+}
+
 export function stageNpmPackages({
   repoRoot = REPO_ROOT,
   outDir,
@@ -230,6 +239,8 @@ export function stageNpmPackages({
         filter: (filePath) => !filePath.endsWith(".map"),
       });
     }
+
+    removeDevOnlyPackageFiles(pkg, destRoot);
 
     const pkgLicense = path.join(srcRoot, "LICENSE");
     if (existsSync(pkgLicense)) {

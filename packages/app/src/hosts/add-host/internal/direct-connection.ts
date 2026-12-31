@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   buildDirectConnectionUri,
   defaultPortForDirectScheme,
@@ -64,7 +65,7 @@ export interface DirectConnectionLabels extends DirectConnectionHostLabels {
   emptyInvite: string;
 }
 
-const DEFAULT_PORT = "6767";
+const DEFAULT_PORT = "6777";
 
 export function openDirectConnection(): DirectConnectionForm {
   return { mode: "form", host: "", port: DEFAULT_PORT, useTls: false, password: "" };

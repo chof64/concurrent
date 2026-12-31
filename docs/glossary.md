@@ -1,4 +1,4 @@
-# Paseo Glossary
+# Concurrent Glossary
 
 Authoritative terminology. The UI label wins. Do not invent synonyms.
 
@@ -12,7 +12,7 @@ Authoritative terminology. The UI label wins. Do not invent synonyms.
 | **Branch off** vs **Check out**             | New-worktree ref action: start a new branch from the ref, or work on that branch directly (checking out a branch held by another worktree jumps there).                                                                                                                                           |
 | **Agent session** / **Agent**               | One instance inside a workspace; moving toward **Agent session** as canonical. Forbidden: "Task", "Job", "Run".                                                                                                                                                                                   |
 | **Session**                                 | Internal per-client daemon connection. For user-facing sessions, say **Agent session**.                                                                                                                                                                                                           |
-| **Daemon** / **Host** / **Device**          | **Daemon** is the server process (`serverId`, system contexts only). **Host** is a client connection profile. **Device** is a computer or phone running Paseo. Forbidden: "Connection" for Host.                                                                                                  |
+| **Daemon** / **Host** / **Device**          | **Daemon** is the server process (`serverId`, system contexts only). **Host** is a client connection profile. **Device** is a computer or phone running Concurrent. Forbidden: "Connection" for Host.                                                                                             |
 | **Profile**                                 | Never bare in UI. Qualify as **Agent profile** (launch bundle; forbidden: "Favourite"), **Terminal profile** (named shell command), or **Provider instance** (duplicated provider via `extends`; forbidden: "profile", "isolation").                                                              |
 | **Custom command provider**                 | User-typed ACP launch command (vs **Registry provider**). Forbidden: "custom ACP".                                                                                                                                                                                                                |
 | **Forge** / **Change request** / **MR**     | Use **forge** internally. UI uses the forge noun: GitHub/Gitea/Forgejo "PR", GitLab "MR" (never "MR" for non-GitLab).                                                                                                                                                                             |

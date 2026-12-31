@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Scheduled triggers
 description: Run Hub agents on a recurring calendar schedule in your timezone.
 nav: Schedules
@@ -18,7 +19,7 @@ When a trigger uses a custom RFC 5545 RRULE that does not match a preset, the fo
 
 ## Author a schedule in YAML
 
-Save this as `.paseo/triggers/daily-ci-digest.yml` and deploy with `paseo hub deploy`:
+Save this as `.paseo/triggers/daily-ci-digest.yml` and deploy with `concurrent hub deploy`:
 
 ```yaml
 name: daily-ci-digest
@@ -55,7 +56,7 @@ run:
 
 `schedule.tick` accepts no `connection` or `filters`. A trigger that includes `schedule.tick` cannot declare a `required: true` input because scheduled ticks supply no invocation arguments.
 
-Set `run.background: true` to create a background Paseo workspace that stays hidden from default workspace lists. Set `run.auto_archive: true` (the default) to archive the workspace when the run finishes.
+Set `run.background: true` to create a background Concurrent workspace that stays hidden from default workspace lists. Set `run.auto_archive: true` (the default) to archive the workspace when the run finishes.
 
 ## Recurrence rules
 
@@ -83,4 +84,4 @@ Set `run.background: true` to create a background Paseo workspace that stays hid
 - While a scheduled run is still active, Hub skips newly due occurrences for that trigger instead of stacking parallel runs. Once the active run completes or fails, the next future occurrence resumes. Separate triggers can still run at the same time on the same daemon.
 - After Hub downtime, Hub dispatches one catch-up run for the earliest missed occurrence and then advances to the next future occurrence. It does not replay every missed tick.
 - Include `${{ paseo.context }}` in `run.prompt` to pass `schedule.trigger_id`, `schedule.scheduled_at` (UTC), and `schedule.timezone`.
-- Hub schedules are independent of daemon-native schedules configured in Paseo.
+- Hub schedules are independent of daemon-native schedules configured in Concurrent.

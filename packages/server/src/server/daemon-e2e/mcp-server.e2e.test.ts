@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -542,7 +543,7 @@ describe("MCP Server across a restart", () => {
       await first.close();
     }
 
-    const file = path.join(first.paseoHome, "paseo.db");
+    const file = path.join(first.paseoHome, "concurrent.db");
     // Windows has no POSIX file modes.
     if (process.platform !== "win32") {
       expect((await stat(file)).mode & 0o777).toBe(0o600);

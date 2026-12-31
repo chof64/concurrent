@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createTempDir, removeTempDir } from "../test-utils/temp-dir.js";
 import path from "node:path";
 import pino from "pino";
@@ -317,7 +318,7 @@ describe("unified HTTP & MCP admission with AccessService", () => {
   test("fails closed on protected passwordless HTTP & MCP routes while permitting password or local IPC", async () => {
     const dir = await createTempDir("paseo-auth-access-", { cleanup: "manual" });
     const database = openDaemonDatabase({
-      path: path.join(dir, "paseo.db"),
+      path: path.join(dir, "concurrent.db"),
       modules: [accessSchema],
       logger: pino({ level: "silent" }),
     });

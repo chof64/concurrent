@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { compare } from "bcryptjs";
@@ -110,7 +111,7 @@ describe("DaemonPasswordStore", () => {
     ).rejects.toMatchObject({ code: "invalid_password" });
   });
 
-  test("rejects mutations with managed_by_env when PASEO_PASSWORD controls auth", async () => {
+  test("rejects mutations with managed_by_env when CONCURRENT_PASSWORD controls auth", async () => {
     const store = new DaemonPasswordStore({
       initialHash: hashDaemonPassword("env-secret"),
       managedByEnv: true,

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import { AuthenticationError } from "@getpaseo/plugin/server/authentication";
 import type { PluginServerContext, AuthenticationSource } from "@getpaseo/plugin/server";
@@ -211,7 +212,7 @@ export function registerSource(server: PluginServerContext) {
         actions: [
           {
             type: "copy_command",
-            command: `paseo auth login synthetic-login-only --method ${method}`,
+            command: `concurrent auth login synthetic-login-only --method ${method}`,
             label: "Copy CLI command",
           },
           ...(flow.isLocalClient
@@ -270,7 +271,7 @@ export function registerSource(server: PluginServerContext) {
         actions: [
           {
             type: "copy_command",
-            command: "paseo auth login synthetic-sibling",
+            command: "concurrent auth login synthetic-sibling",
             label: "Copy sibling command",
           },
         ],

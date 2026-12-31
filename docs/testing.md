@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Testing
 
 Tests prove user-visible or API-visible behavior. Work in vertical TDD slices (one test, one implementation, repeat), keep assertions deterministic (`toEqual`, no `toBeDefined` or conditional branches), and fix flaky tests instead of deleting them.
@@ -18,7 +20,7 @@ The smoke harness is an external observer of the production launch path. Do not 
 Linux CI runs on Ubuntu 24.04 twice: once with AppArmor user namespace restrictions enabled, once with user namespaces available. It tests `.deb`, AppImage (`--appimage-extract-and-run`), extracted tar, and RPM (`rpm --install --nodeps`, verifying payload and postinstall). Never `chmod 4755 chrome-sandbox` in the harness; run installers as root and launches as an ordinary user so restricted-host regressions stay visible.
 
 ```bash
-PASEO_DESKTOP_SMOKE=1 PASEO_DESKTOP_SMOKE_ARTIFACT_DIR=/tmp/paseo-desktop-smoke \
+PASEO_DESKTOP_SMOKE=1 PASEO_DESKTOP_SMOKE_ARTIFACT_DIR=/tmp/concurrent-desktop-smoke \
   npm run build:desktop -- --publish never --linux --x64 --dir
 ```
 
@@ -69,7 +71,7 @@ Playwright notes:
 
 ## Ad-hoc daemon testing
 
-Use `createTestPaseoDaemon` and `DaemonClient` from `packages/server/src/server/test-utils/` to drive an isolated in-process daemon in tests. Never restart the main daemon on port `6767` or the dev daemon on port `6768`.
+Use `createTestPaseoDaemon` and `DaemonClient` from `packages/server/src/server/test-utils/` to drive an isolated in-process daemon in tests. Never restart the main daemon (Concurrent `6767` / Concurrent `6777`) or the dev daemon on port `6778`.
 
 - Pass `appVersion: "0.1.45"` or newer to `DaemonClient` when testing non-legacy providers; older or missing versions hide them.
 - Call `client.fetchAgents({ subscribe: {} })` when a test needs agent subscriptions; `daemon-test-context.ts` runs it automatically.

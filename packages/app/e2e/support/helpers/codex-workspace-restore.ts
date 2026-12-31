@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -236,7 +237,7 @@ async function createCodexRestoreJourney(page: Page, client: SeedDaemonClient, i
           contentType: "application/json",
         });
         await info.attach("daemon-log", {
-          body: await readFile(path.join(process.env.E2E_PASEO_HOME!, "daemon.log")),
+          body: await readFile(path.join(process.env.E2E_CONCURRENT_HOME!, "daemon.log")),
           contentType: "text/plain",
         });
       } catch (error) {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   classifyOpenAiBaseUrl,
   hasOpenAiBaseUrlOriginChanged,
@@ -10,6 +11,7 @@ import {
   SpeechTtsConfigSchema,
   type PersistedConfig,
 } from "../persisted-config.js";
+import { expandProductEnvKeys } from "../product-env.js";
 import { resolveRequestedSpeechProviders, resolveSpeechConfig } from "./speech-config-resolver.js";
 import type { SpeechService } from "./speech-runtime.js";
 import { LocalSttModelIdSchema, LocalTtsModelIdSchema } from "./providers/local/models.js";
@@ -54,30 +56,31 @@ export function readSpeechSettings(persisted: PersistedConfig, env: NodeJS.Proce
     const name = names.find((candidate) => env[candidate]?.trim());
     if (name) envOverrides[path] = name;
   };
-  recordOverride("features.dictation.enabled", ["PASEO_DICTATION_ENABLED"]);
-  recordOverride("features.voiceMode.enabled", ["PASEO_VOICE_MODE_ENABLED"]);
-  recordOverride("features.voiceMode.turnDetection.provider", [
-    "PASEO_VOICE_TURN_DETECTION_PROVIDER",
-  ]);
+  recordOverride("features.dictation.enabled", expandProductEnvKeys(["DICTATION_ENABLED"]));
+  recordOverride("features.voiceMode.enabled", expandProductEnvKeys(["VOICE_MODE_ENABLED"]));
+  recordOverride(
+    "features.voiceMode.turnDetection.provider",
+    expandProductEnvKeys(["VOICE_TURN_DETECTION_PROVIDER"]),
+  );
 
   function readSite(
     site: Record<string, unknown> | undefined,
     provider: string,
     path: string,
     kind: "stt" | "tts",
-    providerEnv: string,
-    localModelEnv: string,
+    providerEnvs: string[],
+    localModelEnvs: string[],
   ) {
-    recordOverride(`${path}.provider`, [providerEnv]);
+    recordOverride(`${path}.provider`, providerEnvs);
     const configured = site?.provider === provider ? site : undefined;
     const { apiKey, ...fields } = configured ?? {};
     const openaiModelEnv = kind === "stt" ? "STT_MODEL" : "TTS_MODEL";
-    recordOverride(`${path}.model`, [provider === "openai" ? openaiModelEnv : localModelEnv]);
+    recordOverride(`${path}.model`, provider === "openai" ? [openaiModelEnv] : localModelEnvs);
     if (kind === "stt") {
       const languageVars =
         path === "features.dictation.stt"
-          ? ["PASEO_DICTATION_LANGUAGE"]
-          : ["PASEO_VOICE_LANGUAGE", "PASEO_DICTATION_LANGUAGE"];
+          ? expandProductEnvKeys(["DICTATION_LANGUAGE"])
+          : expandProductEnvKeys(["VOICE_LANGUAGE", "DICTATION_LANGUAGE"]);
       recordOverride(`${path}.language`, languageVars);
     }
     let hasCustomBaseUrl: boolean | undefined;
@@ -103,8 +106,8 @@ export function readSpeechSettings(persisted: PersistedConfig, env: NodeJS.Proce
         recordOverride(`${path}.voice`, ["TTS_VOICE"]);
       }
     } else if (kind === "tts") {
-      recordOverride(`${path}.speakerId`, ["PASEO_VOICE_LOCAL_TTS_SPEAKER_ID"]);
-      recordOverride(`${path}.speed`, ["PASEO_VOICE_LOCAL_TTS_SPEED"]);
+      recordOverride(`${path}.speakerId`, expandProductEnvKeys(["VOICE_LOCAL_TTS_SPEAKER_ID"]));
+      recordOverride(`${path}.speed`, expandProductEnvKeys(["VOICE_LOCAL_TTS_SPEED"]));
     }
     return {
       ...fields,
@@ -125,8 +128,8 @@ export function readSpeechSettings(persisted: PersistedConfig, env: NodeJS.Proce
           providers.dictationStt.provider,
           "features.dictation.stt",
           "stt",
-          "PASEO_DICTATION_STT_PROVIDER",
-          "PASEO_DICTATION_LOCAL_STT_MODEL",
+          expandProductEnvKeys(["DICTATION_STT_PROVIDER"]),
+          expandProductEnvKeys(["DICTATION_LOCAL_STT_MODEL"]),
         ),
       },
       voiceMode: {
@@ -145,16 +148,16 @@ export function readSpeechSettings(persisted: PersistedConfig, env: NodeJS.Proce
           providers.voiceStt.provider,
           "features.voiceMode.stt",
           "stt",
-          "PASEO_VOICE_STT_PROVIDER",
-          "PASEO_VOICE_LOCAL_STT_MODEL",
+          expandProductEnvKeys(["VOICE_STT_PROVIDER"]),
+          expandProductEnvKeys(["VOICE_LOCAL_STT_MODEL"]),
         ),
         tts: readSite(
           voiceMode?.tts,
           providers.voiceTts.provider,
           "features.voiceMode.tts",
           "tts",
-          "PASEO_VOICE_TTS_PROVIDER",
-          "PASEO_VOICE_LOCAL_TTS_MODEL",
+          expandProductEnvKeys(["VOICE_TTS_PROVIDER"]),
+          expandProductEnvKeys(["VOICE_LOCAL_TTS_MODEL"]),
         ),
       },
     },

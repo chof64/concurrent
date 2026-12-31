@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { initializeEnvironmentProxy } from "./network/index.js";
@@ -11,7 +12,7 @@ import { getProcessDiagnostics } from "./process-diagnostics.js";
 import { publishWorkerOwnerEndpoint } from "./worker-owner-endpoint.js";
 import { startThreadpoolAndDropDefaultSize } from "./daemon-threadpool.js";
 
-process.title = "Paseo Daemon";
+process.title = "Concurrent Daemon";
 
 type SupervisorLifecycleMessage =
   | {
@@ -202,7 +203,7 @@ async function main() {
           try {
             await daemon.stop({ keepTerminals });
           } finally {
-            // Withdrawn only once the owner listener is closed, as paseo.pid keeps
+            // Withdrawn only once the owner listener is closed, as concurrent.pid keeps
             // ownerEndpoint until the worker exits under a supervisor that publishes it.
             await withdrawOwnerEndpoint?.().catch((err: unknown) => {
               logger.warn({ err }, "Failed to withdraw the worker owner endpoint");

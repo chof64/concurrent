@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { currentBootId, isStampedProcessRunning, type PidLockInfo } from "./pid-lock.js";
@@ -5,9 +6,10 @@ import { writePrivateFileAtomic } from "./private-files.js";
 
 // COMPAT(legacySupervisorOwnerEndpoint): added in v0.22.0, remove after 2027-06-15.
 // An in-place upgrade keeps a supervisor up to v0.21.6 running while it respawns the new worker.
-// That supervisor drops `ownerEndpoint` from the worker's paseo:ready message, so paseo.pid names
-// only the TCP listener, which no longer accepts local credentials. The supervised worker also
-// publishes its owner endpoint in this private file. Readers use it only when paseo.pid has a
+// That supervisor drops `ownerEndpoint` from the worker's paseo:ready message, so concurrent.pid
+// names only the TCP listener, which no longer accepts local credentials. The supervised worker
+// also publishes its owner endpoint in this private file. Readers use it only when concurrent.pid
+// has a
 // listener but no owner endpoint, and only while the publishing worker of that supervisor runs.
 
 const RECORD_FILE_NAME = "worker-owner-endpoint.json";

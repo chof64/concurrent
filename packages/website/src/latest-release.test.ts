@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   getLatestAndroidVersionFromReleases,
@@ -17,7 +18,7 @@ function release({
   const tag = `v${version}`;
   return {
     tag_name: tag,
-    assets: hasApk ? [{ name: `paseo-${tag}-android.apk` }] : [],
+    assets: hasApk ? [{ name: `concurrent-${tag}-android.apk` }] : [],
     prerelease,
     draft: false,
   };
@@ -35,13 +36,23 @@ function desktopRelease({
   return {
     tag_name: `v${version}`,
     assets: [
-      { name: `Paseo-${version}-arm64.dmg` },
-      { name: "Paseo-x86_64.AppImage" },
-      { name: `Paseo-Setup-${version}-x64.exe` },
-      { name: `Paseo-Setup-${version}-arm64.exe` },
+      { name: `Concurrent-${version}-arm64.dmg` },
+      { name: `Concurrent-${version}-x64.dmg` },
+      { name: "Concurrent-x86_64.AppImage" },
+      { name: `Concurrent-Setup-${version}-x64.exe` },
+      { name: `Concurrent-Setup-${version}-arm64.exe` },
     ],
     prerelease,
     draft,
+  };
+}
+
+function macOnlyRelease({ version }: { version: string }): GitHubRelease {
+  return {
+    tag_name: `v${version}`,
+    assets: [{ name: `Concurrent-${version}-arm64.dmg` }],
+    prerelease: false,
+    draft: false,
   };
 }
 
@@ -67,6 +78,23 @@ describe("selectStableRelease", () => {
     ]);
 
     expect(stable.version).toBe("0.2.4");
-    expect(stable.windowsArm64Asset).toBe("Paseo-Setup-0.2.4-arm64.exe");
+    expect(stable.windowsArm64Asset).toBe("Concurrent-Setup-0.2.4-arm64.exe");
+  });
+
+  it("accepts a mac-only release and leaves the other platforms empty", () => {
+    const stable = selectStableRelease([macOnlyRelease({ version: "0.3.1" })]);
+
+    expect(stable.version).toBe("0.3.1");
+    expect(stable.macIntelDmgAsset).toBeNull();
+    expect(stable.linuxAppImageAsset).toBeNull();
+    expect(stable.windowsX64Asset).toBeNull();
+    expect(stable.windowsArm64Asset).toBeNull();
+  });
+
+  it("discovers the Intel disk image when the release has one", () => {
+    const stable = selectStableRelease([desktopRelease({ version: "0.2.4" })]);
+
+    expect(stable.macIntelDmgAsset).toBe("Concurrent-0.2.4-x64.dmg");
+    expect(stable.linuxAppImageAsset).toBe("Concurrent-x86_64.AppImage");
   });
 });

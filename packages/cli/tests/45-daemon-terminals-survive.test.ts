@@ -1,7 +1,8 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
- * Terminals survive `paseo daemon restart` and `stop --keep-terminals`; `restart
+ * Terminals survive `concurrent daemon restart` and `stop --keep-terminals`; `restart
  * --kill-terminals`, `stop` and `stop --force` close them. Runs the built CLI and daemon in a
  * throwaway home; every process it starts is stopped in `finally`.
  */
@@ -68,7 +69,7 @@ async function paseo(args: string[], expectSuccess = true) {
     assert.equal(
       result.exitCode,
       0,
-      `paseo ${args.join(" ")} failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
+      `concurrent ${args.join(" ")} failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
     );
   }
   return result;

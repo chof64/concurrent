@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test, vi } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { spawn } from "node:child_process";
@@ -504,7 +505,7 @@ test("runnable example supports headless login and explicit local home selection
     const localHome = c.daemon.paseoHome;
     // The in-process test daemon has no supervisor; publish its real instance for CLI local selection.
     await writeFile(
-      join(localHome, "paseo.pid"),
+      join(localHome, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),
@@ -649,7 +650,7 @@ test("lost input and cancellation replies preserve recovery and interruption sem
     expect(dropped).toBe(true);
     expect(output).toContain("Cancellation: unknown");
     expect(output).toContain("Cancellation could not be confirmed");
-    expect(output).toContain(`paseo auth observe ${browser.id} --wait`);
+    expect(output).toContain(`concurrent auth observe ${browser.id} --wait`);
     expect((await c.observe(browser.id)).state).toBe("cancelled");
   } finally {
     interruptedTerminal?.kill();
@@ -767,7 +768,7 @@ test("CLI formats env_override, copy_command actions, and forwards isLocalClient
       expect.arrayContaining([
         {
           type: "copy_command",
-          command: "paseo auth login synthetic-login-only --method command",
+          command: "concurrent auth login synthetic-login-only --method command",
           label: "Copy CLI command",
         },
         {
@@ -779,7 +780,7 @@ test("CLI formats env_override, copy_command actions, and forwards isLocalClient
     );
     const humanObserved = await c.run(["auth", "observe", localAttemptId]);
     expect(humanObserved.stdout).toContain(
-      "Copy CLI command: paseo auth login synthetic-login-only --method command",
+      "Copy CLI command: concurrent auth login synthetic-login-only --method command",
     );
     expect((await c.run(["auth", "cancel", localAttemptId, "--json"])).code).toBe(0);
 
@@ -799,7 +800,7 @@ test("CLI formats env_override, copy_command actions, and forwards isLocalClient
       expect.arrayContaining([
         {
           type: "copy_command",
-          command: "paseo auth login synthetic-login-only --method command",
+          command: "concurrent auth login synthetic-login-only --method command",
           label: "Copy CLI command",
         },
         {
@@ -841,7 +842,7 @@ test("CLI formats env_override, copy_command actions, and forwards isLocalClient
     });
     const localHome = c.daemon.paseoHome;
     await writeFile(
-      join(localHome, "paseo.pid"),
+      join(localHome, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),

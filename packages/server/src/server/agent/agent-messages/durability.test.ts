@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { access, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -36,7 +37,7 @@ const openDatabases: DaemonDatabase[] = [];
 
 function openQueueDatabase(paseoHome: string): DaemonDatabase {
   const database = openDaemonDatabase({
-    path: join(paseoHome, "paseo.db"),
+    path: join(paseoHome, "concurrent.db"),
     modules: [agentMessageQueueSchema],
     logger: createTestLogger(),
   });
@@ -113,7 +114,7 @@ function trackWrites(store: AgentMessageQueueStore) {
   return { store: tracked, settle };
 }
 
-/** One daemon process over `paseo.db` in `paseoHome`. Open another to restart it. */
+/** One daemon process over `concurrent.db` in `paseoHome`. Open another to restart it. */
 function openDaemon(paseoHome: string, options: DaemonOptions = {}) {
   const database = openQueueDatabase(paseoHome);
   const sqliteStore = createSqliteAgentMessageQueueStore(database);
@@ -930,7 +931,7 @@ test("clearedMessageIds purges pre-archive idle, Stop-held, and live-unarchived 
   await third.delivery.close();
 });
 
-test("recreating paseo.db while agent metadata survives does not falsely discard new work on restart", async () => {
+test("recreating concurrent.db while agent metadata survives does not falsely discard new work on restart", async () => {
   const home = await createHome();
   const first = openDaemon(home, { running: true, failClearRecipient: () => true });
   await queue(first.delivery, "old-before-archive", { recipientId: "active-after-recreate" });
@@ -941,11 +942,11 @@ test("recreating paseo.db while agent metadata survives does not falsely discard
   expect(clearedIds).toEqual(["old-before-archive"]);
   await first.delivery.close();
 
-  // Delete and recreate paseo.db while agent JSON still carries clearedIds.
+  // Delete and recreate concurrent.db while agent JSON still carries clearedIds.
   for (const db of openDatabases.splice(0)) db.close();
-  await rm(join(home, "paseo.db"), { force: true });
-  await rm(join(home, "paseo.db-wal"), { force: true });
-  await rm(join(home, "paseo.db-shm"), { force: true });
+  await rm(join(home, "concurrent.db"), { force: true });
+  await rm(join(home, "concurrent.db-wal"), { force: true });
+  await rm(join(home, "concurrent.db-shm"), { force: true });
 
   const second = openDaemon(home, { running: true });
   await second.delivery.start();

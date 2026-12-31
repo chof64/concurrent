@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * Phase 2: Daemon Command Tests
@@ -234,7 +235,7 @@ try {
       relay: { ...config.daemon?.relay, enabled: false },
     };
     await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`, "utf-8");
-    // A supervised daemon owns and heartbeats paseo.pid. Launch the worker
+    // A supervised daemon owns and heartbeats concurrent.pid. Launch the worker
     // directly so this fixture naturally has a reachable daemon without a PID file.
     const workerEntry = resolveDaemonWorkerEntry();
     const workerArgs = workerEntry.endsWith(".ts")
@@ -297,7 +298,7 @@ try {
       const nestedReload = await daemonCommand(["reload", "--host", listen, "--json"]);
       assert.strictEqual(nestedReload.exitCode, 0, nestedReload.stderr);
       assert.deepStrictEqual(JSON.parse(nestedReload.stdout), {
-        restartCommand: `paseo daemon restart --host ${JSON.stringify(listen)}`,
+        restartCommand: `concurrent daemon restart --host ${JSON.stringify(listen)}`,
         appliedPaths: ["daemon.browserTools.enabled"],
         restartRequiredPaths: [],
         overrideControlledPaths: ["daemon.listen"],
@@ -310,7 +311,7 @@ try {
       });
       assert.strictEqual(aliasReload.exitCode, 0, aliasReload.stderr);
       assert.deepStrictEqual(JSON.parse(aliasReload.stdout), {
-        restartCommand: `paseo daemon restart --host ${JSON.stringify(listen)}`,
+        restartCommand: `concurrent daemon restart --host ${JSON.stringify(listen)}`,
         appliedPaths: ["daemon.browserTools.enabled"],
         restartRequiredPaths: [],
         overrideControlledPaths: [],
@@ -319,7 +320,7 @@ try {
       const yamlReload = await daemonCommand(["reload", "--host", listen, "--format", "yaml"]);
       assert.strictEqual(yamlReload.exitCode, 0, yamlReload.stderr);
       assert.deepStrictEqual(YAML.parse(yamlReload.stdout), {
-        restartCommand: `paseo daemon restart --host ${JSON.stringify(listen)}`,
+        restartCommand: `concurrent daemon restart --host ${JSON.stringify(listen)}`,
         appliedPaths: [],
         restartRequiredPaths: [],
         overrideControlledPaths: [],
@@ -394,7 +395,7 @@ try {
       const { error } = JSON.parse(refused.stderr);
       assert.strictEqual(error.code, "PASSWORD_TTY_REQUIRED");
       assert.match(error.message, /needs a terminal/);
-      assert.match(error.details, /PASEO_PASSWORD/);
+      assert.match(error.details, /CONCURRENT_PASSWORD/);
       assert.strictEqual(existsSync(join(pipedHome, "config.json")), false);
     } finally {
       await rm(pipedHome, { recursive: true, force: true });

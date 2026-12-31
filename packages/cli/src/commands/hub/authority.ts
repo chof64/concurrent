@@ -1,6 +1,8 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { HubCredentialStore } from "./credentials.js";
 import { HubCommandError } from "./error.js";
 import { normalizeHubOrigin } from "./origin.js";
+import { readProductEnv } from "@getpaseo/server/daemon-files";
 
 export interface HubAuthorityOptions {
   origin?: string;
@@ -16,19 +18,19 @@ interface ResolveHubInput {
 export const DEFAULT_HUB_ORIGIN = "https://hub.paseo.sh";
 
 export function resolveHubOrigin(input: ResolveHubInput): string {
-  const configuredOrigin = input.options.origin ?? input.env.PASEO_HUB_URL;
+  const configuredOrigin = input.options.origin ?? readProductEnv(input.env, "HUB_URL");
   const selectedOrigin =
     configuredOrigin ?? input.credentials.active()?.origin ?? DEFAULT_HUB_ORIGIN;
   return normalizeHubOrigin(selectedOrigin);
 }
 
 export function resolveHubCredential(input: ResolveHubInput & { origin: string }): string {
-  const explicitCredential = input.options.apiKey ?? input.env.PASEO_HUB_API_KEY;
+  const explicitCredential = input.options.apiKey ?? readProductEnv(input.env, "HUB_API_KEY");
   if (explicitCredential !== undefined) return explicitCredential;
   const stored = input.credentials.get(input.origin);
   if (stored !== null) return stored.credential;
   throw new HubCommandError(
     "HUB_API_KEY_REQUIRED",
-    `No stored Hub login matches ${input.origin}. Run \`paseo hub login ${input.origin}\`, pass --api-key <secret>, or set PASEO_HUB_API_KEY.`,
+    `No stored Hub login matches ${input.origin}. Run \`concurrent hub login ${input.origin}\`, pass --api-key <secret>, or set CONCURRENT_HUB_API_KEY.`,
   );
 }

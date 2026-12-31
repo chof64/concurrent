@@ -5368,7 +5368,7 @@ test("project.remove.request keeps the project when disposal leaves a directory 
   }
 });
 
-test("create paseo worktree response preserves an explicit non-Git project", async () => {
+test("create concurrent worktree response preserves an explicit non-Git project", async () => {
   const emitted: SessionOutboundMessage[] = [];
   const createdAt = "2026-05-12T12:00:00.000Z";
   vi.setSystemTime(new Date(createdAt));

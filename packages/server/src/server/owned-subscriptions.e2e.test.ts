@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   MockLoadTestAgentClient,
   MockLoadTestAgentSession,
@@ -1598,7 +1599,7 @@ test("a delete that cannot remove the agent's history fails and leaves the agent
   const daemon = await createTestPaseoDaemon({ mcpEnabled: false });
   const admin = new DaemonClient({ url: `ws://127.0.0.1:${daemon.port}/ws` });
   // A second connection to the daemon's database makes the history delete fail.
-  const database = new DatabaseSync(path.join(daemon.paseoHome, "paseo.db"));
+  const database = new DatabaseSync(path.join(daemon.paseoHome, "concurrent.db"));
   try {
     await admin.connect();
     const agent = await admin.createAgent({ provider: "codex", cwd: daemon.workDir });

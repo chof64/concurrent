@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 name: Release Mobile
 
 on:
@@ -33,7 +34,7 @@ jobs:
       build_id: ${{ needs.build_ios.outputs.build_id }}
       profile: production
       external_groups:
-        - Paseo Beta
+        - Concurrent Beta
       submit_beta_review: true
       wait_processing_timeout_seconds: 3600
 

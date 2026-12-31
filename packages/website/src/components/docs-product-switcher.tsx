@@ -6,7 +6,7 @@ import { PaseoHubMark } from "~/components/paseo-brand";
 import { type DocsProductId, getDocsProducts } from "~/docs";
 import { useLocale, useLocalizePath } from "~/i18n";
 
-// Paseo (core) has a neutral icon so the Paseo logo appears once on the page.
+// Concurrent (core) has a neutral icon so the Paseo logo appears once on the page.
 const PRODUCT_ICONS: Record<DocsProductId, ComponentType<{ className?: string }>> = {
   core: Layers,
   hub: PaseoHubMark,

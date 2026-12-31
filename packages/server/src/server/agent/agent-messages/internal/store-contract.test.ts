@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { access, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -39,7 +40,7 @@ async function createTempHome(): Promise<string> {
 
 function openQueueDatabase(home: string): DaemonDatabase {
   const database = openDaemonDatabase({
-    path: join(home, "paseo.db"),
+    path: join(home, "concurrent.db"),
     modules: [agentMessageQueueSchema],
     logger: createTestLogger(),
   });
@@ -718,7 +719,7 @@ describe("createSqliteAgentMessageQueueStore persistence & schema", () => {
       migrations: agentMessageQueueSchema.migrations.slice(0, 1),
     };
     const legacy = openDaemonDatabase({
-      path: join(home, "paseo.db"),
+      path: join(home, "concurrent.db"),
       modules: [beforeAuthors],
       logger: createTestLogger(),
     });
@@ -839,7 +840,7 @@ describe("createSqliteAgentMessageQueueStore persistence & schema", () => {
   test("registers agent_message_queues schema alongside timelineSchema and leaves empty recipients untouched", async () => {
     const home = await createTempHome();
     const database = openDaemonDatabase({
-      path: join(home, "paseo.db"),
+      path: join(home, "concurrent.db"),
       modules: [timelineSchema, agentMessageQueueSchema],
       logger: createTestLogger(),
     });

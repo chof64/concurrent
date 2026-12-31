@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
 import type { CheckoutStatusPayload } from "@/git/use-status-query";
@@ -16,7 +17,7 @@ describe("resolveNewAgentWorkingDir", () => {
     expect(resolveNewAgentWorkingDir("/repo/.paseo/worktrees/feature", null)).toBe("/repo");
   });
 
-  it("supports windows-style paseo worktree paths without checkout metadata", () => {
+  it("supports windows-style concurrent worktree paths without checkout metadata", () => {
     expect(resolveNewAgentWorkingDir("C:\\Users\\me\\repo\\.paseo\\worktrees\\feature", null)).toBe(
       "C:\\Users\\me\\repo",
     );

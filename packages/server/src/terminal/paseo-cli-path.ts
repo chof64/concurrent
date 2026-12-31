@@ -1,11 +1,15 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve as resolvePath } from "node:path";
+import { readProductEnv } from "../server/product-env.js";
 
-// Where the Paseo CLI lives, for the PATH entry every terminal gets. Kept apart from terminal.ts
-// so the daemon can resolve it without loading node-pty.
+// Where the Concurrent CLI lives, for the PATH entry every terminal gets. Kept apart from
+// terminal.ts so the daemon can resolve it without loading node-pty.
 
 const require = createRequire(import.meta.url);
+// The staged fork package first (an installed Concurrent), then the workspace spelling (dev).
+const CONCURRENT_CLI_BIN_ENTRY = "@chof64/concurrent-cli/bin/concurrent";
 const PASEO_CLI_BIN_ENTRY = "@getpaseo/cli/bin/paseo";
 
 export function resolveExternalProcessPath(filePath: string): string {
@@ -18,7 +22,7 @@ export function resolvePaseoCliBinDir(): string | null {
 }
 
 export function resolvePaseoCliExecutablePath(): string | null {
-  const configuredCli = process.env.PASEO_CLI?.trim();
+  const configuredCli = readProductEnv(process.env, "CLI")?.trim();
   if (configuredCli) {
     return resolvePath(configuredCli);
   }
@@ -41,11 +45,14 @@ export function resolvePaseoCliExecutablePath(): string | null {
 }
 
 function resolvePaseoCliBinEntrypoint(): string | null {
-  try {
-    return require.resolve(PASEO_CLI_BIN_ENTRY);
-  } catch {
-    return null;
+  for (const entry of [CONCURRENT_CLI_BIN_ENTRY, PASEO_CLI_BIN_ENTRY]) {
+    try {
+      return require.resolve(entry);
+    } catch {
+      // Try the next spelling.
+    }
   }
+  return null;
 }
 
 function findNpmBinDir(startPath: string): string | null {
@@ -79,5 +86,7 @@ function resolvePaseoCliShim(binDir: string): string | null {
 }
 
 function paseoCliShimNames(): string[] {
-  return process.platform === "win32" ? ["paseo.cmd", "paseo.exe", "paseo"] : ["paseo"];
+  return process.platform === "win32"
+    ? ["concurrent.cmd", "concurrent.exe", "concurrent", "paseo.cmd", "paseo.exe", "paseo"]
+    : ["concurrent", "paseo"];
 }

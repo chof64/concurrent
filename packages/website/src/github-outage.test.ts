@@ -9,9 +9,9 @@ const RELEASES = [
     prerelease: false,
     draft: false,
     assets: [
-      { name: "Paseo-1.2.3-arm64.dmg" },
-      { name: "Paseo-x86_64.AppImage" },
-      { name: "Paseo-Setup-1.2.3-x64.exe" },
+      { name: "Concurrent-1.2.3-arm64.dmg" },
+      { name: "Concurrent-x86_64.AppImage" },
+      { name: "Concurrent-Setup-1.2.3-x64.exe" },
     ],
   },
 ];
@@ -21,7 +21,7 @@ const NIGHTLY_WITH_RECORD = {
   tag_name: `v${NIGHTLY}`,
   prerelease: true,
   draft: false,
-  assets: [{ name: `Paseo-${NIGHTLY}-android.apk` }, { name: "nightly.json" }],
+  assets: [{ name: `Concurrent-${NIGHTLY}-android.apk` }, { name: "nightly.json" }],
 };
 
 /** A GitHub that refuses or serves every request, and remembers what it was asked. */

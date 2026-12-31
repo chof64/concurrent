@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import http from "node:http";
 import net from "node:net";
@@ -2018,7 +2019,7 @@ describe("queued send_agent_prompt closure notifications", () => {
     }
   }, 30_000);
 
-  test("persisted archivedQueueIds prevents stale idle and Stop-held replay after failed SQLite clear across restart while preserving post-archive sends and paseo.db recreation", async () => {
+  test("persisted archivedQueueIds prevents stale idle and Stop-held replay after failed SQLite clear across restart while preserving post-archive sends and concurrent.db recreation", async () => {
     const paseoHomeRoot = await mkdtemp(path.join(os.tmpdir(), "paseo-archive-ids-restart-"));
     let idleTargetId = "";
     let heldTargetId = "";
@@ -2066,7 +2067,7 @@ describe("queued send_agent_prompt closure notifications", () => {
 
       // Fault real SQLite DELETE on agent_message_queue_items for idleTarget and heldTarget.
       const faultDb = openDaemonDatabase({
-        path: path.join(paseoHome, "paseo.db"),
+        path: path.join(paseoHome, "concurrent.db"),
         modules: [agentMessageQueueSchema],
         logger: pino({ level: "silent" }),
       });
@@ -2117,7 +2118,7 @@ describe("queued send_agent_prompt closure notifications", () => {
 
     // Remove the fault trigger before restart (simulating transient SQLite failure now recovered).
     const clearTriggerDb = openDaemonDatabase({
-      path: path.join(paseoHome, "paseo.db"),
+      path: path.join(paseoHome, "concurrent.db"),
       modules: [agentMessageQueueSchema],
       logger: pino({ level: "silent" }),
     });
@@ -2175,11 +2176,11 @@ describe("queued send_agent_prompt closure notifications", () => {
       await second.stop();
     }
 
-    // Simulate recreating paseo.db while agent JSON survives (even with stale archivedQueueIds on disk):
+    // Simulate recreating concurrent.db while agent JSON survives (even with stale archivedQueueIds on disk):
     // new work getting seq = 1 in the fresh DB must NOT be discarded on restart.
-    await rm(path.join(paseoHome, "paseo.db"), { force: true });
-    await rm(path.join(paseoHome, "paseo.db-wal"), { force: true });
-    await rm(path.join(paseoHome, "paseo.db-shm"), { force: true });
+    await rm(path.join(paseoHome, "concurrent.db"), { force: true });
+    await rm(path.join(paseoHome, "concurrent.db-wal"), { force: true });
+    await rm(path.join(paseoHome, "concurrent.db-shm"), { force: true });
 
     const third = await openQueuedDaemon({
       paseoHomeRoot,

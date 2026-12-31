@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
@@ -18,7 +19,7 @@ import { daemonLaunchEnvironment } from "./config-environment.js";
 import { ensurePrivateDirectory } from "./private-files.js";
 import { withWorkerOwnerEndpoint } from "./worker-owner-endpoint.js";
 
-// How often startDaemonInstance rereads paseo.pid while a daemon boots. The launch waits half of
+// How often startDaemonInstance rereads concurrent.pid while a daemon boots. The launch waits half of
 // this on average after the daemon is ready, and a read costs far less. Polling behaves the same
 // on macOS, Linux, and Windows, unlike file watching.
 const START_POLL_INTERVAL_MS = 10;
@@ -316,7 +317,7 @@ export async function startDaemonInstance(input: {
         if (acquired) throw await notReady(input.home, acquired);
         throw new DaemonInstanceError(
           "DAEMON_NOT_READY",
-          `Supervisor PID ${child.pid} remains running but has not published its lock for ${input.home}. Logs: ${await daemonLogPath(input.home)}. Check paseo daemon status --home ${JSON.stringify(input.home)}. Stop with paseo daemon stop --home ${JSON.stringify(input.home)} once its lock is published, or signal this PID.`,
+          `Supervisor PID ${child.pid} remains running but has not published its lock for ${input.home}. Logs: ${await daemonLogPath(input.home)}. Check concurrent daemon status --home ${JSON.stringify(input.home)}. Stop with concurrent daemon stop --home ${JSON.stringify(input.home)} once its lock is published, or signal this PID.`,
         );
       }
       await delay(START_POLL_INTERVAL_MS, undefined, { signal });

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Monitor } from "lucide-react";
 import * as React from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -137,7 +138,7 @@ function ServerInstallButton() {
       trigger={trigger}
       title={t("landing.getStarted.serverInstallTitle")}
       description={t("landing.getStarted.serverInstallDescription")}
-      command="npm install -g @getpaseo/cli && paseo"
+      command="npm install -g @chof64/concurrent-cli && concurrent"
       footnote={footnote}
     />
   );

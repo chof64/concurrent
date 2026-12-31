@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
@@ -29,7 +30,7 @@ describe("CredentialStore", () => {
 
   beforeEach(async () => {
     home = await mkdtemp(path.join(os.tmpdir(), "paseo-credentials-"));
-    file = path.join(home, "paseo.db");
+    file = path.join(home, "concurrent.db");
     database = openDatabase();
     nowMs = Date.parse("2026-01-01T00:00:00.000Z");
   });
@@ -94,7 +95,7 @@ describe("CredentialStore", () => {
     ]);
     // Windows has no POSIX file modes.
     if (process.platform !== "win32") {
-      for (const name of ["paseo.db", "paseo.db-wal", "paseo.db-shm"]) {
+      for (const name of ["concurrent.db", "concurrent.db-wal", "concurrent.db-shm"]) {
         expect((await stat(path.join(home, name))).mode & 0o777, name).toBe(0o600);
       }
     }

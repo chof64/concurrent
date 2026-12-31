@@ -76,6 +76,7 @@ function cleanEnvForDesktopLaunch(): NodeJS.ProcessEnv {
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.ELECTRON_NO_ATTACH_CONSOLE;
   delete env.PASEO_NODE_ENV;
+  delete env.CONCURRENT_NODE_ENV;
   return env;
 }
 
@@ -97,7 +98,7 @@ function launchDesktop(args: string[]): void {
   const desktopApp = findDesktopApp();
   if (!desktopApp) {
     throw new Error(
-      "Concurrent desktop app not found. Install it from https://github.com/chof64/paseo/releases",
+      "Concurrent desktop app not found. Install it from https://github.com/chof64/concurrent/releases",
     );
   }
 

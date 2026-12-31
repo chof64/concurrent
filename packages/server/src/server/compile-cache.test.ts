@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
@@ -67,7 +68,7 @@ test("does not cache a program running from an AppImage mount", async () => {
   const mount = path.join(await createTempDir("paseo-appimage-"), ".mount_PaseoAbC123");
   await mkdir(mount);
   await writeFile(path.join(mount, "package.json"), '{ "type": "module" }');
-  for (const file of ["compile-cache.ts", "paseo-home.ts"]) {
+  for (const file of ["compile-cache.ts", "paseo-home.ts", "product-env.ts"]) {
     await copyFile(path.join(path.dirname(MODULE_PATH), file), path.join(mount, file));
   }
 

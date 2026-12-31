@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { hostname, tmpdir } from "node:os";
@@ -46,7 +47,7 @@ function homeWithRunningSupervisor(): { home: string; supervisor: ChildProcess }
     stdio: "ignore",
   });
   writeFileSync(
-    path.join(home, "paseo.pid"),
+    path.join(home, "concurrent.pid"),
     JSON.stringify({
       pid: supervisor.pid,
       startedAt: new Date().toISOString(),

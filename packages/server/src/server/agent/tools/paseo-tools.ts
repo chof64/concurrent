@@ -269,7 +269,9 @@ const FULL_AGENT_UUID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 const AGENT_ID_INPUT_SCHEMA = z
   .string()
-  .describe("Full agent UUID or a unique ID prefix (for example, from list_agents or paseo ls).");
+  .describe(
+    "Full agent UUID or a unique ID prefix (for example, from list_agents or concurrent ls).",
+  );
 
 function formatAmbiguousAgentMatches(ids: readonly string[]): string {
   const preview = ids.slice(0, 5).join(", ");
@@ -2487,7 +2489,7 @@ function createToolCatalog(
       title: "Send agent prompt",
       description:
         scope === "agent"
-          ? "Send a message to another agent. The response waits briefly for initial dispatch (not for turn completion) without changing your subscriptions and reports `subscribed: true | false`. Its guidance says whether the message steers the running turn, waits for it to end, or interrupts it, and whether you will be notified automatically (call subscribe_agent if you are not subscribed and want lifecycle updates). By default activeTurnBehavior is steer (or queue if the provider cannot steer); pass queue to wait for turn end. The recipient reads your messages in the order you sent them. Paseo supplies caller identity."
+          ? "Send a message to another agent. The response waits briefly for initial dispatch (not for turn completion) without changing your subscriptions and reports `subscribed: true | false`. Its guidance says whether the message steers the running turn, waits for it to end, or interrupts it, and whether you will be notified automatically (call subscribe_agent if you are not subscribed and want lifecycle updates). By default activeTurnBehavior is steer (or queue if the provider cannot steer); pass queue to wait for turn end. The recipient reads your messages in the order you sent them. Concurrent supplies caller identity."
           : "Send a prompt to an agent. With activeTurnBehavior queue, ordinary prompts wait for a running turn to end. Some provider commands can run alongside an active turn. The default is interrupt.",
       inputSchema: sendAgentPromptInputSchema,
       outputSchema: {

@@ -1,4 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
+import { readProductEnv } from "./product-env.js";
 
 const PASEO_NODE_ENV = "PASEO_NODE_ENV";
 const ELECTRON_RUN_AS_NODE = "ELECTRON_RUN_AS_NODE";
@@ -6,7 +8,9 @@ const WINDOWS_NO_DEFAULT_CWD_IN_EXE_PATH = "NoDefaultCurrentDirectoryInExePath";
 
 const RUNTIME_CONTROL_ENV_KEYS = [
   PASEO_NODE_ENV,
+  "CONCURRENT_NODE_ENV",
   "PASEO_DESKTOP_MANAGED",
+  "CONCURRENT_DESKTOP_MANAGED",
   "PASEO_SUPERVISED",
   ELECTRON_RUN_AS_NODE,
   "ELECTRON_NO_ATTACH_CONSOLE",
@@ -98,10 +102,16 @@ export function stripLinuxDesktopRuntimeEnv(
   const platform = options?.platform ?? process.platform;
   if (platform !== "linux") return;
 
-  if (env.CHROME_DESKTOP === "Paseo.desktop" || env.CHROME_DESKTOP === "paseo-desktop.desktop") {
+  if (
+    env.CHROME_DESKTOP === "Paseo.desktop" ||
+    env.CHROME_DESKTOP === "paseo-desktop.desktop" ||
+    env.CHROME_DESKTOP === "Concurrent.desktop" ||
+    env.CHROME_DESKTOP === "concurrent-desktop.desktop"
+  ) {
     delete env.CHROME_DESKTOP;
   }
   delete env.PASEO_DESKTOP_SANDBOX_REASON;
+  delete env.CONCURRENT_DESKTOP_SANDBOX_REASON;
   stripAppImageRuntimeEnv(env, { platform });
 }
 
@@ -235,6 +245,6 @@ export function buildSelfNodeCommand(
 }
 
 export function resolvePaseoNodeEnv(env: NodeJS.ProcessEnv): PaseoNodeEnv | undefined {
-  const value = env[PASEO_NODE_ENV];
+  const value = readProductEnv(env, "NODE_ENV");
   return value === "development" || value === "production" || value === "test" ? value : undefined;
 }

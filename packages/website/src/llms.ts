@@ -28,9 +28,9 @@ Run many agents in parallel, each in its own git worktree and branch. Choose a p
 
 Agents run on your own machines with your existing tools, configuration, and credentials. Work from desktop, the full native iOS and Android app, a web browser, or the CLI. The desktop app starts its local daemon automatically. For remote work, run the daemon on another machine and connect directly or through the optional end-to-end encrypted relay.
 
-Paseo supports Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, Mistral Vibe, Muse Code, and additional ACP-compatible agents. The CLI, TypeScript SDK, and MCP tools expose agent and workspace operations for automation. Plugins extend providers, workflows, and the app's interface.
+Concurrent supports Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, Mistral Vibe, Muse Code, and additional ACP-compatible agents. The CLI, TypeScript SDK, and MCP tools expose agent and workspace operations for automation. Plugins extend providers, workflows, and the app's interface.
 
-Distribution: native apps for Mac, Windows, Linux, iOS, and Android; web app; Homebrew; npm. Source: Apache-2.0 at https://github.com/getpaseo/paseo. Marketing site: https://paseo.sh.
+Distribution: native apps for Mac, Windows, Linux, iOS, and Android; web app; Homebrew; npm. Source: Apache-2.0 at https://github.com/chof64/concurrent.
 `,
     docs: "Docs",
     alternatives: "Alternatives",

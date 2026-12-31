@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { hash } from "bcryptjs";
 import { resolveDaemonVersion } from "./daemon-version.js";
 import os from "node:os";
@@ -157,7 +158,7 @@ function speechFailingToStart(): SpeechService {
   };
 }
 
-describe("paseo daemon bootstrap", () => {
+describe("concurrent daemon bootstrap", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -561,7 +562,7 @@ describe("paseo daemon bootstrap", () => {
       } finally {
         await first.close();
       }
-      await access(path.join(paseoHome, "paseo.db"));
+      await access(path.join(paseoHome, "concurrent.db"));
 
       const second = await createTestPaseoDaemon({ paseoHomeRoot, cleanup: false });
       try {
@@ -1019,11 +1020,11 @@ describe("paseo daemon bootstrap", () => {
     }
   });
 
-  // SQLite removes paseo.db's WAL file when the last connection closes cleanly.
-  test("closes paseo.db when the daemon fails to start", async () => {
+  // SQLite removes concurrent.db's WAL file when the last connection closes cleanly.
+  test("closes concurrent.db when the daemon fails to start", async () => {
     const paseoHomeRoot = await mkdtemp(path.join(os.tmpdir(), "paseo-failed-start-"));
     const paseoHome = path.join(paseoHomeRoot, ".paseo");
-    // A directory where the keypair file belongs makes construction throw after paseo.db opens.
+    // A directory where the keypair file belongs makes construction throw after concurrent.db opens.
     const keyPairPath = path.join(paseoHome, "daemon-keypair.json");
     await mkdir(path.join(keyPairPath, "blocked"), { recursive: true });
     const config: PaseoDaemonConfig = {
@@ -1047,8 +1048,8 @@ describe("paseo daemon bootstrap", () => {
           lazyTerminalWorker: true,
         }),
       ).rejects.toThrow();
-      await access(path.join(paseoHome, "paseo.db"));
-      await expect(access(path.join(paseoHome, "paseo.db-wal"))).rejects.toMatchObject({
+      await access(path.join(paseoHome, "concurrent.db"));
+      await expect(access(path.join(paseoHome, "concurrent.db-wal"))).rejects.toMatchObject({
         code: "ENOENT",
       });
     } finally {

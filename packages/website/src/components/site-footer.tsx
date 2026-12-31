@@ -96,7 +96,7 @@ export function SiteFooter({
         <div className="space-y-2">
           <ExternalLink href={DISCORD_URL}>Discord</ExternalLink>
           <ExternalLink href="https://www.reddit.com/r/PaseoAI/">Reddit</ExternalLink>
-          <ExternalLink href="https://github.com/getpaseo/paseo">GitHub</ExternalLink>
+          <ExternalLink href="https://github.com/chof64/concurrent">GitHub</ExternalLink>
         </div>
       </div>
       <div className="space-y-3">

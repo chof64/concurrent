@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,7 +23,7 @@ describe("SQLite agent subscription store", () => {
 
   async function openStore() {
     const dir = await mkdtemp(join(tmpdir(), "agent-subscriptions-sqlite-"));
-    const dbPath = join(dir, "paseo.db");
+    const dbPath = join(dir, "concurrent.db");
     const logger = createTestLogger();
     const db: DaemonDatabase = openDaemonDatabase({
       path: dbPath,

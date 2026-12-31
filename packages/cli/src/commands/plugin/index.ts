@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { expandUserPath } from "../../classify.js";
 import { createInterface } from "node:readline/promises";
@@ -171,7 +172,7 @@ async function requireInstalledPlugin(
       code: "PLUGIN_REQUIRE_FAILED",
       // The daemon can save the flag and still fail the request, so do not claim it is unset.
       message: `Installed plugin "${pluginId}", but could not confirm it is required: ${reason}`,
-      details: `Check REQUIRED in "paseo plugin ls" on the same host. If it is "no", fix the cause and run: paseo plugin require ${pluginId}`,
+      details: `Check REQUIRED in "concurrent plugin ls" on the same host. If it is "no", fix the cause and run: concurrent plugin require ${pluginId}`,
     } satisfies CommandError;
   }
 }
@@ -303,7 +304,7 @@ export async function runPluginSetRequiredCommand(
       if (!instance) {
         const subcommand = required ? "require" : "unrequire";
         throw new Error(
-          `Daemon is not running. Pass --offline to edit config.json directly: paseo plugin ${subcommand} ${pluginId} --offline`,
+          `Daemon is not running. Pass --offline to edit config.json directly: concurrent plugin ${subcommand} ${pluginId} --offline`,
           { cause: error },
         );
       }

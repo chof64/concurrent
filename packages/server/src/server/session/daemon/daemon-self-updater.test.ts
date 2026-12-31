@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -26,8 +27,8 @@ type RuntimeCall = "inspect" | "install";
 
 const globalRoot = "/global/lib";
 const globalNodeModules = `${globalRoot}/node_modules`;
-const cliPackagePath = `${globalNodeModules}/@getpaseo/cli`;
-const npmServerPackageRoot = `${cliPackagePath}/node_modules/@getpaseo/server`;
+const cliPackagePath = `${globalNodeModules}/@chof64/concurrent-cli`;
+const npmServerPackageRoot = `${cliPackagePath}/node_modules/@chof64/concurrent-server`;
 const sourceServerPackageRoot = "/repo/packages/server";
 
 function npmGlobalPaseoInstall(
@@ -111,7 +112,7 @@ describe("DaemonSelfUpdater", () => {
     const prefix = mkdtempSync(path.join(tmpdir(), "custom npm prefix "));
     onTestFinished(() => rmSync(prefix, { recursive: true, force: true }));
     const root = process.platform === "win32" ? prefix : path.join(prefix, "lib");
-    const packagePath = path.join(root, "node_modules", "@getpaseo", "cli");
+    const packagePath = path.join(root, "node_modules", "@chof64", "concurrent-cli");
     mkdirSync(packagePath, { recursive: true });
     const commands: string[][] = [];
     let version = "0.1.15";
@@ -126,7 +127,7 @@ describe("DaemonSelfUpdater", () => {
         stderr: "",
         stdout: JSON.stringify({
           path: root,
-          dependencies: { "@getpaseo/cli": { version, path: packagePath } },
+          dependencies: { "@chof64/concurrent-cli": { version, path: packagePath } },
         }),
       };
     });
@@ -152,7 +153,7 @@ describe("DaemonSelfUpdater", () => {
     const prefix = mkdtempSync(path.join(tmpdir(), "paseo-npm-prefix-"));
     onTestFinished(() => rmSync(prefix, { recursive: true, force: true }));
     const root = process.platform === "win32" ? prefix : path.join(prefix, "lib");
-    const packagePath = path.join(root, "node_modules", "@getpaseo", "cli");
+    const packagePath = path.join(root, "node_modules", "@chof64", "concurrent-cli");
     mkdirSync(packagePath, { recursive: true });
     const installs: string[] = [];
     for (const version of ["0.21.4-nightly.20261214.1", "0.21.3"]) {
@@ -165,7 +166,7 @@ describe("DaemonSelfUpdater", () => {
           stderr: "",
           stdout: JSON.stringify({
             path: root,
-            dependencies: { "@getpaseo/cli": { version, path: packagePath } },
+            dependencies: { "@chof64/concurrent-cli": { version, path: packagePath } },
           }),
         };
       });
@@ -181,7 +182,7 @@ describe("DaemonSelfUpdater", () => {
       });
       expect(result).toMatchObject({ success: true, error: null });
     }
-    expect(installs).toEqual(["@getpaseo/cli@nightly", "@getpaseo/cli@latest"]);
+    expect(installs).toEqual(["@chof64/concurrent-cli@nightly", "@chof64/concurrent-cli@latest"]);
   });
 
   test("refuses a Desktop-managed daemon without touching npm", async () => {
@@ -192,7 +193,7 @@ describe("DaemonSelfUpdater", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "This daemon is managed by Paseo Desktop. Update Paseo Desktop on the host.",
+      error: "This daemon is managed by Concurrent Desktop. Update Concurrent Desktop on the host.",
       newVersion: null,
     });
     expect(phases).toEqual([]);
@@ -221,13 +222,13 @@ describe("DaemonSelfUpdater", () => {
     const calls: RuntimeCall[] = [];
     const runtime = createRuntime({
       calls,
-      inspections: [new Error("@getpaseo/cli is not installed with npm -g on this host")],
+      inspections: [new Error("@chof64/concurrent-cli is not installed with npm -g on this host")],
     });
 
     const { result, phases } = await runUpdate({ runtime });
 
     expect(result.success).toBe(false);
-    expect(result.error).toBe("@getpaseo/cli is not installed with npm -g on this host");
+    expect(result.error).toBe("@chof64/concurrent-cli is not installed with npm -g on this host");
     expect(phases).toEqual(["starting"]);
     expect(calls).toEqual(["inspect"]);
   });
@@ -244,7 +245,7 @@ describe("DaemonSelfUpdater", () => {
     expect(result).toEqual({
       success: false,
       error:
-        "This daemon is not running from the npm global @getpaseo/cli install (global npm has 0.1.15, daemon is 0.1.96).",
+        "This daemon is not running from the npm global @chof64/concurrent-cli install (global npm has 0.1.15, daemon is 0.1.96).",
       newVersion: null,
     });
     expect(calls).toEqual(["inspect"]);
@@ -262,7 +263,7 @@ describe("DaemonSelfUpdater", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "This daemon is not running from the npm global @getpaseo/cli install.",
+      error: "This daemon is not running from the npm global @chof64/concurrent-cli install.",
       newVersion: null,
     });
     expect(calls).toEqual(["inspect"]);
@@ -278,7 +279,7 @@ describe("DaemonSelfUpdater", () => {
     expect(result).toEqual({
       success: false,
       error:
-        "The global @getpaseo/cli install is linked; self-update only supports normal npm global installs.",
+        "The global @chof64/concurrent-cli install is linked; self-update only supports normal npm global installs.",
       newVersion: null,
     });
   });

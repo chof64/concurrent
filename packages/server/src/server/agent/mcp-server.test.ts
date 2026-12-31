@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { readAllAgentTimelineItems } from "./timeline/testing.js";
 import { AgentRunState, ForegroundPromptStart } from "./agent-run-state.js";
@@ -1081,7 +1082,7 @@ describe("bundled Paseo skill", () => {
     const createAgent = lines.find((line) => line.startsWith("**`create_agent`**"));
     expect(createAgent).toContain("<provider>/<model>");
     expect(createAgent).not.toMatch(/[\w.-]+\/[\w.-]+/);
-    const commands = lines.filter((line) => line.startsWith("paseo run "));
+    const commands = lines.filter((line) => line.startsWith("concurrent run "));
     const launches = commands.map((command) => {
       expect(command).not.toMatch(/--(?:mode|model)(?:=|\s)/);
       const providers = [...command.matchAll(/--provider(?:=|\s+)(\S+)/g)];

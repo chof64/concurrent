@@ -1,8 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 
 import { ensurePrivateFile, writePrivateFileAtomicSync } from "./private-files.js";
+import { readProductEnv } from "./product-env.js";
 
 interface LoggerLike {
   child(bindings: Record<string, unknown>): LoggerLike;
@@ -27,10 +29,11 @@ function generateServerId(): string {
 }
 
 /**
- * Stable daemon identifier scoped to a given $PASEO_HOME.
+ * Stable daemon identifier scoped to a given daemon home.
  *
- * - Persisted to `$PASEO_HOME/server-id`
- * - Can be overridden via `PASEO_SERVER_ID` (useful for tests)
+ * - Persisted to `<home>/server-id`
+ * - Can be overridden via `CONCURRENT_SERVER_ID` (useful for tests; legacy `PASEO_SERVER_ID`
+ *   still works as a fallback)
  */
 export function getOrCreateServerId(
   paseoHome: string,
@@ -40,19 +43,19 @@ export function getOrCreateServerId(
   const log = getLogger(options?.logger);
   const serverIdPath = getServerIdPath(paseoHome);
 
+  // COMPAT(paseoEnvFallback): readProductEnv prefers CONCURRENT_SERVER_ID over PASEO_SERVER_ID.
+  const rawOverride = readProductEnv(env, "SERVER_ID");
   const envOverride =
-    typeof env.PASEO_SERVER_ID === "string" && env.PASEO_SERVER_ID.trim().length > 0
-      ? env.PASEO_SERVER_ID.trim()
-      : null;
+    typeof rawOverride === "string" && rawOverride.trim().length > 0 ? rawOverride.trim() : null;
 
   if (envOverride) {
     // Persist the override for consistent identity across restarts.
     if (!existsSync(serverIdPath)) {
       try {
         writePrivateFileAtomicSync(serverIdPath, `${envOverride}\n`);
-        log?.info({ serverId: envOverride }, "Persisted PASEO_SERVER_ID override");
+        log?.info({ serverId: envOverride }, "Persisted server ID override");
       } catch (error) {
-        log?.warn({ error }, "Failed to persist PASEO_SERVER_ID override");
+        log?.warn({ error }, "Failed to persist server ID override");
       }
     } else {
       ensurePrivateFile(serverIdPath);

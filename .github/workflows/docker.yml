@@ -4,12 +4,12 @@ name: Docker
 on:
   workflow_dispatch:
     inputs:
-      paseo_version:
+      concurrent_version:
         description: "Expected source version to build. Required when publish is true."
         required: false
         default: ""
       publish:
-        description: "Publish the image to GHCR. Manual publishes require paseo_version."
+        description: "Publish the image to GHCR. Manual publishes require concurrent_version."
         required: false
         default: "false"
         type: choice
@@ -28,7 +28,7 @@ on:
 # main, tag and publish runs finish. A run cancelled mid-flight leaves CANCELLED
 # checks that paint a main commit red.
 concurrency:
-  group: docker-${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && inputs.publish == 'true' && format('publish-{0}', inputs.paseo_version || github.run_id) || github.ref }}
+  group: docker-${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && inputs.publish == 'true' && format('publish-{0}', inputs.concurrent_version || github.run_id) || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') && !(github.event_name == 'workflow_dispatch' && inputs.publish == 'true') }}
 
 env:
@@ -49,7 +49,7 @@ jobs:
 
       - id: values
         env:
-          INPUT_PASEO_VERSION: ${{ inputs.paseo_version }}
+          INPUT_CONCURRENT_VERSION: ${{ inputs.concurrent_version }}
           INPUT_PUBLISH: ${{ inputs.publish }}
           INPUT_PUBLISH_LATEST: ${{ inputs.publish_latest }}
           REPO_OWNER: ${{ github.repository_owner }}
@@ -58,9 +58,9 @@ jobs:
           set -euo pipefail
 
           owner="$(printf '%s' "${REPO_OWNER}" | tr '[:upper:]' '[:lower:]')"
-          image="ghcr.io/${owner}/paseo"
+          image="ghcr.io/${owner}/concurrent"
           package_version="$(node -p "require('./package.json').version")"
-          install_version="${INPUT_PASEO_VERSION:-${package_version}}"
+          install_version="${INPUT_CONCURRENT_VERSION:-${package_version}}"
           publish=false
           publish_latest=false
           prerelease=false
@@ -75,8 +75,8 @@ jobs:
             fi
           elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             if [[ "${INPUT_PUBLISH:-false}" == "true" ]]; then
-              if [[ -z "${INPUT_PASEO_VERSION}" || "${INPUT_PASEO_VERSION}" == "latest" ]]; then
-                echo "::error::paseo_version is required for manual Docker publishes."
+              if [[ -z "${INPUT_CONCURRENT_VERSION}" || "${INPUT_CONCURRENT_VERSION}" == "latest" ]]; then
+                echo "::error::concurrent_version is required for manual Docker publishes."
                 exit 1
               fi
               publish=true
@@ -136,12 +136,12 @@ jobs:
           file: docker/base/Dockerfile
           platforms: ${{ matrix.platform }}
           build-args: |
-            PASEO_VERSION=${{ needs.setup.outputs.install_version }}
+            CONCURRENT_VERSION=${{ needs.setup.outputs.install_version }}
           tags: ${{ needs.setup.outputs.check_tag }}
           push: false
           # The check build does not export an image to attach attestations to.
           provenance: mode=max
-          cache-from: type=gha,scope=paseo
+          cache-from: type=gha,scope=concurrent
 
   publish:
     needs: setup
@@ -169,9 +169,9 @@ jobs:
           file: docker/base/Dockerfile
           platforms: ${{ env.PLATFORMS }}
           build-args: |
-            PASEO_VERSION=${{ needs.setup.outputs.install_version }}
+            CONCURRENT_VERSION=${{ needs.setup.outputs.install_version }}
           tags: ${{ needs.setup.outputs.publish_tags }}
           push: true
           provenance: mode=max
-          cache-from: type=gha,scope=paseo
-          cache-to: type=gha,scope=paseo,mode=max
+          cache-from: type=gha,scope=concurrent
+          cache-to: type=gha,scope=concurrent,mode=max

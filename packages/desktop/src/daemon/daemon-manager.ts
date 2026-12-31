@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { app, ipcMain, powerMonitor } from "electron";
@@ -131,7 +132,7 @@ function parseDesktopDaemonStopReason(
 export function isDesktopManagedDaemonRunningSync(): boolean {
   if (!ownedLaunch) return false;
   try {
-    const lock = JSON.parse(readFileSync(path.join(ownedLaunch.home, "paseo.pid"), "utf8"));
+    const lock = JSON.parse(readFileSync(path.join(ownedLaunch.home, "concurrent.pid"), "utf8"));
     return isSameDaemonInstance(lock, ownedLaunch.instance) && isProcessRunning(lock.pid);
   } catch {
     return false;
@@ -370,7 +371,7 @@ async function startDaemon(signal: AbortSignal): Promise<DesktopDaemonStatus> {
   return resolveDesktopDaemonStatus();
 }
 
-/** For a daemon just spawned from this app's bundle, paseo.pid and the app version say it all. */
+/** For a daemon just spawned from this app's bundle, concurrent.pid and the app version say it all. */
 function statusOfSpawnedDaemon(home: string, instance: DaemonInstance): DesktopDaemonStatus {
   return {
     serverId: instance.serverId ?? "",
@@ -457,7 +458,7 @@ function isReplacement(reason: DesktopDaemonStopReason): boolean {
 
 /**
  * While Desktop manages the built-in daemon, a replacement applies to every daemon Desktop
- * launched, which `paseo.pid` records as `desktopManaged`. That includes one an earlier Desktop
+ * launched, which `concurrent.pid` records as `desktopManaged`. That includes one an earlier Desktop
  * session left running. Other automatic stops apply only to a daemon this session launched.
  */
 async function replacesDesktopDaemon(

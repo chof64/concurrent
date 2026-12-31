@@ -1,9 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 const DEFAULT_PROMPT_BASE =
-  "You are running in Paseo, a graphical user interface for agents. Paseo supports Markdown with Mermaid diagrams, images, links, and tables.";
+  "You are running in Concurrent, a graphical user interface for agents. Concurrent supports Markdown with Mermaid diagrams, images, links, and tables.";
 const DEFAULT_PROMPT_ORCHESTRATION =
-  "Paseo orchestration tools are enabled for managing agents, workspaces, worktrees, and terminals. For details on using them, read the `paseo` skill.";
+  "Concurrent orchestration tools are enabled for managing agents, workspaces, worktrees, and terminals. For details on using them, read the `paseo` skill.";
 const DEFAULT_PROMPT_BROWSER =
-  "Paseo browser tools are enabled. You can open a browser tab that the user can view and share with you.";
+  "Concurrent browser tools are enabled. You can open a browser tab that the user can view and share with you.";
 
 export function composeSystemPromptParts(
   ...parts: Array<string | null | undefined>
@@ -28,7 +29,7 @@ export function composeAgentSystemPrompt(config: {
   );
 }
 
-/** Paseo's built-in prompt, naming only the tools this agent actually has. */
+/** Concurrent's built-in prompt, naming only the tools this agent actually has. */
 export function buildDefaultPaseoSystemPrompt(tools: {
   orchestration: boolean;
   browser: boolean;

@@ -1,7 +1,8 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
- * Regressions: `paseo daemon stop` acts on the selected home's ownership record,
+ * Regressions: `concurrent daemon stop` acts on the selected home's ownership record,
  * and on nothing else.
  *
  * - no record: a daemon-like process is not discovered by `ps` heuristics
@@ -19,7 +20,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir, uptime } from "node:os";
 import { join } from "node:path";
 import { connectToDaemon } from "../src/utils/client.js";
-import { envWithoutPaseo, isolatedDaemonEnv, removeDaemonHome } from "./helpers/daemon-env.ts";
+import { envWithoutDaemonEnv, isolatedDaemonEnv, removeDaemonHome } from "./helpers/daemon-env.ts";
 import { runLocalPaseo } from "./helpers/local-cli.ts";
 import { getAvailablePort } from "./helpers/network.ts";
 import { isProcessRunning, terminateChild, waitUntil } from "./helpers/process.ts";
@@ -40,14 +41,14 @@ async function paseo(home: string, args: string[]) {
   assert.strictEqual(
     result.exitCode,
     0,
-    `paseo ${args.join(" ")} failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
+    `concurrent ${args.join(" ")} failed:\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
   );
   return JSON.parse(result.stdout);
 }
 
 async function writeLock(home: string, lock: Record<string, unknown>): Promise<void> {
   await writeFile(
-    join(home, "paseo.pid"),
+    join(home, "concurrent.pid"),
     JSON.stringify({
       startedAt: new Date().toISOString(),
       hostname: "fixture",
@@ -70,7 +71,7 @@ function spawnBystander(home: string, args: string[] = []) {
         `setTimeout(() => {}, 120_000);`,
       ...args,
     ],
-    { env: { ...envWithoutPaseo(), PASEO_HOME: home }, stdio: "ignore" },
+    { env: { ...envWithoutDaemonEnv(), PASEO_HOME: home }, stdio: "ignore" },
   );
   const { pid } = child;
   assert(pid, "bystander process should have a pid");
@@ -157,7 +158,11 @@ await withHome("a dead owner's reachable worker is left running", async (home) =
     assert.strictEqual(stop.action, "not_running");
     assert.strictEqual(stop.pid, stalePid);
     assert(isProcessRunning(worker.pid), "stop must not contact the stale endpoint");
-    assert.strictEqual(existsSync(join(home, "paseo.pid")), false, "stale pid file is removed");
+    assert.strictEqual(
+      existsSync(join(home, "concurrent.pid")),
+      false,
+      "stale pid file is removed",
+    );
   } finally {
     await terminateChild(worker);
   }

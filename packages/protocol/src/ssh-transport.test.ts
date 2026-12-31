@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   buildSshTunnelArgs,
@@ -7,11 +8,11 @@ import {
 } from "./ssh-transport.js";
 
 describe("SSH transport", () => {
-  it("parses SSH targets with Paseo's default daemon port", () => {
+  it("parses SSH targets with Concurrent's default daemon port", () => {
     expect(parseSshTransportUri("ssh://deploy@example.com:2222")).toEqual({
       host: "deploy@example.com",
       sshPort: 2222,
-      daemonPort: 6767,
+      daemonPort: 6777,
     });
   });
 
@@ -26,7 +27,7 @@ describe("SSH transport", () => {
     expect(parseSshTransportUri("ssh://deploy@[2001:db8::1]:2222")).toEqual({
       host: "deploy@2001:db8::1",
       sshPort: 2222,
-      daemonPort: 6767,
+      daemonPort: 6777,
     });
   });
 
@@ -70,16 +71,16 @@ describe("SSH transport", () => {
   });
 
   it.each([
-    [{ host: "build-box", daemonPort: 6767 }, "ssh://build-box"],
+    [{ host: "build-box", daemonPort: 6777 }, "ssh://build-box"],
     [
       { host: "deploy@example.com", sshPort: 2222, daemonPort: 7777 },
       "ssh://deploy@example.com:2222?daemonPort=7777",
     ],
-    [{ host: "::1", sshPort: 2222, daemonPort: 6767 }, "ssh://[::1]:2222"],
-    [{ host: "[::1]", sshPort: 2222, daemonPort: 6767 }, "ssh://[::1]:2222"],
+    [{ host: "::1", sshPort: 2222, daemonPort: 6777 }, "ssh://[::1]:2222"],
+    [{ host: "[::1]", sshPort: 2222, daemonPort: 6777 }, "ssh://[::1]:2222"],
     [{ host: "me@[::1]", daemonPort: 7000 }, "ssh://me@[::1]?daemonPort=7000"],
-    [{ host: "me@fe80::1", daemonPort: 6767 }, "ssh://me@[fe80::1]"],
-    [{ host: "first.last+ci@box", daemonPort: 6767 }, "ssh://first.last%2Bci@box"],
+    [{ host: "me@fe80::1", daemonPort: 6777 }, "ssh://me@[fe80::1]"],
+    [{ host: "first.last+ci@box", daemonPort: 6777 }, "ssh://first.last%2Bci@box"],
   ])("serializes %o as %s and parses it back", (target, uri) => {
     expect(serializeSshTransportUri(target)).toBe(uri);
     const parsed = parseSshTransportUri(uri);

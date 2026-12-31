@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { existsSync } from "node:fs";
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -78,7 +79,7 @@ describe.skipIf(process.platform === "win32")("main process readers of a slow lo
       await mkdir(directory);
     }
     await writeFile(
-      path.join(customHome, "paseo.pid"),
+      path.join(customHome, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),

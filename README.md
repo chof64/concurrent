@@ -27,11 +27,12 @@ Concurrent selectively cherry-picks bug fixes and core improvements from [`getpa
 To keep selective upstream merges low-friction:
 
 - User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
-- Internal workspace package names (`@getpaseo/*`), protocol internals, and runtime config paths (`~/.paseo`, `paseo.json`, `PASEO_*` environment variables) are kept aligned with upstream.
+- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, and `CONCURRENT_*` environment variables (with `PASEO_*` spellings kept as legacy fallbacks).
+- Internal workspace package names (`@getpaseo/*`), protocol internals, and repository project files (`paseo.json`, `.paseo/`) are kept aligned with upstream.
 
 ## CLI
 
-Run, monitor, and steer coding agents from the terminal (`paseo` remains available as a compatibility alias):
+Run, monitor, and steer coding agents from the terminal (the published package ships only the `concurrent` command, so it installs alongside Paseo's `paseo` without conflict; this source tree also builds a `paseo` alias for development):
 
 ```bash
 concurrent run --provider claude "implement user authentication"
@@ -68,7 +69,7 @@ concurrent send <agent-id> "add tests"  # send a follow-up prompt
 npm install
 
 # Run local dev services
-npm run dev              # daemon (127.0.0.1:6768)
+npm run dev              # daemon (127.0.0.1:6778)
 npm run dev:app          # client app
 npm run dev:desktop      # Electron desktop app
 npm run dev:website      # website

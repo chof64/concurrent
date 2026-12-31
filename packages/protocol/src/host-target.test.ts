@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { isLocalHostTarget, parseHostTarget } from "./host-target.js";
 
@@ -54,7 +55,7 @@ test("SSH aliases and DNS names retain their connection semantics", () => {
 
 test("encoded SSH usernames cannot leak into the target description", () => {
   expect(parseHostTarget("ssh://alice%3Aexample-secret@my-alias").description).toBe(
-    "ssh://my-alias (daemon port 6767)",
+    "ssh://my-alias (daemon port 6777)",
   );
 });
 

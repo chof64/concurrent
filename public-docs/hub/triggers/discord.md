@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Discord triggers
 description: Start Hub agents from Discord mentions and reply in the channel or thread.
 nav: Discord
@@ -60,7 +61,7 @@ Include `${{ paseo.context }}` in `run.prompt` to pass the referenced message, t
 
 Hub posts replies in the triggering Discord channel or thread. Follow-up mentions in the same thread continue the same agent by default.
 
-Discord triggers automatically grant the `reply` tool (`discord.reply`). Declare `run.outputs.discord.reply` to enforce `max` or `required: true`. When Hub runs over HTTPS, replies include an **Open in Paseo** link.
+Discord triggers automatically grant the `reply` tool (`discord.reply`). Declare `run.outputs.discord.reply` to enforce `max` or `required: true`. When Hub runs over HTTPS, replies include an **Open in Concurrent** link.
 
 To read or post to Discord channels and forums from a schedule, webhook, or another trigger, use [Integration tools](/docs/hub/tools). To give the agent repository access, add a [`run.github` block](/docs/hub/github).
 
@@ -68,4 +69,4 @@ To read or post to Discord channels and forums from a schedule, webhook, or anot
 
 In Discord, turn on **Settings → Advanced → Developer Mode**. Right-click a server and choose **Copy Server ID** for `guild`, right-click a channel and choose **Copy Channel ID** for `channels`, and right-click a user and choose **Copy User ID** for `from_users`.
 
-`paseo hub init` selects your connected Discord server automatically and asks for your user ID.
+`concurrent hub init` selects your connected Discord server automatically and asks for your user ID.

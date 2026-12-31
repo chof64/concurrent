@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { ChildProcess, SpawnOptions } from "node:child_process";
 import { spawn as nodeSpawn } from "node:child_process";
 import { existsSync as nodeExistsSync, readdirSync as nodeReaddirSync } from "node:fs";
@@ -39,7 +40,9 @@ export interface EditorTargetRuntimeOptions {
 
 const RUNTIME_CONTROL_ENV_KEYS = [
   "PASEO_NODE_ENV",
+  "CONCURRENT_NODE_ENV",
   "PASEO_DESKTOP_MANAGED",
+  "CONCURRENT_DESKTOP_MANAGED",
   "PASEO_SUPERVISED",
   "ELECTRON_RUN_AS_NODE",
   "ELECTRON_NO_ATTACH_CONSOLE",

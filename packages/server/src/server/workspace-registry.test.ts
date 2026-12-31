@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import os from "node:os";
 import path from "node:path";
 import {
@@ -14,9 +15,9 @@ import {
   writeFileSync,
 } from "node:fs";
 
-import { beforeEach, afterEach, describe, expect, test } from "vitest";
+import { beforeEach, afterEach, describe, expect, test, vi } from "vitest";
 
-import { seedPaseoHome } from "../../../../scripts/seed-dev-home.mjs";
+import { seedConcurrentHome } from "../../../../scripts/seed-dev-home.mjs";
 import { createTestLogger } from "../test-utils/test-logger.js";
 import { writeJsonFileAtomic } from "./atomic-file.js";
 import type { DaemonDatabase } from "./database/index.js";
@@ -966,7 +967,7 @@ const NULL_OPTIONAL_WORKSPACE_FIELDS = {
   background: null,
 } as const;
 
-describe("workspace registry in paseo.db", () => {
+describe("workspace registry in concurrent.db", () => {
   let home: string;
   let database: DaemonDatabase;
 
@@ -1448,7 +1449,7 @@ describe("workspace registry import from JSON", () => {
     expect(existsSync(v2Path)).toBe(false);
     expect(JSON.parse(read(markerPath))).toMatchObject({
       migratedToSqlite: true,
-      database: "paseo.db",
+      database: "concurrent.db",
       backupFile,
     });
   }
@@ -1731,7 +1732,7 @@ describe("workspace registry import from JSON", () => {
     { migratedToSqlite: true },
     {
       migratedToSqlite: true,
-      database: "paseo.db",
+      database: "concurrent.db",
       backupFile: "workspaces.v2.json.migrated",
       migratedAt: "2026-12-22T16:31:50.503Z",
       message: "An older version starts only after the backup is copied over this file.",
@@ -1764,7 +1765,7 @@ describe("workspace registry import from JSON", () => {
     expect(read(v2Path)).toBe(raw);
   });
 
-  test("a moved home without its paseo.db fails closed and points at the backup", async () => {
+  test("a moved home without its concurrent.db fails closed and points at the backup", async () => {
     writeLegacy(v2Path, [active]);
     await open().initialize();
     const tombstone = read(markerPath);
@@ -1826,13 +1827,13 @@ describe("workspace registry import from JSON", () => {
   });
 
   test("a dev home seeded from a moved home loads its workspaces", async () => {
-    const source = openTestWorkspaceDatabase(path.join(home, "paseo.db"));
+    const source = openTestWorkspaceDatabase(path.join(home, "concurrent.db"));
     writeLegacy(v2Path, [active, archived]);
     await open(source).initialize();
     await open(source).upsert(workspace("wks_new"));
     const target = path.join(home, "seeded");
 
-    seedPaseoHome(home, target);
+    seedConcurrentHome(home, target);
 
     const seeded = createTestWorkspaceRegistry({ paseoHome: target, database });
     expect(ids(await seeded.listAll())).toEqual(["wks_active", "wks_archived", "wks_new"]);

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { TerminalReplayOptions } from "./terminal-replay.js";
 import type { TerminalRestoreOptions } from "./terminal-restore.js";
 import type { TerminalReplayMetadata } from "./terminal-replay.js";
@@ -361,7 +362,7 @@ describe("terminal-session-controller legacy terminal creation", () => {
   });
 });
 
-describe("terminal-session-controller with terminals held by a newer Paseo", () => {
+describe("terminal-session-controller with terminals held by a newer Concurrent", () => {
   const incompatible = new TerminalWorkerIncompatibleError({
     paseoVersion: "9.9.9",
     protocolVersion: 7,

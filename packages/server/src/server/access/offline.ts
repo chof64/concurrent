@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
 import pino from "pino";
@@ -56,7 +57,7 @@ function hasSavedPassword(paseoHome: string): boolean {
 }
 
 function databasePath(paseoHome: string): string {
-  return path.join(paseoHome, "paseo.db");
+  return path.join(paseoHome, "concurrent.db");
 }
 
 /** The access control a stopped daemon's home has stored. Creates nothing where none is stored. */
@@ -75,7 +76,7 @@ export async function readOfflinePolicy(input: {
 }
 
 /**
- * Opens the access state in `$PASEO_HOME/paseo.db` for a daemon that is not running, so the
+ * Opens the access state in `$CONCURRENT_HOME/concurrent.db` for a daemon that is not running, so the
  * owner can recover from a lockout. The next daemon start reads whatever this wrote.
  * Callers must not use it while a daemon owns the home.
  *

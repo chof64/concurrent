@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -500,7 +501,7 @@ describe("plugin require and unrequire commands", () => {
         }),
       );
       await writeFile(
-        path.join(home, "paseo.pid"),
+        path.join(home, "concurrent.pid"),
         JSON.stringify({
           pid: process.pid,
           startedAt: new Date().toISOString(),

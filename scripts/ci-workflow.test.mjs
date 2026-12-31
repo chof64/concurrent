@@ -490,8 +490,8 @@ test("Docker image installs the daemon closure traced from the lockfile tree", (
     "native packages resolve for the target architecture",
   );
   assert.doesNotMatch(finalStage, /\bnpm\b/, "the final stage never talks to the npm registry");
-  assert.match(finalStage, /COPY --from=\S+ \/opt\/paseo \/opt\/paseo/);
-  assert.match(finalStage, /\/usr\/local\/bin\/paseo\b/, "paseo is on PATH");
+  assert.match(finalStage, /COPY --from=\S+ \/opt\/concurrent \/opt\/concurrent/);
+  assert.match(finalStage, /\/usr\/local\/bin\/concurrent\b/, "concurrent is on PATH");
 });
 
 test("Docker checks build every published platform on a native runner without publishing", () => {
@@ -526,7 +526,7 @@ test("Docker packaging is gated to manual runs while focusing on macOS releases"
   assert.doesNotMatch(docker, /dorny\/paths-filter/);
   assert.match(
     docker,
-    /group: docker-\$\{\{ github\.workflow \}\}-\$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.publish == 'true' && format\('publish-\{0\}', inputs\.paseo_version \|\| github\.run_id\) \|\| github\.ref \}\}/,
+    /group: docker-\$\{\{ github\.workflow \}\}-\$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.publish == 'true' && format\('publish-\{0\}', inputs\.concurrent_version \|\| github\.run_id\) \|\| github\.ref \}\}/,
     "manual Docker release retries use their own concurrency group so main pushes never cancel them",
   );
   const dispatch = (publish) =>
@@ -570,7 +570,7 @@ test("stable iOS releases upload once and distribute to external testers before 
   const [distributionId, distributionLines] = uploads[0];
   const distribution = distributionLines.join("\n");
   assert.match(distribution, /^    type: testflight$/m);
-  assert.match(distribution, /external_groups:\s*\n\s+- Paseo Beta/);
+  assert.match(distribution, /external_groups:\s*\n\s+- Concurrent Beta/);
   assert.match(distribution, /^      submit_beta_review: true$/m);
   assert.match(distribution, /^      wait_processing_timeout_seconds: 3600$/m);
 

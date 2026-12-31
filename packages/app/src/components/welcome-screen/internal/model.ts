@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { AddHostCapabilities, AddHostMethod } from "@/hosts/add-host";
 
 /** `manual` opens the methods the user types or pastes, behind the QR scanner. */
@@ -41,12 +42,12 @@ export const DOCKER_GUIDE_URL = "https://paseo.sh/docs/server/docker";
 
 // A shell reads the angle brackets as redirections, so pasting this without filling in a password
 // starts nothing. A plain example value would publish a daemon anyone could sign in to.
-const DOCKER_COMMAND = `docker run -d --name paseo \\
-  -p 6767:6767 \\
-  -e PASEO_PASSWORD=<your-password> \\
-  -v "$PWD/paseo-home:/home/paseo" \\
+const DOCKER_COMMAND = `docker run -d --name concurrent \\
+  -p 6777:6777 \\
+  -e CONCURRENT_PASSWORD=<your-password> \\
+  -v "$PWD/concurrent-home:/home/concurrent" \\
   -v "$PWD:/workspace" \\
-  ghcr.io/getpaseo/paseo:latest`;
+  ghcr.io/chof64/concurrent:latest`;
 
 export type InstallStepDetail =
   /** Text to copy. `copies` is what lands on the clipboard when it is more than what is shown. */
@@ -77,9 +78,9 @@ export function installSteps(
       return [
         {
           textKey: "onboarding.install.npm.install",
-          detail: { kind: "copy", text: "npm install -g @getpaseo/cli" },
+          detail: { kind: "copy", text: "npm install -g @chof64/concurrent-cli" },
         },
-        { textKey: "onboarding.install.npm.start", detail: { kind: "copy", text: "paseo" } },
+        { textKey: "onboarding.install.npm.start", detail: { kind: "copy", text: "concurrent" } },
         {
           textKey: canScan
             ? "onboarding.install.npm.getQrCode"

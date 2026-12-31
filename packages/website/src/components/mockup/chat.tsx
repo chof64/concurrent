@@ -99,7 +99,7 @@ function ToolCallIcon({ kind }: { kind: ToolCall["kind"] }) {
 /**
  * One tool call row, drawn like the app's collapsed timeline item
  * (`packages/app/src/components/message.tsx`): icon, label, then the summary,
- * all muted and in the UI font. A Paseo call that targets another machine ends
+ * all muted and in the UI font. A Concurrent call that targets another machine ends
  * with that host's badge, which the app's row does not draw.
  */
 function ToolCallRow({ call }: { call: ToolCall }) {
@@ -119,12 +119,12 @@ export function AgentTranscript() {
   return (
     <div className="space-y-[13px] pt-[2px]">
       <Para>
-        The homepage is built. It leads with Paseo&rsquo;s actual value, then uses the product
+        The homepage is built. It leads with Concurrent&rsquo;s actual value, then uses the product
         itself to prove the story instead of falling back to generic dashboard art.
       </Para>
       <div>
         <Bullet>Reworked the hero around &ldquo;The control plane for coding agents.&rdquo;</Bullet>
-        <Bullet>Built desktop and mobile scenes from real Paseo workflows and assets.</Bullet>
+        <Bullet>Built desktop and mobile scenes from real Concurrent workflows and assets.</Bullet>
         <Bullet>Added believable agent, review, plugin, shipping, and host states.</Bullet>
         <Bullet>
           Matched the app&rsquo;s tabs, explorer, diff tree, controls, and layout rails.

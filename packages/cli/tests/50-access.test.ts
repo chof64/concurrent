@@ -1,12 +1,13 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
- * `paseo access`: access control, invitations, accounts, devices, and revocation.
+ * `concurrent access`: access control, invitations, accounts, devices, and revocation.
  *
  * Every step drives the built CLI against a real isolated daemon. The owner works through the
  * daemon's local socket (`--home`); a teammate works from their own home over TCP (`--host`),
  * pairs with a single-use invite and then reconnects with the Ed25519 key the CLI keeps for that
- * host. The offline half runs with the daemon stopped, so the commands edit `paseo.db` directly and
+ * host. The offline half runs with the daemon stopped, so the commands edit `concurrent.db` directly and
  * the next daemon start must see the result.
  */
 
@@ -269,7 +270,9 @@ try {
   }
 
   {
-    console.log("Test 9: with the daemon stopped, access edits paseo.db and the daemon sees it");
+    console.log(
+      "Test 9: with the daemon stopped, access edits concurrent.db and the daemon sees it",
+    );
     const offline = (...args: string[]) =>
       runLocalPaseo(["access", ...args, "--home", offlineHome]);
     const status = parseJson<PolicyView>(await offline("status", "--json"));

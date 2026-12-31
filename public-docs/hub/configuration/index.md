@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub configuration
 description: Author, validate, and deploy self-contained triggers from your repository with the Paseo CLI.
 nav: Overview
@@ -8,7 +9,7 @@ category: Configuration
 
 # Hub configuration
 
-Each Hub trigger is one self-contained YAML file. Edit triggers in the Hub dashboard under **Triggers**, or keep them in your repository and deploy them with `paseo hub deploy`:
+Each Hub trigger is one self-contained YAML file. Edit triggers in the Hub dashboard under **Triggers**, or keep them in your repository and deploy them with `concurrent hub deploy`:
 
 ```text
 .paseo/
@@ -20,7 +21,7 @@ See the [Trigger YAML reference](/docs/hub/configuration/reference) for every su
 
 ## Generated starter trigger
 
-Run `paseo hub init` from the repository where the agent will work. Setup connects your daemon if needed, lets you choose a ready integration and an available agent runtime from that daemon, asks which user can trigger the bot, validates the result, and writes one starter file. It then asks whether to deploy.
+Run `concurrent hub init` from the repository where the agent will work. Setup connects your daemon if needed, lets you choose a ready integration and an available agent runtime from that daemon, asks which user can trigger the bot, validates the result, and writes one starter file. It then asks whether to deploy.
 
 For a Slack integration named `my-team`, setup generates:
 
@@ -92,28 +93,28 @@ Use a positive duration in `ms`, `s`, `m`, or `h`, up to `24h`. `max_runtime` an
 Run from the repository root:
 
 ```sh
-paseo hub login https://hub.example.com
-paseo hub deploy --dry-run
-paseo hub deploy
+concurrent hub login https://hub.example.com
+concurrent hub deploy --dry-run
+concurrent hub deploy
 ```
 
 Both commands read every direct `.paseo/triggers/*.yml` file in deterministic path order. The CLI rejects nested directories, `.yaml` extensions, symlinks, and unreadable files, and does not search parent directories.
 
-`--dry-run` validates every file against Hub and your connected daemons without writing revisions. `paseo hub deploy` validates all files first, then installs each trigger by its YAML `name`.
+`--dry-run` validates every file against Hub and your connected daemons without writing revisions. `concurrent hub deploy` validates all files first, then installs each trigger by its YAML `name`.
 
 If a later trigger fails to install, the error lists the files already installed. Redeploying an existing webhook trigger name preserves its webhook URL and secret.
 
 Origin precedence:
 
 1. Explicit command origin or `--hub`
-2. `PASEO_HUB_URL`
+2. `CONCURRENT_HUB_URL`
 3. Active stored CLI login
 4. `https://hub.paseo.sh`
 
 Credential precedence:
 
 1. `--api-key`
-2. `PASEO_HUB_API_KEY`
+2. `CONCURRENT_HUB_API_KEY`
 3. Stored CLI login for the exact resolved origin
 
 Flags and environment API keys are never written to disk.

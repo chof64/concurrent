@@ -687,7 +687,7 @@ function buildPrefixSeekBranches(
 }
 
 /**
- * Agent records as rows of `paseo.db`. `record_json` holds the whole record; the other columns and
+ * Agent records as rows of `concurrent.db`. `record_json` holds the whole record; the other columns and
  * `agent_provider_sessions` repeat what SQL filters by.
  */
 export class AgentStorageTable {

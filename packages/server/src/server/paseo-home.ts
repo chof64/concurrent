@@ -1,5 +1,7 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import os from "node:os";
 import path from "node:path";
+import { DEFAULT_HOME_DIRNAME, readProductEnv } from "./product-env.js";
 
 function expandHomeDir(input: string): string {
   if (input.startsWith("~/")) {
@@ -13,6 +15,9 @@ function expandHomeDir(input: string): string {
 
 export function resolvePaseoHome(env: NodeJS.ProcessEnv = process.env): string {
   // A blank value counts as unset: path.resolve("") is the working directory.
-  const configured = env.PASEO_HOME?.trim() ? env.PASEO_HOME : "~/.paseo";
-  return path.resolve(expandHomeDir(configured));
+  // CONCURRENT_HOME wins; PASEO_HOME is a legacy fallback; the default home is
+  // ~/.concurrent so a Concurrent daemon never shares state with a Paseo daemon.
+  const configured = readProductEnv(env, "HOME");
+  const home = configured?.trim() ? configured : `~/${DEFAULT_HOME_DIRNAME}`;
+  return path.resolve(expandHomeDir(home));
 }

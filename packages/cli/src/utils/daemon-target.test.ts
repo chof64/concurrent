@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { parseHostTarget } from "@getpaseo/protocol/host-target";
 import { test, expect } from "vitest";
 import { selectDaemonTarget, describeDaemonTarget } from "./daemon-target.js";
@@ -35,6 +36,35 @@ test("endpoint connections resolve local credentials from PASEO_HOME", () => {
       { PASEO_HOME: "/tmp/custom-home" },
     ),
   ).toBe("/tmp/custom-home");
+});
+
+test("CONCURRENT_* selectors win over legacy PASEO_* selectors", () => {
+  expect(
+    selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/c-home", PASEO_HOME: "/tmp/p-home" }),
+  ).toEqual({ kind: "instance", home: "/tmp/c-home" });
+  expect(
+    selectDaemonTarget({}, { CONCURRENT_HOST: "chosen:23456", PASEO_HOST: "unused:12345" }),
+  ).toEqual({ kind: "endpoint", host: "chosen:23456" });
+});
+
+test("ambiguous environment selectors name the variables actually set", () => {
+  expect(() =>
+    selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/a", CONCURRENT_HOST: "unused:12345" }),
+  ).toThrow("CONCURRENT_HOME and CONCURRENT_HOST are both set");
+  expect(() =>
+    selectDaemonTarget({}, { PASEO_HOME: "/tmp/a", PASEO_HOST: "unused:12345" }),
+  ).toThrow("PASEO_HOME and PASEO_HOST are both set");
+  expect(() =>
+    selectDaemonTarget(
+      {},
+      {
+        CONCURRENT_HOME: "/tmp/a",
+        PASEO_HOME: "/tmp/b",
+        CONCURRENT_HOST: "chosen:23456",
+        PASEO_HOST: "unused:12345",
+      },
+    ),
+  ).toThrow("CONCURRENT_HOME/PASEO_HOME and CONCURRENT_HOST/PASEO_HOST are both set");
 });
 
 test("local operations ignore routing environment but reject an explicit endpoint", () => {

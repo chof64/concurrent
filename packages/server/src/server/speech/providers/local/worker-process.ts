@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import pino from "pino";
 
 import type {
@@ -6,7 +7,7 @@ import type {
 } from "./worker-protocol.js";
 import { LocalSpeechWorkerRuntime } from "./worker-runtime.js";
 
-process.title = "Paseo Voice";
+process.title = "Concurrent Voice";
 
 const logger = pino({
   level: process.env.PASEO_LOG_LEVEL ?? "info",

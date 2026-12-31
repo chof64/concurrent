@@ -1,5 +1,7 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
 import { v4 as uuidv4 } from "uuid";
+import { readProductEnv } from "../product-env.js";
 import {
   createDictationDebugChunkWriter,
   maybePersistDictationDebugAudio,
@@ -25,7 +27,8 @@ const DICTATION_FINAL_TIMEOUT_PER_PENDING_SEGMENT_MS = 15 * 1000;
 const DICTATION_FINAL_TIMEOUT_PER_PENDING_AUDIO_SECOND_MS = 1500;
 const DICTATION_FINAL_TIMEOUT_PER_MISSING_SEQ_MS = 250;
 const DICTATION_SILENCE_PEAK_THRESHOLD = Number.parseInt(
-  process.env.PASEO_DICTATION_SILENCE_PEAK_THRESHOLD ?? String(DEFAULT_SILENCE_PEAK_THRESHOLD),
+  readProductEnv(process.env, "DICTATION_SILENCE_PEAK_THRESHOLD") ??
+    String(DEFAULT_SILENCE_PEAK_THRESHOLD),
   10,
 );
 
@@ -187,7 +190,7 @@ export class DictationStreamManager {
     this.finalHardCeilingMs = params.finalHardCeilingMs ?? DEFAULT_DICTATION_FINAL_HARD_CEILING_MS;
     this.autoCommitSecondsOverride =
       params.autoCommitSeconds ??
-      parseNonNegativeNumber(process.env.PASEO_DICTATION_AUTO_COMMIT_SECONDS);
+      parseNonNegativeNumber(readProductEnv(process.env, "DICTATION_AUTO_COMMIT_SECONDS"));
   }
 
   get hasDemand(): boolean {

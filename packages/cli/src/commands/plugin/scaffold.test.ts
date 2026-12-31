@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { exec, execFile } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -454,7 +455,7 @@ export async function hashFile(filePath: string) {
     },
   );
 
-  it("parses --server-only on paseo plugin init", async () => {
+  it("parses --server-only on concurrent plugin init", async () => {
     const parent = await mkdtemp(path.join(tmpdir(), "paseo-plugin-scaffold-"));
     directories.push(parent);
     const directory = path.join(parent, "cli-server-plugin");

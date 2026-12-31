@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -167,7 +168,7 @@ async function startFakeHost(state: HostState) {
 }
 
 const PASSWORD_NOTE =
-  "A host password also admits its holder and keeps access control on. Manage it with: paseo daemon set-password";
+  "A host password also admits its holder and keeps access control on. Manage it with: concurrent daemon set-password";
 
 function statusText(accessControl: string, ...notes: string[]): string {
   return [

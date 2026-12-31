@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -786,7 +787,7 @@ test("untrusted workspaces pass untrusted=true to worktree manager remove and re
     // Mark the persisted workspace record as originating from an untrusted fork PR and reload daemon.
     await client.close();
     await daemon.close();
-    const database = openTestWorkspaceDatabase(path.join(daemon.paseoHome, "paseo.db"));
+    const database = openTestWorkspaceDatabase(path.join(daemon.paseoHome, "concurrent.db"));
     try {
       const workspaces = createTestWorkspaceRegistry({ paseoHome: daemon.paseoHome, database });
       await workspaces.initialize();

@@ -152,12 +152,16 @@ log.transports.console.level = passthroughCliArgs === null ? "info" : false;
 log.initialize({ spyRendererConsole: true });
 
 const DEV_SERVER_URL = process.env.EXPO_DEV_URL ?? "http://localhost:8081";
-const PASEO_DEBUG = process.env.PASEO_DEBUG === "1";
-const DISABLE_SINGLE_INSTANCE_LOCK = process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK === "1";
-const APP_NAME = process.env.PASEO_TEST_APP_NAME?.trim() || "Concurrent";
+const PASEO_DEBUG = (process.env.CONCURRENT_DEBUG ?? process.env.PASEO_DEBUG) === "1";
+const DISABLE_SINGLE_INSTANCE_LOCK =
+  (process.env.CONCURRENT_DISABLE_SINGLE_INSTANCE_LOCK ??
+    process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK) === "1";
+const APP_NAME =
+  (process.env.CONCURRENT_TEST_APP_NAME ?? process.env.PASEO_TEST_APP_NAME)?.trim() || "Concurrent";
 const DESKTOP_WINDOW_CHROME_MODE = resolveDesktopWindowChromeMode({
   platform: process.platform,
-  override: process.env.PASEO_DESKTOP_WINDOW_CONTROLS,
+  override:
+    process.env.CONCURRENT_DESKTOP_WINDOW_CONTROLS ?? process.env.PASEO_DESKTOP_WINDOW_CONTROLS,
   isPackaged: app.isPackaged,
 });
 const UPDATE_QUIT_DEADLINE_MS = 5_000;
@@ -362,7 +366,9 @@ function installBrowserWindowOpenHandler(input: {
 // In dev mode, detect git worktrees and isolate each instance so multiple
 // Electron windows can run side-by-side (separate userData = separate lock).
 let devWorktreeName: string | null = null;
-const forcedUserDataDir = process.env.PASEO_ELECTRON_USER_DATA_DIR?.trim();
+const forcedUserDataDir = (
+  process.env.CONCURRENT_ELECTRON_USER_DATA_DIR ?? process.env.PASEO_ELECTRON_USER_DATA_DIR
+)?.trim();
 if (forcedUserDataDir) {
   app.setPath("userData", forcedUserDataDir);
   log.info("[dev-user-data] forced userData dir:", forcedUserDataDir);
@@ -374,10 +380,12 @@ if (forcedUserDataDir) {
   }
 }
 
-// Allow users to pass Chromium flags via PASEO_ELECTRON_FLAGS for debugging
+// Allow users to pass Chromium flags via CONCURRENT_ELECTRON_FLAGS for debugging
 // rendering issues (e.g. "--disable-gpu --ozone-platform=x11").
 // Must run before app.whenReady().
-const electronFlags = process.env.PASEO_ELECTRON_FLAGS?.trim();
+const electronFlags = (
+  process.env.CONCURRENT_ELECTRON_FLAGS ?? process.env.PASEO_ELECTRON_FLAGS
+)?.trim();
 if (electronFlags) {
   for (const token of electronFlags.split(/\s+/)) {
     const [key, ...rest] = token.replace(/^--/, "").split("=");
@@ -392,7 +400,10 @@ if (process.platform === "linux") {
   if (!app.commandLine.hasSwitch("class")) app.commandLine.appendSwitch("class", "Concurrent");
   log.info("[linux-sandbox]", {
     enabled: !app.commandLine.hasSwitch("no-sandbox"),
-    reason: process.env.PASEO_DESKTOP_SANDBOX_REASON ?? "Chromium default",
+    reason:
+      process.env.CONCURRENT_DESKTOP_SANDBOX_REASON ??
+      process.env.PASEO_DESKTOP_SANDBOX_REASON ??
+      "Chromium default",
   });
 }
 
@@ -1155,7 +1166,7 @@ function setupSingleInstanceLock(): boolean {
       isDefaultApp: false,
     });
     log.info("[open-project] second-instance openProjectPath:", openProjectPath);
-    // Relaunching the app (CLI `paseo [path]`, double-click, etc.) opens a new
+    // Relaunching the app (CLI `concurrent [path]`, double-click, etc.) opens a new
     // window rather than focusing the existing one. Wait for bootstrap (not just
     // app.whenReady) so the protocol + IPC handlers exist before the window loads.
     void bootstrapComplete

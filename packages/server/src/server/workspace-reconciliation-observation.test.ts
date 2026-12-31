@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -260,7 +261,7 @@ class ObservedPlacements {
     await this.projects.archive(projectId, TIMESTAMP);
   }
 
-  /** Creates a workspace in its own managed directory, the way `paseo workspace create` does with no project. */
+  /** Creates a workspace in its own managed directory, the way `concurrent workspace create` does with no project. */
   async addWorkspaceWithoutProject(workspace: { id: string; cwd: string }): Promise<void> {
     const cwd = this.absolute(workspace.cwd);
     mkdirSync(cwd, { recursive: true });

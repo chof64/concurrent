@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync } from "node:fs";
 import { basename, dirname, join, resolve as resolvePath } from "node:path";
@@ -6,18 +7,19 @@ import { spawn, spawnSync } from "node:child_process";
 
 const rootDir = resolvePath(import.meta.dirname, "..");
 const appDir = join(rootDir, "packages/app");
-const appProductName = "PaseoDebug";
-const appScheme = "paseo";
-const preferredSimulatorType = process.env.PASEO_IOS_DEVICE_TYPE || "iPhone 16 Pro";
+const appProductName = "ConcurrentDebug";
+const appScheme = "concurrent";
+const preferredSimulatorType = process.env.CONCURRENT_IOS_DEVICE_TYPE || "iPhone 16 Pro";
+// PASEO_PORT / PASEO_WORKTREE_PATH / PASEO_BRANCH_NAME are daemon service-hook protocol.
 const paseoPort = requiredEnv("PASEO_PORT");
 const worktreePath = process.env.PASEO_WORKTREE_PATH || rootDir;
 const worktreeName = process.env.PASEO_BRANCH_NAME || basename(worktreePath);
 const worktreeHash = createHash("sha1").update(worktreePath).digest("hex").slice(0, 8);
 const simulatorName =
-  process.env.PASEO_IOS_SIMULATOR_NAME || `Paseo ${worktreeName} ${worktreeHash}`;
+  process.env.CONCURRENT_IOS_SIMULATOR_NAME || `Concurrent ${worktreeName} ${worktreeHash}`;
 const daemonEndpoint =
-  process.env.PASEO_DEV_DAEMON_ENDPOINT ||
-  `localhost:${process.env.PASEO_SERVICE_DAEMON_PORT || "6768"}`;
+  process.env.CONCURRENT_DEV_DAEMON_ENDPOINT ||
+  `localhost:${process.env.CONCURRENT_SERVICE_DAEMON_PORT || "6778"}`;
 
 const env = {
   ...process.env,

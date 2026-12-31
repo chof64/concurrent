@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Timeline sync
 
 Cross-process invariants for owned agent history, live streaming, gap recovery, rewind retirements, and client replica lifetimes. See [chat-timeline.md](chat-timeline.md) for rendering and reveal behavior.
@@ -11,7 +13,7 @@ Cross-process invariants for owned agent history, live streaming, gap recovery, 
 
 ## Owned history
 
-History is stored in `paseo.db` ([data-model.md](data-model.md#daemon-database)) and is append-only. Rewind, import, reload, and archive never delete or rewrite a row.
+History is stored in `concurrent.db` ([data-model.md](data-model.md#daemon-database)) and is append-only. Rewind, import, reload, and archive never delete or rewrite a row.
 
 - **Import and verification:** Provider history is imported only when an agent has no history. Reload and Unarchive require matching prompt IDs and text in order; mismatches leave history unchanged and report an error. Existing or retired provider children are never imported again.
 - **Delete order:** Remove history and all child scopes before deleting the agent record so a failed delete leaves the agent listed and retryable.

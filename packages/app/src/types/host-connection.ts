@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   buildConnectionOffer,
   RELAY_ROUTE_ID_PATTERN,
@@ -200,6 +201,13 @@ function hostLifecycleEquals(left: HostLifecycle, right: HostLifecycle): boolean
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
+// COMPAT(paseoOwnerPipe): Paseo-era daemons publish `paseo-owner-*` pipes.
+const WINDOWS_OWNER_PIPE_PREFIXES = ["\\\\.\\pipe\\concurrent-owner-", "\\\\.\\pipe\\paseo-owner-"];
+
+function isWindowsOwnerPipePath(path: string): boolean {
+  return WINDOWS_OWNER_PIPE_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
 function upsertHostConnectionById(
   connections: HostConnection[],
   connection: HostConnection,
@@ -389,8 +397,7 @@ export function upsertHostConnectionInProfiles(input: {
     normalizedConnection.type === "relay" &&
     findReplacedRelayKey(savedConnections, normalizedConnection.daemonPublicKeyB64) !== null;
   const isRandomWindowsOwnerPipe =
-    normalizedConnection.type === "directPipe" &&
-    normalizedConnection.path.startsWith("\\\\.\\pipe\\paseo-owner-");
+    normalizedConnection.type === "directPipe" && isWindowsOwnerPipePath(normalizedConnection.path);
   const keptConnections = (
     identityReplaced
       ? savedConnections.filter((connection) => connection.type !== "relay")
@@ -399,7 +406,7 @@ export function upsertHostConnectionInProfiles(input: {
     (connection) =>
       !isRandomWindowsOwnerPipe ||
       connection.type !== "directPipe" ||
-      !connection.path.startsWith("\\\\.\\pipe\\paseo-owner-") ||
+      !isWindowsOwnerPipePath(connection.path) ||
       connection.id === normalizedConnection.id,
   );
   const nextConnections = upsertHostConnectionById(keptConnections, normalizedConnection);

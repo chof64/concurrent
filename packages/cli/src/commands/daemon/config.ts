@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { addLocalDaemonOptions } from "../../utils/command-options.js";
 import { Command } from "commander";
 import { readDaemonInstance } from "@getpaseo/server/daemon-control";
@@ -42,7 +43,7 @@ function homeOf(options: CommandOptions) {
 }
 
 async function applySaved(home: string, options: CommandOptions) {
-  const nextCommand = `paseo daemon start --home ${JSON.stringify(home)}`;
+  const nextCommand = `concurrent daemon start --home ${JSON.stringify(home)}`;
   const instance = await readDaemonInstance(home);
   if (!instance?.listen)
     return result({
@@ -59,7 +60,7 @@ async function applySaved(home: string, options: CommandOptions) {
       action: "saved",
       applied: false,
       message: "Saved; not applied to a running daemon",
-      nextCommand: `paseo daemon reload --home ${JSON.stringify(home)}`,
+      nextCommand: `concurrent daemon reload --home ${JSON.stringify(home)}`,
     });
   }
   try {

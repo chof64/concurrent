@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { parseSafeInteger } from "../../utils/integer.js";
 import { Command } from "commander";
 import { connectToDaemon } from "../../utils/client.js";
@@ -278,7 +279,7 @@ export async function runLogsCommand(
 ): Promise<AgentLogsResult> {
   if (!id) {
     console.error("Error: Agent ID required");
-    console.error("Usage: paseo agent logs <id>");
+    console.error("Usage: concurrent agent logs <id>");
     process.exit(1);
   }
 
@@ -289,7 +290,7 @@ export async function runLogsCommand(
     const fetchResult = await client.fetchAgent({ agentId: id });
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
-      console.error("Use `paseo ls` to list available agents");
+      console.error("Use `concurrent ls` to list available agents");
       await client.close();
       process.exit(1);
     }

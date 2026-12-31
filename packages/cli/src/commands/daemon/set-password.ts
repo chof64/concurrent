@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import type { Command } from "commander";
 import { isCancel, password as passwordPrompt } from "@clack/prompts";
@@ -82,8 +83,8 @@ function terminalPasswordPrompt(): PromptPassword {
   if (!process.stdin.isTTY) {
     throw createCommandError(
       "PASSWORD_TTY_REQUIRED",
-      "paseo daemon set-password needs a terminal to read the password",
-      "Run it in an interactive terminal, or set PASEO_PASSWORD in the daemon's environment instead.",
+      "concurrent daemon set-password needs a terminal to read the password",
+      "Run it in an interactive terminal, or set CONCURRENT_PASSWORD in the daemon's environment instead.",
     );
   }
   return (message) => passwordPrompt({ message });
@@ -158,7 +159,7 @@ export async function setDaemonPasswordInConfig(
     paseoHome,
     newPassword === null ? null : hashDaemonPassword(newPassword),
   );
-  const restartCommand = `paseo daemon restart --home ${JSON.stringify(paseoHome)}`;
+  const restartCommand = `concurrent daemon restart --home ${JSON.stringify(paseoHome)}`;
   const isRemove = newPassword === null;
   const baseLine = isRemove
     ? `Password removed from ${configPath}`
@@ -267,8 +268,8 @@ function toPasswordRpcCommandError(error: DaemonRpcError): CommandError {
   if (error.code === "managed_by_env") {
     return createCommandError(
       "PASSWORD_MANAGED_BY_ENV",
-      "Host password is controlled by PASEO_PASSWORD",
-      "Update or unset PASEO_PASSWORD in the host's environment and restart.",
+      "Host password is controlled by CONCURRENT_PASSWORD",
+      "Update or unset CONCURRENT_PASSWORD in the host's environment and restart.",
     );
   }
   return createCommandError(
@@ -327,7 +328,7 @@ export async function runSetPasswordCommand(
         throw createCommandError(
           "DAEMON_UPDATE_REQUIRED",
           "Remote daemon does not support live password updates",
-          "Update the remote daemon or run paseo daemon set-password directly on that host.",
+          "Update the remote daemon or run concurrent daemon set-password directly on that host.",
         );
       }
       // Older running daemon does not support live password management; write config.json and advise restart.

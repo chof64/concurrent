@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { rm } from "node:fs/promises";
 import { createIsolatedTestDaemonEnv } from "../../../server/src/test-utils/isolated-daemon-env.mjs";
 
@@ -10,14 +11,18 @@ export const TEST_DAEMON_ENV_DEFAULTS: Record<string, string> = {
 };
 
 /** `base` without inherited daemon settings, so a child only gets what a test passes. */
-export function envWithoutPaseo(base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
-  return Object.fromEntries(Object.entries(base).filter(([key]) => !key.startsWith("PASEO_")));
+export function envWithoutDaemonEnv(base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  return Object.fromEntries(
+    Object.entries(base).filter(
+      ([key]) => !key.startsWith("PASEO_") && !key.startsWith("CONCURRENT_"),
+    ),
+  );
 }
 
 /** Environment for a daemon process that owns `paseoHome`. */
 export function isolatedDaemonEnv(input: { paseoHome: string; listen: string }): NodeJS.ProcessEnv {
   return {
-    ...createIsolatedTestDaemonEnv(envWithoutPaseo(), input.paseoHome),
+    ...createIsolatedTestDaemonEnv(envWithoutDaemonEnv(), input.paseoHome),
     ...TEST_DAEMON_ENV_DEFAULTS,
     PASEO_HOME: input.paseoHome,
     PASEO_LISTEN: input.listen,

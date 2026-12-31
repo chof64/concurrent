@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page } from "@playwright/test";
@@ -10,8 +11,8 @@ export async function readConfiguredProvider(providerId: string): Promise<unknow
 }
 
 export async function readHomeFile(name: string): Promise<string> {
-  const paseoHome = process.env.E2E_PASEO_HOME;
-  if (!paseoHome) throw new Error("E2E_PASEO_HOME is not set");
+  const paseoHome = process.env.E2E_CONCURRENT_HOME;
+  if (!paseoHome) throw new Error("E2E_CONCURRENT_HOME is not set");
   return readFile(path.join(paseoHome, name), "utf8").catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return "";
     throw error;

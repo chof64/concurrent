@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -204,7 +205,7 @@ describe("Hub relationship", () => {
     relationship.closeLatestSocket(4403, reason);
     expect(await relationship.status()).toMatchObject({
       state: "reconnecting",
-      lastError: expect.stringContaining("paseo hub permissions"),
+      lastError: expect.stringContaining("concurrent hub permissions"),
     });
     await relationship.retry();
     await relationship.revokePermission("hub.execute");

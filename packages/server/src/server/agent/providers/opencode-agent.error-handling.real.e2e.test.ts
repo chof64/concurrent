@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 import pino from "pino";
 
@@ -35,7 +36,7 @@ describe("opencode agent error handling (real)", () => {
     }
   });
 
-  test("surfaces error for the exact opencode/<bad-model> path used by paseo run", async () => {
+  test("surfaces error for the exact opencode/<bad-model> path used by concurrent run", async () => {
     const client = createRealProviderClient("opencode", pino({ level: "silent" }));
     const session = await client.createSession({
       provider: "opencode",

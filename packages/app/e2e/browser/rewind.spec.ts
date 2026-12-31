@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { unlink } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import type { Locator } from "@playwright/test";
@@ -492,7 +493,9 @@ test.describe("Rewind sheet", () => {
         images: [{ data: COMPOSER_TEST_IMAGE_BASE64, mimeType: "image/png" }],
       });
       const image = await expectTimelineImage(session);
-      expect(resolve(image.path).startsWith(resolve(process.env.E2E_PASEO_HOME!) + sep)).toBe(true);
+      expect(resolve(image.path).startsWith(resolve(process.env.E2E_CONCURRENT_HOME!) + sep)).toBe(
+        true,
+      );
       await unlink(image.path);
       await openAgentRoute(page, session);
       await expectComposerVisible(page);

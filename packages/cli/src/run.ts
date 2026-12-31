@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { renderErrorAsync, toCommandError, defaultOutputOptions } from "./output/render-async.js";
 import { createCliForArgv, KNOWN_CLI_COMMANDS } from "./cli.js";
 import { classifyInvocation } from "./classify.js";
@@ -34,7 +35,7 @@ export function createCliParseArgv(input: {
 }
 
 // The program that started the CLI can close its end of stdout before the output
-// is written, as `paseo ls | head -1` or a launcher that discards output does.
+// is written, as `concurrent ls | head -1` or a launcher that discards output does.
 // Drop the output nobody reads and let the command finish, instead of surfacing
 // the failed write as an uncaught error.
 function ignoreClosedStdout(error: NodeJS.ErrnoException): void {

@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Running Indicators
 
 Perpetual animations (loader, status ring, tool-call shimmer) run for entire agent turns, so they must never run through React state, `requestAnimationFrame`, or Reanimated shared values.
@@ -17,4 +19,4 @@ Perpetual animations (loader, status ring, tool-call shimmer) run for entire age
 
 - Web budgets: run `e2e/browser/running-indicators.spec.ts` (set `PASEO_RUNNING_INDICATORS_FRAMES=1` to save reference frames).
 - Mock load-test prompt to hold a turn open without streaming: `Hold a running shell tool call for <N>ms`.
-- Android: compare `adb shell dumpsys gfxinfo <package>` frame counts/percentiles, `framestats` vsync spacing, and per-thread CPU from `/proc/<pid>/task/*/stat` (`sh.paseo.debug` UI thread vs `RenderThread`).
+- Android: compare `adb shell dumpsys gfxinfo <package>` frame counts/percentiles, `framestats` vsync spacing, and per-thread CPU from `/proc/<pid>/task/*/stat` (`com.madebydev.concurrent.debug` UI thread vs `RenderThread`).

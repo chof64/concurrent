@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { connectToDaemon } from "../../utils/client.js";
 import { resolveAgentEntry, type AgentLookupClient } from "../../utils/agent-directory.js";
@@ -64,7 +65,7 @@ export async function archiveAgent(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      details: "Usage: paseo agent archive <id-or-name>",
+      details: "Usage: concurrent agent archive <id-or-name>",
     };
     throw error;
   }
@@ -77,7 +78,7 @@ export async function archiveAgent(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        details: 'Use "paseo ls" to list available agents',
+        details: 'Use "concurrent ls" to list available agents',
       };
       throw error;
     }
@@ -99,7 +100,7 @@ export async function archiveAgent(
         code: "AGENT_RUNNING",
         message: `Agent ${agentId.slice(0, 7)} is currently running`,
         details:
-          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: paseo agent stop. Use paseo agent delete to hard-delete it.",
+          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: concurrent agent stop. Use concurrent agent delete to hard-delete it.",
       };
       throw error;
     }

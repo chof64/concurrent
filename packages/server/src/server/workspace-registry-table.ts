@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 import { areEquivalentPaths } from "../utils/path.js";
@@ -102,7 +103,7 @@ interface PlacedRow {
 }
 
 /**
- * Workspace records as rows of `paseo.db`. `record_json` holds the whole record; the other columns
+ * Workspace records as rows of `concurrent.db`. `record_json` holds the whole record; the other columns
  * repeat what SQL filters and orders by. Lists come back in the order records were first written,
  * except the archived one.
  */

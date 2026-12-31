@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { CommandError } from "../output/index.js";
 
 export interface ResolveProviderAndModelOptions {
@@ -29,7 +30,7 @@ export function resolveProviderAndModel(
       code: "MISSING_PROVIDER",
       message: "Provider is required",
       details:
-        "Pass --provider <provider> or --provider <provider>/<model>. Use `paseo provider ls` to see providers and `paseo provider models <provider>` to see models.",
+        "Pass --provider <provider> or --provider <provider>/<model>. Use `concurrent provider ls` to see providers and `concurrent provider models <provider>` to see models.",
     };
     throw error;
   }

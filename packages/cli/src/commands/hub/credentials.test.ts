@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { strict as assert } from "node:assert";
 import { chmodSync, mkdtempSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -44,14 +45,18 @@ describe("Hub CLI credentials", () => {
 
   it.each([
     ["unset", {}],
-    ["empty", { PASEO_HOME: "" }],
-    ["whitespace", { PASEO_HOME: "   " }],
-  ])("reads the default home when PASEO_HOME is %s", (_label, env) => {
+    ["empty", { CONCURRENT_HOME: "" }],
+    ["whitespace", { CONCURRENT_HOME: "   " }],
+    ["legacy empty", { PASEO_HOME: "" }],
+    ["legacy whitespace", { PASEO_HOME: "   " }],
+  ])("reads the default home when the home variables are %s", (_label, env) => {
     const userHome = temporaryHome();
     vi.stubEnv("HOME", userHome);
     vi.stubEnv("USERPROFILE", userHome);
     const login = { origin: "https://hub.example.com", credential: "secret" };
-    new PrivateHubCredentialStore({ PASEO_HOME: path.join(userHome, ".paseo") }).save(login);
+    new PrivateHubCredentialStore({ CONCURRENT_HOME: path.join(userHome, ".concurrent") }).save(
+      login,
+    );
 
     assert.deepEqual(new PrivateHubCredentialStore(env).active(), login);
   });

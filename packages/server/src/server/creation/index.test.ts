@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import pino from "pino";
 import { createHash } from "node:crypto";
 import { mkdir, readdir, utimes, writeFile } from "node:fs/promises";
@@ -76,12 +77,12 @@ const agent: AgentSnapshotPayload = {
   labels: {},
 };
 function openDatabase(directory: string): DaemonDatabase {
-  return openTestReceiptDatabase(join(directory, "paseo.db"));
+  return openTestReceiptDatabase(join(directory, "concurrent.db"));
 }
 /** What a daemon killed now would find. Copying the files of an open database can tear them. */
 function snapshotReceipts(from: string, to: string): void {
-  const source = new DatabaseSync(join(from, "paseo.db"));
-  source.prepare("VACUUM INTO ?").run(join(to, "paseo.db"));
+  const source = new DatabaseSync(join(from, "concurrent.db"));
+  source.prepare("VACUUM INTO ?").run(join(to, "concurrent.db"));
   source.close();
 }
 function createService(

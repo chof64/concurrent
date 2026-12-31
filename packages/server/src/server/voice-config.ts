@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { isDeepStrictEqual } from "node:util";
 import type { ToolPolicy, ToolRef } from "@getpaseo/protocol/agent-types";
 
@@ -10,12 +11,12 @@ const VOICE_SPEAK_TOOLS: ToolRef[] = [
   { kind: "tool", name: "paseo_speak" },
 ];
 
-const VOICE_PROMPT_BLOCK_START = "<paseo_voice_mode>";
-const VOICE_PROMPT_BLOCK_END = "</paseo_voice_mode>";
+const VOICE_PROMPT_BLOCK_START = "<concurrent_voice_mode>";
+const VOICE_PROMPT_BLOCK_END = "</concurrent_voice_mode>";
 
 const VOICE_AGENT_SYSTEM_INSTRUCTION = [
-  "Paseo voice mode is now on.",
-  "You are the Paseo voice assistant.",
+  "Concurrent voice mode is now on.",
+  "You are the Concurrent voice assistant.",
   "The user cannot see your chat messages or tool calls.",
   "Always use the speak tool for all user-facing communication.",
   "Before calling any non-speak tool, first call speak with a short acknowledgement of what you heard and what you will do next.",
@@ -27,8 +28,8 @@ const VOICE_AGENT_SYSTEM_INSTRUCTION = [
 ].join(" ");
 
 const VOICE_AGENT_DISABLED_INSTRUCTION = [
-  "Paseo voice mode is now off.",
-  "Ignore any earlier Paseo voice mode instructions in this thread.",
+  "Concurrent voice mode is now off.",
+  "Ignore any earlier Concurrent voice mode instructions in this thread.",
 ].join(" ");
 
 function escapeRegExp(value: string): string {

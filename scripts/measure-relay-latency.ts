@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { DaemonClient } from "../packages/server/src/client/daemon-client.js";
 import { buildRelayWebSocketUrl } from "../packages/server/src/shared/daemon-endpoints.js";
 import { buildDaemonWebSocketUrl } from "../packages/server/src/shared/daemon-endpoints.js";
@@ -8,7 +9,7 @@ const OFFER = {
   relay: { endpoint: "relay.paseo.sh:443" },
 };
 
-const DIRECT_ENDPOINT = "localhost:6767";
+const DIRECT_ENDPOINT = "localhost:6777";
 const PING_COUNT = 20;
 const WARMUP_COUNT = 3;
 
@@ -92,7 +93,7 @@ async function main() {
     url: buildDaemonWebSocketUrl(DIRECT_ENDPOINT),
   });
 
-  await measurePings("Direct (localhost:6767)", directClient, PING_COUNT, WARMUP_COUNT);
+  await measurePings("Direct (localhost:6777)", directClient, PING_COUNT, WARMUP_COUNT);
 
   // Measure relay connection
   console.log("\nConnecting via relay...");

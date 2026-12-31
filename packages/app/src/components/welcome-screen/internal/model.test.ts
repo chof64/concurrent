@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -67,7 +68,7 @@ describe("install steps", () => {
   });
 
   it("copies the npm commands as they are typed", () => {
-    expect(copiedText("npm")).toEqual(["npm install -g @getpaseo/cli", "paseo"]);
+    expect(copiedText("npm")).toEqual(["npm install -g @chof64/concurrent-cli", "concurrent"]);
   });
 
   it("starts no container until the user replaces the password", () => {
@@ -79,8 +80,8 @@ describe("install steps", () => {
 
     const filledIn = runWithFakeDocker(docker.replace("<your-password>", "correct-horse"));
     expect(filledIn.status).toBe(0);
-    expect(filledIn.args).toContain("PASEO_PASSWORD=correct-horse");
-    expect(filledIn.args.at(-1)).toBe("ghcr.io/getpaseo/paseo:latest");
+    expect(filledIn.args).toContain("CONCURRENT_PASSWORD=correct-horse");
+    expect(filledIn.args.at(-1)).toBe("ghcr.io/chof64/concurrent:latest");
   });
 
   it("downloads on a computer and gives a phone the address to open elsewhere", () => {

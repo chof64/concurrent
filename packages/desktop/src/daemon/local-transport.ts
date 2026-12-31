@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { validatePort, validateSshHost } from "@getpaseo/protocol/ssh-transport";
 import { readDaemonInstance } from "@getpaseo/server/daemon-files";
 import { connect } from "node:net";
@@ -167,12 +168,17 @@ export function buildSshArgs(target: SshTransportTarget): string[] {
 
 export { buildSshSpawnEnv, resolveSshFailureDetail };
 
-const WINDOWS_OWNER_PIPE_PREFIX = "\\\\.\\pipe\\paseo-owner-";
+// COMPAT(paseoOwnerPipe): Paseo-era daemons publish `paseo-owner-*` pipes.
+const WINDOWS_OWNER_PIPE_PREFIXES = ["\\\\.\\pipe\\concurrent-owner-", "\\\\.\\pipe\\paseo-owner-"];
+
+function isWindowsOwnerPipe(path: string): boolean {
+  return WINDOWS_OWNER_PIPE_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
 
 /**
  * Windows workers allocate a fresh random owner pipe on each start. When a
  * Desktop client reconnects to a saved owner pipe for this home's daemon,
- * follow the live `ownerEndpoint` published in `paseo.pid` without falling back
+ * follow the live `ownerEndpoint` published in `concurrent.pid` without falling back
  * to TCP. Custom pipes and other daemon identities dial `transportPath` as-is.
  */
 export async function resolveLocalTransportSocketPath(
@@ -182,14 +188,11 @@ export async function resolveLocalTransportSocketPath(
     ownerEndpoint?: string;
   } | null> = async () => readDaemonInstance(await getPaseoHome()),
 ): Promise<string> {
-  if (
-    target.transportType !== "pipe" ||
-    !target.transportPath.startsWith(WINDOWS_OWNER_PIPE_PREFIX)
-  ) {
+  if (target.transportType !== "pipe" || !isWindowsOwnerPipe(target.transportPath)) {
     return target.transportPath;
   }
   const instance = await readCurrentInstance().catch(() => null);
-  if (!instance?.ownerEndpoint?.startsWith(WINDOWS_OWNER_PIPE_PREFIX)) {
+  if (!instance?.ownerEndpoint || !isWindowsOwnerPipe(instance.ownerEndpoint)) {
     return target.transportPath;
   }
   if (target.serverId && instance.serverId && instance.serverId !== target.serverId) {

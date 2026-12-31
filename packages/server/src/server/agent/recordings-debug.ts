@@ -1,4 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "path";
+import { readProductEnv } from "../product-env.js";
 
 function isTruthyEnv(value: string | undefined): boolean {
   const normalized = (value ?? "").trim().toLowerCase();
@@ -6,7 +8,7 @@ function isTruthyEnv(value: string | undefined): boolean {
 }
 
 export function isPaseoDictationDebugEnabled(): boolean {
-  return isTruthyEnv(process.env.PASEO_DICTATION_DEBUG);
+  return isTruthyEnv(readProductEnv(process.env, "DICTATION_DEBUG"));
 }
 
 export function resolveRecordingsDebugDir(explicitEnvVarName: string): string | null {

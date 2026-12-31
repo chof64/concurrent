@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createTerminalReplayController } from "./terminal-replay.js";
 import { spawn } from "node:child_process";
 import { randomBytes, timingSafeEqual } from "node:crypto";
@@ -6,6 +7,7 @@ import { createServer, type Server, type Socket } from "node:net";
 import { fileURLToPath } from "node:url";
 import { currentBootId } from "../server/pid-lock.js";
 import { PRIVATE_FILE_MODE } from "../server/private-files.js";
+import { readProductEnv } from "../server/product-env.js";
 import { createTerminalManager } from "./terminal-manager.js";
 import { TerminalOutputCoalescer } from "./terminal-output-coalescer.js";
 import type { TerminalExitInfo, LocalTerminalSession } from "./terminal.js";
@@ -82,7 +84,7 @@ function parseWorkerArgs(argv: string[], recordIdArg: string): WorkerArgs {
 // The protocol version this worker reports in its record and hello. Tests override it to stand
 // up older and newer workers from one build.
 function reportedProtocolVersion(): number {
-  const override = process.env[TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV];
+  const override = readProductEnv(process.env, "TERMINAL_WORKER_PROTOCOL_OVERRIDE");
   if (override === undefined || override === "") return TERMINAL_WORKER_PROTOCOL_VERSION;
   const parsed = Number(override);
   if (!Number.isSafeInteger(parsed)) {

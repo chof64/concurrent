@@ -1,5 +1,7 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
 import type { SpeechToTextProvider, TranscriptionResult } from "../speech/speech-provider.js";
+import { readProductEnv } from "../product-env.js";
 import { toResolver, type Resolvable } from "../speech/provider-resolver.js";
 import { maybePersistDebugAudio } from "./stt-debug.js";
 import { parsePcm16MonoWav, parsePcmRateFromFormat } from "../speech/audio.js";
@@ -94,7 +96,7 @@ function preparePcmForModel(audio: Buffer, format: string, requiredSampleRate: n
 }
 
 function resolveBatchCommitEverySeconds(): number {
-  const fromEnv = process.env.PASEO_STT_BATCH_COMMIT_EVERY_SECONDS;
+  const fromEnv = readProductEnv(process.env, "STT_BATCH_COMMIT_EVERY_SECONDS");
   if (!fromEnv) {
     return DEFAULT_BATCH_COMMIT_EVERY_SECONDS;
   }

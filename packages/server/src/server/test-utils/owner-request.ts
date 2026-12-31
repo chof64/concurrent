@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Agent } from "undici";
@@ -9,7 +10,7 @@ export function ownerRequest(endpoint: string): RequestInit {
 
 export function readOwnerEndpointFromHome(paseoHome: string): string | null {
   try {
-    const raw = JSON.parse(readFileSync(join(paseoHome, "paseo.pid"), "utf8")) as {
+    const raw = JSON.parse(readFileSync(join(paseoHome, "concurrent.pid"), "utf8")) as {
       ownerEndpoint?: unknown;
     };
     return typeof raw.ownerEndpoint === "string" && raw.ownerEndpoint.length > 0

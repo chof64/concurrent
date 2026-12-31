@@ -1,7 +1,8 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
- * `paseo plugin install --require`: one command installs a plugin and marks it required.
+ * `concurrent plugin install --require`: one command installs a plugin and marks it required.
  *
  * Runs the CLI against a real isolated daemon. A fresh daemon has plugins disabled, which is the
  * case where the install succeeds and the requirement cannot be recorded.
@@ -81,7 +82,7 @@ try {
     );
     assert.equal(
       error.details,
-      'Check REQUIRED in "paseo plugin ls" on the same host. If it is "no", fix the cause and run: paseo plugin require guard',
+      'Check REQUIRED in "concurrent plugin ls" on the same host. If it is "no", fix the cause and run: concurrent plugin require guard',
     );
     const plugins = await listPlugins();
     assert.deepEqual(

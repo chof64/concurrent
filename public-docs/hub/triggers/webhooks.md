@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Inbound webhooks
 description: Start Hub agents from any external service, alert tool, or script with an authenticated HTTP POST.
 nav: Webhooks
@@ -14,7 +15,7 @@ On a self-hosted Hub, configure a [public HTTPS address](/docs/hub/self-hosting#
 
 ## Create a webhook trigger
 
-Choose **Webhook received** in the Hub dashboard trigger editor, or save `.paseo/triggers/alert-handler.yml` and run `paseo hub deploy`:
+Choose **Webhook received** in the Hub dashboard trigger editor, or save `.paseo/triggers/alert-handler.yml` and run `concurrent hub deploy`:
 
 ```yaml
 name: alert-handler
@@ -56,7 +57,7 @@ Create its Bearer secret in one of two ways:
 1. In the Hub dashboard, open the saved trigger and choose **Create secret** (or **Rotate secret** later). Copy the secret immediately because Hub displays it only once.
 2. Through the public API, send `POST /api/v1/triggers/webhook-secret` with `{"triggerId":"<trigger-id>"}` using an organization credential that holds `configuration:install`. Hub returns `{ "path": "/webhooks/wh_...", "secret": "whsec_..." }`.
 
-Rotating a secret invalidates the previous secret immediately. Redeploying the same trigger `name` with `webhook.received` via `paseo hub deploy` keeps both the endpoint path and its active secret intact.
+Rotating a secret invalidates the previous secret immediately. Redeploying the same trigger `name` with `webhook.received` via `concurrent hub deploy` keeps both the endpoint path and its active secret intact.
 
 ## Send a webhook request
 

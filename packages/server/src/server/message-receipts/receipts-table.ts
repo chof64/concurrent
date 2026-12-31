@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 import type { DaemonDatabase, SchemaModule, WriteSql } from "../database/index.js";
@@ -26,7 +27,7 @@ export const messageReceiptsSchema: SchemaModule = {
   migrations: [{ up: (sql) => sql.exec(SCHEMA_V1) }],
 };
 
-/** Also the shape of the JSON file each receipt had before `paseo.db`. */
+/** Also the shape of the JSON file each receipt had before `concurrent.db`. */
 export const MessageReceiptSchema = z.object({
   fingerprint: z.string(),
   state: z.enum(["pending", "completed"]),
@@ -46,7 +47,7 @@ export interface ImportedReceipt {
   updatedAtMs: number;
 }
 
-/** Message delivery receipts as rows of `paseo.db`. */
+/** Message delivery receipts as rows of `concurrent.db`. */
 export class MessageReceiptsTable {
   constructor(private readonly database: DaemonDatabase) {}
 

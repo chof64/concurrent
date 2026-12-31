@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { createDaemonListeners } from "../../listeners.js";
 import type { DaemonConfigStore } from "../../daemon-config-store.js";
 import type { RelayCaller, RelayControl } from "../../relay-control.js";
@@ -519,7 +520,7 @@ export class DaemonSession {
         type: "diagnostics.response",
         payload: {
           requestId: msg.requestId,
-          diagnostic: `Paseo diagnostics\n  Error: ${
+          diagnostic: `Concurrent diagnostics\n  Error: ${
             error instanceof Error ? error.message : String(error)
           }`,
         },

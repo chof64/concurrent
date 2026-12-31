@@ -1,5 +1,8 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+import { readProductEnv } from "../product-env.js";
+
 /** Unset, empty, and whitespace-only overrides all mean "send no prompt". */
 export function readTranscriptionPromptOverride(env: NodeJS.ProcessEnv): string | undefined {
-  const value = env.PASEO_DICTATION_TRANSCRIPTION_PROMPT?.trim();
+  const value = readProductEnv(env, "DICTATION_TRANSCRIPTION_PROMPT")?.trim();
   return value ? value : undefined;
 }

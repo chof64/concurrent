@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { AppStateStatus } from "react-native";
 import {
@@ -6628,7 +6629,7 @@ describe("HostRuntimeStore", () => {
 
     expect(requests).toEqual([]);
     expect(store.getHosts().map((host) => host.serverId)).toEqual([
-      "srv_localhost:6767",
+      "srv_localhost:6777",
       "srv_10.0.0.5:6767",
     ]);
     store.syncHosts([]);

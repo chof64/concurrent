@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test } from "vitest";
@@ -163,7 +164,7 @@ describe("daemon set-password command", () => {
     expect(removeRes.data.message).not.toMatch(/Restart the daemon/i);
     expect(readPersistedConfig(home).daemon?.auth?.password).toBeUndefined();
     // Looking for who loses access creates no access state.
-    expect(existsSync(path.join(home, "paseo.db"))).toBe(false);
+    expect(existsSync(path.join(home, "concurrent.db"))).toBe(false);
   });
 
   test("preserves other config fields and replaces the hash already saved", async () => {
@@ -181,7 +182,7 @@ describe("daemon set-password command", () => {
 
     const written = await setDaemonPasswordInConfig("shared-secret", { home });
     expect(written.configPath).toBe(configPath);
-    expect(written.restartCommand).toBe(`paseo daemon restart --home ${JSON.stringify(home)}`);
+    expect(written.restartCommand).toBe(`concurrent daemon restart --home ${JSON.stringify(home)}`);
     const config = JSON.parse(await readFile(configPath, "utf-8"));
     expect(config.daemon.listen).toBe("127.0.0.1:9999");
     expect(config.daemon.relay.enabled).toBe(false);
@@ -439,7 +440,7 @@ describe("daemon set-password command", () => {
     const home = await mkdtemp(path.join(tmpdir(), "paseo-cli-pw-damaged-"));
     homes.push(home);
     await setDaemonPasswordInConfig("shared-secret", { home });
-    await writeFile(path.join(home, "paseo.db"), "not a database");
+    await writeFile(path.join(home, "concurrent.db"), "not a database");
 
     const result = await runSetPasswordCommand(
       { home, remove: true, daemonTarget: { kind: "instance", home } },
@@ -468,7 +469,7 @@ describe("daemon set-password command", () => {
 
     // Write a valid live PID lock (current process PID) pointing to an unreachable loopback port.
     await writeFile(
-      path.join(home, "paseo.pid"),
+      path.join(home, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),
@@ -508,7 +509,7 @@ describe("daemon set-password command", () => {
       const previousPassword = process.env.PASEO_PASSWORD;
       const fakeServer = await startFakeSetPasswordServer(home, ipc);
       await writeFile(
-        path.join(home, "paseo.pid"),
+        path.join(home, "concurrent.pid"),
         JSON.stringify({
           pid: process.pid,
           startedAt: new Date().toISOString(),
@@ -553,7 +554,7 @@ describe("daemon set-password command", () => {
     const legacyToken = randomBytes(32).toString("base64url");
     const fakeServer = await startFakeSetPasswordServer(home, false);
     await writeFile(
-      path.join(home, "paseo.pid"),
+      path.join(home, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),
@@ -587,9 +588,9 @@ describe("daemon set-password command", () => {
         { auth: { kind: "localCredential", token: legacyToken } },
       ]);
 
-      // 3. Once paseo.pid advertises ownerEndpoint, explicit --host must never send legacy local-credential.
+      // 3. Once concurrent.pid advertises ownerEndpoint, explicit --host must never send legacy local-credential.
       await writeFile(
-        path.join(home, "paseo.pid"),
+        path.join(home, "concurrent.pid"),
         JSON.stringify({
           pid: process.pid,
           startedAt: new Date().toISOString(),

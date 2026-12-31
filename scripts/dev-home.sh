@@ -1,21 +1,31 @@
 #!/usr/bin/env bash
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 
-default_dev_paseo_root() {
+# COMPAT(paseoEnvFallback): CONCURRENT_* wins; PASEO_* is the legacy fallback.
+: "${CONCURRENT_HOME:=${PASEO_HOME:-}}"
+: "${CONCURRENT_LISTEN:=${PASEO_LISTEN:-}}"
+: "${CONCURRENT_DEV_SEED_HOME:=${PASEO_DEV_SEED_HOME:-}}"
+: "${CONCURRENT_DEV_ROOT:=${PASEO_DEV_ROOT:-}}"
+: "${CONCURRENT_DEV_MANAGED_HOME:=${PASEO_DEV_MANAGED_HOME:-}}"
+: "${CONCURRENT_DEV_DAEMON_ENDPOINT:=${PASEO_DEV_DAEMON_ENDPOINT:-}}"
+: "${CONCURRENT_SERVICE_DAEMON_PORT:=${PASEO_SERVICE_DAEMON_PORT:-}}"
+
+default_dev_concurrent_root() {
   git rev-parse --show-toplevel 2>/dev/null || pwd
 }
 
-seed_worktree_paseo_home() {
+seed_worktree_concurrent_home() {
   local script_dir
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  node "$script_dir/seed-dev-home.mjs" "${PASEO_DEV_SEED_HOME:-$HOME/.paseo}" "$1"
+  node "$script_dir/seed-dev-home.mjs" "${CONCURRENT_DEV_SEED_HOME:-$HOME/.concurrent}" "$1"
 }
 
 configure_dev_daemon_config() {
-  if [ -z "${PASEO_LISTEN:-}" ]; then
+  if [ -z "${CONCURRENT_LISTEN:-}" ]; then
     return
   fi
 
-  mkdir -p "$PASEO_HOME"
+  mkdir -p "$CONCURRENT_HOME"
   node -e '
 const fs = require("fs");
 const [path, listen] = [process.argv[1], process.argv[2]];
@@ -27,60 +37,60 @@ cfg.daemon.listen = listen;
 cfg.daemon.cors = cfg.daemon.cors || {};
 cfg.daemon.cors.allowedOrigins = ["*"];
 fs.writeFileSync(path, JSON.stringify(cfg, null, 2));
-' "$PASEO_HOME/config.json" "$PASEO_LISTEN"
+' "$CONCURRENT_HOME/config.json" "$CONCURRENT_LISTEN"
 }
 
 resolve_dev_daemon_endpoint() {
-  if [ -n "${PASEO_DEV_DAEMON_ENDPOINT:-}" ]; then
-    echo "$PASEO_DEV_DAEMON_ENDPOINT"
+  if [ -n "${CONCURRENT_DEV_DAEMON_ENDPOINT:-}" ]; then
+    echo "$CONCURRENT_DEV_DAEMON_ENDPOINT"
     return
   fi
 
-  case "${PASEO_LISTEN:-127.0.0.1:6768}" in
-    0.0.0.0:*) echo "localhost:${PASEO_LISTEN#0.0.0.0:}" ;;
-    127.0.0.1:*) echo "localhost:${PASEO_LISTEN#127.0.0.1:}" ;;
-    *) echo "$PASEO_LISTEN" ;;
+  case "${CONCURRENT_LISTEN:-127.0.0.1:6778}" in
+    0.0.0.0:*) echo "localhost:${CONCURRENT_LISTEN#0.0.0.0:}" ;;
+    127.0.0.1:*) echo "localhost:${CONCURRENT_LISTEN#127.0.0.1:}" ;;
+    *) echo "$CONCURRENT_LISTEN" ;;
   esac
 }
 
-configure_dev_paseo_home() {
+configure_dev_concurrent_home() {
   # A blank value counts as unset, as it does in the daemon's home resolver.
-  if [[ "${PASEO_HOME:-}" =~ [^[:space:]] ]]; then
-    export PASEO_HOME
-    if [ -n "${PASEO_DEV_SEED_HOME:-}" ]; then
-      seed_worktree_paseo_home "$PASEO_HOME"
+  if [[ "${CONCURRENT_HOME:-}" =~ [^[:space:]] ]]; then
+    export CONCURRENT_HOME
+    if [ -n "${CONCURRENT_DEV_SEED_HOME:-}" ]; then
+      seed_worktree_concurrent_home "$CONCURRENT_HOME"
     fi
-    mkdir -p "$PASEO_HOME"
-    if [ "${PASEO_DEV_MANAGED_HOME:-0}" = "1" ] || [ -n "${PASEO_DEV_SEED_HOME:-}" ]; then
+    mkdir -p "$CONCURRENT_HOME"
+    if [ "${CONCURRENT_DEV_MANAGED_HOME:-0}" = "1" ] || [ -n "${CONCURRENT_DEV_SEED_HOME:-}" ]; then
       configure_dev_daemon_config
     fi
     return
   fi
 
-  export PASEO_HOME
+  export CONCURRENT_HOME
   local dev_root
-  dev_root="${PASEO_DEV_ROOT:-$(default_dev_paseo_root)}"
-  PASEO_HOME="$dev_root/.dev/paseo-home"
-  export PASEO_DEV_MANAGED_HOME=1
+  dev_root="${CONCURRENT_DEV_ROOT:-$(default_dev_concurrent_root)}"
+  CONCURRENT_HOME="$dev_root/.dev/concurrent-home"
+  export CONCURRENT_DEV_MANAGED_HOME=1
 
-  if [ -n "${PASEO_DEV_SEED_HOME:-}" ]; then
-    seed_worktree_paseo_home "$PASEO_HOME"
+  if [ -n "${CONCURRENT_DEV_SEED_HOME:-}" ]; then
+    seed_worktree_concurrent_home "$CONCURRENT_HOME"
   fi
 
-  mkdir -p "$PASEO_HOME"
+  mkdir -p "$CONCURRENT_HOME"
   configure_dev_daemon_config
 }
 
 configure_dev_command_env() {
-  if [ -z "${PASEO_LISTEN:-}" ]; then
-    if [ -n "${PASEO_SERVICE_DAEMON_PORT:-}" ]; then
-      export PASEO_LISTEN="0.0.0.0:${PASEO_SERVICE_DAEMON_PORT}"
+  if [ -z "${CONCURRENT_LISTEN:-}" ]; then
+    if [ -n "${CONCURRENT_SERVICE_DAEMON_PORT:-}" ]; then
+      export CONCURRENT_LISTEN="0.0.0.0:${CONCURRENT_SERVICE_DAEMON_PORT}"
     else
-      export PASEO_LISTEN="127.0.0.1:6768"
+      export CONCURRENT_LISTEN="127.0.0.1:6778"
     fi
   fi
 
-  configure_dev_paseo_home
+  configure_dev_concurrent_home
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
@@ -89,5 +99,5 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
     exec "$@"
   fi
 
-  configure_dev_paseo_home
+  configure_dev_concurrent_home
 fi

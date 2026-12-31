@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { parseHostTarget } from "@getpaseo/protocol/host-target";
@@ -887,6 +888,42 @@ describe("upsertHostConnectionInProfiles identity replacement", () => {
     expect(winSecond.profiles[0].connections.map((c) => c.id)).toEqual([
       "direct:localhost:6767",
       "pipe:\\\\.\\pipe\\paseo-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    ]);
+  });
+
+  it("replaces stale random Windows owner pipes for the concurrent namespace too", () => {
+    const legacy: HostProfile = {
+      ...makeHost("srv-local"),
+      connections: [{ id: "direct:localhost:6777", type: "directTcp", endpoint: "localhost:6777" }],
+      preferredConnectionId: "direct:localhost:6777",
+    };
+
+    const first = upsertHostConnectionInProfiles({
+      profiles: [legacy],
+      serverId: "srv-local",
+      connection: {
+        id: "pipe:\\\\.\\pipe\\concurrent-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        type: "directPipe",
+        path: "\\\\.\\pipe\\concurrent-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      },
+      preferConnection: true,
+    });
+    const second = upsertHostConnectionInProfiles({
+      profiles: first.profiles,
+      serverId: "srv-local",
+      connection: {
+        id: "pipe:\\\\.\\pipe\\concurrent-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        type: "directPipe",
+        path: "\\\\.\\pipe\\concurrent-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      },
+      preferConnection: true,
+    });
+    expect(second.profiles[0].preferredConnectionId).toBe(
+      "pipe:\\\\.\\pipe\\concurrent-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    );
+    expect(second.profiles[0].connections.map((c) => c.id)).toEqual([
+      "direct:localhost:6777",
+      "pipe:\\\\.\\pipe\\concurrent-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     ]);
   });
 });

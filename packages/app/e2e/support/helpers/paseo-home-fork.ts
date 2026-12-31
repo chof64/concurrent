@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -5,7 +6,7 @@ import path from "node:path";
 import { copyStoredAgents } from "../../../../../scripts/copy-stored-agents.mjs";
 import { copyStoredWorkspaces } from "../../../../../scripts/copy-stored-workspaces.mjs";
 
-export interface PaseoHomeMetadataForkResult {
+export interface ConcurrentHomeMetadataForkResult {
   sourceHome: string;
   targetHome: string;
   agentFiles: number;
@@ -23,7 +24,7 @@ interface CopyStats {
   skippedMissing: string[];
 }
 
-export function resolvePaseoHomePath(value: string): string {
+export function resolveConcurrentHomePath(value: string): string {
   if (value === "~") {
     return homedir();
   }
@@ -107,15 +108,15 @@ async function removeBackups(directory: string, name: RegExp): Promise<void> {
   }
 }
 
-export async function forkPaseoHomeMetadata(input: {
+export async function forkConcurrentHomeMetadata(input: {
   sourceHome: string;
   targetHome: string;
-}): Promise<PaseoHomeMetadataForkResult> {
-  const sourceHome = resolvePaseoHomePath(input.sourceHome);
-  const targetHome = resolvePaseoHomePath(input.targetHome);
+}): Promise<ConcurrentHomeMetadataForkResult> {
+  const sourceHome = resolveConcurrentHomePath(input.sourceHome);
+  const targetHome = resolveConcurrentHomePath(input.targetHome);
 
   if (sourceHome === targetHome) {
-    throw new Error("Refusing to fork Paseo metadata onto the same PASEO_HOME.");
+    throw new Error("Refusing to fork Concurrent metadata onto the same CONCURRENT_HOME.");
   }
 
   await mkdir(targetHome, { recursive: true });
@@ -134,7 +135,7 @@ export async function forkPaseoHomeMetadata(input: {
   await removeBackups(targetHome, /^agents\.migrated(-\d+)?$/);
   // A database that already holds workspaces or agents would ignore the copied records.
   for (const suffix of ["", "-wal", "-shm"]) {
-    await rm(path.join(targetHome, `paseo.db${suffix}`), { force: true });
+    await rm(path.join(targetHome, `concurrent.db${suffix}`), { force: true });
   }
 
   const agents = await copyStoredAgents(sourceHome, targetHome, copyJsonTree);

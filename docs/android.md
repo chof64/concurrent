@@ -1,14 +1,16 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Android
 
 ## App variants and EAS profiles
 
 `APP_VARIANT` and `PASEO_ANDROID_NIGHTLY` drive variants in `packages/app/app.config.js`:
 
-| Variant       | App name      | Package ID         | Firebase config secret         |
-| ------------- | ------------- | ------------------ | ------------------------------ |
-| `production`  | Paseo         | `sh.paseo`         | `GOOGLE_SERVICES_FILE_PROD`    |
-| `development` | Paseo Debug   | `sh.paseo.debug`   | `GOOGLE_SERVICES_FILE_DEBUG`   |
-| `nightly`     | Paseo Nightly | `sh.paseo.nightly` | `GOOGLE_SERVICES_FILE_NIGHTLY` |
+| Variant       | App name           | Package ID                         | Firebase config secret         |
+| ------------- | ------------------ | ---------------------------------- | ------------------------------ |
+| `production`  | Concurrent         | `com.madebydev.concurrent`         | `GOOGLE_SERVICES_FILE_PROD`    |
+| `development` | Concurrent Debug   | `com.madebydev.concurrent.debug`   | `GOOGLE_SERVICES_FILE_DEBUG`   |
+| `nightly`     | Concurrent Nightly | `com.madebydev.concurrent.nightly` | `GOOGLE_SERVICES_FILE_NIGHTLY` |
 
 EAS profiles in `packages/app/eas.json`: `development`, `production`, `production-apk`, `nightly-apk`, and `nightly-ios`.
 
@@ -29,15 +31,15 @@ The Android emulator does not share host loopback (`localhost` is the emulator i
 
 ```bash
 REACT_NATIVE_PACKAGER_HOSTNAME=10.0.2.2 \
-  EXPO_PUBLIC_LOCAL_DAEMON=10.0.2.2:$PASEO_SERVICE_DAEMON_PORT \
+  EXPO_PUBLIC_LOCAL_DAEMON=10.0.2.2:$CONCURRENT_SERVICE_DAEMON_PORT \
   npm run android
 ```
 
-Alternative: run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:$PASEO_SERVICE_DAEMON_PORT tcp:$PASEO_SERVICE_DAEMON_PORT`, then pass `localhost`. Remember `EXPO_PUBLIC_LOCAL_DAEMON` is inlined at Metro bundle time (`npx expo start -c` on change).
+Alternative: run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:$CONCURRENT_SERVICE_DAEMON_PORT tcp:$CONCURRENT_SERVICE_DAEMON_PORT`, then pass `localhost`. Remember `EXPO_PUBLIC_LOCAL_DAEMON` is inlined at Metro bundle time (`npx expo start -c` on change).
 
 ## Dogfood APKs and diagnostics
 
-`npm run build:apk` writes `artifacts/paseo-dogfood-universal.apk`; `npm run build:apk:arm64` writes `artifacts/paseo-dogfood-arm64.apk`. Both enable `PASEO_WATCHDOG_BUILD=1` and the React profiling renderer while keeping package ID `sh.paseo`.
+`npm run build:apk` writes `artifacts/concurrent-dogfood-universal.apk`; `npm run build:apk:arm64` writes `artifacts/concurrent-dogfood-arm64.apk`. Both enable `PASEO_WATCHDOG_BUILD=1` and the React profiling renderer while keeping package ID `com.madebydev.concurrent`.
 
 - Collect logs from Files → Downloads → **Paseo diagnostics** (eight rotating `.jsonl` files, ~5 MiB each). Reinstall can orphan older files.
 - `android.frame.metrics` uses native `monoMs`; JS events use `jsMonoMs`. Convert using `workspace.switch.press` (`monoMs = jsMonoMs - clockJsMonoMs + clockMonoMs`).

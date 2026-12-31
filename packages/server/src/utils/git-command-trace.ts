@@ -1,4 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { appendFile } from "node:fs/promises";
+import { readProductEnv } from "../server/product-env.js";
+
+function gitTraceFile(): string | undefined {
+  return readProductEnv(process.env, "GIT_TRACE_FILE")?.trim() || undefined;
+}
 
 interface GitCommandTraceContext {
   id: string;
@@ -31,7 +37,7 @@ let nextTraceId = 1;
 let pendingTraceWrite = Promise.resolve();
 
 function appendTrace(event: Record<string, unknown>): void {
-  const tracePath = process.env.PASEO_GIT_TRACE_FILE?.trim();
+  const tracePath = gitTraceFile();
   if (!tracePath) return;
 
   pendingTraceWrite = pendingTraceWrite
@@ -50,7 +56,7 @@ export function submitGitCommandTrace(
   cwd: string,
   queue: GitCommandTraceQueueState,
 ): GitCommandTraceContext | null {
-  if (!process.env.PASEO_GIT_TRACE_FILE?.trim()) return null;
+  if (!gitTraceFile()) return null;
 
   const submittedAtMs = Date.now();
   const context: GitCommandTraceContext = {

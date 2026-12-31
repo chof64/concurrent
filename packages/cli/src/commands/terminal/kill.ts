@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import type { CommandError, SingleResult } from "../../output/index.js";
 import {
@@ -45,7 +46,7 @@ async function requireTerminalId(
   const error: CommandError = {
     code: "TERMINAL_NOT_FOUND",
     message: `No terminal found matching: ${terminalId}`,
-    details: "Use `paseo terminal ls --all` to list available terminals.",
+    details: "Use `concurrent terminal ls --all` to list available terminals.",
   };
   throw error;
 }

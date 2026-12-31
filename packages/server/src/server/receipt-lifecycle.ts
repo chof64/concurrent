@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
@@ -43,7 +44,7 @@ export interface ReceiptStoreMeta {
 
 export interface ReceiptLifecycleOptions {
   meta: ReceiptStoreMeta;
-  /** Where the store kept one JSON file per receipt before `paseo.db`. */
+  /** Where the store kept one JSON file per receipt before `concurrent.db`. */
   legacyDirectory: string;
   /**
    * Copies `legacyDirectory` into the store. Must be safe to repeat after a crash, and must write
@@ -112,7 +113,7 @@ export class ReceiptLifecycle {
     signal.throwIfAborted();
     const marker: LegacyImport = { ...counts, legacyDir: "pending" };
     this.writeLegacyImport(marker);
-    logger.info({ ...counts, legacyDirectory }, "Imported receipts into paseo.db");
+    logger.info({ ...counts, legacyDirectory }, "Imported receipts into concurrent.db");
     return marker;
   }
 

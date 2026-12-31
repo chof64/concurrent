@@ -1,9 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { lstatSync } from "node:fs";
 import { getErrorMessage } from "@getpaseo/protocol/error-utils";
 import { z } from "zod";
 import { execCommand } from "../../../utils/spawn.js";
 
-export const PASEO_CLI_PACKAGE = "@getpaseo/cli";
+// The fork's published CLI package: self-update inspects and reinstalls this global install.
+export const PASEO_CLI_PACKAGE = "@chof64/concurrent-cli";
 
 const NPM_PROBE_TIMEOUT_MS = 10_000;
 const NPM_INSTALL_TIMEOUT_MS = 300_000;

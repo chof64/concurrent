@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Mobile Testing
 
 Agent Device `.ad` scripts are the primary mobile E2E format (`npm run test:e2e:mobile`); Maestro flows remain under `packages/app/maestro/` and can run via `agent-device test <path> --maestro`. See `packages/app/maestro/README.md` for Maestro flow details and individual `packages/app/e2e/mobile/` directories for scenario flags.
@@ -20,7 +22,7 @@ Agent Device `.ad` scripts are the primary mobile E2E format (`npm run test:e2e:
 - **Android `adb` drag-hold:** `adb shell input swipe` does not hold still long enough to arm a 180 ms drag. Send `input motionevent DOWN`, wait 500 ms, then send `MOVE` events and `UP`.
 - **iOS visibility lookup:** Agent Device includes offscreen scroll descendants on iOS, so `assertNotVisible` cannot prove starting scroll position. Compare screen bounds and screenshots instead.
 - **Maestro `inputText`:** Controlled `TextInput`s drop characters silently under character-by-character typing. Use uncontrolled ref-backed inputs (`defaultValue` + `useRef`) for E2E-typed fields.
-- **Maestro screenshots and app launch:** `takeScreenshot` writes to the current working directory (`cd` into a temp directory first). Omit `launchApp` against a running dev app. Prefer direct connection (`127.0.0.1:6767`) over relay pairing.
+- **Maestro screenshots and app launch:** `takeScreenshot` writes to the current working directory (`cd` into a temp directory first). Omit `launchApp` against a running dev app. Prefer direct connection (`127.0.0.1:6777`) over relay pairing.
 
 ## UIKit modal presenters (iOS)
 
@@ -36,7 +38,7 @@ APP_VARIANT=development npx expo prebuild --platform ios
 APP_VARIANT=development npx expo run:ios --device
 ```
 
-- **`APP_VARIANT=development` is required:** The default is `production`, which builds `sh.paseo` and collides with the App Store install.
+- **`APP_VARIANT=development` is required:** The default is `production`, which builds `com.madebydev.concurrent` and collides with the App Store install.
 - **Stale dev client symptoms:** `Cannot find native module ...` aborts `_layout.tsx` and triggers misleading `Route "./X.tsx" is missing default export` warnings.
 - **Xcode `No Accounts` error:** Check the build log line above it for `missing Xcode-Token`. Verify with `security find-generic-password -s "Xcode-Token"`, then re-sign in via Xcode → Settings → Accounts. `CODE_SIGN_STYLE=Manual` fails on Xcode-managed profiles.
 - **Headless launch exit:** `xcrun devicectl device process launch` exits `0` immediately when the screen is off. Confirm with a control app before blaming the build.

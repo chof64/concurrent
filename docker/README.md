@@ -1,24 +1,26 @@
-# Paseo Docker Image
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
 
-This directory contains the official Paseo daemon image.
+# Concurrent Docker Image
+
+This directory contains the official Concurrent daemon image.
 
 The image runs the daemon headless and serves the bundled web UI from the same HTTP origin. Start it, then open the daemon URL in a browser.
 
 ```bash
-docker run -d --name paseo \
-  -p 6767:6767 \
-  -e PASEO_PASSWORD=change-me \
-  -v "$PWD/paseo-home:/home/paseo" \
+docker run -d --name concurrent \
+  -p 6777:6777 \
+  -e CONCURRENT_PASSWORD=change-me \
+  -v "$PWD/concurrent-home:/home/concurrent" \
   -v "$PWD:/workspace" \
-  ghcr.io/getpaseo/paseo:latest
+  ghcr.io/chof64/concurrent:latest
 ```
 
-Then open `http://localhost:6767`.
+Then open `http://localhost:6777`.
 
 The base image does not bundle agent CLIs. Extend it with the agents you use:
 
 ```Dockerfile
-FROM ghcr.io/getpaseo/paseo:latest
+FROM ghcr.io/chof64/concurrent:latest
 
 USER root
 RUN npm install -g @openai/codex @anthropic-ai/claude-code
@@ -29,20 +31,20 @@ See the [Docker documentation](https://paseo.sh/docs/server/docker) for Compose,
 ## Building locally and publishing
 
 ```bash
-docker build -f docker/base/Dockerfile -t paseo:local .
+docker build -f docker/base/Dockerfile -t concurrent:local .
 
 # Assert the source tree version while building:
-docker build --build-arg PASEO_VERSION=0.1.102 -t paseo:0.1.102 -f docker/base/Dockerfile .
+docker build --build-arg CONCURRENT_VERSION=0.1.102 -t concurrent:0.1.102 -f docker/base/Dockerfile .
 ```
 
 The Docker workflow runs non-publishing checks on `main`. Stable `vX.Y.Z` tags publish both the version tag and `latest`. Beta tags publish only the exact prerelease tag and leave `latest` unchanged.
 
-To replace a Docker image in place without triggering desktop, APK, or EAS rebuilds from a `v*` tag push, dispatch the workflow manually from a ref whose `package.json` version matches `paseo_version` (`docker/base/Dockerfile` enforces an exact match):
+To replace a Docker image in place without triggering desktop, APK, or EAS rebuilds from a `v*` tag push, dispatch the workflow manually from a ref whose `package.json` version matches `concurrent_version` (`docker/base/Dockerfile` enforces an exact match):
 
 ```bash
-gh workflow run docker.yml --ref vX.Y.Z-beta.N -f paseo_version=X.Y.Z-beta.N -f publish=true
+gh workflow run docker.yml --ref vX.Y.Z-beta.N -f concurrent_version=X.Y.Z-beta.N -f publish=true
 ```
 
-Manual publishes require an explicit `paseo_version` and build from the checked-out source tree. For prerelease versions, the workflow publishes only that exact prerelease tag.
+Manual publishes require an explicit `concurrent_version` and build from the checked-out source tree. For prerelease versions, the workflow publishes only that exact prerelease tag.
 
 The published image is multi-arch (`linux/amd64` and `linux/arm64`). The Dockerfile builds workspace JavaScript once on the build host, then installs and traces the daemon closure per target architecture so native packages (`node-pty`, the sherpa speech runtime) match the image architecture. The runtime stage runs no `npm` command and never contacts the registry.

@@ -92,6 +92,7 @@ packages/protocol/codegen/generated/
 packages/highlight/src/generated/
 
 /artifacts
+/.artifacts
 packages/desktop/.cache/
 packages/desktop/src-tauri/resources/managed-runtime/
 app.json

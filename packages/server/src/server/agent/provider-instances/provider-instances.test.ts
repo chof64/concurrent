@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { homedir } from "node:os";
 import {
   existsSync,
@@ -54,7 +55,7 @@ let home: string;
 let database: DaemonDatabase;
 let storage: ProviderInstanceStorage;
 
-const dbFile = () => path.join(home, "paseo.db");
+const dbFile = () => path.join(home, "concurrent.db");
 const legacySecretsFile = () => path.join(home, "provider-secrets.json");
 const managedPath = (id: string) => path.join(home, "providers", id);
 
@@ -329,7 +330,7 @@ describe("instance secrets", () => {
     expect(await second.readSecrets()).toEqual({ apiKey: "key" });
   });
 
-  test("upgrades an existing paseo.db cleanly via schema_versions", async () => {
+  test("upgrades an existing concurrent.db cleanly via schema_versions", async () => {
     const existingDbPath = path.join(home, "existing.db");
     const prior = openDaemonDatabase({
       path: existingDbPath,

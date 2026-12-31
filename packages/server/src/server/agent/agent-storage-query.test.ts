@@ -1287,7 +1287,7 @@ describe("AgentStorage bounded SQLite queries & SCHEMA_V3", () => {
   });
 
   test("migrates V1/V2 -> V3 and stays downgrade-safe when an older daemon inserts and updates with only the 16 original columns", async () => {
-    const dbFile = path.join(tmpDir, "paseo.db");
+    const dbFile = path.join(tmpDir, "concurrent.db");
     const schemaV1 = { name: "agents", migrations: agentStorageSchema.migrations.slice(0, 1) };
     const schemaV2 = { name: "agents", migrations: agentStorageSchema.migrations.slice(0, 2) };
 

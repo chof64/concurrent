@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import {
   buildSshArgs,
@@ -230,7 +231,7 @@ describe("local transport session lifecycle", () => {
     expect(events).toEqual([]);
   });
 
-  it("refreshes a rotated Windows owner pipe from paseo.pid on reconnect without falling back to TCP", async () => {
+  it("refreshes a rotated Windows owner pipe from concurrent.pid on reconnect without falling back to TCP", async () => {
     const oldPipe = "\\\\.\\pipe\\paseo-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     const newPipe = "\\\\.\\pipe\\paseo-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
@@ -278,5 +279,17 @@ describe("local transport session lifecycle", () => {
         async () => null,
       ),
     ).resolves.toBe(oldPipe);
+  });
+
+  it("refreshes a rotated Windows owner pipe in the concurrent namespace too", async () => {
+    const oldPipe = "\\\\.\\pipe\\concurrent-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    const newPipe = "\\\\.\\pipe\\concurrent-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+
+    await expect(
+      resolveLocalTransportSocketPath(
+        { transportType: "pipe", transportPath: oldPipe, serverId: "srv_local" },
+        async () => ({ serverId: "srv_local", ownerEndpoint: newPipe }),
+      ),
+    ).resolves.toBe(newPipe);
   });
 });

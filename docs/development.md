@@ -1,24 +1,26 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Development
 
-## Dev ports and `PASEO_HOME`
+## Dev ports and `CONCURRENT_HOME`
 
-| Surface                                    | Default endpoint        | State directory     |
-| ------------------------------------------ | ----------------------- | ------------------- |
-| Packaged app / production daemon           | `127.0.0.1:6767`        | `~/.paseo`          |
-| Checkout dev daemon (`npm run dev:server`) | `127.0.0.1:6768`        | `.dev/paseo-home`   |
-| Windows dev (`npm run dev:win`)            | `localhost:6768`        | derived / temp home |
-| Expo web (`npm run dev:app`)               | `http://localhost:8081` | uses dev daemon     |
-| Desktop dev Expo (`npm run dev:desktop`)   | first free `8082-8089`  | scoped to dev root  |
+| Surface                                    | Default endpoint        | State directory        |
+| ------------------------------------------ | ----------------------- | ---------------------- |
+| Packaged app / production daemon           | `127.0.0.1:6777`        | `~/.concurrent`        |
+| Checkout dev daemon (`npm run dev:server`) | `127.0.0.1:6778`        | `.dev/concurrent-home` |
+| Windows dev (`npm run dev:win`)            | `localhost:6778`        | derived / temp home    |
+| Expo web (`npm run dev:app`)               | `http://localhost:8081` | uses dev daemon        |
+| Desktop dev Expo (`npm run dev:desktop`)   | first free `8082-8089`  | scoped to dev root     |
 
-In Paseo-managed worktrees, use the injected service environment rather than hardcoded root ports.
+In Concurrent-managed worktrees, use the injected service environment rather than hardcoded root ports.
 
-- Blank or whitespace-only `PASEO_HOME` counts as unset.
-- `PASEO_DEV_SEED_HOME` and worktree seeding disable `agents.resumeOnStartup`, but copied agents still reference original provider sessions and working directories. Prompting one reaches that real session.
+- Blank or whitespace-only `CONCURRENT_HOME` counts as unset.
+- `CONCURRENT_DEV_SEED_HOME` and worktree seeding disable `agents.resumeOnStartup`, but copied agents still reference original provider sessions and working directories. Prompting one reaches that real session.
 - `EXPO_PUBLIC_*` variables are inlined by Metro at bundle time. Change them in the shell starting Metro and re-bundle with `npx expo start -c`.
 
 ## Desktop dev caveats
 
-- `PASEO_PORT` alone does not redirect Electron (desktop main defaults to `http://localhost:8081`). Set `EXPO_DEV_URL` explicitly when targeting a non-default Expo port.
+- `EXPO_PORT` alone does not redirect Electron (desktop main defaults to `http://localhost:8081`). Set `EXPO_DEV_URL` explicitly when targeting a non-default Expo port.
 - The desktop workspace script must `exec` the dev runner directly so `SIGHUP` reaches it without leaving an orphan holding the single-instance lock.
 - Leave `webContents.setBackgroundThrottling(false)` off. The macOS compositor watchdog (`packages/desktop/src/window/compositor-watchdog/index.ts`) restarts the GPU process on stalls without pinning ProMotion displays at 120 Hz.
 - On Wayland/ChromeOS, `showWindowWhenReady` (`packages/desktop/src/window/show-when-ready.ts`) works around `ready-to-show` never firing on hidden windows.
@@ -69,9 +71,9 @@ Use range-qualified overrides (`{ "semver@^5": "5.7.2" }`) inside a parent overr
 ## Quick pointers
 
 ```bash
-npm run cli -- ls -a -g   # runs packages/cli/src/index.js against .dev/paseo-home
+npm run cli -- ls -a -g   # runs packages/cli/src/index.js against .dev/concurrent-home
 npm run typecheck         # always run after changes
-sqlite3 -readonly "$PASEO_HOME/paseo.db" "SELECT record_json FROM agents WHERE id = '{agent-id}'"
+sqlite3 -readonly "$CONCURRENT_HOME/concurrent.db" "SELECT record_json FROM agents WHERE id = '{agent-id}'"
 ```
 
 The globally installed `paseo` binary on macOS symlinks into the packaged desktop app, not this checkout. Session transcripts live at `~/.claude/projects/{cwd-with-dashes}/{session-id}.jsonl` and `~/.codex/sessions/{YYYY}/{MM}/{DD}/rollout-{timestamp}-{session-id}.jsonl`.

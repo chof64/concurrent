@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Computer, Globe, Laptop, Monitor, PcCase, Plus, Server, Terminal } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -76,7 +77,7 @@ const CONNECTED_HOSTS: ConnectedHost[] = [
     device: Computer,
     tone: HOST_TONE["mac-mini"],
     link: "tailscale",
-    endpoint: "mac-mini:6767",
+    endpoint: "mac-mini:6777",
     latency: "12ms",
   },
   {

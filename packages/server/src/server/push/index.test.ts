@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -286,7 +287,7 @@ describe("push notifications", () => {
       tokens: ["ExponentPushToken[private]"],
       payload: {
         title: "Agent needs permission",
-        body: "Open Paseo to view.",
+        body: "Open Concurrent to view.",
         data: { serverId: "host-a", agentId: "agent-c" },
       },
     });
@@ -369,7 +370,7 @@ describe("push notifications", () => {
       kind,
     );
 
-    expect(delivered).toEqual([{ ...expected, body: "Open Paseo to view." }]);
+    expect(delivered).toEqual([{ ...expected, body: "Open Concurrent to view." }]);
   });
 
   test("delivers only to the named recipients, and only while their login is unchanged", async () => {

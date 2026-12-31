@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -103,7 +104,7 @@ describe("provider snapshot manager instances", () => {
   beforeEach(async () => {
     vi.stubEnv("INSTANCE_AMBIENT", "ambient-login");
     home = await createTempDir("snapshot-instances-");
-    database = openProviderInstanceTestDatabase(path.join(home, "paseo.db"));
+    database = openProviderInstanceTestDatabase(path.join(home, "concurrent.db"));
     cleaned = [];
     manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
@@ -1095,7 +1096,7 @@ describe("built-in Claude and Codex instances", () => {
 
   beforeEach(async () => {
     home = await createTempDir("snapshot-builtin-instances-");
-    database = openProviderInstanceTestDatabase(path.join(home, "paseo.db"));
+    database = openProviderInstanceTestDatabase(path.join(home, "concurrent.db"));
     manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
       instanceStorage: createProviderInstanceStorage({ paseoHome: home, database }),
@@ -1217,7 +1218,9 @@ describe("built-in Claude and Codex instances", () => {
     expect(JSON.stringify([listed, manager.getSnapshot()])).not.toContain(SECRET);
     const files = await filesHoldingSecret();
     expect(files.length).toBeGreaterThan(0);
-    expect(files.every((file) => file === "paseo.db" || file === "paseo.db-wal")).toBe(true);
+    expect(files.every((file) => file === "concurrent.db" || file === "concurrent.db-wal")).toBe(
+      true,
+    );
     expect(existsSync(path.join(home, "provider-secrets.json"))).toBe(false);
   });
 

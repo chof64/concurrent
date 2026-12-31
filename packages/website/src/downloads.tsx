@@ -1,19 +1,21 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import * as React from "react";
 import { type Locale, localizePath } from "~/i18n";
 import type { DesktopPlatform, MobilePlatform } from "~/platform";
 
 export function releaseBase(version: string) {
-  return `https://github.com/getpaseo/paseo/releases/download/v${version}`;
+  return `https://github.com/chof64/concurrent/releases/download/v${version}`;
 }
 
 export interface ReleaseAssetInfo {
   version: string;
-  linuxAppImageAsset: string;
+  macIntelDmgAsset: string | null;
+  linuxAppImageAsset: string | null;
   windowsX64Asset: string | null;
   windowsArm64Asset: string | null;
 }
 
-const LATEST_RELEASE_URL = "https://github.com/getpaseo/paseo/releases/latest";
+const LATEST_RELEASE_URL = "https://github.com/chof64/concurrent/releases/latest";
 
 /** With no known release every file is GitHub's latest release page, where the visitor picks it. */
 export function downloadUrls(release: ReleaseAssetInfo | null) {
@@ -29,22 +31,25 @@ export function downloadUrls(release: ReleaseAssetInfo | null) {
       androidApk: LATEST_RELEASE_URL,
     };
   }
-  const { version, linuxAppImageAsset, windowsX64Asset, windowsArm64Asset } = release;
+  const { version, macIntelDmgAsset, linuxAppImageAsset, windowsX64Asset, windowsArm64Asset } =
+    release;
   const base = releaseBase(version);
+  // A null asset means the release has no such file, so the platform stays unlinkable
+  // instead of pointing at a 404. Only the Apple Silicon disk image is guaranteed.
   return {
-    macAppleSilicon: `${base}/Paseo-${version}-arm64.dmg`,
-    macIntel: `${base}/Paseo-${version}-x64.dmg`,
-    linuxAppImage: `${base}/${linuxAppImageAsset}`,
-    linuxDeb: `${base}/Paseo-${version}-amd64.deb`,
-    linuxRpm: `${base}/Paseo-${version}-x86_64.rpm`,
-    windowsExeX64: `${base}/${windowsX64Asset ?? `Paseo-Setup-${version}.exe`}`,
+    macAppleSilicon: `${base}/Concurrent-${version}-arm64.dmg`,
+    macIntel: macIntelDmgAsset ? `${base}/${macIntelDmgAsset}` : null,
+    linuxAppImage: linuxAppImageAsset ? `${base}/${linuxAppImageAsset}` : null,
+    linuxDeb: linuxAppImageAsset ? `${base}/Concurrent-${version}-amd64.deb` : null,
+    linuxRpm: linuxAppImageAsset ? `${base}/Concurrent-${version}-x86_64.rpm` : null,
+    windowsExeX64: windowsX64Asset ? `${base}/${windowsX64Asset}` : null,
     windowsExeArm64: windowsArm64Asset ? `${base}/${windowsArm64Asset}` : null,
-    androidApk: `${base}/paseo-v${version}-android.apk`,
+    androidApk: `${base}/concurrent-v${version}-android.apk`,
   };
 }
 
 const RELEASE_ASSETS_ORIGIN = "https://github.com";
-const RELEASE_ASSETS_PATH = "/getpaseo/paseo/releases/download/";
+const RELEASE_ASSETS_PATH = "/chof64/concurrent/releases/download/";
 
 /**
  * The release file a thanks-page link asks for, or null when it is not one of
@@ -89,11 +94,15 @@ export function getDesktopDownload(
     case "windows":
       return {
         label: "Windows",
-        href: thanksPageHref(urls.windowsExeX64, locale),
+        href: thanksPageHref(urls.windowsExeX64 ?? LATEST_RELEASE_URL, locale),
         icon: WindowsIcon,
       };
     case "linux":
-      return { label: "Linux", href: thanksPageHref(urls.linuxAppImage, locale), icon: LinuxIcon };
+      return {
+        label: "Linux",
+        href: thanksPageHref(urls.linuxAppImage ?? LATEST_RELEASE_URL, locale),
+        icon: LinuxIcon,
+      };
     case "mac":
       return { label: "Mac", href: thanksPageHref(urls.macAppleSilicon, locale), icon: AppleIcon };
   }

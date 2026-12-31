@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { mkdir, readdir, rm, stat } from "node:fs/promises";
@@ -108,7 +109,7 @@ describe("AccessService", () => {
   }) {
     const dir = await createTempDir("paseo-access-test-", { cleanup: "manual" });
     const realDatabase: DaemonDatabase = openDaemonDatabase({
-      path: path.join(dir, "paseo.db"),
+      path: path.join(dir, "concurrent.db"),
       modules: [accessSchema],
       logger: pino({ level: "silent" }),
     });
@@ -1768,7 +1769,7 @@ describe("AccessService", () => {
   test("upgrades a version 1 database in place, keeping accounts, devices and invitations", async () => {
     const dir = await createTempDir("paseo-access-migration-", { cleanup: "manual" });
     cleanups.push(() => removeTempDir(dir));
-    const file = path.join(dir, "paseo.db");
+    const file = path.join(dir, "concurrent.db");
     const logger = pino({ level: "silent" });
     const versionOne = { name: "access", migrations: accessSchema.migrations.slice(0, 1) };
     const createdAt = "2026-12-18T10:00:00.000Z";
@@ -2412,7 +2413,7 @@ describe("AccessService", () => {
   test("migrates v3 access tables to v4, keeping sign-ins without an expiry and older daemons working", async () => {
     const dir = await createTempDir("paseo-access-v4-mig-", { cleanup: "manual" });
     cleanups.push(() => removeTempDir(dir));
-    const file = path.join(dir, "paseo.db");
+    const file = path.join(dir, "concurrent.db");
     const logger = pino({ level: "silent" });
     const v3Schema = { name: accessSchema.name, migrations: accessSchema.migrations.slice(0, 3) };
     const before = openDaemonDatabase({ path: file, modules: [v3Schema], logger });

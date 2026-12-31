@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
@@ -682,7 +683,7 @@ test("login-only sources, isLocalClient, env_override, copy_command, and credent
       expect.arrayContaining([
         {
           type: "copy_command",
-          command: "paseo auth login synthetic-login-only --method command",
+          command: "concurrent auth login synthetic-login-only --method command",
           label: "Copy CLI command",
         },
         expect.objectContaining({ type: "show_code", code: "LOCAL-CLIENT" }),

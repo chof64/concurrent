@@ -1,6 +1,7 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub
-description: Automate coding agents on your Paseo daemons from GitHub, Linear, Slack, Discord, schedules, and webhooks.
+description: Automate coding agents on your Concurrent daemons from GitHub, Linear, Slack, Discord, schedules, and webhooks.
 nav: Overview
 order: 60
 category: Getting started
@@ -8,7 +9,7 @@ category: Getting started
 
 # Hub
 
-A Paseo daemon runs coding agents on one machine. Paseo Hub sits above your daemons so external events, schedules, and webhooks can start agents on those machines and share the history with your team.
+A Concurrent daemon runs coding agents on one machine. Concurrent Hub sits above your daemons so external events, schedules, and webhooks can start agents on those machines and share the history with your team.
 
 ```text
 GitHub · Linear · Slack · Discord · Schedules · Webhooks
@@ -39,7 +40,7 @@ You can manage triggers in the Hub dashboard or store each trigger as one YAML f
     └── slack-help.yml
 ```
 
-Each file is self-contained. It names the event, allowed senders, target daemon, working directory, agent configuration, prompt, and any tools or reply bounds. Run `paseo hub init` to generate a starter file, or run `paseo hub deploy` to validate and install your triggers.
+Each file is self-contained. It names the event, allowed senders, target daemon, working directory, agent configuration, prompt, and any tools or reply bounds. Run `concurrent hub init` to generate a starter file, or run `concurrent hub deploy` to validate and install your triggers.
 
 ## Reading order
 

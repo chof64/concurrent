@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 
 export function addAttachOptions(cmd: Command): Command {
@@ -184,7 +185,7 @@ export async function runAttachCommand(
 ): Promise<void> {
   if (!id) {
     console.error("Error: Agent ID required");
-    console.error("Usage: paseo attach <id>");
+    console.error("Usage: concurrent attach <id>");
     process.exit(1);
   }
 
@@ -194,7 +195,7 @@ export async function runAttachCommand(
     const fetchResult = await client.fetchAgent({ agentId: id });
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
-      console.error("Use `paseo ls` to list available agents");
+      console.error("Use `concurrent ls` to list available agents");
       await client.close();
       process.exit(1);
     }

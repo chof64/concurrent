@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, onTestFinished, test, vi } from "vitest";
 import { mkdtemp, rm, mkdir, writeFile, readdir, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -937,13 +938,13 @@ for (const seeder of ["setup", "shell", "setup-bom"] as const) {
       const source = join(root, "source");
       await mkdir(source, { recursive: true });
       const database = openDaemonDatabase({
-        path: join(source, "paseo.db"),
+        path: join(source, "concurrent.db"),
         modules: [agentStorageSchema],
         logger: createTestLogger(),
       });
       try {
         const targetRoot = join(root, "target");
-        const target = join(targetRoot, ".dev/paseo-home");
+        const target = join(targetRoot, ".dev/concurrent-home");
         const storage = new AgentStorage(join(source, "agents"), createTestLogger(), { database });
         for (const [id, lastStatus, resumeOnStartup] of [
           ["live", "running", false],
@@ -1035,7 +1036,7 @@ test("seeding skips an existing home without reading invalid source config", asy
   try {
     const source = join(root, "source");
     const targetRoot = join(root, "target");
-    const target = join(targetRoot, ".dev/paseo-home");
+    const target = join(targetRoot, ".dev/concurrent-home");
     await mkdir(source, { recursive: true });
     await mkdir(target, { recursive: true });
     await writeFile(join(source, "config.json"), "invalid JSON");
