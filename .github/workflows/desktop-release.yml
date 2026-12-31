@@ -119,7 +119,6 @@ jobs:
       signed: ${{ steps.signing_mode.outputs.signed }}
     permissions:
       contents: write
-      packages: read
       id-token: write
       attestations: write
     runs-on: ${{ matrix.runner }}
@@ -324,7 +323,6 @@ jobs:
     if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-linux-v'))) }}
     permissions:
       contents: write
-      packages: read
       id-token: write
       attestations: write
     runs-on: ubuntu-22.04
@@ -462,7 +460,6 @@ jobs:
     if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-windows-v'))) }}
     permissions:
       contents: write
-      packages: read
       id-token: write
       attestations: write
     runs-on: windows-latest

@@ -169,7 +169,7 @@ test("the required job covers the jobs behind every required check", () => {
     assert.ok(condition, `${jobId} needs !cancelled() to override the default success() check`);
     const runs = runInNewContext(condition[1], {
       needs: { changes: { outputs: {} } },
-      vars: { CI_ENABLE_WINDOWS: "true", CI_ENABLE_WEBSITE: "true" },
+      vars: { CI_ENABLE_WINDOWS: "true" },
       cancelled: () => false,
       success: () => false,
     });
@@ -177,22 +177,24 @@ test("the required job covers the jobs behind every required check", () => {
   }
 
   // Non-target CI jobs stay retained in ci.yml but disabled until their repo variable is enabled.
-  for (const jobId of [
-    "sdk-tests-windows",
-    "website-tests",
-    "server-tests-windows",
-    "server-integration-windows",
-    "desktop-tests-windows",
+  for (const [jobId, flag] of [
+    ["sdk-tests-windows", "CI_ENABLE_WINDOWS"],
+    ["website-tests", "CI_ENABLE_WEBSITE"],
+    ["server-tests-windows", "CI_ENABLE_WINDOWS"],
+    ["server-integration-windows", "CI_ENABLE_WINDOWS"],
+    ["desktop-tests-windows", "CI_ENABLE_WINDOWS"],
   ]) {
     const condition = /^\$\{\{ (.+) \}\}$/.exec(jobs[jobId].if);
     assert.ok(condition, `${jobId} has an if condition`);
-    const runsByDefault = runInNewContext(condition[1], {
-      needs: { changes: { outputs: { full: "true" } } },
-      vars: {},
-      cancelled: () => false,
-      success: () => true,
-    });
-    assert.equal(runsByDefault, false, `${jobId} stays disabled by default`);
+    const evalIf = (vars) =>
+      runInNewContext(condition[1], {
+        needs: { changes: { outputs: { full: "true" } } },
+        vars,
+        cancelled: () => false,
+        success: () => true,
+      });
+    assert.equal(evalIf({}), false, `${jobId} stays disabled by default`);
+    assert.equal(evalIf({ [flag]: "true" }), true, `${jobId} runs when ${flag}=true`);
   }
 });
 
