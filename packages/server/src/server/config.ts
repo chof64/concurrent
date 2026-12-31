@@ -50,7 +50,7 @@ export {
   type RelayLocks,
   type RelaySettingsChange,
 } from "./relay-settings.js";
-export { getMainListenAddress } from "./listeners.js";
+export { getMainListenAddress, splitListen } from "./listeners.js";
 
 const DEFAULT_APP_BASE_URL = "https://app.concurrent.invalid";
 const DEFAULT_TRUSTED_PROXIES = ["loopback"];
