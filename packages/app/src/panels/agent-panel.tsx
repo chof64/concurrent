@@ -33,7 +33,7 @@ import { useStoreWithEqualityFn } from "zustand/traditional";
 import { useAgentStreamTail } from "@/agent-stream/use-agent-stream-tail";
 import { useMountedAgentTimeline } from "@/timeline/use-mounted-agent-timeline";
 import { AgentStreamView, type AgentStreamViewHandle } from "@/agent-stream/view";
-import { CHAT_COLUMN_RAIL_DATASET, ChatColumnRailSurface } from "@/chat-rail";
+import { ChatColumnRailSurface, useChatColumnRailPadding } from "@/chat-rail";
 import { ArchivedAgentCallout } from "@/components/archived-agent-callout";
 import { ComposerDock } from "@/composer/dock";
 import { WorkspaceFileDropZone } from "@/attachments/workspace-file-dnd";
@@ -1814,8 +1814,10 @@ function TimelineSyncErrorCallout({
   onRetry: () => void;
 }) {
   const { t } = useTranslation();
+  const railPadding = useChatColumnRailPadding();
+  const railStyle = useMemo(() => [styles.timelineSyncCalloutRail, railPadding], [railPadding]);
   return (
-    <View style={styles.timelineSyncCalloutRail} dataSet={CHAT_COLUMN_RAIL_DATASET}>
+    <View style={railStyle}>
       <View style={styles.timelineSyncCalloutContent}>
         <View style={styles.timelineSyncCallout} testID="agent-timeline-sync-error">
           <View style={styles.timelineSyncCalloutCopy}>

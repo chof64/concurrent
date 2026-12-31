@@ -27,6 +27,7 @@ import {
   useSyncLayout,
 } from "@legendapp/list/react-native";
 import { useRetainedPanelActive } from "@/components/retained-panel";
+import { useChatColumnRailPadding } from "@/chat-rail";
 import { useNativeSplashHold } from "@/native-splash";
 import type { StreamItem } from "@/types/stream";
 import { useStableEvent } from "@/hooks/use-stable-event";
@@ -587,14 +588,16 @@ function NativeStreamViewport(
     [endPinMode],
   );
   const topOverlayInset = useStreamTopOverlayInset();
+  const railPadding = useChatColumnRailPadding();
   // No keyboard inset: one committed after the keyboard settles moves every row when the end pin is
   // not holding the offset (docs/chat-timeline.md).
   const listContentContainerStyle = useMemo(
     () => [
       baseListContentContainerStyle,
       { paddingTop: topOverlayInset, paddingBottom: bottomOverlayInset },
+      railPadding,
     ],
-    [baseListContentContainerStyle, bottomOverlayInset, topOverlayInset],
+    [baseListContentContainerStyle, bottomOverlayInset, railPadding, topOverlayInset],
   );
 
   useEffect(() => {
