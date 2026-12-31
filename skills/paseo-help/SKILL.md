@@ -68,7 +68,7 @@ Use these defaults on the machine where the daemon or Desktop app actually runs.
 
 - Daemon config: `~/.concurrent/config.json`
 - Daemon log: `~/.concurrent/daemon.log`
-- Agent records and timelines: `~/.concurrent/paseo.db` (SQLite)
+- Agent records and timelines: `~/.concurrent/concurrent.db` (SQLite)
 - Default managed worktree root: `~/.concurrent/worktrees/`
 - macOS desktop log: `~/Library/Logs/Concurrent/main.log`
 - Linux desktop log: `~/.config/Concurrent/logs/main.log`

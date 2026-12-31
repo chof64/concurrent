@@ -118,10 +118,6 @@ concurrent reload
 
 Restart the daemon only when `concurrent reload` asks for it. Run `concurrent daemon restart`, or open **Settings → Host → Daemon** in the app and select **Restart daemon**. Running agent sessions keep running and clients reconnect automatically.
 
-## Daemon refuses to start: a Paseo daemon is already running in this home
-
-Concurrent and Paseo must never run against the same home directory: they would share one `config.json`, database, and workspace tree. If you pointed Concurrent at a Paseo home (for example with `CONCURRENT_HOME=$HOME/.paseo`) while its daemon is still running, startup stops with this error. Stop the Paseo daemon first (`paseo daemon stop --home ~/.paseo`), or copy the home to `~/.concurrent` and point Concurrent there instead so each product keeps its own state. See [running alongside Paseo](/docs/installation#running-alongside-paseo).
-
 ## Further help
 
 - [Configuration](/docs/configuration): `config.json`, environment variables, and reload behavior.

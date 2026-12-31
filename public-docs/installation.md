@@ -83,9 +83,9 @@ Each daemon keeps its own `config.json`, agent database, credentials, worktrees,
 
 Three notes for running both:
 
-- Every `CONCURRENT_*` setting also accepts its legacy `PASEO_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set. To adopt an existing Paseo home instead of starting fresh, stop the Paseo daemon first, then point Concurrent at it explicitly with `CONCURRENT_HOME=$HOME/.paseo` (or copy it to `~/.concurrent` first to keep the two independent).
+- Every `CONCURRENT_*` setting also accepts its legacy `PASEO_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set. Concurrent never adopts a Paseo home: it always opens its own `concurrent.db`, leaving agents, workspaces, and timelines behind in the Paseo home. To carry history over by hand, stop both daemons and copy `paseo.db*` over `concurrent.db*` in the Concurrent home before the first start.
 - Do not export `PASEO_HOME` (or other `PASEO_*` settings) globally in your shell profile when running both: through the legacy fallback, Concurrent would follow it too. Scope per-service settings with systemd `Environment=` lines or per-invocation `--home` flags instead.
-- Concurrent refuses to start in a home whose `paseo.pid` still names a live Paseo daemon, so the two can never run against one home at once and corrupt its shared state. The reverse is not guarded: a Paseo daemon started second cannot see Concurrent's lock, so never run both against the same home deliberately.
+- Never run both daemons against the same home directory: they would share one `config.json`, server identity, and workspace tree. Keep one home per product.
 
 ## Updates and release channels
 
