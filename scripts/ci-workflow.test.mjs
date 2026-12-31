@@ -169,10 +169,30 @@ test("the required job covers the jobs behind every required check", () => {
     assert.ok(condition, `${jobId} needs !cancelled() to override the default success() check`);
     const runs = runInNewContext(condition[1], {
       needs: { changes: { outputs: {} } },
+      vars: { CI_ENABLE_WINDOWS: "true", CI_ENABLE_WEBSITE: "true" },
       cancelled: () => false,
       success: () => false,
     });
     assert.equal(runs, true, `${jobId} must run after a failed upstream job`);
+  }
+
+  // Non-target CI jobs stay retained in ci.yml but disabled until their repo variable is enabled.
+  for (const jobId of [
+    "sdk-tests-windows",
+    "website-tests",
+    "server-tests-windows",
+    "server-integration-windows",
+    "desktop-tests-windows",
+  ]) {
+    const condition = /^\$\{\{ (.+) \}\}$/.exec(jobs[jobId].if);
+    assert.ok(condition, `${jobId} has an if condition`);
+    const runsByDefault = runInNewContext(condition[1], {
+      needs: { changes: { outputs: { full: "true" } } },
+      vars: {},
+      cancelled: () => false,
+      success: () => true,
+    });
+    assert.equal(runsByDefault, false, `${jobId} stays disabled by default`);
   }
 });
 
@@ -851,9 +871,10 @@ test("Windows units and integration run independently with complete routed cover
   function condition(job) {
     return /    if: \$\{\{ (.+) \}\}/.exec(job)[1];
   }
-  function selected(expression, outputs, cancelled = false) {
+  function selected(expression, outputs, cancelled = false, vars = { CI_ENABLE_WINDOWS: "true" }) {
     return runInNewContext(expression, {
       needs: { changes: { outputs } },
+      vars,
       cancelled: () => cancelled,
     });
   }
@@ -885,6 +906,8 @@ test("Windows units and integration run independently with complete routed cover
     assert.equal(selected(hubStep, outputs), hub);
     assert.equal(selected(unitCondition, outputs, true), false);
     assert.equal(selected(integrationCondition, outputs, true), false);
+    assert.equal(selected(unitCondition, outputs, false, {}), false);
+    assert.equal(selected(integrationCondition, outputs, false, {}), false);
   }
 });
 
