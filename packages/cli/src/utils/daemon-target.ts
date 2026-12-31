@@ -37,12 +37,14 @@ export function selectDaemonTarget(
   if (options.home !== undefined)
     return { kind: "instance", home: resolvePaseoHome({ CONCURRENT_HOME: options.home }) };
   if (options.host !== undefined) return { kind: "endpoint", host: options.host };
-  if (targetHome(env) && targetHost(env))
+  if (targetHome(env) && targetHost(env)) {
+    const homeKeys = ["CONCURRENT_HOME", "PASEO_HOME"].filter((key) => env[key]);
+    const hostKeys = ["CONCURRENT_HOST", "PASEO_HOST"].filter((key) => env[key]);
     throw {
       code: "TARGET_AMBIGUOUS",
-      message:
-        "CONCURRENT_HOME and CONCURRENT_HOST are both set. Choose --home or --host explicitly.",
+      message: `${homeKeys.join("/")} and ${hostKeys.join("/")} are both set. Choose --home or --host explicitly.`,
     };
+  }
   if (targetHost(env)) return { kind: "endpoint", host: targetHost(env)! };
   return { kind: "instance", home: resolvePaseoHome({ CONCURRENT_HOME: targetHome(env) }) };
 }

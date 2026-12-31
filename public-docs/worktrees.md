@@ -15,7 +15,7 @@ This page covers where worktrees live, how branches and pull requests are checke
 
 ## Layout and workflow
 
-By default, Paseo creates worktrees under `$CONCURRENT_HOME/worktrees/`, grouped by a hash of the source checkout path. You can override the base directory with `worktrees.root` in `config.json`. Each worktree receives a slug and a branch when its workspace is created.
+By default, Concurrent creates worktrees under `$CONCURRENT_HOME/worktrees/`, grouped by a hash of the source checkout path. You can override the base directory with `worktrees.root` in `config.json`. Each worktree receives a slug and a branch when its workspace is created.
 
 ```text
 ~/.concurrent/worktrees/
@@ -24,7 +24,7 @@ By default, Paseo creates worktrees under `$CONCURRENT_HOME/worktrees/`, grouped
     └── bold-owl/
 ```
 
-With a custom root, Paseo keeps the same hashed directory layout underneath it:
+With a custom root, Concurrent keeps the same hashed directory layout underneath it:
 
 ```json
 {
@@ -34,11 +34,11 @@ With a custom root, Paseo keeps the same hashed directory layout underneath it:
 }
 ```
 
-Plugins can place worktrees anywhere on disk with [`worktree.create.before`](/docs/reference/plugins#worktreecreatebefore). The [worktree-placement example](https://github.com/chof64/concurrent/tree/main/plugin-examples/worktree-placement) places worktrees beside the source checkout. Paseo validates the path, refuses an existing destination, and manages listing, archiving, and removal at that path. Recovery uses the recorded path without running creation hooks.
+Plugins can place worktrees anywhere on disk with [`worktree.create.before`](/docs/reference/plugins#worktreecreatebefore). The [worktree-placement example](https://github.com/chof64/concurrent/tree/main/plugin-examples/worktree-placement) places worktrees beside the source checkout. Concurrent validates the path, refuses an existing destination, and manages listing, archiving, and removal at that path. Recovery uses the recorded path without running creation hooks.
 
 Typical worktree lifecycle:
 
-1. Create a workspace with **New worktree** isolation. Paseo creates the worktree, copies files matched by `.worktreeinclude`, and runs your setup hook.
+1. Create a workspace with **New worktree** isolation. Concurrent creates the worktree, copies files matched by `.worktreeinclude`, and runs your setup hook.
 2. Launch one or more agent sessions, terminals, or services in that workspace.
 3. Review the diff against the base branch and merge or open a pull request.
 4. Archive the workspace. See [what archiving removes](#what-archiving-removes).
@@ -54,7 +54,7 @@ In the app, set **Isolation** to **New worktree**, then pick a branch or pull re
 
 When you branch off a pull request, the new branch starts at the pull request's latest commit with no upstream, so pushing does not overwrite the pull request branch. The workspace's base branch is the pull request branch (or the target branch for a pull request from a fork).
 
-Git allows a branch to be checked out in only one worktree at a time. If you select **Check out** for a branch that another worktree already holds, Paseo selects that worktree under **Existing worktree** instead of creating a duplicate.
+Git allows a branch to be checked out in only one worktree at a time. If you select **Check out** for a branch that another worktree already holds, Concurrent selects that worktree under **Existing worktree** instead of creating a duplicate.
 
 The CLI examples below use the current directory as the source checkout. Pass `--path ~/dev/my-app` to target another checkout (see [CLI workspace commands](/docs/reference/cli#paseo-workspace)).
 
@@ -69,7 +69,7 @@ concurrent workspace create \
   --base origin/main
 ```
 
-Use `origin/main` to start from the remote tracking branch explicitly. Paseo resolves unqualified branch names such as `main` against remote tracking refs before `refs/heads/main`, so `--base main` can omit unpushed local commits when your local branch is ahead. Pass `refs/heads/main` when you want to branch from your local commits.
+Use `origin/main` to start from the remote tracking branch explicitly. Concurrent resolves unqualified branch names such as `main` against remote tracking refs before `refs/heads/main`, so `--base main` can omit unpushed local commits when your local branch is ahead. Pass `refs/heads/main` when you want to branch from your local commits.
 
 Check out an existing branch:
 
@@ -90,11 +90,11 @@ concurrent workspace create \
   --pr-number 2186
 ```
 
-Add `--forge <name>` when Paseo cannot infer the git forge from the source checkout.
+Add `--forge <name>` when Concurrent cannot infer the git forge from the source checkout.
 
 ## Work in an existing worktree
 
-To work in a git worktree that already exists on disk, set **Isolation** to **Existing worktree** and pick it. The list includes every git worktree of the repository, including worktrees created with `git worktree add`. The workspace uses the branch already checked out in that worktree, and Paseo does not create a branch or run setup.
+To work in a git worktree that already exists on disk, set **Isolation** to **Existing worktree** and pick it. The list includes every git worktree of the repository, including worktrees created with `git worktree add`. The workspace uses the branch already checked out in that worktree, and Concurrent does not create a branch or run setup.
 
 From the CLI, create a local workspace pointing at the worktree directory:
 
@@ -104,7 +104,7 @@ concurrent workspace create --isolation local --path ~/dev/my-app-feature
 
 ## Copy local files with .worktreeinclude
 
-Add a `.worktreeinclude` file at the root of your source checkout to copy selected gitignored files, such as `.env` or local configuration files, into new worktrees. Paseo copies matching files before setup hooks, terminals, and the first agent session start.
+Add a `.worktreeinclude` file at the root of your source checkout to copy selected gitignored files, such as `.env` or local configuration files, into new worktrees. Concurrent copies matching files before setup hooks, terminals, and the first agent session start.
 
 For a project whose `.gitignore` ignores `.env` and `config/*.local.json`, create `.worktreeinclude`:
 
@@ -113,7 +113,7 @@ For a project whose `.gitignore` ignores `.env` and `config/*.local.json`, creat
 config/*.local.json
 ```
 
-When Paseo creates a worktree, an existing `.env` and matching files such as `config/dev.local.json` are copied to the same relative paths in the new worktree while remaining untracked by Git. Commit `.worktreeinclude` to share patterns with your team. Each teammate supplies their own ignored files locally.
+When Concurrent creates a worktree, an existing `.env` and matching files such as `config/dev.local.json` are copied to the same relative paths in the new worktree while remaining untracked by Git. Commit `.worktreeinclude` to share patterns with your team. Each teammate supplies their own ignored files locally.
 
 ### Pattern syntax
 
@@ -128,7 +128,7 @@ config/*.local.json
 
 A pattern selects only files that Git already ignores. Listing a path in `.worktreeinclude` does not ignore it, so keep `.gitignore` configured as usual. Tracked files and untracked files that Git does not ignore are never copied.
 
-Paseo does not descend into directories that Git ignores as a whole, such as `node_modules/`, unless a pattern explicitly names that directory or a path inside it. A bare name like `.env` matches `.env` and `apps/web/.env`, but not `node_modules/pkg/.env`. To copy from inside an ignored directory, name the directory directly, such as `node_modules/pkg/.env` or `.secrets/`. Patterns with a wildcard in the first path segment, such as `**/.env` or `*/.env`, scan every ignored directory including `node_modules/`, so name specific directories instead in large repositories.
+Concurrent does not descend into directories that Git ignores as a whole, such as `node_modules/`, unless a pattern explicitly names that directory or a path inside it. A bare name like `.env` matches `.env` and `apps/web/.env`, but not `node_modules/pkg/.env`. To copy from inside an ignored directory, name the directory directly, such as `node_modules/pkg/.env` or `.secrets/`. Patterns with a wildcard in the first path segment, such as `**/.env` or `*/.env`, scan every ignored directory including `node_modules/`, so name specific directories instead in large repositories.
 
 ### When files are copied
 
@@ -145,7 +145,7 @@ Use `.worktreeinclude` for files that already exist locally. Use a [setup hook](
 
 ## paseo.json
 
-Place a `paseo.json` file in your repository root to configure worktree hooks, scripts, services, and automatic terminals. When a new worktree checkout already contains a committed `paseo.json`, Paseo keeps and reads that file; if the checkout does not have one, Paseo copies `paseo.json` from the source working directory (including uncommitted changes). See the full schema in [Configuration reference](/docs/reference/configuration#paseojson).
+Place a `paseo.json` file in your repository root to configure worktree hooks, scripts, services, and automatic terminals. When a new worktree checkout already contains a committed `paseo.json`, Concurrent keeps and reads that file; if the checkout does not have one, Concurrent copies `paseo.json` from the source working directory (including uncommitted changes). See the full schema in [Configuration reference](/docs/reference/configuration#paseojson).
 
 ```json
 {
@@ -190,13 +190,13 @@ Teardown commands share a one-minute timeout by default. Set `teardownTimeoutMs`
 }
 ```
 
-When the timeout expires, Paseo stops the command and its child processes and stops waiting for output. If teardown fails or times out, the workspace still archives and the worktree stays on disk. `teardownTimeoutMs` accepts whole numbers from `1` to `2147483647`. Other values fall back to the default.
+When the timeout expires, Concurrent stops the command and its child processes and stops waiting for output. If teardown fails or times out, the workspace still archives and the worktree stays on disk. `teardownTimeoutMs` accepts whole numbers from `1` to `2147483647`. Other values fall back to the default.
 
 ## Scripts and services
 
-`scripts` defines named commands that you can run inside a worktree on demand. Mark a script with `"type": "service"` and Paseo supervises it as a long-running process, assigns it a local port (`http://localhost:<port>`), and monitors its health. Because the daemon does not proxy workspace services, open a [public tunnel](#public-tunnels) when you need to reach a service from another device.
+`scripts` defines named commands that you can run inside a worktree on demand. Mark a script with `"type": "service"` and Concurrent supervises it as a long-running process, assigns it a local port (`http://localhost:<port>`), and monitors its health. Because the daemon does not proxy workspace services, open a [public tunnel](#public-tunnels) when you need to reach a service from another device.
 
-Run scripts from the **Scripts** menu in the app, or manage them from automation with [`paseo script`](/docs/reference/cli#paseo-script) and the [MCP workspace-script tools](/docs/reference/mcp).
+Run scripts from the **Scripts** menu in the app, or manage them from automation with [`concurrent script`](/docs/reference/cli#paseo-script) and the [MCP workspace-script tools](/docs/reference/mcp).
 
 ### Plain scripts
 
@@ -228,13 +228,13 @@ Run scripts from the **Scripts** menu in the app, or manage them from automation
 }
 ```
 
-Omit `port` to let Paseo allocate one automatically. Bind your server to `$PASEO_PORT` instead of hard-coding a port so each worktree runs its own copy without port collisions.
+Omit `port` to let Concurrent allocate one automatically. Bind your server to `$PASEO_PORT` instead of hard-coding a port so each worktree runs its own copy without port collisions.
 
-`paseo.json` has no `healthcheck` field. Paseo automatically monitors every running `service` script by TCP-probing its allocated port every 3 seconds and reports whether the service is healthy or unhealthy in the workspace row and **Scripts** menu.
+`paseo.json` has no `healthcheck` field. Concurrent automatically monitors every running `service` script by TCP-probing its allocated port every 3 seconds and reports whether the service is healthy or unhealthy in the workspace row and **Scripts** menu.
 
 ### Dynamic port allocation
 
-By default, Paseo requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.concurrent/config.json` or per project in `paseo.json`:
+By default, Concurrent requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.concurrent/config.json` or per project in `paseo.json`:
 
 ```json
 // ~/.concurrent/config.json
@@ -266,13 +266,13 @@ To use an external allocator, configure `portScript` instead:
 }
 ```
 
-Paseo executes `portScript` directly without a shell in the workspace directory, passing four positional arguments: service name, workspace ID, branch name (empty string if detached), and worktree path. The same values are set in `PASEO_SCRIPTNAME`, `PASEO_WORKSPACE_ID`, `PASEO_BRANCH_NAME`, and `PASEO_WORKTREE_PATH`. Because no shell is invoked, `portScript` must point to a real executable (a compiled binary or a script with a shebang such as `#!/bin/bash`), not an inline shell command or pipeline.
+Concurrent executes `portScript` directly without a shell in the workspace directory, passing four positional arguments: service name, workspace ID, branch name (empty string if detached), and worktree path. The same values are set in `PASEO_SCRIPTNAME`, `PASEO_WORKSPACE_ID`, `PASEO_BRANCH_NAME`, and `PASEO_WORKTREE_PATH`. Because no shell is invoked, `portScript` must point to a real executable (a compiled binary or a script with a shebang such as `#!/bin/bash`), not an inline shell command or pipeline.
 
-The executable must print one valid TCP port to stdout. Within the same block, `portScript` takes precedence over `range`. Paseo trusts the returned port even if it is already in use, such as by an existing service you want to attach to.
+The executable must print one valid TCP port to stdout. Within the same block, `portScript` takes precedence over `range`. Concurrent trusts the returned port even if it is already in use, such as by an existing service you want to attach to.
 
 ### Public tunnels
 
-Every running service listens on its assigned `http://localhost:<port>`. To expose a running service over HTTPS, open the workspace **Scripts** menu, select **Tunnel**, and pick a registered tunnel provider such as Cloudflare Tunnel or Tailscale Funnel. Paseo tears down the tunnel when you stop or restart the service, when the process exits, or when you archive the workspace.
+Every running service listens on its assigned `http://localhost:<port>`. To expose a running service over HTTPS, open the workspace **Scripts** menu, select **Tunnel**, and pick a registered tunnel provider such as Cloudflare Tunnel or Tailscale Funnel. Concurrent tears down the tunnel when you stop or restart the service, when the process exits, or when you archive the workspace.
 
 ### Service-to-service
 
@@ -349,7 +349,7 @@ concurrent run \
 
 ### What archiving removes
 
-Paseo removes a worktree directory only if it can verify that it owns the worktree and no active workspace still uses it. Archiving a local workspace or a workspace using a manually created worktree keeps the checkout on disk.
+Concurrent removes a worktree directory only if it can verify that it owns the worktree and no active workspace still uses it. Archiving a local workspace or a workspace using a manually created worktree keeps the checkout on disk.
 
 If an owned worktree is due for removal, staged or unstaged changes and untracked files that Git does not ignore block the archive by default. Gitignored files, including files copied by `.worktreeinclude`, can be deleted with the directory even without `--force`.
 

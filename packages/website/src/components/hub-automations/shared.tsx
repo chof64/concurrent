@@ -140,7 +140,7 @@ export function PaseoBotAvatar({
   );
 }
 
-/** Consistent "Open in Paseo" action chip rendered inside source mockups. */
+/** Consistent "Open in Concurrent" action chip rendered inside source mockups. */
 export function OpenInPaseoChip({ variant = "brand" }: { variant?: OpenChipVariant }) {
   const { t } = useTranslation();
   return (
@@ -148,7 +148,7 @@ export function OpenInPaseoChip({ variant = "brand" }: { variant?: OpenChipVaria
       className={`inline-flex max-w-full items-center gap-1.5 rounded-[5px] px-2.5 py-1 text-[11.5px] font-medium ${OPEN_CHIP_STYLES[variant]}`}
     >
       <PaseoMark className="h-3.5 w-3.5 shrink-0 text-current" />
-      <span>{t("hub.demo.shared.openInPaseo")}</span>
+      <span>{t("hub.demo.shared.openInConcurrent")}</span>
     </span>
   );
 }

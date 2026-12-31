@@ -1,6 +1,5 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createInstance, type i18n, type TFunction } from "i18next";
-import { brandPostProcessor } from "./brand-post-processor";
 import en from "./resources/en.json";
 import { DEFAULT_LOCALE, type Locale } from "./locale";
 
@@ -9,14 +8,13 @@ function createI18n(locale: Locale): i18n {
     lng: locale,
     fallbackLng: DEFAULT_LOCALE,
     supportedLngs: [DEFAULT_LOCALE],
-    postProcess: ["brand"],
     resources: {
       [DEFAULT_LOCALE]: { translation: en },
     },
     initAsync: false,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
-  }).use(brandPostProcessor);
+  });
   void instance.init();
   return instance;
 }

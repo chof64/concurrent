@@ -1,6 +1,6 @@
 ---
 title: Agent skills
-description: Install and use Paseo's built-in orchestration skills for delegation, task handoffs, committee planning, and second opinions.
+description: Install and use Concurrent's built-in orchestration skills for delegation, task handoffs, committee planning, and second opinions.
 nav: Agent skills
 order: 32
 category: Automate
@@ -17,20 +17,20 @@ Agent skills give your coding agents reusable instructions for delegation, task 
 | `/paseo-committee` | Get two independent analyses of a difficult problem.                 |
 | `/paseo-advisor`   | Get a second opinion on your current work.                           |
 
-Built-in skills pair with Paseo's [built-in tools](/docs/mcp#built-in-paseo-tools) and [agent profiles](/docs/agent-profiles#guide-delegation-with-notes).
+Built-in skills pair with Concurrent's [built-in tools](/docs/mcp#built-in-paseo-tools) and [agent profiles](/docs/agent-profiles#guide-delegation-with-notes).
 
 ## Installation
 
 Install skills on the host where your agents run using either method:
 
-- **In Paseo:** open **Settings → Host → Tools & prompts → Paseo skills** and choose which skills to install on that host.
+- **In Concurrent:** open **Settings → Host → Tools & prompts → Concurrent skills** and choose which skills to install on that host.
 - **From the terminal:** run `npx skills add getpaseo/paseo` on the machine where your agents run.
 
-Use the same **Paseo skills** settings card to update or uninstall skills. The host automatically refreshes selected installed Paseo skills each time the daemon starts.
+Use the same **Concurrent skills** settings card to update or uninstall skills. The host automatically refreshes selected installed Concurrent skills each time the daemon starts.
 
-## `/paseo`, Paseo Reference
+## `/paseo`, Concurrent Reference {#paseo-paseo-reference}
 
-The foundational reference used by the other skills. It instructs agents to check your [agent profiles and their notes](/docs/agent-profiles#guide-delegation-with-notes) before delegating, then apply the selected launch settings through [built-in Paseo tools](/docs/mcp). If no profile fits, it directs the agent to inspect available providers and models and tell you which fallback it chose.
+The foundational reference used by the other skills. It instructs agents to check your [agent profiles and their notes](/docs/agent-profiles#guide-delegation-with-notes) before delegating, then apply the selected launch settings through [built-in Concurrent tools](/docs/mcp). If no profile fits, it directs the agent to inspect available providers and models and tell you which fallback it chose.
 
 > /paseo show me how to create an agent in a workspace with worktree isolation
 

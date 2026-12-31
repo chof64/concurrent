@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: CLI commands
-description: Complete reference for Paseo CLI commands, flags, defaults, and global options.
+description: Complete reference for Concurrent CLI commands, flags, defaults, and global options.
 nav: CLI commands
 order: 70
 category: References
@@ -9,7 +9,7 @@ category: References
 
 # CLI commands
 
-Complete reference for Paseo CLI commands, subcommands, flags, and defaults. See [The CLI](/docs/cli) for target resolution, output formatting, and multi-agent scripting patterns.
+Complete reference for Concurrent CLI commands, subcommands, flags, and defaults. See [The CLI](/docs/cli) for target resolution, output formatting, and multi-agent scripting patterns.
 
 ## Agents {#agents}
 
@@ -193,7 +193,7 @@ concurrent delete --cwd ~/dev/my-app
 :::
 
 :::entry[`concurrent import <id>` — Import a provider session {#paseo-import}]
-Alias: `concurrent agent import <id>`. Imports an existing provider session or thread ID as a Paseo agent.
+Alias: `concurrent agent import <id>`. Imports an existing provider session or thread ID as a Concurrent agent.
 
 | Flag                    | Description                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------- |
@@ -212,7 +212,7 @@ Manages additional agent lifecycle actions. `concurrent agent` also exposes subc
 
 | Subcommand                          | Flags and behavior                                                                                                                                                                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `concurrent agent open <agent-id>`  | Open an existing agent in Paseo Desktop. `--server <server-id>` overrides the local daemon server ID.                                                                                                  |
+| `concurrent agent open <agent-id>`  | Open an existing agent in Concurrent Desktop. `--server <server-id>` overrides the local daemon server ID.                                                                                             |
 | `concurrent agent mode <id> [mode]` | Switch an agent's operational mode. Pass `--list` to display available modes instead of changing it.                                                                                                   |
 | `concurrent agent reload <id>`      | Restart the underlying provider process for an agent (accepts ID, prefix, or name).                                                                                                                    |
 | `concurrent agent detach <id>`      | Make a subagent independent without stopping or moving it (accepts ID, prefix, or name).                                                                                                               |
@@ -275,12 +275,12 @@ concurrent workspace archive ws_123
 :::entry[`concurrent project <create|ls|rename|delete>` — Manage projects {#paseo-project}]
 Registers and manages project roots on the selected daemon.
 
-| Subcommand                                      | Flags and behavior                                                                                                                                                                                                   |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `concurrent project create [path]`              | Register a directory as a project. Defaults to the current directory (pass a daemon-local path when using `--host`).                                                                                                 |
-| `concurrent project ls`                         | List projects known to the daemon.                                                                                                                                                                                   |
-| `concurrent project rename <project-id> [name]` | Set a custom project display name, or pass `--reset` to revert to the directory name.                                                                                                                                |
-| `concurrent project delete <project-id>`        | Archive active workspaces, dispose Paseo-managed worktrees, and remove the project without deleting the project directory. Exits `1` with `PROJECT_REMOVE_BLOCKED` on workspace warnings unless `--force` is passed. |
+| Subcommand                                      | Flags and behavior                                                                                                                                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `concurrent project create [path]`              | Register a directory as a project. Defaults to the current directory (pass a daemon-local path when using `--host`).                                                                                                      |
+| `concurrent project ls`                         | List projects known to the daemon.                                                                                                                                                                                        |
+| `concurrent project rename <project-id> [name]` | Set a custom project display name, or pass `--reset` to revert to the directory name.                                                                                                                                     |
+| `concurrent project delete <project-id>`        | Archive active workspaces, dispose Concurrent-managed worktrees, and remove the project without deleting the project directory. Exits `1` with `PROJECT_REMOVE_BLOCKED` on workspace warnings unless `--force` is passed. |
 
 ```bash
 concurrent project create ~/dev/my-app
@@ -292,7 +292,7 @@ concurrent project delete prj_0123456789abcdef --force
 :::
 
 :::entry[`concurrent clone <repo>` — Clone a repository into a workspace {#paseo-clone}]
-Clones a GitHub `owner/repo` shorthand or full git remote URL into a target parent directory and registers it as a Paseo workspace.
+Clones a GitHub `owner/repo` shorthand or full git remote URL into a target parent directory and registers it as a Concurrent workspace.
 
 | Flag                      | Description                                                 |
 | ------------------------- | ----------------------------------------------------------- |
@@ -305,14 +305,14 @@ concurrent clone getpaseo/paseo --dir ~/dev --protocol ssh
 
 :::
 
-:::entry[`paseo script <ls|start|stop>` — Manage workspace scripts {#paseo-script}]
+:::entry[`concurrent script <ls|start|stop>` — Manage workspace scripts {#paseo-script}]
 Lists, starts, and stops scripts and services configured in a workspace's `paseo.json`.
 
-| Subcommand                  | Description                                                                                                                      |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `paseo script ls`           | List configured scripts with lifecycle, supervised terminal ID, service port, local URL (`http://localhost:<port>`), and health. |
-| `paseo script start <name>` | Start a configured script through Paseo's managed launcher.                                                                      |
-| `paseo script stop <name>`  | Stop a running script through its supervised terminal.                                                                           |
+| Subcommand                       | Description                                                                                                                      |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `concurrent script ls`           | List configured scripts with lifecycle, supervised terminal ID, service port, local URL (`http://localhost:<port>`), and health. |
+| `concurrent script start <name>` | Start a configured script through Concurrent's managed launcher.                                                                 |
+| `concurrent script stop <name>`  | Stop a running script through its supervised terminal.                                                                           |
 
 **Shared selection flags**:
 
@@ -322,9 +322,9 @@ Lists, starts, and stops scripts and services configured in a workspace's `paseo
 | `--workspace <workspace-id>` | Explicit workspace ID (required when multiple workspaces share a directory). |
 
 ```bash
-paseo script ls --workspace ws_123
-paseo script start web
-paseo script stop web
+concurrent script ls --workspace ws_123
+concurrent script start web
+concurrent script stop web
 ```
 
 :::
@@ -398,7 +398,7 @@ concurrent schedule update sched_123 --every 10m --no-max-runs
 :::
 
 :::entry[`concurrent heartbeat <create|update|delete>` — Manage agent heartbeats {#paseo-heartbeat}]
-Creates, updates, or deletes recurring cron prompts sent back into the calling agent's own conversation. Requires `PASEO_AGENT_ID` (must run inside a Paseo agent). Heartbeats require a raw five-field `--cron` expression and do not support `--every`.
+Creates, updates, or deletes recurring cron prompts sent back into the calling agent's own conversation. Requires `PASEO_AGENT_ID` (must run inside a Concurrent agent). Heartbeats require a raw five-field `--cron` expression and do not support `--every`.
 
 | Subcommand                             | Flags and behavior                                                                                             |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -439,7 +439,7 @@ concurrent ~/dev/my-app
 :::
 
 :::entry[`concurrent daemon <start|run|stop|status|restart|reload|pair|config|set-password>` — Manage the daemon {#paseo-daemon}]
-Controls local and remote Paseo daemons. Root aliases exist for `concurrent start`, `concurrent status`, `concurrent restart`, `concurrent reload`, and `concurrent pair` (root `concurrent run` and `concurrent stop` remain agent commands).
+Controls local and remote Concurrent daemons. Root aliases exist for `concurrent start`, `concurrent status`, `concurrent restart`, `concurrent reload`, and `concurrent pair` (root `concurrent run` and `concurrent stop` remain agent commands).
 
 | Subcommand                                   | Scope             | Flags and behavior                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -454,9 +454,9 @@ Controls local and remote Paseo daemons. Root aliases exist for `concurrent star
 | `concurrent daemon set-password`             | Local (`--home`)  | Set or change the host password interactively. Pass `--remove` to clear it. Access control stays as it is.                                                                                                                                                                                                                                                   |
 
 ```bash
-concurrent daemon config set daemon.listen 127.0.0.1:6799 --home ~/paseo-test
-concurrent daemon start --home ~/paseo-test
-CONCURRENT_LISTEN=127.0.0.1:6799 CONCURRENT_RELAY_ENABLED=false concurrent daemon run --home ~/paseo-test
+concurrent daemon config set daemon.listen 127.0.0.1:6799 --home ~/concurrent-test
+concurrent daemon start --home ~/concurrent-test
+CONCURRENT_LISTEN=127.0.0.1:6799 CONCURRENT_RELAY_ENABLED=false concurrent daemon run --home ~/concurrent-test
 concurrent daemon reload
 concurrent daemon restart --kill-terminals
 concurrent daemon stop --keep-terminals
@@ -467,24 +467,24 @@ concurrent daemon pair --relay
 
 ## Connected hosts and access {#connected-hosts-and-access}
 
-:::entry[`paseo host <ls|add|inspect|update|enable|disable|rm>` — Manage connected hosts {#paseo-host}]
+:::entry[`concurrent host <ls|add|inspect|update|enable|disable|rm>` — Manage connected hosts {#paseo-host}]
 Manages remote daemon connections saved on the selected daemon. Targets are addressed by `registrationId`, not by label. Credentials are omitted from JSON output.
 
-| Subcommand                             | Flags and behavior                                                                                                                                                                                                                      |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paseo host ls`                        | List saved host registrations, including disabled and failed entries.                                                                                                                                                                   |
-| `paseo host add <connection>`          | Save a host connection (TCP/`host:port`, `ws://`/`wss://`, socket/pipe, `ssh://`, or relay/pairing URL). `--label <name>`, `--meta <key=value>` (repeatable).                                                                           |
-| `paseo host inspect <registration-id>` | Show safe connection details, status, and recovery guidance.                                                                                                                                                                            |
-| `paseo host update <registration-id>`  | Update registration fields: `--label <name>`, `--connection <connection>`, `--replace-identity` (accept a changed destination identity), `--meta <key=value>` (repeatable; replaces supplied keys), `--remove-meta <key>` (repeatable). |
-| `paseo host enable <registration-id>`  | Enable a disabled host registration.                                                                                                                                                                                                    |
-| `paseo host disable <registration-id>` | Disable a host registration without removing it.                                                                                                                                                                                        |
-| `paseo host rm <registration-id>`      | Remove a saved registration. Running agents and workspaces on that host continue running.                                                                                                                                               |
+| Subcommand                                  | Flags and behavior                                                                                                                                                                                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `concurrent host ls`                        | List saved host registrations, including disabled and failed entries.                                                                                                                                                                   |
+| `concurrent host add <connection>`          | Save a host connection (TCP/`host:port`, `ws://`/`wss://`, socket/pipe, `ssh://`, or relay/pairing URL). `--label <name>`, `--meta <key=value>` (repeatable).                                                                           |
+| `concurrent host inspect <registration-id>` | Show safe connection details, status, and recovery guidance.                                                                                                                                                                            |
+| `concurrent host update <registration-id>`  | Update registration fields: `--label <name>`, `--connection <connection>`, `--replace-identity` (accept a changed destination identity), `--meta <key=value>` (repeatable; replaces supplied keys), `--remove-meta <key>` (repeatable). |
+| `concurrent host enable <registration-id>`  | Enable a disabled host registration.                                                                                                                                                                                                    |
+| `concurrent host disable <registration-id>` | Disable a host registration without removing it.                                                                                                                                                                                        |
+| `concurrent host rm <registration-id>`      | Remove a saved registration. Running agents and workspaces on that host continue running.                                                                                                                                               |
 
 ```bash
-paseo host add 'ssh://deploy@build-box' --label build-box --meta team=infra
-paseo host ls --json
-paseo host update hst_123 --connection 'ssh://deploy@new-box' --replace-identity
-paseo host rm hst_123
+concurrent host add 'ssh://deploy@build-box' --label build-box --meta team=infra
+concurrent host ls --json
+concurrent host update hst_123 --connection 'ssh://deploy@new-box' --replace-identity
+concurrent host rm hst_123
 ```
 
 :::
@@ -548,18 +548,18 @@ concurrent provider diagnostic claude --json
 
 :::
 
-:::entry[`paseo usage [ls|inspect]` — Show account usage reports {#paseo-usage}]
-Shows account quotas and balances reported by the host's usage sources. Bare `paseo usage` is equivalent to `paseo usage ls`. Uses the host's five-minute cache unless `--refresh` is passed.
+:::entry[`concurrent usage [ls|inspect]` — Show account usage reports {#paseo-usage}]
+Shows account quotas and balances reported by the host's usage sources. Bare `concurrent usage` is equivalent to `concurrent usage ls`. Uses the host's five-minute cache unless `--refresh` is passed.
 
-| Subcommand                        | Flags and behavior                                                                                                                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paseo usage ls`                  | List account usage reports. `--agent <id>` selects the account quota associated with that agent (not token consumption); `--refresh` bypasses the cache.                                    |
-| `paseo usage inspect <report-id>` | Show the complete report for an exact opaque Report ID, including reset times, balances, plan details, and login errors. `--refresh` bypasses the cache. Cannot be combined with `--agent`. |
+| Subcommand                             | Flags and behavior                                                                                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `concurrent usage ls`                  | List account usage reports. `--agent <id>` selects the account quota associated with that agent (not token consumption); `--refresh` bypasses the cache.                                    |
+| `concurrent usage inspect <report-id>` | Show the complete report for an exact opaque Report ID, including reset times, balances, plan details, and login errors. `--refresh` bypasses the cache. Cannot be combined with `--agent`. |
 
 ```bash
-paseo usage
-paseo usage ls --agent abc123 --refresh
-paseo usage inspect claude:default --json
+concurrent usage
+concurrent usage ls --agent abc123 --refresh
+concurrent usage inspect claude:default --json
 ```
 
 :::
@@ -627,10 +627,10 @@ concurrent hooks claude stop
 
 :::
 
-## Paseo Hub {#hub}
+## Concurrent Hub {#hub}
 
-:::entry[`concurrent hub <login|init|connect|status|disconnect|permissions|projects|export|deploy|run|logout>` — Manage Paseo Hub {#paseo-hub}]
-Authenticates with Paseo Hub, enrolls daemons, manages daemon permissions, and exports, deploys, or runs Hub triggers.
+:::entry[`concurrent hub <login|init|connect|status|disconnect|permissions|projects|export|deploy|run|logout>` — Manage Concurrent Hub {#paseo-hub}]
+Authenticates with Concurrent Hub, enrolls daemons, manages daemon permissions, and exports, deploys, or runs Hub triggers.
 
 | Subcommand                                         | Flags and behavior                                                                                                                                                                                                                                       |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

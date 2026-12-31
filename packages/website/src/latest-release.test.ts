@@ -17,7 +17,7 @@ function release({
   const tag = `v${version}`;
   return {
     tag_name: tag,
-    assets: hasApk ? [{ name: `paseo-${tag}-android.apk` }] : [],
+    assets: hasApk ? [{ name: `concurrent-${tag}-android.apk` }] : [],
     prerelease,
     draft: false,
   };
@@ -35,10 +35,10 @@ function desktopRelease({
   return {
     tag_name: `v${version}`,
     assets: [
-      { name: `Paseo-${version}-arm64.dmg` },
-      { name: "Paseo-x86_64.AppImage" },
-      { name: `Paseo-Setup-${version}-x64.exe` },
-      { name: `Paseo-Setup-${version}-arm64.exe` },
+      { name: `Concurrent-${version}-arm64.dmg` },
+      { name: "Concurrent-x86_64.AppImage" },
+      { name: `Concurrent-Setup-${version}-x64.exe` },
+      { name: `Concurrent-Setup-${version}-arm64.exe` },
     ],
     prerelease,
     draft,
@@ -67,6 +67,6 @@ describe("selectStableRelease", () => {
     ]);
 
     expect(stable.version).toBe("0.2.4");
-    expect(stable.windowsArm64Asset).toBe("Paseo-Setup-0.2.4-arm64.exe");
+    expect(stable.windowsArm64Asset).toBe("Concurrent-Setup-0.2.4-arm64.exe");
   });
 });

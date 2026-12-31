@@ -40,7 +40,7 @@ describe("docs frontmatter", () => {
     expect(incomplete).toEqual([]);
   });
 
-  it("keeps only the opening Paseo pages uncategorized", () => {
+  it("keeps only the opening Concurrent pages uncategorized", () => {
     const uncategorized = getDocs("en")
       .filter((doc) => !doc.frontmatter.category)
       .map((doc) => doc.href);
@@ -62,9 +62,9 @@ describe("docs products", () => {
     expect(listed).toHaveLength(getDocs("en").length);
   });
 
-  it("renders the Paseo sidebar with an unheaded opening section and zero duplicated labels", () => {
+  it("renders the Concurrent sidebar with an unheaded opening section and zero duplicated labels", () => {
     expect(outline(sidebar("core", "en"))).toEqual([
-      "What is Paseo",
+      "What is Concurrent",
       "Installation",
       "Features",
       "  Workspaces",

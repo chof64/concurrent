@@ -10,7 +10,7 @@ order: 2
 
 Choose the Concurrent installation that matches how you run your development environment. Most users start with the desktop app, which bundles a local daemon. Headless servers and containers run the CLI or Docker image instead.
 
-Concurrent is an independent install: it uses its own command (`concurrent`), daemon home (`~/.concurrent`), port (`6777`), and services, so it runs side-by-side with Paseo without sharing state. See [running alongside Paseo](#running-alongside-paseo).
+Concurrent is an independent install: it uses its own command (`concurrent`), daemon home (`~/.concurrent`), port (`6777`), and services, so it runs side-by-side with Concurrent without sharing state. See [running alongside Concurrent](#running-alongside-paseo).
 
 ## Desktop app
 
@@ -22,7 +22,7 @@ To connect a phone or another device to your desktop daemon, open **Settings →
 
 ## Mobile app
 
-The mobile apps speak the same protocol as any daemon, so the Paseo mobile apps from [paseo.sh/download](https://paseo.sh/download) (Apple App Store, Google Play) connect to a Concurrent daemon. Pair through **Settings → your host → Pair Device**, or enter your daemon address manually over Tailscale or another private network.
+The mobile apps speak the same protocol as any daemon, so the Concurrent mobile apps from [paseo.sh/download](https://paseo.sh/download) (Apple App Store, Google Play) connect to a Concurrent daemon. Pair through **Settings → your host → Pair Device**, or enter your daemon address manually over Tailscale or another private network.
 
 Android users can also side-load the fork's APK from the [GitHub releases page](https://github.com/chof64/concurrent/releases): Stable installs as **Concurrent** (`com.madebydev.concurrent`), Nightly side-loads separately as **Concurrent Nightly** (`com.madebydev.concurrent.nightly`).
 
@@ -64,9 +64,9 @@ Install and authenticate the [GitHub CLI](https://cli.github.com/) (`gh`) on the
 
 ## Running alongside Paseo
 
-Concurrent and Paseo are fully independent installs with separate defaults, so both can run on the same machine at the same time:
+Concurrent and Concurrent are fully independent installs with separate defaults, so both can run on the same machine at the same time:
 
-| Concern           | Concurrent                         | Paseo                    |
+| Concern           | Concurrent                         | Concurrent               |
 | ----------------- | ---------------------------------- | ------------------------ |
 | CLI command       | `concurrent`                       | `paseo`                  |
 | npm package       | `@chof64/concurrent-cli`           | `@getpaseo/cli`          |
@@ -83,7 +83,7 @@ Each daemon keeps its own `config.json`, agent database, credentials, worktrees,
 
 Three notes for running both:
 
-- Every `CONCURRENT_*` setting also accepts its legacy `PASEO_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set. Concurrent never adopts a Paseo home: it always opens its own `concurrent.db`, leaving agents, workspaces, and timelines behind in the Paseo home. To carry history over by hand, stop both daemons and copy `paseo.db*` over `concurrent.db*` in the Concurrent home before the first start.
+- Every `CONCURRENT_*` setting also accepts its legacy `PASEO_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set; an empty `CONCURRENT_*` value counts as unset and falls back. Concurrent never adopts a Concurrent home: it always opens its own `concurrent.db`, leaving agents, workspaces, and timelines behind in the Concurrent home. To carry history over by hand, stop both daemons and copy `paseo.db` to `concurrent.db` (plus `paseo.db-wal` and `paseo.db-shm`, renamed to match, if Concurrent didn't shut down cleanly) in the Concurrent home before the first start.
 - Do not export `PASEO_HOME` (or other `PASEO_*` settings) globally in your shell profile when running both: through the legacy fallback, Concurrent would follow it too. Scope per-service settings with systemd `Environment=` lines or per-invocation `--home` flags instead.
 - Never run both daemons against the same home directory: they would share one `config.json`, server identity, and workspace tree. Keep one home per product.
 
@@ -95,12 +95,12 @@ Stable desktop releases roll out gradually over 18 hours so regressions do not r
 
 Nightly builds are published on days when `main` changes. Nightly builds skip both the staged rollout and the 24-hour wait, and things may break. Choose Stable if you rely on Concurrent for everyday work.
 
-| Platform | How to get Nightly                                                                                                                                                                                                                                                                                                      |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop  | Open **Settings → About**, select **Nightly** under **Release channel**, and confirm.                                                                                                                                                                                                                                   |
-| CLI      | Run `npm install -g @chof64/concurrent-cli@nightly`. Plain `npm install -g @chof64/concurrent-cli` stays on Stable.                                                                                                                                                                                                     |
-| Android  | Download the Nightly APK from the [GitHub releases page](https://github.com/chof64/concurrent/releases). It installs side-by-side as **Concurrent Nightly** (`com.madebydev.concurrent.nightly`) alongside Stable **Concurrent** (`com.madebydev.concurrent`).                                                          |
-| iOS      | Join the [Paseo Beta TestFlight group](https://testflight.apple.com/join/Y5HpSQjJ). TestFlight builds replace App Store Paseo in place and appear under version `0.999.0` with a daily build number (such as `2026121501`). Check **Settings → About** or **What to Test** in TestFlight for the exact Nightly version. |
+| Platform | How to get Nightly                                                                                                                                                                                                                                                                                                                |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop  | Open **Settings → About**, select **Nightly** under **Release channel**, and confirm.                                                                                                                                                                                                                                             |
+| CLI      | Run `npm install -g @chof64/concurrent-cli@nightly`. Plain `npm install -g @chof64/concurrent-cli` stays on Stable.                                                                                                                                                                                                               |
+| Android  | Download the Nightly APK from the [GitHub releases page](https://github.com/chof64/concurrent/releases). It installs side-by-side as **Concurrent Nightly** (`com.madebydev.concurrent.nightly`) alongside Stable **Concurrent** (`com.madebydev.concurrent`).                                                                    |
+| iOS      | Join the [Concurrent Beta TestFlight group](https://testflight.apple.com/join/Y5HpSQjJ). TestFlight builds replace App Store Concurrent in place and appear under version `0.999.0` with a daily build number (such as `2026121501`). Check **Settings → About** or **What to Test** in TestFlight for the exact Nightly version. |
 
 The App Store and Google Play carry Stable builds only. The TestFlight group receives both Nightly builds and Stable releases.
 
@@ -121,4 +121,4 @@ If a build breaks, report it through **Settings → About → Report an issue** 
 - **Desktop:** Select **Stable** under **Release channel** in **Settings → About**. No more Nightly builds arrive. Automatic updates never downgrade, so the installed Nightly stays in place until a newer Stable ships. To switch immediately, install Stable from the [GitHub releases page](https://github.com/chof64/concurrent/releases).
 - **CLI:** Run `npm install -g @chof64/concurrent-cli@latest`. npm installs Stable even when it is older than your Nightly build.
 - **Android:** Keep using Stable **Concurrent** or uninstall **Concurrent Nightly** at any time, because the two apps install separately.
-- **iOS:** Reinstall **Paseo** from the App Store to replace the TestFlight build with Stable immediately.
+- **iOS:** Reinstall **Concurrent** from the App Store to replace the TestFlight build with Stable immediately.

@@ -61,7 +61,7 @@ Include `${{ paseo.context }}` in `run.prompt` to pass the referenced message, t
 
 Hub posts replies in the triggering Discord channel or thread. Follow-up mentions in the same thread continue the same agent by default.
 
-Discord triggers automatically grant the `reply` tool (`discord.reply`). Declare `run.outputs.discord.reply` to enforce `max` or `required: true`. When Hub runs over HTTPS, replies include an **Open in Paseo** link.
+Discord triggers automatically grant the `reply` tool (`discord.reply`). Declare `run.outputs.discord.reply` to enforce `max` or `required: true`. When Hub runs over HTTPS, replies include an **Open in Concurrent** link.
 
 To read or post to Discord channels and forums from a schedule, webhook, or another trigger, use [Integration tools](/docs/hub/tools). To give the agent repository access, add a [`run.github` block](/docs/hub/github).
 

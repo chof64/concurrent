@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Security overview
-description: Trust boundaries, local secret protection, DNS rebinding checks, desktop sandboxing, and credential isolation in Paseo.
+description: Trust boundaries, local secret protection, DNS rebinding checks, desktop sandboxing, and credential isolation in Concurrent.
 nav: Security overview
 order: 80
 category: Security & Privacy
@@ -9,7 +9,7 @@ category: Security & Privacy
 
 # Security overview
 
-Paseo is a local-first client-server system. The daemon runs on your machine, manages your coding agents locally, and never requires an account or sends telemetry. Your code stays on your computer or server.
+Concurrent is a local-first client-server system. The daemon runs on your machine, manages your coding agents locally, and never requires an account or sends telemetry. Your code stays on your computer or server.
 
 Remote sessions are protected by [relay encryption](/docs/security/relay-encryption), and client admission is governed by [access & permissions](/docs/server/access-and-permissions).
 
@@ -34,7 +34,7 @@ This guard applies to client file API requests. Coding agents and terminals exec
 
 ### External change requests and HTML previews
 
-- **Cross-repository change requests**: When Paseo checks out a pull request or merge request from a different repository, it skips `paseo.json` setup commands, automatic terminals, named scripts, and teardown until you explicitly run setup for that workspace.
+- **Cross-repository change requests**: When Concurrent checks out a pull request or merge request from a different repository, it skips `paseo.json` setup commands, automatic terminals, named scripts, and teardown until you explicitly run setup for that workspace.
 - **Sandboxed HTML previews**: Rendering an `.html` file in the file pane loads it with an opaque origin and a strict Content Security Policy that blocks network requests, cookies, storage sharing, popups, and top-level navigation. Because browsers cannot block a sandboxed document from navigating itself, inspect untrusted HTML files in **Source** view, which executes nothing.
 
 ## DNS rebinding protection
@@ -61,12 +61,12 @@ Install the `.deb` or `.rpm` package if your environment requires Chromium proce
 
 ## Agent credentials
 
-Paseo wraps local agent [providers](/docs/providers) such as Claude Code, Codex, and OpenCode in the daemon user's context, but it does not manage their authentication.
+Concurrent wraps local agent [providers](/docs/providers) such as Claude Code, Codex, and OpenCode in the daemon user's context, but it does not manage their authentication.
 
-- Paseo never extracts, stores, or transmits provider API keys or OAuth tokens.
+- Concurrent never extracts, stores, or transmits provider API keys or OAuth tokens.
 - Each provider reads its own credentials (for example `~/.claude/`, `~/.codex/`, or provider environment variables).
 - Launched agents inherit the OS user's permissions and can read any files or environment variables available to that user. Use a dedicated OS user, Docker container, or VM when you need a stricter filesystem boundary.
-- For git forges, Paseo talks only to known cloud forges or self-hosted endpoints that the forge CLI is already authenticated against.
+- For git forges, Concurrent talks only to known cloud forges or self-hosted endpoints that the forge CLI is already authenticated against.
 
 ## Mobile push notifications
 
@@ -86,7 +86,7 @@ The official [Docker](/docs/server/docker) image runs the daemon and launched ag
 
 ### Hub credential boundary
 
-Paseo Hub separates CLI login from daemon enrollment into two independent identities under `$CONCURRENT_HOME`:
+Concurrent Hub separates CLI login from daemon enrollment into two independent identities under `$CONCURRENT_HOME`:
 
 - **CLI login (`hub-credentials.json`)**: Organization-scoped bearer credential created by `concurrent hub login [origin]` and locked to that exact origin over HTTPS (cleartext HTTP is allowed only on loopback).
 - **Daemon enrollment (`hub-relationship.json`)**: Independent long-lived relationship credential obtained by exchanging a short-lived enrollment token during `concurrent hub connect [origin]`.
@@ -95,4 +95,4 @@ Logging out of the CLI does not silently remove daemon enrollment unless you exp
 
 ## Reporting vulnerabilities
 
-If you discover a security vulnerability in Paseo, report it privately by emailing `hello@moboudra.com`. Do not open a public GitHub issue.
+If you discover a security vulnerability in Concurrent, report it privately by emailing `hello@moboudra.com`. Do not open a public GitHub issue.

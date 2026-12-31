@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Daemons in Hub
-description: Enroll a Paseo daemon with Hub, grant execution permission, and target it from triggers.
+description: Enroll a Concurrent daemon with Hub, grant execution permission, and target it from triggers.
 nav: Daemons
 order: 63
 category: Getting started
@@ -9,7 +9,7 @@ category: Getting started
 
 # Daemons in Hub
 
-A daemon is one of your machines running the Paseo daemon. Enroll it once with your Hub organization, grant execution permission, and reference its slug in your triggers.
+A daemon is one of your machines running the Concurrent daemon. Enroll it once with your Hub organization, grant execution permission, and reference its slug in your triggers.
 
 ## Connect a daemon
 
@@ -19,7 +19,7 @@ Log in from the machine first:
 concurrent hub login https://hub.example.com
 ```
 
-The CLI prints a URL and verification code and opens your browser. After approval, Paseo stores an organization-scoped CLI login under `CONCURRENT_HOME`.
+The CLI prints a URL and verification code and opens your browser. After approval, Concurrent stores an organization-scoped CLI login under `CONCURRENT_HOME`.
 
 In an interactive terminal, `login` offers to connect this daemon and separately asks whether to allow Hub automations to run agents. Connection defaults to yes, and execution permission defaults to no. `--json` and non-TTY logins do not prompt.
 
@@ -118,7 +118,7 @@ run:
 
 When you select a daemon and working directory in the Hub trigger editor, Hub asks that daemon for its configured providers, models, execution modes, and thinking options.
 
-Hub works with any provider configured on your Paseo daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers.
+Hub works with any provider configured on your Concurrent daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers.
 
 ## Recovery and ownership
 

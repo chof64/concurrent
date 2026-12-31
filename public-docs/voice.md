@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Voice
-description: Configure local-first ONNX or OpenAI speech models for dictation and hands-free voice mode in Paseo.
+description: Configure local-first ONNX or OpenAI speech models for dictation and hands-free voice mode in Concurrent.
 nav: Voice
 order: 16
 category: Features
@@ -9,9 +9,9 @@ category: Features
 
 # Voice
 
-Paseo includes built-in voice support for dictating prompts into the composer and holding hands-free voice mode conversations with your coding environment.
+Concurrent includes built-in voice support for dictating prompts into the composer and holding hands-free voice mode conversations with your coding environment.
 
-Voice is local-first. You can run speech recognition and synthesis completely on your own machine with local ONNX models, or configure OpenAI (or any OpenAI-compatible endpoint) per site. For voice mode reasoning and orchestration, Paseo reuses any agent provider already installed and authenticated on your host.
+Voice is local-first. You can run speech recognition and synthesis completely on your own machine with local ONNX models, or configure OpenAI (or any OpenAI-compatible endpoint) per site. For voice mode reasoning and orchestration, Concurrent reuses any agent provider already installed and authenticated on your host.
 
 ## How voice works
 
@@ -116,15 +116,15 @@ Set `provider` to `openai` and configure credentials inline at each site that us
 
 Fields other than `provider` are optional; omit `model` to use the provider's default. OpenAI `model` and `voice` fields accept custom IDs for OpenAI-compatible servers. Saved API keys are write-only in the app.
 
-OpenAI discontinued hosted Text-to-Speech (`/v1/audio/speech` on `api.openai.com`) on January 6, 2027. For `features.voiceMode.tts` with `provider: "openai"`, Paseo requires a custom non-OpenAI `baseUrl` (either on the site or through `OPENAI_TTS_BASE_URL` / `OPENAI_BASE_URL`). Existing `config.json` files without a custom `baseUrl` remain readable, and Paseo reports text-to-speech as unavailable until you switch to `local` or set an OpenAI-compatible server URL.
+OpenAI discontinued hosted Text-to-Speech (`/v1/audio/speech` on `api.openai.com`) on January 6, 2027. For `features.voiceMode.tts` with `provider: "openai"`, Concurrent requires a custom non-OpenAI `baseUrl` (either on the site or through `OPENAI_TTS_BASE_URL` / `OPENAI_BASE_URL`). Existing `config.json` files without a custom `baseUrl` remain readable, and Concurrent reports text-to-speech as unavailable until you switch to `local` or set an OpenAI-compatible server URL.
 
 A saved inline `apiKey` or `baseUrl` takes precedence over environment variables. When a saved `baseUrl` points to a custom OpenAI-compatible server (any host other than `api.openai.com`), Concurrent uses only that site's saved `apiKey` (never falling back to `OPENAI_STT_API_KEY`, `OPENAI_TTS_API_KEY`, or `OPENAI_API_KEY`), omits `OpenAI-Organization` and `OpenAI-Project`, and allows running without an API key. Without a saved `baseUrl`, speech-to-text checks `OPENAI_STT_BASE_URL`, text-to-speech checks `OPENAI_TTS_BASE_URL`, and both fall back to `OPENAI_BASE_URL`; an env-provided custom URL can use env keys or run without one. For `api.openai.com` speech-to-text, Concurrent checks `OPENAI_STT_API_KEY` and falls back to `OPENAI_API_KEY`.
 
-On `api.openai.com`, speech-to-text defaults to `gpt-transcribe` and upgrades retiring model IDs (`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and dated snapshots) to `gpt-transcribe` at runtime without changing `config.json`. On custom `baseUrl` servers, Paseo keeps the configured `model` unchanged (or defaults to `whisper-1` when omitted). These credentials apply only to Paseo speech traffic.
+On `api.openai.com`, speech-to-text defaults to `gpt-transcribe` and upgrades retiring model IDs (`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and dated snapshots) to `gpt-transcribe` at runtime without changing `config.json`. On custom `baseUrl` servers, Concurrent keeps the configured `model` unchanged (or defaults to `whisper-1` when omitted). These credentials apply only to Concurrent speech traffic.
 
 Legacy `providers.openai` settings load automatically into OpenAI sites that lack inline values and migrate to the inline shape on the next save. A legacy key with no OpenAI site to receive it is dropped with a warning.
 
-Under the configured OpenAI `baseUrl`, Paseo calls:
+Under the configured OpenAI `baseUrl`, Concurrent calls:
 
 - Dictation STT: `/v1/audio/transcriptions`
 - Voice mode STT: `/v1/audio/transcriptions`
@@ -132,12 +132,12 @@ Under the configured OpenAI `baseUrl`, Paseo calls:
 
 ## Transcription prompt
 
-With the OpenAI provider (including compatible servers), Paseo sends no transcription prompt by default. Whisper-family models treat `prompt` as transcript context, so instruction text can distort output or bias the detected language. Omitting it does not prevent every hallucination on silence or background noise.
+With the OpenAI provider (including compatible servers), Concurrent sends no transcription prompt by default. Whisper-family models treat `prompt` as transcript context, so instruction text can distort output or bias the detected language. Omitting it does not prevent every hallucination on silence or background noise.
 
 To bias OpenAI dictation toward project vocabulary, export `CONCURRENT_DICTATION_TRANSCRIPTION_PROMPT` before starting the daemon from that shell. An empty or whitespace-only value is treated as unset. Local providers ignore this variable, and voice mode never sends a prompt.
 
 ```bash
-export CONCURRENT_DICTATION_TRANSCRIPTION_PROMPT="Vocabulary: Paseo, TypeScript."
+export CONCURRENT_DICTATION_TRANSCRIPTION_PROMPT="Vocabulary: Concurrent, TypeScript."
 ```
 
 ## Live reload and environment overrides

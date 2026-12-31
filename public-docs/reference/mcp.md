@@ -1,6 +1,6 @@
 ---
 title: MCP tools
-description: Complete reference for all 71 built-in Paseo MCP tools, scopes, parameters, defaults, and browser error codes.
+description: Complete reference for all 71 built-in Concurrent MCP tools, scopes, parameters, defaults, and browser error codes.
 nav: MCP tools
 order: 71
 category: References
@@ -8,10 +8,10 @@ category: References
 
 # MCP tools
 
-Complete reference for Paseo's 71 built-in tools across two scopes:
+Complete reference for Concurrent's 71 built-in tools across two scopes:
 
-- **`both` (40 tools)**: available to internal Paseo agents and external `/mcp` clients (subject to client access presets and daemon tool group settings).
-- **`agent` (31 tools)**: available only to agents running inside Paseo (subscriptions, heartbeats, change-request watches, voice, and browser automation).
+- **`both` (40 tools)**: available to internal Concurrent agents and external `/mcp` clients (subject to client access presets and daemon tool group settings).
+- **`agent` (31 tools)**: available only to agents running inside Concurrent (subscriptions, heartbeats, change-request watches, voice, and browser automation).
 
 See [MCP server](/docs/mcp) for setup, provider policies, Bearer tokens, and OAuth, and [Browser](/docs/browser) for enabling browser automation.
 
@@ -76,7 +76,7 @@ Returns compact provider capabilities, modes, and draft feature controls for a p
 :::entry[`create_workspace` — Create a workspace {#create_workspace}]
 **Scope**: `both` · **Group**: `orchestration` · **Permission**: `workspace.manage`
 
-Creates a workspace backed by an existing local directory, a new Paseo-managed git worktree, or a standalone Paseo-managed directory without a project.
+Creates a workspace backed by an existing local directory, a new Concurrent-managed git worktree, or a standalone Concurrent-managed directory without a project.
 
 | Parameter      | Type                                                 | Required    | Description                                                                                                                                                                          |
 | -------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -370,7 +370,7 @@ Lists scripts and services declared in a workspace's `paseo.json`, including lif
 :::entry[`start_workspace_script` — Start a workspace script {#start_workspace_script}]
 **Scope**: `both` · **Group**: `orchestration` · **Permission**: `workspace.write`
 
-Starts a configured `paseo.json` script through Paseo's managed launcher.
+Starts a configured `paseo.json` script through Concurrent's managed launcher.
 
 | Parameter     | Type     | Required | Description                               |
 | ------------- | -------- | -------- | ----------------------------------------- |
@@ -659,7 +659,7 @@ All 23 `browser_*` tools are `agent`-scoped, bound to the calling agent's worksp
 :::entry[`browser_list_hosts` — List connected browser hosts {#browser_list_hosts}]
 **Scope**: `agent` · **Group**: `browser` · **Permission**: `workspace.read`
 
-Lists connected Paseo browser hosts by name and `browserHostId`, including hosts with no open tabs. Takes no parameters.
+Lists connected Concurrent browser hosts by name and `browserHostId`, including hosts with no open tabs. Takes no parameters.
 :::
 
 :::entry[`browser_list_tabs` — List workspace browser tabs {#browser_list_tabs}]

@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub triggers
-description: Connect events, schedules, and webhooks to agents running on your Paseo daemons.
+description: Connect events, schedules, and webhooks to agents running on your Concurrent daemons.
 nav: Overview
 order: 64
 category: Triggers
@@ -43,11 +43,11 @@ See the [Trigger YAML reference](/docs/hub/configuration/reference) for every su
 
 When you create or edit a trigger in the Hub dashboard, choose the daemon and enter its working directory first. Hub asks that daemon for its available providers, models, execution modes, and thinking options.
 
-Only daemons granted `hub.execute` appear as targets. Hub supports any provider configured on your Paseo daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers. Hub preapproves its own MCP tools on every provider.
+Only daemons granted `hub.execute` appear as targets. Hub supports any provider configured on your Concurrent daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers. Hub preapproves its own MCP tools on every provider.
 
 Changing the daemon or working directory reloads the available choices. If an existing trigger names a model, mode, or thinking option that the daemon no longer reports, Hub marks that value unavailable without overwriting it. You can keep the authored value, pick a current value, or edit the YAML directly.
 
-If the daemon is offline or needs a newer Paseo version, the agent selectors show an error with a retry action while the rest of the trigger remains editable.
+If the daemon is offline or needs a newer Concurrent version, the agent selectors show an error with a retry action while the rest of the trigger remains editable.
 
 ## Saving checks the agent against the daemon
 
@@ -171,7 +171,7 @@ on:
 
 Both run. Triggers are independent, unordered, and do not shadow each other.
 
-## Replying and Open in Paseo links
+## Replying and Open in Concurrent links
 
 Hub grants the `reply` tool when the event has an issue, pull request, or thread to reply to.
 
@@ -189,6 +189,6 @@ run:
 
 Use `github.reply`, `linear.reply`, `slack.reply`, or `discord.reply` to match the trigger source. The prompt must tell the agent to call `reply` and `finish_execution` because Hub does not rewrite your prompt to add tool instructions. See [Output capabilities](/docs/hub/configuration/reference#output-capabilities).
 
-When Hub has a configured HTTPS origin and the run has a recorded daemon agent, Hub appends an **Open in Paseo** link to conversation replies so signed-in organization members can open the live session in Paseo or inspect the run in Hub.
+When Hub has a configured HTTPS origin and the run has a recorded daemon agent, Hub appends an **Open in Concurrent** link to conversation replies so signed-in organization members can open the live session in Concurrent or inspect the run in Hub.
 
 To read or post to Slack or Discord channels from any trigger (including schedules, webhooks, GitHub, and Linear), grant [Integration tools](/docs/hub/tools).

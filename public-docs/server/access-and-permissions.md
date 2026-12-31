@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Access & permissions
-description: Control who can reach your Paseo host with access control, host passwords, single-use invites, and semantic permissions.
+description: Control who can reach your Concurrent host with access control, host passwords, single-use invites, and semantic permissions.
 nav: Access & permissions
 order: 65
 category: Server

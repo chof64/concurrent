@@ -11,7 +11,7 @@ category: Getting started
 
 Run Hub on your machine, connect Slack over Socket Mode without a public server, and answer a mention with an agent in your repository.
 
-You need [Paseo installed and running](/docs), Node.js, and a Slack workspace where you can create an app.
+You need [Concurrent installed and running](/docs), Node.js, and a Slack workspace where you can create an app.
 
 ## 1. Start Hub
 
@@ -34,7 +34,7 @@ Follow the steps in Hub to create the Slack app from the generated manifest, cre
 Invite the bot to the Slack channel where you will mention it:
 
 ```text
-/invite @Paseo
+/invite @Concurrent
 ```
 
 You can set up GitHub, Linear, and Discord later under **Apps**.
@@ -47,7 +47,7 @@ Open the repository where the agent will work, then log in to your local Hub:
 concurrent hub login http://localhost:3000
 ```
 
-Approve the login in your browser. In the terminal, answer **Yes** to connect this daemon to Paseo Hub and **Yes** to allow Hub automations to run agents on it.
+Approve the login in your browser. In the terminal, answer **Yes** to connect this daemon to Concurrent Hub and **Yes** to allow Hub automations to run agents on it.
 
 Execution permission defaults to no. If you answered no, grant it from the machine later:
 
@@ -86,10 +86,10 @@ You can also create and edit triggers directly in the Hub dashboard under **Trig
 In the Slack channel you invited the bot to, send a mention:
 
 ```text
-@Paseo summarize this repository
+@Concurrent summarize this repository
 ```
 
-Hub starts the agent on your daemon and posts the reply in the Slack thread. In Hub, open **Activity** to see the run status. When Hub runs behind HTTPS, replies also include an **Open in Paseo** link so organization members can jump straight to the live session.
+Hub starts the agent on your daemon and posts the reply in the Slack thread. In Hub, open **Activity** to see the run status. When Hub runs behind HTTPS, replies also include an **Open in Concurrent** link so organization members can jump straight to the live session.
 
 If nothing runs, check [Activity](/docs/hub/activity) to tell a filtered mention from an unrouted event.
 

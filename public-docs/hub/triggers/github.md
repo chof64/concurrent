@@ -203,6 +203,6 @@ Use `from_users: ["*"]` to accept pushes from any sender. Hub does not extract t
 
 ## Replies and GitHub tokens
 
-GitHub triggers on an issue or pull request automatically grant the `reply` tool (`github.reply`), which posts a comment on that issue or pull request and appends an **Open in Paseo** link when Hub runs over HTTPS. Add `run.outputs.github.reply` when you want to cap `max` replies or set `required: true`.
+GitHub triggers on an issue or pull request automatically grant the `reply` tool (`github.reply`), which posts a comment on that issue or pull request and appends an **Open in Concurrent** link when Hub runs over HTTPS. Add `run.outputs.github.reply` when you want to cap `max` replies or set `required: true`.
 
 A GitHub trigger grants no `GH_TOKEN` by default. Add a [`run.github` block](/docs/hub/github) when the agent needs `git` or `gh` access to push branches, open pull requests, or edit labels.

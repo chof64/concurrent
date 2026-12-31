@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Plugin quickstart
-description: Scaffold, install, reload, share, and debug a trusted Paseo plugin.
+description: Scaffold, install, reload, share, and debug a trusted Concurrent plugin.
 nav: Plugin quickstart
 order: 50
 category: Extend
@@ -9,7 +9,7 @@ category: Extend
 
 # Plugin quickstart
 
-A plugin is a TypeScript project installed into one Paseo daemon. It can add
+A plugin is a TypeScript project installed into one Concurrent daemon. It can add
 [screens and sidebar items](/docs/reference/plugins#screens-and-sidebar-items),
 [workspace panels](/docs/reference/plugins#workspace-panels),
 [file panels](/docs/reference/plugins#file-panels),
@@ -25,7 +25,7 @@ A plugin is a TypeScript project installed into one Paseo daemon. It can add
 [lifecycle hooks](/docs/reference/plugins#hooks), and
 [daemon-side RPCs](/docs/reference/plugins#add-plugin-specific-backend-behavior). It can also
 [connect a coding agent as a provider](/docs/plugins/providers) or replace the sidebar with a
-[custom sidebar view](/docs/plugins/sidebar-views). Client contributions run on every Paseo client
+[custom sidebar view](/docs/plugins/sidebar-views). Client contributions run on every Concurrent client
 connected to that daemon, including mobile.
 
 Browse [published plugins](https://paseo.sh/plugins), then install one on your daemon:
@@ -35,7 +35,7 @@ concurrent plugin add owner/slug
 ```
 
 Or paste `owner/slug` into **Settings → Plugins → Plugin source** and select **Install plugin**.
-Paseo installs the registry's reviewed artifact. Use `git:owner/repository` or a full Git URL
+Concurrent installs the registry's reviewed artifact. Use `git:owner/repository` or a full Git URL
 when you want to install directly from a Git repository.
 
 ## Create a plugin
@@ -49,7 +49,7 @@ npm install
 ```
 
 `init` writes a strict TypeScript project and does not run the package manager. `npm install` adds
-development dependencies for typechecking and tests only; Paseo supplies the plugin SDK, React,
+development dependencies for typechecking and tests only; Concurrent supplies the plugin SDK, React,
 React Native, TanStack Query, and Zod at runtime.
 
 The scaffold is a working plugin: a screen, opened from the sidebar, with a button that asks the
@@ -58,7 +58,7 @@ daemon for a greeting through an RPC.
 ```text
 workspace-plugin/
   paseo-plugin.json      # plugin ID and supported Paseo versions
-  index.client.tsx       # runs in the Paseo app
+  index.client.tsx       # runs in the Concurrent app
   index.server.ts        # runs in a daemon subprocess
   client/greeting.tsx    # the screen component
   client/web.ts          # the only file allowed to touch browser APIs
@@ -106,7 +106,7 @@ export default function contribute(server: PluginServerContext) {
 }
 ```
 
-> **Plugin RPCs and subscriptions are Owner-only by default.** Any `defineRpc` or `defineSubscription` that omits `permissions` requires `["daemon.manage"]`. Collaborators still see the plugin UI, then get denied on every call unless you declare a permission they hold (such as `permissions: ["workspace.read"]` or `["workspace.write"]`). Inside handlers, use `context.paseo` so Paseo enforces the caller's live permissions instead of the Owner-level `server.paseo` service account. See [daemon-side RPCs](/docs/reference/plugins#add-plugin-specific-backend-behavior).
+> **Plugin RPCs and subscriptions are Owner-only by default.** Any `defineRpc` or `defineSubscription` that omits `permissions` requires `["daemon.manage"]`. Collaborators still see the plugin UI, then get denied on every call unless you declare a permission they hold (such as `permissions: ["workspace.read"]` or `["workspace.write"]`). Inside handlers, use `context.paseo` so Concurrent enforces the caller's live permissions instead of the Owner-level `server.paseo` service account. See [daemon-side RPCs](/docs/reference/plugins#add-plugin-specific-backend-behavior).
 
 The directory is the boundary. Code under `client/` compiles only into the app bundle, code under
 `server/` only into the daemon bundle, and `shared/` into both. Importing across that line, adding
@@ -122,7 +122,7 @@ API behind `Platform.OS` with a native fallback. See
 ## Install and try it
 
 Plugins are trusted, unsandboxed code: server code and preparation commands run with the daemon
-user's access on the daemon machine, and client code runs inside the Paseo app. Installing a plugin
+user's access on the daemon machine, and client code runs inside the Concurrent app. Installing a plugin
 means you trust that codebase, its dependencies, and its future updates.
 
 Turn on **Enable plugins** under **Settings → Plugins** on the daemon you are installing into. It is
@@ -152,7 +152,7 @@ management actions remain available.
 Each installed plugin row shows its status and description. Use its switch to enable or disable it,
 and open its three-dot menu for settings, logs, reload, and removal.
 
-`concurrent plugin ls` should report the plugin as `running`. Open Paseo, choose **Greeting** in the
+`concurrent plugin ls` should report the plugin as `running`. Open Concurrent, choose **Greeting** in the
 sidebar, and press **Create greeting**. The message comes back from the daemon subprocess through
 the RPC.
 
@@ -201,7 +201,7 @@ export function WorkspaceOverview({ theme, layout, workspaceId }: PluginWorkspac
 
 `useWorkspace` reads the fields the panel renders from the app's cached state, without an RPC and
 without re-rendering when unrelated fields change. Every `Text` takes its color from
-`theme.colors`, and `layout.compact` drives spacing, so the panel works in every Paseo theme and on
+`theme.colors`, and `layout.compact` drives spacing, so the panel works in every Concurrent theme and on
 phones. See [Theme and layout](/docs/reference/plugins#theme-and-layout) for the token list.
 
 Register the panel and a Command Center item that opens it by adding to `index.client.tsx`:
@@ -316,10 +316,10 @@ log.
 
 - [Provider plugins](/docs/plugins/providers): connect an agent directly or through ACP, render
   provider-owned timeline items, test it, and publish it.
-- [Sidebar views](/docs/plugins/sidebar-views): replace Paseo's sidebar content with a custom React
+- [Sidebar views](/docs/plugins/sidebar-views): replace Concurrent's sidebar content with a custom React
   Native view.
 - [Publishing plugins](/docs/plugins/publishing): share through npm, a private registry, Git, or
-  the Paseo plugin registry.
+  the Concurrent plugin registry.
 - [Plugin API](/docs/reference/plugins): every contribution type, its fields, lifecycle hooks, the
   runtime modules, hosts, and the CLI.
 - [TypeScript SDK](/docs/sdk): the workspace, agent, provider, and configuration API available as

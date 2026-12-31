@@ -1,6 +1,6 @@
 <!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
 
-# Paseo Hub relationship
+# Concurrent Hub relationship
 
 Hub is opt-in. A user connects one daemon to one Hub with `concurrent hub connect`. The user guide is [Hub daemons](../public-docs/hub/daemons.md).
 

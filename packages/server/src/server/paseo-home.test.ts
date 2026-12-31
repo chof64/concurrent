@@ -23,6 +23,12 @@ describe("resolvePaseoHome", () => {
     expect(resolvePaseoHome({ PASEO_HOME: "/tmp/paseo" })).toBe(path.resolve("/tmp/paseo"));
   });
 
+  test("falls back to PASEO_HOME when CONCURRENT_HOME is empty", () => {
+    expect(resolvePaseoHome({ CONCURRENT_HOME: "", PASEO_HOME: "/tmp/paseo" })).toBe(
+      path.resolve("/tmp/paseo"),
+    );
+  });
+
   test("resolves an explicit relative CONCURRENT_HOME against the working directory", () => {
     expect(resolvePaseoHome({ CONCURRENT_HOME: "." })).toBe(process.cwd());
   });

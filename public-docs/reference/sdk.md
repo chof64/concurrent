@@ -34,7 +34,7 @@ Common optional configuration:
 | `reconnect.maxDelayMs`  | `number`      | Client default | Maximum reconnect delay.                         |
 | `logger`                | `PaseoLogger` | Unset          | Debug, info, warning, and error sink.            |
 
-Relay E2EE clients can also pass `e2ee.enabled` and `e2ee.daemonPublicKeyB64`. `appVersion`, `runtimeGeneration`, and runtime-metrics options exist for Paseo client surfaces; ordinary integrations can omit them.
+Relay E2EE clients can also pass `e2ee.enabled` and `e2ee.daemonPublicKeyB64`. `appVersion`, `runtimeGeneration`, and runtime-metrics options exist for Concurrent client surfaces; ordinary integrations can omit them.
 
 ## Client lifecycle {#client-lifecycle}
 
@@ -135,7 +135,7 @@ Delivery needs the `workspace.read` or `hub.execute` permission. A caller that h
 
 ### Provider sessions {#provider-sessions}
 
-A provider saves its own sessions, including ones started outside Paseo. `listRecentProviderSessions` returns the ones no agent holds, latest activity first, and `import` turns one into an agent.
+A provider saves its own sessions, including ones started outside Concurrent. `listRecentProviderSessions` returns the ones no agent holds, latest activity first, and `import` turns one into an agent.
 
 ```ts
 const { entries } = await paseo.agents.listRecentProviderSessions({ cwd: "/repo/app" });
@@ -167,7 +167,7 @@ The result has `entries`, each with `providerId`, `providerLabel`, `providerHand
 | `newWorkspace`                   | `true` imports into a new workspace for `cwd`. An older host ignores it and uses the workspace already open there. |
 | `labels`                         | Labels for the agent.                                                                                              |
 
-Pass `workspaceId` or `newWorkspace`, not both. With neither, the agent joins the workspace open on `cwd`, or Paseo creates one.
+Pass `workspaceId` or `newWorkspace`, not both. With neither, the agent joins the workspace open on `cwd`, or Concurrent creates one.
 
 Listing needs the `workspace.read` permission. Importing needs `workspace.write`. Both take `requestId` and `timeoutMs`.
 
@@ -188,7 +188,7 @@ Listing needs the `workspace.read` permission. Importing needs `workspace.write`
 | `lastError`                                              | `string \| null`                           | Last error the daemon recorded for the agent.                                                                                                                                                                                  |
 | `options`                                                | `Record<string, unknown> \| null`          | Effective provider options (`config.json` defaults merged with this agent's own options).                                                                                                                                      |
 | `controls`                                               | Provider controls or `null`                | How the provider wants its options drawn. Controls hold no values; read values from `options`.                                                                                                                                 |
-| `metadata`                                               | `Record<string, JsonValue> \| null`        | Data plugins stored on the agent. Paseo never reads a key.                                                                                                                                                                     |
+| `metadata`                                               | `Record<string, JsonValue> \| null`        | Data plugins stored on the agent. Concurrent never reads a key.                                                                                                                                                                |
 | `features`                                               | Agent features or `null`                   | Deprecated; use `controls` and `options`.                                                                                                                                                                                      |
 | `runtimeInfo`                                            | Runtime info or `null`                     | Live provider, session ID, model, thinking option, and mode.                                                                                                                                                                   |
 | `archivedAt`                                             | `string \| null`                           | Archive timestamp; `null` while the agent is active.                                                                                                                                                                           |
@@ -297,7 +297,7 @@ A method that needs a host feature the host lacks rejects with `HostFeatureUnsup
 
 ### Provider subagents {#provider-subagents}
 
-`agent.providerSubagents` reads the subagents a provider runs inside this agent's session. They are not Paseo child agents.
+`agent.providerSubagents` reads the subagents a provider runs inside this agent's session. They are not Concurrent child agents.
 
 | Method                           | Result                     | Behavior                                                                                                                   |
 | -------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -323,7 +323,7 @@ Events do not include history. After `subscription_restored`, call `list()` agai
 | `list(options?)`                          | `PaseoProjectListResult`   | Lists every registered project, including projects with no active workspaces.                  |
 | `subscribe(handler)`                      | Unsubscribe function       | Requests future project updates; unsubscribe releases demand. `list()` supplies initial state. |
 | `add(cwd, options?)`                      | `PaseoProject`             | Registers a directory on the host as a project.                                                |
-| `rename(projectId, customName, options?)` | `{ customName }`           | Sets a custom name. `null` returns to the name Paseo derives.                                  |
+| `rename(projectId, customName, options?)` | `{ customName }`           | Sets a custom name. `null` returns to the name Concurrent derives.                             |
 | `remove(projectId, options?)`             | `PaseoProjectRemoveResult` | Removes the project and archives its workspaces.                                               |
 
 See [Providers and events](/docs/sdk/providers-and-events#follow-provider-catalog-changes) for explicit event observation and cleanup.
@@ -346,22 +346,22 @@ if (result.status === "blocked") {
 - `{ status: "removed", removedWorkspaceIds }`.
 - `{ status: "blocked", blocked, removedWorkspaceIds }` when a workspace has warnings. The project is kept. `blocked` lists each workspace with its `PaseoArchiveWarning[]`, the same warnings as [workspace archive](#workspace-archive). `removedWorkspaceIds` is usually empty; a warning raised while the removal is under way leaves those workspaces archived.
 
-With `force: true`, Paseo skips the checks, including plugin checks, and removes the project. `remove` has no deadline unless `timeoutMs` is set.
+With `force: true`, Concurrent skips the checks, including plugin checks, and removes the project. `remove` has no deadline unless `timeoutMs` is set.
 
 `add`, `rename`, and `remove` need the `workspace.manage` permission and accept `requestId` and `timeoutMs`.
 
 ## `client.workspaces` {#clientworkspaces}
 
-| Method                             | Result                        | Behavior                                                                                                                 |
-| ---------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `list(options?)`                   | `PaseoWorkspaceListResult`    | Lists, filters, pages, or subscribes to the workspace directory.                                                         |
-| `open(cwd)`                        | `PaseoWorkspaceHandle`        | Reuses the active workspace for a directory or creates one.                                                              |
-| `create(options)`                  | `PaseoWorkspaceHandle`        | Always creates a fresh directory-backed or Paseo-worktree workspace. `background: true` hides it from default discovery. |
-| `ref(workspaceOrId)`               | `PaseoWorkspaceHandle`        | Creates a local handle.                                                                                                  |
-| `archive(workspaceOrId, options?)` | `PaseoWorkspaceArchiveResult` | Archives without first creating a handle. See [Workspace archive](#workspace-archive).                                   |
-| `subscribe(handler)`               | Unsubscribe function          | Local listener for this API instance. Requires an owned `list({ subscribe: {} })` observation.                           |
-| `listArchived(options?)`           | `{ workspaces, hasMore }`     | Lists archived workspaces, latest archive first. See [Archived workspaces](#archived-workspaces).                        |
-| `labels`                           | `PaseoWorkspaceLabelActions`  | The host's label catalog. See [Workspace labels](#workspace-labels).                                                     |
+| Method                             | Result                        | Behavior                                                                                                                      |
+| ---------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `list(options?)`                   | `PaseoWorkspaceListResult`    | Lists, filters, pages, or subscribes to the workspace directory.                                                              |
+| `open(cwd)`                        | `PaseoWorkspaceHandle`        | Reuses the active workspace for a directory or creates one.                                                                   |
+| `create(options)`                  | `PaseoWorkspaceHandle`        | Always creates a fresh directory-backed or Concurrent-worktree workspace. `background: true` hides it from default discovery. |
+| `ref(workspaceOrId)`               | `PaseoWorkspaceHandle`        | Creates a local handle.                                                                                                       |
+| `archive(workspaceOrId, options?)` | `PaseoWorkspaceArchiveResult` | Archives without first creating a handle. See [Workspace archive](#workspace-archive).                                        |
+| `subscribe(handler)`               | Unsubscribe function          | Local listener for this API instance. Requires an owned `list({ subscribe: {} })` observation.                                |
+| `listArchived(options?)`           | `{ workspaces, hasMore }`     | Lists archived workspaces, latest archive first. See [Archived workspaces](#archived-workspaces).                             |
+| `labels`                           | `PaseoWorkspaceLabelActions`  | The host's label catalog. See [Workspace labels](#workspace-labels).                                                          |
 
 `create({ source, agent, background })` creates a workspace and its initial agent together. `agent` accepts agent creation options except `worktree`, `git`, `onEvent`, `idempotencyKey`, and `requestId`. Set `background` on the workspace options; `agent.background` is rejected. See the [combined creation example](/docs/sdk/agents-and-workspaces#run-work-in-a-background-workspace).
 
@@ -374,7 +374,7 @@ Workspace handles expose:
 | `directory`                              | `string \| null`                        | Filesystem working directory.                                                                          |
 | `name`                                   | `string \| null`                        | Display title or derived workspace name.                                                               |
 | `status`                                 | Workspace status or `null`              | Current aggregate workspace status.                                                                    |
-| `metadata`                               | `Record<string, JsonValue> \| null`     | Data plugins stored on the workspace. Paseo never reads a key.                                         |
+| `metadata`                               | `Record<string, JsonValue> \| null`     | Data plugins stored on the workspace. Concurrent never reads a key.                                    |
 | `agents.create(options)`                 | `Promise<PaseoAgentHandle>`             | Creates an agent in this workspace without repeating the workspace ID or directory.                    |
 | `terminals`                              | `PaseoWorkspaceTerminalActions`         | Scoped `create(options?)` and `list(options?)` bound to this workspace ID.                             |
 | `current()`                              | `PaseoWorkspace \| null`                | Last observed workspace snapshot; never fetches.                                                       |
@@ -394,7 +394,7 @@ Workspace handles expose:
 
 ### Workspace archive {#workspace-archive}
 
-`archive` takes `{ force?, requestId? }`. Without `force`, a warning blocks the archive: the result has `archivedAt: null`, `error` set to a one-line summary (the first warning, prefixed with the plugin name when a plugin reported it, and a count of the rest), and `warnings: PaseoArchiveWarning[]`. Nothing changes. With `force: true`, Paseo skips the checks, including plugin checks, and archives. See [Refresh and archive a handle](/docs/sdk/agents-and-workspaces#refresh-and-archive-a-handle).
+`archive` takes `{ force?, requestId? }`. Without `force`, a warning blocks the archive: the result has `archivedAt: null`, `error` set to a one-line summary (the first warning, prefixed with the plugin name when a plugin reported it, and a count of the rest), and `warnings: PaseoArchiveWarning[]`. Nothing changes. With `force: true`, Concurrent skips the checks, including plugin checks, and archives. See [Refresh and archive a handle](/docs/sdk/agents-and-workspaces#refresh-and-archive-a-handle).
 
 `PaseoArchiveWarning` is `{ message, code?, params?, plugin? }`. `plugin` is `{ id, name }` when a plugin reported the warning.
 
@@ -841,11 +841,11 @@ Every permission is `ask`, `allow`, or `deny`. Tools that take a target (`read`,
 
 `permission: "deny"` as a bare string applies to everything at once.
 
-An `ask` resolves to a permission request in Paseo, and `waitForFinish()` returns `permission` while it is pending. Use `allow` and `deny` for unattended runs. See [Providers and events](/docs/sdk/providers-and-events) for reacting to a pending request.
+An `ask` resolves to a permission request in Concurrent, and `waitForFinish()` returns `permission` while it is pending. Use `allow` and `deny` for unattended runs. See [Providers and events](/docs/sdk/providers-and-events) for reacting to a pending request.
 
 ### Modes and options {#modes-and-options}
 
-`modeId` picks a Paseo mode from the provider's published list, which the daemon shows in the app and reports through [Providers and events](/docs/sdk/providers-and-events). `options` is the provider's own configuration. They are separate controls and you can set both:
+`modeId` picks a Concurrent mode from the provider's published list, which the daemon shows in the app and reports through [Providers and events](/docs/sdk/providers-and-events). `options` is the provider's own configuration. They are separate controls and you can set both:
 
 ```ts
 config: {

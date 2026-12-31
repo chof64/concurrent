@@ -9,7 +9,7 @@ category: Server
 
 # Remote access
 
-Paseo clients connect to the daemon running on your computer or server. Paseo Desktop and the CLI can tunnel through SSH, while mobile, desktop, and web clients can connect through the Paseo relay or directly over Tailscale.
+Concurrent clients connect to the daemon running on your computer or server. Concurrent Desktop and the CLI can tunnel through SSH, while mobile, desktop, and web clients can connect through the Paseo relay or directly over Tailscale.
 
 For daemon-to-daemon links that run agents across machines, use [Connected hosts](/docs/server/connected-hosts). For event-driven agents triggered by GitHub, Slack, or Discord, use [Hub](/docs/hub).
 
@@ -21,12 +21,12 @@ For daemon-to-daemon links that run agents across machines, use [Connected hosts
 
 ## SSH
 
-SSH transport connects to an existing daemon through your local OpenSSH client. It does not install, start, or configure Paseo on the remote host.
+SSH transport connects to an existing daemon through your local OpenSSH client. It does not install, start, or configure Concurrent on the remote host.
 
 Before connecting:
 
-1. Start the Paseo daemon on the remote host.
-2. Confirm `ssh user@host` succeeds with an SSH key or agent. Paseo runs non-interactive SSH and follows your OpenSSH configuration.
+1. Start the Concurrent daemon on the remote host.
+2. Confirm `ssh user@host` succeeds with an SSH key or agent. Concurrent runs non-interactive SSH and follows your OpenSSH configuration.
 
 Pass an `ssh://` URI to `--host` in the CLI:
 
@@ -50,7 +50,7 @@ Place `--host` before the subcommand. `concurrent daemon status` inspects the lo
 
 In Concurrent Desktop, open **Settings → Add host → Remote SSH** and enter the same `ssh://` destination, including `:port` or `?daemonPort=` when they differ from the defaults.
 
-If the remote daemon has a password, enter it in **Daemon password**. Paseo saves it with the host profile and sends it on each connection, matching direct TCP connections. SSH authentication remains key-based, and Paseo never prompts for an SSH password.
+If the remote daemon has a password, enter it in **Daemon password**. Concurrent saves it with the host profile and sends it on each connection, matching direct TCP connections. SSH authentication remains key-based, and Concurrent never prompts for an SSH password.
 
 ## Paseo relay
 
@@ -58,7 +58,7 @@ The Paseo relay lets your phone and desktop reach a daemon behind NAT or a firew
 
 Relay is disabled on new installations until you enable it.
 
-### Enable relay from Paseo Desktop
+### Enable relay from Concurrent Desktop
 
 1. Open **Settings → your host → Devices**.
 2. Under **Ways to connect**, turn on **Relay**.
@@ -140,18 +140,18 @@ Install [Tailscale](https://tailscale.com/download) on the daemon machine and yo
 
 1. On a device already connected to the host, open **Settings → your host → Devices**.
 2. Turn on **Tailscale** and copy the address.
-3. In Paseo on your phone, open **Settings → Add host → Direct connection**.
+3. In Concurrent on your phone, open **Settings → Add host → Direct connection**.
 4. Enter the IP address in **Host** and the port number in **Port**. Leave **Use SSL** off, then select **Connect**.
 
-If the host is already paired through the relay, Paseo adds the direct Tailscale connection to the same host profile.
+If the host is already paired through the relay, Concurrent adds the direct Tailscale connection to the same host profile.
 
-To open Paseo in a browser over HTTPS on your tailnet or a public domain, configure the [self-hosted web UI](/docs/server/web-ui).
+To open Concurrent in a browser over HTTPS on your tailnet or a public domain, configure the [self-hosted web UI](/docs/server/web-ui).
 
 ## Troubleshooting
 
-- **SSH authentication failed**: Run `ssh user@host` in a terminal and fix the key, SSH agent, host key, or `~/.ssh/config` entry there. Paseo does not prompt for SSH passwords.
-- **SSH connects, but Paseo is refused**: Run `concurrent daemon status` on the remote host. SSH transport does not start the daemon automatically.
-- **SSH connects, but Paseo reports "Password required"**: The remote daemon requires a password. Remove the SSH connection from the host and add it again with the password in **Daemon password**.
+- **SSH authentication failed**: Run `ssh user@host` in a terminal and fix the key, SSH agent, host key, or `~/.ssh/config` entry there. Concurrent does not prompt for SSH passwords.
+- **SSH connects, but Concurrent is refused**: Run `concurrent daemon status` on the remote host. SSH transport does not start the daemon automatically.
+- **SSH connects, but Concurrent reports "Password required"**: The remote daemon requires a password. Remove the SSH connection from the host and add it again with the password in **Daemon password**.
 - **Connection timed out**: Confirm Tailscale is connected on both devices and that you entered the daemon machine's Tailscale IP address.
 - **Connection refused**: Run `concurrent daemon status` on the host and confirm the daemon is listening on the expected IP address and port.
 - **Configuration change has no effect**: Run `concurrent daemon reload`. If the command reports that a changed setting requires a restart (such as `daemon.listen`), run `concurrent daemon restart`.

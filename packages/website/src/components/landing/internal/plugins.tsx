@@ -21,7 +21,7 @@ import type { PluginShowcase } from "~/plugins";
 import { FeaturedPlugins } from "~/plugins/featured-plugins";
 import { PLUGINS_LINKED } from "~/plugins/launch";
 
-const REPOSITORY_URL = "https://github.com/getpaseo/paseo";
+const REPOSITORY_URL = "https://github.com/chof64/concurrent";
 const DIRECTORY = PLUGINS_LINKED
   ? { href: "/plugins", external: false }
   : { href: "https://paseo.cafe", external: true };

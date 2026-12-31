@@ -47,13 +47,24 @@ test("CONCURRENT_* selectors win over legacy PASEO_* selectors", () => {
   ).toEqual({ kind: "endpoint", host: "chosen:23456" });
 });
 
-test("ambiguous environment selectors name the CONCURRENT_* variables", () => {
+test("ambiguous environment selectors name the variables actually set", () => {
   expect(() =>
     selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/a", CONCURRENT_HOST: "unused:12345" }),
   ).toThrow("CONCURRENT_HOME and CONCURRENT_HOST are both set");
   expect(() =>
     selectDaemonTarget({}, { PASEO_HOME: "/tmp/a", PASEO_HOST: "unused:12345" }),
-  ).toThrow("CONCURRENT_HOME and CONCURRENT_HOST are both set");
+  ).toThrow("PASEO_HOME and PASEO_HOST are both set");
+  expect(() =>
+    selectDaemonTarget(
+      {},
+      {
+        CONCURRENT_HOME: "/tmp/a",
+        PASEO_HOME: "/tmp/b",
+        CONCURRENT_HOST: "chosen:23456",
+        PASEO_HOST: "unused:12345",
+      },
+    ),
+  ).toThrow("CONCURRENT_HOME/PASEO_HOME and CONCURRENT_HOST/PASEO_HOST are both set");
 });
 
 test("local operations ignore routing environment but reject an explicit endpoint", () => {

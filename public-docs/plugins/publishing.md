@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Publishing plugins
-description: Prepare, publish, and submit a Paseo plugin to the reviewed registry.
+description: Prepare, publish, and submit a Concurrent plugin to the reviewed registry.
 nav: Publishing
 order: 53
 category: Extend
@@ -53,7 +53,7 @@ Also supply a one-sentence description: use `package.json`'s `description` for n
 ### Other languages
 
 Listings show in English and Simplified Chinese. English is required and translations are optional.
-Capture default `media` screenshots with Paseo set to **Settings → Language → English**. Put
+Capture default `media` screenshots with Concurrent set to **Settings → Language → English**. Put
 translated `name`, `description`, and `media` entries in `translations` in `paseo-plugin.json`,
 keyed by language tag.
 
@@ -95,7 +95,7 @@ the default `media`.
 The registry checks `translations` when it publishes the plugin. Keys must be canonical language tags
 other than `en`. Each entry sets only `name`, `description`, or `media`. `name` and `description`
 must be non-empty strings, and `media` follows the same asset-path and URL rules as top-level
-`media`. Paseo itself does not read `translations`, so a mistake there fails publication, not
+`media`. Concurrent itself does not read `translations`, so a mistake there fails publication, not
 installation.
 
 To translate the overview, publish a complete copy named for the language next to `OVERVIEW.md`,
@@ -213,7 +213,7 @@ must match the package's repository. A matching source checkout is not required 
 
 ### 2. Lock installed dependencies
 
-Keep Paseo's host libraries and type-only dependencies in `devDependencies`. Add other runtime
+Keep Concurrent's host libraries and type-only dependencies in `devDependencies`. Add other runtime
 libraries to `dependencies`. For registry submission, every installed dependency tree needs a lock
 with exact versions, resolved sources and integrity, including transitive dependencies.
 
@@ -330,10 +330,10 @@ rules in the [source reference](/docs/reference/plugins#plugin-sources).
 
 ## Plugins with a build step
 
-Paseo compiles TypeScript, so an ordinary plugin needs no separate publication build.
+Concurrent compiles TypeScript, so an ordinary plugin needs no separate publication build.
 Keep generated modules in their runtime directory and host-provided modules external.
 
-Paseo suppresses npm lifecycle scripts during package acquisition. Commands explicitly declared in
+Concurrent suppresses npm lifecycle scripts during package acquisition. Commands explicitly declared in
 manifest `build` still run, including scripts they invoke. Explain the purpose of those commands
 and keep their inputs locked and inspectable. Remove Git-only dependency-install commands from
 npm manifests when npm already installs the production dependencies.
@@ -364,7 +364,7 @@ npm publish --registry=https://npm.pkg.github.com
 [Configure GitHub authentication and package access](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
 before publishing.
 
-To install the plugin, configure npm **on the daemon host, as the user running Paseo**:
+To install the plugin, configure npm **on the daemon host, as the user running Concurrent**:
 
 1. Add your organization's registry to `~/.npmrc`:
 
@@ -385,7 +385,7 @@ To install the plugin, configure npm **on the daemon host, as the user running P
    concurrent plugin install npm:@acme/paseo-review
    ```
 
-Paseo uses the host's npm registry settings and credentials for installation and updates.
+Concurrent uses the host's npm registry settings and credentials for installation and updates.
 In the app, enter only the source identifier.
 
 :::

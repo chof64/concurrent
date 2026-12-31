@@ -123,5 +123,5 @@ Restart the daemon only when `concurrent reload` asks for it. Run `concurrent da
 - [Configuration](/docs/configuration): `config.json`, environment variables, and reload behavior.
 - [Custom providers](/docs/providers/custom): endpoints, aliases, custom binaries, and ACP agents.
 - [Remote access](/docs/server/remote-access): connecting devices directly or through the relay.
-- [How Paseo resolves your login shell](https://github.com/chof64/concurrent/blob/main/packages/desktop/src/login-shell-env.ts): source code for the desktop startup environment loader.
+- [How Concurrent resolves your login shell](https://github.com/chof64/concurrent/blob/main/packages/desktop/src/login-shell-env.ts): source code for the desktop startup environment loader.
 - [Report an issue](https://github.com/chof64/concurrent/issues) on GitHub.

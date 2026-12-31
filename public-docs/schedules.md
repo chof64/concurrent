@@ -11,7 +11,7 @@ category: Features
 
 A **schedule** starts a new agent session on a cron cadence: at a set time, run a saved prompt in a project or directory with saved agent settings. A **heartbeat** sends a recurring prompt back into one existing agent session so it can check progress and continue the same conversation.
 
-Both run on a time cadence. To trigger agents from external events such as GitHub comments, Linear issues, Slack or Discord mentions, or webhooks, use [Paseo Hub](/docs/hub).
+Both run on a time cadence. To trigger agents from external events such as GitHub comments, Linear issues, Slack or Discord mentions, or webhooks, use [Concurrent Hub](/docs/hub).
 
 ## Schedules vs heartbeats
 
@@ -31,7 +31,7 @@ Both share the same cron engine, with different scopes and controls:
 
 In the app, open the **Schedules** view to create and manage schedules with a project, isolation choice, agent settings, cron cadence, and prompt. Heartbeats for a running agent session appear in the heartbeats pill above its composer.
 
-You can also ask any agent with Paseo tools enabled to manage schedules and heartbeats in chat through [`create_schedule`](/docs/reference/mcp#create_schedule) and [`create_heartbeat`](/docs/reference/mcp#create_heartbeat):
+You can also ask any agent with Concurrent tools enabled to manage schedules and heartbeats in chat through [`create_schedule`](/docs/reference/mcp#create_schedule) and [`create_heartbeat`](/docs/reference/mcp#create_heartbeat):
 
 - "Every weekday at 9am, triage new GitHub issues and PRs and summarize what needs attention."
 - "Check the release build every 5 minutes until it passes, and fix the cause if it fails."
@@ -78,7 +78,7 @@ concurrent schedule run-once <id>
 concurrent schedule delete <id>
 ```
 
-Inside a running Paseo agent session, manage a heartbeat for that same conversation with [`concurrent heartbeat`](/docs/reference/cli#paseo-heartbeat):
+Inside a running Concurrent agent session, manage a heartbeat for that same conversation with [`concurrent heartbeat`](/docs/reference/cli#paseo-heartbeat):
 
 ```bash
 concurrent heartbeat create \
@@ -90,7 +90,7 @@ concurrent heartbeat update <id> --cron "*/10 * * * *"
 concurrent heartbeat delete <id>
 ```
 
-Heartbeat CLI commands require `PASEO_AGENT_ID`, which Paseo sets automatically inside agent sessions, and require a raw `--cron` expression.
+Heartbeat CLI commands require `PASEO_AGENT_ID`, which Concurrent sets automatically inside agent sessions, and require a raw `--cron` expression.
 
 When targeting a remote daemon, prefix commands with `concurrent --host <target> schedule ...` and pass `--cwd` explicitly so the daemon does not assume your local working directory exists remotely.
 
@@ -98,13 +98,13 @@ When targeting a remote daemon, prefix commands with `concurrent --host <target>
 
 Cron is the canonical cadence format (`--cron "<5-field expr>"`). For new-agent schedules, `--every <duration>` accepts common presets such as `5m` or `1h` and compiles them to cron rather than storing a rolling interval anchored to creation time.
 
-Schedules default to UTC. Pass `--timezone <IANA>` (for example `America/New_York`) to evaluate cron fields in a local wall-clock time zone. Paseo stores `nextRunAt` as a UTC instant computed from that time zone so recurring runs stay at the same local time across daylight saving time transitions.
+Schedules default to UTC. Pass `--timezone <IANA>` (for example `America/New_York`) to evaluate cron fields in a local wall-clock time zone. Concurrent stores `nextRunAt` as a UTC instant computed from that time zone so recurring runs stay at the same local time across daylight saving time transitions.
 
 Schedules wait for the next matching cron tick by default. Pass `--run-now` on creation to start one immediate run.
 
 ## Keep run workspaces {#keep-run-workspaces}
 
-Each schedule run creates a workspace. **Archive on finish** is on by default: when the run ends, Paseo archives that workspace and its agent session, and removes a Paseo-managed worktree once its last active workspace is archived.
+Each schedule run creates a workspace. **Archive on finish** is on by default: when the run ends, Concurrent archives that workspace and its agent session, and removes a Concurrent-managed worktree once its last active workspace is archived.
 
 To keep run workspaces active until you archive them yourself, turn off **Archive on finish**:
 

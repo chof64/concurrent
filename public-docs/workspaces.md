@@ -9,7 +9,7 @@ category: Features
 
 # Workspaces
 
-A workspace is the unit of work in Paseo. It points to one working directory on a daemon host and holds all the agent sessions, terminals, file editors, diffs, and browser tabs for that task.
+A workspace is the unit of work in Concurrent. It points to one working directory on a daemon host and holds all the agent sessions, terminals, file editors, diffs, and browser tabs for that task.
 
 ## Projects contain workspaces
 
@@ -36,9 +36,9 @@ When you create a workspace, **Isolation** selects the directory it operates in:
 
 - **Project directory**: uses the project's own directory, such as your main checkout. Choose this when sessions should share the files already on disk.
 - **New worktree**: creates a dedicated git worktree with its own directory and branch. Choose this when a task needs isolated files.
-- **Existing worktree**: opens a git worktree already on disk, using whatever branch it has checked out. The picker lists every git worktree of the repository, including worktrees created outside Paseo.
+- **Existing worktree**: opens a git worktree already on disk, using whatever branch it has checked out. The picker lists every git worktree of the repository, including worktrees created outside Concurrent.
 
-Multiple workspaces can share the same worktree. Paseo removes a worktree that it created only after the last workspace referencing it is archived. Paseo never removes a worktree that it did not create.
+Multiple workspaces can share the same worktree. Concurrent removes a worktree that it created only after the last workspace referencing it is archived. Concurrent never removes a worktree that it did not create.
 
 ## Create a workspace
 
@@ -90,6 +90,6 @@ You can also have the agent verify the live page in a browser tab. Enable [brows
 
 Once the diff and tests pass, commit and open a pull request from the workspace terminal or through the agent session.
 
-For independent tasks, merge each branch separately. For competing implementations, keep the version you want and [archive the other workspace](/docs/worktrees#manage-the-workspace) to run teardown and remove a Paseo-managed worktree once no workspace references it.
+For independent tasks, merge each branch separately. For competing implementations, keep the version you want and [archive the other workspace](/docs/worktrees#manage-the-workspace) to run teardown and remove a Concurrent-managed worktree once no workspace references it.
 
 To have an agent create workspaces, launch workers, and collect results automatically, use [orchestration](/docs/orchestration). To automate worktree setup hooks, scripts, and services per repository, configure [Git worktrees](/docs/worktrees).

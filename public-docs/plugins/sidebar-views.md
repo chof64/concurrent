@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Sidebar views
-description: Replace Paseo's sidebar content with your own React Native view.
+description: Replace Concurrent's sidebar content with your own React Native view.
 nav: Sidebar views
 order: 52
 category: Extend
@@ -9,7 +9,7 @@ category: Extend
 
 # Sidebar views
 
-A sidebar view replaces the content between Paseo's header and footer. You receive theme tokens,
+A sidebar view replaces the content between Concurrent's header and footer. You receive theme tokens,
 active entity refs and navigation methods, then render your own React Native UI. Install the
 [sidebar-views example](https://github.com/chof64/concurrent/tree/main/plugin-examples/sidebar-views)
 to try projects, task-based agents, nested agents and label folders.
@@ -123,7 +123,7 @@ of the workspace whose agent created this one, on the same host. The app require
 It is null when the host records no parent, as for root workspaces. The parent may be archived, so `useWorkspace` can
 return null for it. Nest dispatched workspaces with
 `useWorkspaces({ where: (item) => item.parentWorkspace?.key === reference.key })`. Use
-`indicator` and the localized `indicatorLabel` to display the status Paseo shows. `status` remains the raw daemon
+`indicator` and the localized `indicatorLabel` to display the status Concurrent shows. `status` remains the raw daemon
 status. Agent snapshots include their workspace and parent refs, `background`, and
 `backgroundWork.count`. Project snapshots provide
 `displayName`, `rootPath`, `kind` and `iconRevision`.

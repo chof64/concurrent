@@ -71,7 +71,7 @@ Playwright notes:
 
 ## Ad-hoc daemon testing
 
-Use `createTestPaseoDaemon` and `DaemonClient` from `packages/server/src/server/test-utils/` to drive an isolated in-process daemon in tests. Never restart the main daemon (Paseo `6767` / Concurrent `6777`) or the dev daemon on port `6778`.
+Use `createTestPaseoDaemon` and `DaemonClient` from `packages/server/src/server/test-utils/` to drive an isolated in-process daemon in tests. Never restart the main daemon (Concurrent `6767` / Concurrent `6777`) or the dev daemon on port `6778`.
 
 - Pass `appVersion: "0.1.45"` or newer to `DaemonClient` when testing non-legacy providers; older or missing versions hide them.
 - Call `client.fetchAgents({ subscribe: {} })` when a test needs agent subscriptions; `daemon-test-context.ts` runs it automatically.

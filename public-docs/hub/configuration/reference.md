@@ -110,15 +110,15 @@ When a follow-up arrives while the agent is busy, Hub steers the running agent w
 
 ## Prompt, context, and title
 
-| Field             | Required | Default | Notes                                                                                              |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------------------------------------- |
-| `prompt`          | yes      | none    | Instruction text sent to the agent.                                                                |
-| `title`           | no       | none    | Optional Paseo workspace title template (literal text plus `${{ paseo.execution.id }}`).           |
-| `max_runtime`     | no       | `2h`    | Hard runtime limit, up to `24h`.                                                                   |
-| `idle_timeout`    | no       | `10m`   | Idle timeout, no longer than `max_runtime`.                                                        |
-| `startup_timeout` | no       | `2m`    | Waiting budget for worktree creation and provider startup, up to `24h`.                            |
-| `auto_archive`    | no       | `true`  | Archives the workspace after execution finishes.                                                   |
-| `background`      | no       | `false` | Creates a background Paseo workspace hidden from default workspace lists. Older daemons ignore it. |
+| Field             | Required | Default | Notes                                                                                                   |
+| ----------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `prompt`          | yes      | none    | Instruction text sent to the agent.                                                                     |
+| `title`           | no       | none    | Optional Concurrent workspace title template (literal text plus `${{ paseo.execution.id }}`).           |
+| `max_runtime`     | no       | `2h`    | Hard runtime limit, up to `24h`.                                                                        |
+| `idle_timeout`    | no       | `10m`   | Idle timeout, no longer than `max_runtime`.                                                             |
+| `startup_timeout` | no       | `2m`    | Waiting budget for worktree creation and provider startup, up to `24h`.                                 |
+| `auto_archive`    | no       | `true`  | Archives the workspace after execution finishes.                                                        |
+| `background`      | no       | `false` | Creates a background Concurrent workspace hidden from default workspace lists. Older daemons ignore it. |
 
 Prompt expressions:
 

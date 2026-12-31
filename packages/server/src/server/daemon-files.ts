@@ -22,7 +22,6 @@ export { resolvePaseoHome } from "./paseo-home.js";
 export {
   IPC_NAMESPACE,
   expandProductEnvKeys,
-  hasProductEnv,
   productEnvKey,
   readProductEnv,
 } from "./product-env.js";

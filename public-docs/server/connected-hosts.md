@@ -15,16 +15,16 @@ Saved connected hosts belong to the daemon that stores them in `$CONCURRENT_HOME
 
 ## Register a connected host
 
-Add a remote daemon with `paseo host add`:
+Add a remote daemon with `concurrent host add`:
 
 ```bash
-paseo host add ssh://dev@buildbox --label "Build box"
+concurrent host add ssh://dev@buildbox --label "Build box"
 ```
 
 Pass `--meta key=value` (repeatable) to attach searchable metadata such as architecture or environment:
 
 ```bash
-paseo host add ssh://dev@gpu-box --label "GPU box" --meta gpu=a100 --meta region=eu
+concurrent host add ssh://dev@gpu-box --label "GPU box" --meta gpu=a100 --meta region=eu
 ```
 
 ### Supported connection targets
@@ -45,16 +45,16 @@ Credentials supplied in a connection URI are stored inside `$CONCURRENT_HOME/hos
 
 ## Manage saved hosts
 
-Every registration receives a stable `registrationId` (`hst_<uuid>`) before daemon B is even reachable. Use `registrationId` with [`paseo host`](/docs/reference/cli#paseo-host) management commands, and use the destination's learned `serverId` when routing API or agent calls.
+Every registration receives a stable `registrationId` (`hst_<uuid>`) before daemon B is even reachable. Use `registrationId` with [`concurrent host`](/docs/reference/cli#paseo-host) management commands, and use the destination's learned `serverId` when routing API or agent calls.
 
 ```bash
-paseo host ls
-paseo host inspect hst_...
-paseo host disable hst_...
-paseo host enable hst_...
-paseo host update hst_... --label "Primary build box" --meta tier=fast
-paseo host update hst_... --remove-meta tier
-paseo host rm hst_...
+concurrent host ls
+concurrent host inspect hst_...
+concurrent host disable hst_...
+concurrent host enable hst_...
+concurrent host update hst_... --label "Primary build box" --meta tier=fast
+concurrent host update hst_... --remove-meta tier
+concurrent host rm hst_...
 ```
 
 Removing a host ends active subscriptions routed to it and notifies subscribed agents that the host is unavailable. Disabling a host closes its link while preserving the registration and opt-out state.
@@ -67,12 +67,12 @@ Daemon A rejects a registration and places it in an `error` state for three iden
 
 - `self_host`: The target resolves to daemon A itself.
 - `duplicate_host`: Another registration on daemon A already pins the same `serverId`.
-- `server_id_mismatch`: The destination responded with a different `serverId` than the pinned one (for example, after reinstalling or resetting Paseo on daemon B).
+- `server_id_mismatch`: The destination responded with a different `serverId` than the pinned one (for example, after reinstalling or resetting Concurrent on daemon B).
 
 To accept a new identity after intentionally resetting daemon B, update the registration with `--replace-identity`:
 
 ```bash
-paseo host update hst_... --connection ssh://dev@buildbox --replace-identity
+concurrent host update hst_... --connection ssh://dev@buildbox --replace-identity
 ```
 
 Transient network drops and SSH errors (such as a locked SSH agent or an unreachable host) keep the host in `offline` status and retry automatically with capped backoff.
@@ -94,7 +94,7 @@ Routed calls never widen permissions. When a caller on daemon A opens a routed s
 
 The resulting virtual session holds only the permissions present in both sets. If the parent credential's grants change or are revoked, daemon B closes existing virtual channels so reconnections re-admit with current authority.
 
-On daemon A, managing host labels and enabling or disabling a registration requires `tunnel.manage`, and changing the connection target or metadata on a registration owned by another producer requires either that producer or `access.manage` under Paseo's [access & permissions](/docs/server/access-and-permissions) model.
+On daemon A, managing host labels and enabling or disabling a registration requires `tunnel.manage`, and changing the connection target or metadata on a registration owned by another producer requires either that producer or `access.manage` under Concurrent's [access & permissions](/docs/server/access-and-permissions) model.
 
 ## Delegating work across hosts
 

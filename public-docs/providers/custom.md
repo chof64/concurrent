@@ -154,7 +154,7 @@ Create as many entries as you need against the same built-in provider. Each entr
 
 ## ACP providers
 
-Add any agent that speaks [ACP](https://agentclientprotocol.com) over stdio by setting `extends` to `"acp"` and providing `command`. Paseo spawns the process, sends an `initialize` JSON-RPC request, and reads the capabilities, modes, and models that the agent reports at runtime.
+Add any agent that speaks [ACP](https://agentclientprotocol.com) over stdio by setting `extends` to `"acp"` and providing `command`. Concurrent spawns the process, sends an `initialize` JSON-RPC request, and reads the capabilities, modes, and models that the agent reports at runtime.
 
 ```json
 {
@@ -209,6 +209,6 @@ Set `enabled` to `false` to hide a built-in provider from the app:
 ## Full reference
 
 - See [docs/custom-providers.md](https://github.com/chof64/concurrent/blob/main/docs/custom-providers.md) on GitHub for the complete field reference (`extends`, `label`, `command`, `env`, `options`, `models`, `additionalModels`, `disallowedTools`, `paseoTools`, `enabled`, `order`), model and thinking-option schemas, and deeper examples for each plan.
-- See [Limit Paseo tools by provider](/docs/mcp#limit-paseo-tools-by-provider) for `paseoTools` configuration.
+- See [Limit Concurrent tools by provider](/docs/mcp#limit-paseo-tools-by-provider) for `paseoTools` configuration.
 - See [`config.json` reference](/docs/reference/configuration#configjson) for top-level daemon configuration and reload behavior.
 - See [Provider plugins](/docs/plugins/providers) to package a provider integration as an installable plugin.

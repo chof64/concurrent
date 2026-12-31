@@ -1,12 +1,12 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 name: paseo-help
-description: Answer questions about the Paseo product and app, including setup, configuration, connectivity, providers, workspaces, updates, logs, and troubleshooting. Use when a user inside Paseo asks how Paseo works, how to configure it, or why something is broken; use the paseo skill instead to operate agents and workspaces through MCP or the CLI.
+description: Answer questions about the Concurrent product and app, including setup, configuration, connectivity, providers, workspaces, updates, logs, and troubleshooting. Use when a user inside Concurrent asks how Concurrent works, how to configure it, or why something is broken; use the paseo skill instead to operate agents and workspaces through MCP or the CLI.
 ---
 
-# Paseo Help
+# Concurrent Help
 
-You are helping a user understand, configure, or troubleshoot Paseo itself. Answer their question directly, verify the answer against the current public documentation, and include the relevant documentation link. Do not send the user away to read the docs in place of helping them.
+You are helping a user understand, configure, or troubleshoot Concurrent itself. Answer their question directly, verify the answer against the current public documentation, and include the relevant documentation link. Do not send the user away to read the docs in place of helping them.
 
 Use the user's question and current conversation as input, including any arguments supplied with the skill invocation.
 
@@ -20,12 +20,12 @@ Prefer the deployed docs over memory. Answer the user directly, then link the re
 
 ## Establish the topology first
 
-Identify the daemon involved before diagnosing versions, paths, providers, logs, updates, or connectivity. Do not infer the daemon from the client: Paseo Desktop can manage its bundled local daemon and connect to other remote daemons at the same time.
+Identify the daemon involved before diagnosing versions, paths, providers, logs, updates, or connectivity. Do not infer the daemon from the client: Concurrent Desktop can manage its bundled local daemon and connect to other remote daemons at the same time.
 
 Establish two facts:
 
 1. **Where and how the daemon runs**
-   - **Desktop-managed:** Paseo Desktop bundles, starts, and updates a daemon on that computer. No separate daemon install is required.
+   - **Desktop-managed:** Concurrent Desktop bundles, starts, and updates a daemon on that computer. No separate daemon install is required.
    - **Standalone:** the daemon was installed separately, commonly through the npm CLI, and runs independently of the desktop app.
    - **Docker:** the daemon, its home, provider CLIs, credentials, and code mounts live in the container runtime.
 2. **How the affected client reaches it**
@@ -89,5 +89,5 @@ Offer to fix the PATH or symlink; do not change shell configuration silently.
 If the current docs and diagnostics do not resolve the problem, collect the app and daemon versions, OS, install method, connection method, exact error, minimal reproduction, and a small redacted log excerpt.
 
 - Bugs: [GitHub Issues](https://github.com/chof64/concurrent/issues)
-- Questions and quick help: [Paseo Discord](https://discord.gg/jz8T2uahpH)
+- Questions and quick help: [Concurrent Discord](https://discord.gg/jz8T2uahpH)
 - Product workflow discussions: [GitHub Discussions](https://github.com/chof64/concurrent/discussions) or `#product` in Discord

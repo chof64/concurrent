@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub FAQ
-description: Common questions about triggers, providers, integrations, daemons, and replies in Paseo Hub.
+description: Common questions about triggers, providers, integrations, daemons, and replies in Concurrent Hub.
 nav: FAQ
 order: 84
 category: Reference
@@ -9,13 +9,13 @@ category: Reference
 
 # Hub FAQ
 
-## Do I need Hub to use Paseo?
+## Do I need Hub to use Concurrent?
 
-No. Paseo runs agents on your machines without Hub. Hub adds event triggers, recurring schedules, inbound webhooks, shared run history, and team access on top of your daemons.
+No. Concurrent runs agents on your machines without Hub. Hub adds event triggers, recurring schedules, inbound webhooks, shared run history, and team access on top of your daemons.
 
 ## Which agent providers can Hub run?
 
-Hub runs any provider configured on your connected Paseo daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers. When you create or edit a trigger, Hub queries that daemon for its available providers, models, execution modes, and thinking options.
+Hub runs any provider configured on your connected Concurrent daemon, including Claude Code, Codex, OpenCode, Pi, and custom or plugin providers. When you create or edit a trigger, Hub queries that daemon for its available providers, models, execution modes, and thinking options.
 
 ## Where do triggers live?
 
@@ -37,7 +37,7 @@ For Linear comments and assignments, **Everyone** matches no users. Choose **Spe
 
 Hub grants the `reply` tool when the event has an issue, pull request, or thread to reply to. A `github.push` event has no reply destination.
 
-Add `run.outputs` to set `max` or `required: true`, and tell the agent to call `reply` and `finish_execution` in `run.prompt`. When Hub runs over HTTPS, replies include an **Open in Paseo** link for signed-in organization members.
+Add `run.outputs` to set `max` or `required: true`, and tell the agent to call `reply` and `finish_execution` in `run.prompt`. When Hub runs over HTTPS, replies include an **Open in Concurrent** link for signed-in organization members.
 
 ## Can a schedule or webhook post to Slack or Discord?
 

@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: The CLI
-description: Target daemons, workspaces, and agents from the terminal, format machine-readable output, and script multi-agent workflows with the Paseo CLI.
+description: Target daemons, workspaces, and agents from the terminal, format machine-readable output, and script multi-agent workflows with the Concurrent CLI.
 nav: The CLI
 order: 30
 category: Automate
@@ -9,7 +9,7 @@ category: Automate
 
 # The CLI
 
-`paseo` is the command-line interface to a Paseo daemon. Use it to run and monitor agents from a terminal, write shell scripts, and let coding agents orchestrate other agents.
+`paseo` is the command-line interface to a Concurrent daemon. Use it to run and monitor agents from a terminal, write shell scripts, and let coding agents orchestrate other agents.
 
 Running `concurrent` with no arguments starts onboarding (`concurrent onboard`). Passing an existing directory path such as `concurrent .` or `concurrent ~/dev/my-app` opens that directory in Concurrent Desktop. Run `concurrent --help` or `concurrent <command> --help` for inline usage, or use the [CLI commands reference](/docs/reference/cli) for every command and flag.
 
@@ -39,7 +39,7 @@ Pass the [global options](/docs/reference/cli#global-options) `--home <path>` or
 
 Local-only commands (`onboard`, `start`, `daemon run`, `daemon config`, and `daemon set-password`) reject `--host` and ignore `CONCURRENT_HOST`.
 
-The `--host` option and `CONCURRENT_HOST` accept any standard Paseo daemon endpoint:
+The `--host` option and `CONCURRENT_HOST` accept any standard Concurrent daemon endpoint:
 
 | Endpoint format             | Example                                      |
 | --------------------------- | -------------------------------------------- |
@@ -57,11 +57,11 @@ When you run `concurrent run`, the CLI picks the target workspace in this order:
 
 1. `--new-workspace local|worktree` creates a separate local or worktree-backed workspace for the run, overriding `PASEO_AGENT_ID` and `PASEO_WORKSPACE_ID` (cannot be combined with `--workspace`).
 2. `--workspace <id>` selects an existing workspace explicitly.
-3. `PASEO_AGENT_ID`, validated against the target daemon: when an agent running inside Paseo invokes `concurrent run` against its own daemon without `--new-workspace` or `--workspace`, the new agent starts as its subagent in the caller's workspace. Passing `--workspace <id>` or `--new-workspace` places that subagent in the requested workspace while keeping its parent link. If the command targets a different daemon via `--host` or `--home`, `PASEO_AGENT_ID` does not match on that daemon and is ignored.
+3. `PASEO_AGENT_ID`, validated against the target daemon: when an agent running inside Concurrent invokes `concurrent run` against its own daemon without `--new-workspace` or `--workspace`, the new agent starts as its subagent in the caller's workspace. Passing `--workspace <id>` or `--new-workspace` places that subagent in the requested workspace while keeping its parent link. If the command targets a different daemon via `--host` or `--home`, `PASEO_AGENT_ID` does not match on that daemon and is ignored.
 4. `PASEO_WORKSPACE_ID`, set inside workspace terminals and agent sessions to the current workspace ID.
 5. Otherwise, `concurrent run` creates a new local workspace for `--cwd` (or the current directory).
 
-Workspace-scoped commands such as `paseo script` and `concurrent terminal` accept `--workspace <id>` to disambiguate directories that hold multiple workspaces. `concurrent workspace setup`, `rename`, and `archive` take the workspace ID as a positional argument.
+Workspace-scoped commands such as `concurrent script` and `concurrent terminal` accept `--workspace <id>` to disambiguate directories that hold multiple workspaces. `concurrent workspace setup`, `rename`, and `archive` take the workspace ID as a positional argument.
 
 ### Resolving IDs
 
@@ -69,7 +69,7 @@ Identifier matching depends on the resource type:
 
 - **Agents**: match a full UUID, an unambiguous case-insensitive ID prefix, or an exact or partial agent title. Ambiguous prefixes or titles fail without making changes.
 - **Terminals**: match an exact terminal ID, an unambiguous case-insensitive ID prefix, or an exact or partial terminal name. For an ID that starts with `trm_`, the prefix may be left out.
-- **Connected hosts (`paseo host`)**: require the exact `registrationId` (such as `hst_...`), never the host label.
+- **Connected hosts (`concurrent host`)**: require the exact `registrationId` (such as `hst_...`), never the host label.
 - **Workspaces, projects, schedules, and usage reports**: require the exact ID returned by their `ls` or `create` commands.
 
 Titles and labels can change or collide, so scripts should capture and pass full IDs.
@@ -124,7 +124,7 @@ echo "$verdict" | jq -e '.passed == true' >/dev/null
 
 | Code                 | Meaning                                                                                                                                                                                   |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`                  | Command succeeded. `paseo usage` also exits `0` when individual usage reports are unavailable or failed.                                                                                  |
+| `0`                  | Command succeeded. `concurrent usage` also exits `0` when individual usage reports are unavailable or failed.                                                                             |
 | `1`                  | Command failed because of invalid arguments, an ambiguous or missing target, an unreachable daemon, or a blocked action such as `PROJECT_REMOVE_BLOCKED` or a non-forced archive warning. |
 | `2`                  | A non-interactive [`concurrent auth`](/docs/reference/cli#paseo-auth) call requires prompt input or cancellation arrived after the host admitted a credential save.                       |
 | `130`                | An interactive [`concurrent auth`](/docs/reference/cli#paseo-auth) login or method chooser was cancelled with Ctrl-C.                                                                     |
@@ -167,12 +167,12 @@ concurrent run --provider codex --workspace "$ws_id" "simplify OAuth token valid
 
 ### Target a remote host over SSH
 
-Target a remote [`concurrent daemon`](/docs/reference/cli#paseo-daemon) directly over SSH, or register it as a persistent connected host on your local daemon with [`paseo host`](/docs/reference/cli#paseo-host):
+Target a remote [`concurrent daemon`](/docs/reference/cli#paseo-daemon) directly over SSH, or register it as a persistent connected host on your local daemon with [`concurrent host`](/docs/reference/cli#paseo-host):
 
 ```bash
 concurrent --host ssh://deploy@build-box ls
-paseo host add ssh://deploy@build-box --label build-box --meta role=ci
-paseo host ls --json
+concurrent host add ssh://deploy@build-box --label build-box --meta role=ci
+concurrent host ls --json
 ```
 
 ### Schedule a recurring task and manage access

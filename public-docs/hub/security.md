@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hub security
-description: Security boundaries, untrusted input, scoped tools, and provider-native controls in Paseo Hub.
+description: Security boundaries, untrusted input, scoped tools, and provider-native controls in Concurrent Hub.
 nav: Security
 order: 82
 category: Operations
@@ -15,7 +15,7 @@ Hub verifies inbound requests, matches triggers, enforces allowlists, and author
 external event → Hub → daemon → agent process → cwd, filesystem, network
 ```
 
-Your host, provider credentials, filesystem, and network remain under your control. See [Paseo security](/docs/security) for daemon authentication, pairing, and relay encryption.
+Your host, provider credentials, filesystem, and network remain under your control. See [Concurrent security](/docs/security) for daemon authentication, pairing, and relay encryption.
 
 ## Choose daemon authority
 
@@ -71,9 +71,9 @@ Keep unrelated repositories and host secrets outside the selected `cwd`. Use a d
 - Grant [`run.github`](/docs/hub/github) only to triggers that need `git` or `gh`, with the smallest repository list and permission set (for example `contents: read` for review triggers).
 - Grant [`run.tools`](/docs/hub/tools) only for the exact Slack or Discord `connection`, `actions` (`read` vs `post`), and `channels` needed. Hub enforces channel allowlists and Discord thread parent ancestry on the server and keeps provider tokens off your daemon.
 
-## Open in Paseo link privacy
+## Open in Concurrent link privacy
 
-**Open in Paseo** links appended to replies (`/open/executions/<id>`) contain only the opaque execution ID. Hub verifies active membership in that execution's organization on every request before revealing the daemon deep link or run details. Signed-out visitors and users outside the organization receive no run data.
+**Open in Concurrent** links appended to replies (`/open/executions/<id>`) contain only the opaque execution ID. Hub verifies active membership in that execution's organization on every request before revealing the daemon deep link or run details. Signed-out visitors and users outside the organization receive no run data.
 
 ## Provider-native controls
 

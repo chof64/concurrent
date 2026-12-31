@@ -20,7 +20,7 @@ A self-hosted Hub serves the same `/api/reference` and `/api/openapi.json` endpo
 
 ## Authentication
 
-For interactive CLI access, run `concurrent hub login [origin]`. Paseo stores a revocable organization credential under `CONCURRENT_HOME` for that exact origin.
+For interactive CLI access, run `concurrent hub login [origin]`. Concurrent stores a revocable organization credential under `CONCURRENT_HOME` for that exact origin.
 
 For automation, create an organization API key in Hub under **Settings → API keys**. Send either credential as a Bearer token:
 
@@ -48,7 +48,7 @@ API errors return RFC 9457 `application/problem+json` with an `X-Request-ID` hea
   "type": "https://paseo.sh/problems/unauthorized",
   "title": "Authentication required",
   "status": 401,
-  "detail": "Provide an active Paseo organization credential in the Authorization: Bearer header.",
+  "detail": "Provide an active Concurrent organization credential in the Authorization: Bearer header.",
   "code": "unauthorized",
   "requestId": "5e967c44-fc22-4f6d-8fc5-1bbff33121af"
 }

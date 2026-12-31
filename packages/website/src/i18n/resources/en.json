@@ -3,7 +3,7 @@
     "breadcrumb": "Breadcrumb",
     "untranslated": "This page has not been translated into your language yet, so it is shown in English.",
     "notFound": "Page not found.",
-    "notFoundTitle": "Not Found - Paseo",
+    "notFoundTitle": "Not Found - Concurrent",
     "copy": "Copy",
     "copied": "Copied",
     "close": "Close",
@@ -76,15 +76,15 @@
     "browseDocs": "Docs menu",
     "closeDocsMenu": "Close docs menu",
     "notFound": "Doc not found.",
-    "notFoundTitle": "Not Found - Paseo Docs",
-    "pageTitle": "{{title}} - Paseo Docs",
+    "notFoundTitle": "Not Found - Concurrent Docs",
+    "pageTitle": "{{title}} - Concurrent Docs",
     "copyPage": "Copy page",
     "copyOptions": "More copy options",
     "productSwitcher": "Product: {{product}}",
     "productMenu": "Products",
     "products": {
       "core": {
-        "name": "Paseo",
+        "name": "Concurrent",
         "description": "App, daemon, CLI, SDK, and plugins"
       },
       "hub": {
@@ -154,7 +154,7 @@
       "title": "Open source app for Antigravity",
       "subtitle": "Run your installed Antigravity CLI on your machine and drive it from your phone or desktop.",
       "metaTitle": "Antigravity Mobile and Desktop App, Open Source",
-      "metaDescription": "Run your installed Antigravity CLI through Paseo. Watch agents work and review changes from your phone or desktop. Self-hosted, your code stays on your machine."
+      "metaDescription": "Run your installed Antigravity CLI through Concurrent. Watch agents work and review changes from your phone or desktop. Self-hosted, your code stays on your machine."
     },
     "fx": {
       "title": "Open source app for fx",
@@ -308,12 +308,12 @@
     },
     "mistral-vibe": {
       "title": "Open source app for Mistral Vibe",
-      "subtitle": "Mistral's coding agent, built into Paseo. Run Vibe on your machine and drive it from your phone or desktop.",
+      "subtitle": "Mistral's coding agent, built into Concurrent. Run Vibe on your machine and drive it from your phone or desktop.",
       "metaTitle": "Mistral Vibe Mobile and Desktop App, Open Source",
-      "metaDescription": "Open source mobile and desktop app for Mistral Vibe. Built into Paseo: run Vibe on your own machine, answer its questions, and resume sessions from anywhere.",
+      "metaDescription": "Open source mobile and desktop app for Mistral Vibe. Built into Concurrent: run Vibe on your own machine, answer its questions, and resume sessions from anywhere.",
       "docsLink": "Mistral Vibe setup guide",
       "details": {
-        "title": "Built into Paseo",
+        "title": "Built into Concurrent",
         "description": "Mistral Vibe is on by default, with no plugin to add. Install Vibe 3.2.5 or later on your daemon host, sign in, and choose it when you start an agent.",
         "signInTitle": "Your sign-in and models",
         "signInDescription": "Run vibe --setup, set MISTRAL_API_KEY, or configure another model provider such as OpenRouter.",
@@ -324,9 +324,9 @@
         "commandsTitle": "Slash commands and skills",
         "commandsDescription": "Your Vibe commands and skills appear in the slash-command menu.",
         "sessionsTitle": "Import and resume",
-        "sessionsDescription": "Import your Vibe sessions into Paseo and resume them.",
+        "sessionsDescription": "Import your Vibe sessions into Concurrent and resume them.",
         "usageTitle": "Plan usage",
-        "usageDescription": "See your monthly Vibe and API allowances in Usage when Paseo finds your Mistral API key."
+        "usageDescription": "See your monthly Vibe and API allowances in Usage when Concurrent finds your Mistral API key."
       }
     },
     "nova": {
@@ -385,7 +385,7 @@
     }
   },
   "home": {
-    "metaTitle": "Paseo – Run Claude Code, Codex, Copilot, OpenCode from anywhere",
+    "metaTitle": "Concurrent – Run Claude Code, Codex, Copilot, OpenCode from anywhere",
     "metaDescription": "Open source app for Claude Code, Codex, OpenCode, Pi, and 30+ more coding agents. Run many agents in parallel on your machines. Editor, terminals, diffs, pull requests, and a browser in one window. One download on desktop. The full app on iOS and Android.",
     "title": "The agentic development<br/>environment",
     "subtitle": "Run many coding agents at once,<mobileBreak/><wideSpace/>on any machine.<br/>From your desk and from your phone.",
@@ -395,24 +395,24 @@
     }
   },
   "agents": {
-    "metaTitle": "Supported agents – Every coding agent Paseo runs",
+    "metaTitle": "Supported agents – Every coding agent Concurrent runs",
     "metaDescription": "Run Claude Code, Codex, OpenCode, Pi, OMP, Cursor, Muse Code, Antigravity, Mistral Vibe, and dozens more coding agents from your phone. Self-hosted, your code stays on your machine.",
     "title": "Supported agents",
-    "intro": "Paseo supports many agents natively. It also runs any <acp>ACP agent</acp>, and you can add new providers with <plugins>plugins</plugins>."
+    "intro": "Concurrent supports many agents natively. It also runs any <acp>ACP agent</acp>, and you can add new providers with <plugins>plugins</plugins>."
   },
   "landing": {
-    "intro": "<lead>Paseo is an open source environment for working with coding agents.</lead> Start them, see what each one is doing, review their changes and merge, all in one place.",
+    "intro": "<lead>Concurrent is an open source environment for working with coding agents.</lead> Start them, see what each one is doing, review their changes and merge, all in one place.",
     "agents": {
       "title": "Bring your agents and subscriptions",
-      "description": "Paseo runs them as you installed them, with your skills and configuration.",
+      "description": "Concurrent runs them as you installed them, with your skills and configuration.",
       "all": "All {{count}} providers"
     },
     "showcase": {
       "heading": "Everything on your desktop is on your phone",
       "subheading": "The iOS and Android apps are native. Start agents, review changes and merge from wherever you are.",
-      "sidebarLabel": "Paseo workspace drawer",
-      "chatLabel": "Paseo agent chat",
-      "diffLabel": "Paseo diff view"
+      "sidebarLabel": "Concurrent workspace drawer",
+      "chatLabel": "Concurrent agent chat",
+      "diffLabel": "Concurrent diff view"
     },
     "machines": {
       "title": "Run agents on any machine and reach them from any device",
@@ -426,12 +426,12 @@
       "serverCta": "Server docs",
       "teamTitle": "With your team",
       "teamDescription": "Share machines and start agents from GitHub, Linear or Slack.",
-      "teamCta": "Paseo Hub"
+      "teamCta": "Concurrent Hub"
     },
     "plugins": {
-      "title": "Ask Paseo to change Paseo",
+      "title": "Ask Concurrent to change Concurrent",
       "description": "Your agents can change the app itself. What they build installs as a plugin on desktop, web and mobile, with no restart.",
-      "pictureLabel": "Paseo desktop app after an agent added a panel to it, then the same panel on a phone",
+      "pictureLabel": "Concurrent desktop app after an agent added a panel to it, then the same panel on a phone",
       "communityTitle": "Community plugins",
       "communityDescription": "Providers, panels, themes and commands, built on the same plugin API your agents use.",
       "browse": "Browse plugins",
@@ -443,7 +443,7 @@
       "title": "Built to be automated from the start",
       "description": "The desktop and mobile apps are clients of the same server API that is open to you.",
       "mcpTitle": "From another agent",
-      "mcpDescription": "Agents start and manage other agents with Paseo's MCP tools.",
+      "mcpDescription": "Agents start and manage other agents with Concurrent's MCP tools.",
       "mcpDocs": "MCP docs",
       "cliTitle": "From the terminal",
       "cliDescription": "Start, list and follow agents on any host with the concurrent command.",
@@ -458,23 +458,23 @@
     "hubSection": {
       "description": "A GitHub issue, a Slack message or a schedule starts the run, on your machines.",
       "flowTriggers": "Trigger sources",
-      "flowOpenSession": "Open live session in Paseo",
-      "exploreCta": "Explore Paseo Hub",
+      "flowOpenSession": "Open live session in Concurrent",
+      "exploreCta": "Explore Concurrent Hub",
       "docsCta": "Self-host docs",
       "title": "Start agents when something happens, even while you are away",
       "flowMachines": "Your machines"
     },
     "quotes": {
-      "title": "Thousands of developers use Paseo every day",
+      "title": "Thousands of developers use Concurrent every day",
       "readPost": "Read {{name}}'s original post"
     },
     "philosophy": {
-      "title": "What Paseo stands for",
+      "title": "What Concurrent stands for",
       "description": "Every feature is built on these six things.",
       "privateTitle": "Private",
       "privateDescription": "No telemetry, tracking, or forced login. Code stays on your machine.",
       "independentTitle": "Independent",
-      "independentDescription": "Paseo doesn't answer to investors. Its users guide what gets built.",
+      "independentDescription": "Concurrent doesn't answer to investors. Its users guide what gets built.",
       "polishedTitle": "Polished",
       "polishedDescription": "Install the app and start working. No need to know what a daemon is.",
       "unifiedTitle": "Unified",
@@ -482,33 +482,33 @@
       "composableTitle": "Composable",
       "composableDescription": "Run agents on a laptop or a server, and connect from any device.",
       "extensibleTitle": "Extensible",
-      "extensibleDescription": "If Paseo doesn't fit how you work, change it with a plugin or fork."
+      "extensibleDescription": "If Concurrent doesn't fit how you work, change it with a plugin or fork."
     },
     "faq": {
       "title": "FAQ",
       "freeQuestion": "Is this free?",
-      "freeAnswer": "Yes. Paseo is free and open source. You need agent providers installed with your own credentials. Voice is local-first by default and can optionally use cloud speech providers if you configure them.",
+      "freeAnswer": "Yes. Concurrent is free and open source. You need agent providers installed with your own credentials. Voice is local-first by default and can optionally use cloud speech providers if you configure them.",
       "codeQuestion": "Does my code leave my machine?",
-      "codeAnswer": "Paseo doesn't send your code anywhere. Agents run locally and talk to their own APIs as they normally would. For remote access, you can use the optional <relay>end-to-end encrypted relay</relay>, connect directly over your local network, or use your own tunnel.",
+      "codeAnswer": "Concurrent doesn't send your code anywhere. Agents run locally and talk to their own APIs as they normally would. For remote access, you can use the optional <relay>end-to-end encrypted relay</relay>, connect directly over your local network, or use your own tunnel.",
       "agentsQuestion": "What agents does it support?",
-      "agentsAnswer": "Paseo supports many providers. It has custom implementations for Claude, Codex, OpenCode, Pi, OMP, Antigravity, Mistral Vibe, and Muse Code, and supports many more via ACP. See the full list here: <agents>all supported providers</agents>. See <muse>Muse Code setup and limitations</muse>.",
-      "providersQuestion": "How does Paseo run providers?",
-      "providersAnswer": "Paseo runs the providers installed on your machine as you'd normally run them. Paseo doesn't modify or change their behavior.",
+      "agentsAnswer": "Concurrent supports many providers. It has custom implementations for Claude, Codex, OpenCode, Pi, OMP, Antigravity, Mistral Vibe, and Muse Code, and supports many more via ACP. See the full list here: <agents>all supported providers</agents>. See <muse>Muse Code setup and limitations</muse>.",
+      "providersQuestion": "How does Concurrent run providers?",
+      "providersAnswer": "Concurrent runs the providers installed on your machine as you'd normally run them. Concurrent doesn't modify or change their behavior.",
       "desktopQuestion": "Do I need the desktop app?",
       "desktopAnswer": "No. You can run the daemon headless and use any client to connect. The desktop app just bundles the daemon with a UI.",
       "voiceQuestion": "How does voice work?",
       "voiceAnswer": "Voice runs locally on your device by default. You talk, the app transcribes and sends it to your agent as text. Optionally, you can configure OpenAI speech providers for higher-quality transcription and text-to-speech. See the <voice>voice docs</voice>.",
       "networkQuestion": "Can I connect from outside my network?",
-      "networkAnswer": "Yes. You can use the hosted relay (end-to-end encrypted, Paseo can't read your traffic), set up your own tunnel (Tailscale, Cloudflare Tunnel, etc.), or expose the daemon port directly. See <connectivity>connectivity</connectivity>.",
+      "networkAnswer": "Yes. You can use the hosted relay (end-to-end encrypted, Concurrent can't read your traffic), set up your own tunnel (Tailscale, Cloudflare Tunnel, etc.), or expose the daemon port directly. See <connectivity>connectivity</connectivity>.",
       "gitQuestion": "Do I need git or GitHub?",
-      "gitAnswer": "No. Paseo works in any directory. Worktrees are optional and only relevant if you use git. You can run agents anywhere you'd normally work.",
-      "banQuestion": "Can I get banned for using Paseo?",
-      "banAnswer": "Paseo is designed to use each provider's officially supported integration and does not attempt to bypass its terms of service. It doesn't extract tokens or call inference APIs directly.",
+      "gitAnswer": "No. Concurrent works in any directory. Worktrees are optional and only relevant if you use git. You can run agents anywhere you'd normally work.",
+      "banQuestion": "Can I get banned for using Concurrent?",
+      "banAnswer": "Concurrent is designed to use each provider's officially supported integration and does not attempt to bypass its terms of service. It doesn't extract tokens or call inference APIs directly.",
       "worktreesQuestion": "How do worktrees work?",
-      "worktreesAnswer": "When you launch an agent with the worktree option (from the app, desktop, or CLI), Paseo creates a git worktree and runs the agent inside it. The agent works on an isolated branch without touching your main working directory. See the <worktrees>worktrees docs</worktrees>."
+      "worktreesAnswer": "When you launch an agent with the worktree option (from the app, desktop, or CLI), Concurrent creates a git worktree and runs the agent inside it. The agent works on an isolated branch without touching your main working directory. See the <worktrees>worktrees docs</worktrees>."
     },
     "closingCta": {
-      "title": "Get started with Paseo",
+      "title": "Get started with Concurrent",
       "description": "Download the desktop app or run the server on any machine. Open source under Apache 2.0."
     },
     "getStarted": {
@@ -517,11 +517,11 @@
       "desktopApp": "Desktop app",
       "serverInstallLabel": "Install the daemon on a remote machine",
       "serverInstallTitle": "Run agents on a remote machine",
-      "serverInstallDescription": "For headless machines you want to connect to from the Paseo apps. The desktop app already includes a built-in daemon",
+      "serverInstallDescription": "For headless machines you want to connect to from the Concurrent apps. The desktop app already includes a built-in daemon",
       "serverInstallFootnote": "Requires Node.js 18+. Run <code>paseo</code> to start the daemon."
     },
     "mockup": {
-      "alt": "Paseo desktop app with coding agents, a conversation, and a code diff open side by side",
+      "alt": "Concurrent desktop app with coding agents, a conversation, and a code diff open side by side",
       "orchestrate": "Orchestration",
       "remote": "Remote",
       "review": "Code review",
@@ -584,7 +584,7 @@
   "sponsor": {
     "metaTitle": "Sponsor Paseo",
     "metaDescription": "Paseo is an independent project used by tens of thousands of developers daily. It is shaped by the community, with no investors. Support the work on GitHub Sponsors, Open Collective or Buy Me a Coffee, or sponsor it as a company.",
-    "title": "Support Paseo",
+    "title": "Support Concurrent",
     "sponsors": "Sponsors",
     "becomeSponsor": "Become a sponsor",
     "maintainer": "<maintainer>Mo</maintainer>, maintainer",
@@ -638,8 +638,8 @@
     }
   },
   "download": {
-    "metaTitle": "Download Paseo for macOS, Windows, Linux, iOS, and Android",
-    "metaDescription": "Install Paseo on every platform. Native desktop apps for macOS, Windows, and Linux. Mobile apps for iOS and Android. Self-hosted, open source, free to download.",
+    "metaTitle": "Download Concurrent for macOS, Windows, Linux, iOS, and Android",
+    "metaDescription": "Install Concurrent on every platform. Native desktop apps for macOS, Windows, and Linux. Mobile apps for iOS and Android. Self-hosted, open source, free to download.",
     "title": "Download",
     "whatsNew": "What's new",
     "desktop": "Desktop",
@@ -652,23 +652,23 @@
     "webApp": "Web App",
     "open": "Open",
     "server": "Server",
-    "serverDescription": "Run the Paseo server anywhere, connect from any client",
+    "serverDescription": "Run the Concurrent server anywhere, connect from any client",
     "allReleases": "All releases are available on <github>GitHub</github>.",
     "releaseChannel": "Release channel",
     "stable": "Stable",
     "nightly": "Nightly",
-    "nightlyWarning": "A new Nightly is built from main on days it changes. Things may break. Choose Stable if you rely on Paseo for everyday work.",
+    "nightlyWarning": "A new Nightly is built from main on days it changes. Things may break. Choose Stable if you rely on Concurrent for everyday work.",
     "nightlySettings": "Already running the desktop app? Choose <setting>Settings → About → Release channel → Nightly</setting>. Your Automatic updates setting still decides when a Nightly installs.",
     "nightlyUnavailable": "No Nightly yet",
-    "nightlyAndroidNote": "Installs side-by-side as Paseo Nightly",
-    "nightlyIosNote": "Replaces App Store Paseo. Reinstall from the App Store to return to Stable.",
+    "nightlyAndroidNote": "Installs side-by-side as Concurrent Nightly",
+    "nightlyIosNote": "Replaces App Store Concurrent. Reinstall from the App Store to return to Stable.",
     "reportIssue": "Report an issue",
     "viewChanges": "View changes"
   },
   "thanks": {
-    "metaTitle": "Thanks for downloading Paseo",
-    "metaDescription": "Your Paseo download is starting. Join the community on Discord, GitHub, and Reddit, or sponsor Paseo.",
-    "title": "Thanks for downloading Paseo",
+    "metaTitle": "Thanks for downloading Concurrent",
+    "metaDescription": "Your Concurrent download is starting. Join the community on Discord, GitHub, and Reddit, or sponsor Paseo.",
+    "title": "Thanks for downloading Concurrent",
     "intro": "Get help, share feedback, and follow along.",
     "didNotStart": "Download didn't start?",
     "tryAgain": "Try again",
@@ -677,9 +677,9 @@
     "reddit": "Workflows and questions."
   },
   "hub": {
-    "metaTitle": "Paseo Hub - Agent automations on your machines",
-    "metaDescription": "Automate the agents on your Paseo daemons from GitHub, Linear, Slack, Discord, schedules, and webhooks. Self-host Hub or use the hosted service.",
-    "title": "Paseo Hub",
+    "metaTitle": "Concurrent Hub - Agent automations on your machines",
+    "metaDescription": "Automate the agents on your Concurrent daemons from GitHub, Linear, Slack, Discord, schedules, and webhooks. Self-host Hub or use the hosted service.",
+    "title": "Concurrent Hub",
     "intro": "Automate coding agents and share daemons across your team. Every run executes on your own machines.",
     "runIt": "Run it yourself under Apache 2.0 or use the hosted service.",
     "hero": {
@@ -723,14 +723,14 @@
     "demo": {
       "shared": {
         "tablistLabel": "Automation source previews",
-        "openInPaseo": "Open in Paseo",
+        "openInConcurrent": "Open in Concurrent",
         "testsPassed": "tests passed",
         "appBadge": "APP",
         "docsLink": "Read {{source}} docs"
       },
       "slack": {
         "alt": "Slack thread in #engineering showing mo mentioning @paseo-bot to list P0 issues and open a pull request",
-        "searchPlaceholder": "Search Paseo",
+        "searchPlaceholder": "Search Concurrent",
         "channels": "Channels",
         "apps": "Apps",
         "channelTopic": "Core daemon, mobile & Hub",
@@ -742,7 +742,7 @@
         "createPr": "<mention/> create a pull request for the first one",
         "ranOn": "Continued on <host>macbook-pro</host>. Opened <pr>getpaseo/paseo#1234</pr> with a fix for the terminal writes.",
         "filesChanged": "3 files changed",
-        "caption": "Reply in the same thread to steer the running agent, or open the session in Paseo."
+        "caption": "Reply in the same thread to steer the running agent, or open the session in Concurrent."
       },
       "github": {
         "alt": "GitHub issue #2811 showing mo labeling an issue and paseo-bot opening pull request #2819 with passing checks",
@@ -849,7 +849,7 @@
       "sameRpcs": "the same RPCs the app and CLI use",
       "daemonsRow": "Your connected daemons",
       "directOrRelay": "direct connection or encrypted relay",
-      "appsRow": "Paseo clients",
+      "appsRow": "Concurrent clients",
       "desktop": "Desktop",
       "web": "Web",
       "mobile": "Mobile",
@@ -865,7 +865,7 @@
     },
     "agents": {
       "title": "Runs the agents you already have",
-      "description": "Hub discovers the providers on each connected Paseo daemon. You can run Claude Code, Codex, OpenCode, Pi, and custom providers, including those from plugins."
+      "description": "Hub discovers the providers on each connected Concurrent daemon. You can run Claude Code, Codex, OpenCode, Pi, and custom providers, including those from plugins."
     },
     "pricing": {
       "title": "Self-host or hosted",
@@ -894,23 +894,23 @@
     },
     "faq": {
       "title": "FAQ",
-      "whatQuestion": "What is Paseo Hub?",
-      "whatAnswer": "Paseo Hub is a separate service that sits above your Paseo daemons. Connect one or more daemons to automate agent runs from GitHub, Linear, Slack, Discord, schedules, and webhooks, and share them with your team. Paseo works on its own without Hub.",
+      "whatQuestion": "What is Concurrent Hub?",
+      "whatAnswer": "Concurrent Hub is a separate service that sits above your Concurrent daemons. Connect one or more daemons to automate agent runs from GitHub, Linear, Slack, Discord, schedules, and webhooks, and share them with your team. Concurrent works on its own without Hub.",
       "separateQuestion": "Why is Hub a separate service instead of part of the daemon?",
-      "separateAnswer1": "The daemon stays a single process on one machine. Hub talks to daemons over the same RPCs that the app and CLI use, so anyone can build another service on top of Paseo.",
+      "separateAnswer1": "The daemon stays a single process on one machine. Hub talks to daemons over the same RPCs that the app and CLI use, so anyone can build another service on top of Concurrent.",
       "separateAnswer2": "Hub also has a different job. It receives public webhooks, handles team access, and runs multi-tenant. None of that belongs inside a single-machine daemon.",
       "selfHostQuestion": "Can I run it myself?",
       "selfHostAnswer": "Yes. Run <code>npx @getpaseo/hub</code> or start it with Docker Compose and finish setup in your browser. The Apache 2.0 source is on <github>GitHub</github>, and the <guide>self-hosting guide</guide> covers production deployments.",
       "needQuestion": "What do I need to run it?",
-      "needAnswer": "You need Node.js or Docker and a running Paseo daemon. Hub walks you through connecting your daemons and provider apps.",
+      "needAnswer": "You need Node.js or Docker and a running Concurrent daemon. Hub walks you through connecting your daemons and provider apps.",
       "hostedQuestion": "Is there a hosted version?",
       "hostedAnswer": "Yes. The <hosted>hosted service</hosted> runs the same open-source Hub software that you can self-host. Hub dashboard members and pending invitations count as seats.",
       "codeQuestion": "Can Hub run code on my machines?",
       "codeAnswer": "Only on daemons where you grant the <code>hub.execute</code> permission. Enrolling a daemon does not enable execution by default, and you can revoke the permission from the machine at any time.",
       "moveQuestion": "Do I have to move my team to a new tool?",
-      "moveAnswer": "No. Hub runs from GitHub, Linear, Slack, Discord, schedules, and webhooks on the daemons you already use. When you want to inspect or steer a run directly, open the live session in Paseo on desktop or mobile.",
+      "moveAnswer": "No. Hub runs from GitHub, Linear, Slack, Discord, schedules, and webhooks on the daemons you already use. When you want to inspect or steer a run directly, open the live session in Concurrent on desktop or mobile.",
       "agentsQuestion": "Which agents does it run?",
-      "agentsAnswer": "Hub runs the providers configured on your connected Paseo daemons, including custom providers from plugins. Agents use the subscriptions, models, and skills on those machines.",
+      "agentsAnswer": "Hub runs the providers configured on your connected Concurrent daemons, including custom providers from plugins. Agents use the subscriptions, models, and skills on those machines.",
       "plannedQuestion": "What else is planned?",
       "plannedIntro": "These capabilities are not built yet, and are listed so you know where Hub is heading.",
       "plannedProvisioning": "Provisioning remote daemons for your team",
@@ -921,10 +921,10 @@
     }
   },
   "changelog": {
-    "metaTitle": "Changelog - Paseo",
-    "metaDescription": "Product updates, bug fixes, and improvements shipped in each Paseo release. Track new agent providers, mobile features, and daemon changes over time.",
+    "metaTitle": "Changelog - Concurrent",
+    "metaDescription": "Product updates, bug fixes, and improvements shipped in each Concurrent release. Track new agent providers, mobile features, and daemon changes over time.",
     "title": "Changelog",
-    "linkTo": "Link to Paseo {{version}}",
+    "linkTo": "Link to Concurrent {{version}}",
     "showAllChanges": "Show all changes",
     "hideAllChanges": "Hide all changes",
     "untranslatedRelease": "These release notes have not been translated yet, so they are shown in English."
@@ -932,8 +932,8 @@
   "blog": {
     "metaTitle": "Blog – Updates and announcements from the Paseo team",
     "metaDescription": "Product updates, technical posts, and announcements from the Paseo team. Notes on building a self-hosted, multi-agent dev environment for your phone.",
-    "postTitle": "{{title}} - Paseo",
-    "notFoundTitle": "Not Found - Paseo",
+    "postTitle": "{{title}} - Concurrent",
+    "notFoundTitle": "Not Found - Concurrent",
     "notFound": "Post not found.",
     "draft": "DRAFT",
     "showingDrafts": "Showing draft posts",
@@ -944,19 +944,19 @@
   },
   "plugins": {
     "meta": {
-      "indexTitle": "Plugins – Extend Paseo with community plugins",
-      "indexDescription": "Themes, providers, panels, and automations built by the Paseo community. Install any of them with one command.",
-      "allTitle": "All plugins – Paseo plugins",
-      "allDescription": "Every community plugin for Paseo, by installs or newest first.",
-      "categoryTitle": "{{category}} – Paseo plugins",
-      "authorTitle": "{{author}} – Paseo plugins",
-      "authorDescription": "Paseo plugins published by {{author}}.",
-      "pluginTitle": "{{name}} – Paseo plugin",
-      "authorNotFoundTitle": "Author not found – Paseo",
+      "indexTitle": "Plugins – Extend Concurrent with community plugins",
+      "indexDescription": "Themes, providers, panels, and automations built by the Concurrent community. Install any of them with one command.",
+      "allTitle": "All plugins – Concurrent plugins",
+      "allDescription": "Every community plugin for Concurrent, by installs or newest first.",
+      "categoryTitle": "{{category}} – Concurrent plugins",
+      "authorTitle": "{{author}} – Concurrent plugins",
+      "authorDescription": "Concurrent plugins published by {{author}}.",
+      "pluginTitle": "{{name}} – Concurrent plugin",
+      "authorNotFoundTitle": "Author not found – Concurrent",
       "authorNotFoundDescription": "Author not found.",
-      "pluginNotFoundTitle": "Plugin not found – Paseo",
+      "pluginNotFoundTitle": "Plugin not found – Concurrent",
       "pluginNotFoundDescription": "Plugin not found.",
-      "categoryNotFoundTitle": "Category not found – Paseo",
+      "categoryNotFoundTitle": "Category not found – Concurrent",
       "categoryNotFoundDescription": "Category not found."
     },
     "title": "Plugins",
@@ -965,11 +965,11 @@
     "authorCount_one": "{{count}} author",
     "authorCount_other": "{{count}} authors",
     "counts": "{{plugins}} by {{authors}}",
-    "lead": "Browse community plugins that extend Paseo with new functionality.",
+    "lead": "Browse community plugins that extend Concurrent with new functionality.",
     "readDocs": "Read the docs",
     "submit": "Submit a plugin",
     "buildTitle": "Build your own plugin",
-    "buildDescription": "Plugins add themes, workspace panels, slash commands, and agent hooks to Paseo. Write one with the plugin docs, then submit it to get it listed here.",
+    "buildDescription": "Plugins add themes, workspace panels, slash commands, and agent hooks to Concurrent. Write one with the plugin docs, then submit it to get it listed here.",
     "featured": "Featured",
     "featuredDescription": "A selection of hand picked plugins",
     "seeAll": "See all",

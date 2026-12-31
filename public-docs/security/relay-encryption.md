@@ -1,7 +1,7 @@
 ---
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Relay encryption
-description: How Paseo encrypts remote relay sessions end to end with Noise NK, prevents replay and downgrade attacks, and limits what the relay server can observe.
+description: How Concurrent encrypts remote relay sessions end to end with Noise NK, prevents replay and downgrade attacks, and limits what the relay server can observe.
 nav: Relay encryption
 order: 81
 category: Security & Privacy
@@ -9,7 +9,7 @@ category: Security & Privacy
 
 # Relay encryption
 
-When a Paseo client cannot reach your daemon directly over a LAN, VPN, or SSH tunnel, both sides meet through the [remote access](/docs/server/remote-access) relay server. The relay is designed to be untrusted. Every application message between your client and daemon is encrypted and authenticated end to end, so a compromised relay cannot read your code, modify commands, forge replies, or replay old traffic.
+When a Concurrent client cannot reach your daemon directly over a LAN, VPN, or SSH tunnel, both sides meet through the [remote access](/docs/server/remote-access) relay server. The relay is designed to be untrusted. Every application message between your client and daemon is encrypted and authenticated end to end, so a compromised relay cannot read your code, modify commands, forge replies, or replay old traffic.
 
 The official relay is the open-source Elixir service at [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay). Local daemon trust boundaries, `$CONCURRENT_HOME` secret protection, and DNS rebinding checks are covered in the [Security overview](/docs/security).
 

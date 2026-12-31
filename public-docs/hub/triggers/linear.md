@@ -9,7 +9,7 @@ category: Triggers
 
 # Linear triggers
 
-Start agents on your Paseo daemons from Linear issue activity and post replies back to the issue. First connect a Linear workspace under **Integrations** (or configure a [Linear app](/docs/hub/self-hosting/linear-app) on a self-hosted Hub).
+Start agents on your Concurrent daemons from Linear issue activity and post replies back to the issue. First connect a Linear workspace under **Integrations** (or configure a [Linear app](/docs/hub/self-hosting/linear-app) on a self-hosted Hub).
 
 ## Supported events
 
@@ -64,7 +64,7 @@ concurrent hub deploy
 
 From an allowed Linear account, post an issue comment such as `/paseo summarize this request`. Hub matches the prefix, runs the agent on `devbox`, and posts the reply as a comment on that Linear issue.
 
-When Hub runs over HTTPS, the reply includes an **Open in Paseo** link. Check [Activity](/docs/hub/activity) to inspect the run.
+When Hub runs over HTTPS, the reply includes an **Open in Concurrent** link. Check [Activity](/docs/hub/activity) to inspect the run.
 
 ## Start work when an issue enters scope
 

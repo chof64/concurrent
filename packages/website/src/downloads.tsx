@@ -3,7 +3,7 @@ import { type Locale, localizePath } from "~/i18n";
 import type { DesktopPlatform, MobilePlatform } from "~/platform";
 
 export function releaseBase(version: string) {
-  return `https://github.com/getpaseo/paseo/releases/download/v${version}`;
+  return `https://github.com/chof64/concurrent/releases/download/v${version}`;
 }
 
 export interface ReleaseAssetInfo {
@@ -13,7 +13,7 @@ export interface ReleaseAssetInfo {
   windowsArm64Asset: string | null;
 }
 
-const LATEST_RELEASE_URL = "https://github.com/getpaseo/paseo/releases/latest";
+const LATEST_RELEASE_URL = "https://github.com/chof64/concurrent/releases/latest";
 
 /** With no known release every file is GitHub's latest release page, where the visitor picks it. */
 export function downloadUrls(release: ReleaseAssetInfo | null) {
@@ -32,19 +32,19 @@ export function downloadUrls(release: ReleaseAssetInfo | null) {
   const { version, linuxAppImageAsset, windowsX64Asset, windowsArm64Asset } = release;
   const base = releaseBase(version);
   return {
-    macAppleSilicon: `${base}/Paseo-${version}-arm64.dmg`,
-    macIntel: `${base}/Paseo-${version}-x64.dmg`,
+    macAppleSilicon: `${base}/Concurrent-${version}-arm64.dmg`,
+    macIntel: `${base}/Concurrent-${version}-x64.dmg`,
     linuxAppImage: `${base}/${linuxAppImageAsset}`,
-    linuxDeb: `${base}/Paseo-${version}-amd64.deb`,
-    linuxRpm: `${base}/Paseo-${version}-x86_64.rpm`,
-    windowsExeX64: `${base}/${windowsX64Asset ?? `Paseo-Setup-${version}.exe`}`,
+    linuxDeb: `${base}/Concurrent-${version}-amd64.deb`,
+    linuxRpm: `${base}/Concurrent-${version}-x86_64.rpm`,
+    windowsExeX64: `${base}/${windowsX64Asset ?? `Concurrent-Setup-${version}-x64.exe`}`,
     windowsExeArm64: windowsArm64Asset ? `${base}/${windowsArm64Asset}` : null,
-    androidApk: `${base}/paseo-v${version}-android.apk`,
+    androidApk: `${base}/concurrent-v${version}-android.apk`,
   };
 }
 
 const RELEASE_ASSETS_ORIGIN = "https://github.com";
-const RELEASE_ASSETS_PATH = "/getpaseo/paseo/releases/download/";
+const RELEASE_ASSETS_PATH = "/chof64/concurrent/releases/download/";
 
 /**
  * The release file a thanks-page link asks for, or null when it is not one of
