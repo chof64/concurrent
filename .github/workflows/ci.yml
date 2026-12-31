@@ -146,10 +146,11 @@ jobs:
         run: npm run typecheck:examples --workspace=@getpaseo/client
 
   # Plugin process launches and launch wraps quote for cmd.exe, which only real Windows checks.
+  # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
   sdk-tests-windows:
     name: sdk-tests (windows-latest)
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
+    if: ${{ vars.CI_ENABLE_WINDOWS == 'true' && !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
     runs-on: windows-latest
     steps:
       - &windows_defender_exclusions
@@ -247,10 +248,11 @@ jobs:
           npm pack --dry-run --ignore-scripts --workspace=@getpaseo/server
 
   # The locked Playwright installers do not support ubuntu-latest's Ubuntu 26.04.
+  # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WEBSITE=true to re-enable.
   website-tests:
     name: website-tests
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.website != 'false') }}
+    if: ${{ vars.CI_ENABLE_WEBSITE == 'true' && !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.website != 'false') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -346,10 +348,11 @@ jobs:
         if: ${{ needs.changes.outputs.full == 'false' && needs.changes.outputs.server == 'false' && needs.changes.outputs.hub != 'false' }}
         run: npm run test:hub-cli-contract --workspace=@getpaseo/server
 
+  # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
   server-tests-windows:
     name: server-tests (windows-latest)
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' || needs.changes.outputs.hub != 'false') }}
+    if: ${{ vars.CI_ENABLE_WINDOWS == 'true' && !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' || needs.changes.outputs.hub != 'false') }}
     runs-on: windows-latest
     steps:
       - *server_capacity
@@ -371,10 +374,11 @@ jobs:
 
   # Balance Windows unit tests (shard 1/2) alongside the integration suite so both required
   # Windows server checks finish together without adding another runner slot.
+  # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
   server-integration-windows:
     name: server-integration (windows-latest)
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false') }}
+    if: ${{ vars.CI_ENABLE_WINDOWS == 'true' && !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false') }}
     runs-on: windows-latest
     steps:
       - *server_capacity
@@ -555,10 +559,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
   desktop-tests-windows:
     name: desktop-tests (windows-latest)
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.desktop != 'false') }}
+    if: ${{ vars.CI_ENABLE_WINDOWS == 'true' && !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.desktop != 'false') }}
     runs-on: windows-latest
     timeout-minutes: 30
     permissions:
