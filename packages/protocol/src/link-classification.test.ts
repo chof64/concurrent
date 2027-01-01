@@ -16,51 +16,46 @@ describe("link classification", () => {
     });
   });
 
-  it("classifies navigable paseo:// URLs as internal", () => {
-    expect(classifyLink("paseo://h/server-1/agent/agent-2")).toEqual({
+  it("classifies navigable concurrent:// URLs as internal", () => {
+    expect(classifyLink("concurrent://h/server-1/agent/agent-2")).toEqual({
       kind: "internal",
-      url: "paseo://h/server-1/agent/agent-2",
+      url: "concurrent://h/server-1/agent/agent-2",
       target: { kind: "agent", serverId: "server-1", agentId: "agent-2" },
     });
-    expect(classifyLink("paseo://h/server-1/workspace/ws-9")).toEqual({
+    expect(classifyLink("concurrent://h/server-1/workspace/ws-9")).toEqual({
       kind: "internal",
-      url: "paseo://h/server-1/workspace/ws-9",
+      url: "concurrent://h/server-1/workspace/ws-9",
       target: { kind: "workspace", serverId: "server-1", workspaceId: "ws-9" },
     });
-    expect(classifyLink("paseo://settings/general")).toEqual({
-      kind: "internal",
-      url: "paseo://settings/general",
-      target: { kind: "route", route: "/settings/general" },
-    });
-  });
-
-  it("blocks unroutable or sensitive paseo:// URLs without falling through to external-protocol", () => {
-    for (const candidate of [
-      "paseo://app/chat",
-      "paseo://pair#offer=secret",
-      "paseo://pair#connect=secret",
-      "paseo://agent/abc",
-      "paseo://unknown",
-      "PASEO://settings/not-a-section",
-    ]) {
-      expect(classifyLink(candidate), `expected unroutable-internal for ${candidate}`).toEqual({
-        kind: "block",
-        protocol: "paseo:",
-        reason: "unroutable-internal",
-      });
-    }
-  });
-
-  it("classifies concurrent:// URLs exactly like legacy paseo:// URLs", () => {
     expect(classifyLink("concurrent://settings/general")).toEqual({
       kind: "internal",
       url: "concurrent://settings/general",
       target: { kind: "route", route: "/settings/general" },
     });
-    expect(classifyLink("concurrent://pair#offer=secret")).toEqual({
-      kind: "block",
-      protocol: "concurrent:",
-      reason: "unroutable-internal",
+  });
+
+  it("blocks unroutable or sensitive concurrent:// URLs without falling through to external-protocol", () => {
+    for (const candidate of [
+      "concurrent://app/chat",
+      "concurrent://pair#offer=secret",
+      "concurrent://pair#connect=secret",
+      "concurrent://agent/abc",
+      "concurrent://unknown",
+      "CONCURRENT://settings/not-a-section",
+    ]) {
+      expect(classifyLink(candidate), `expected unroutable-internal for ${candidate}`).toEqual({
+        kind: "block",
+        protocol: "concurrent:",
+        reason: "unroutable-internal",
+      });
+    }
+  });
+
+  it("treats paseo:// URLs as third-party external protocols", () => {
+    expect(classifyLink("paseo://settings/general")).toEqual({
+      kind: "external-protocol",
+      protocol: "paseo:",
+      url: "paseo://settings/general",
     });
     expect(normalizePersistedExternalProtocol("concurrent:")).toBeNull();
   });
@@ -137,7 +132,7 @@ describe("link classification", () => {
     for (const invalid of [
       "http:",
       "https:",
-      "paseo:",
+      "concurrent:",
       "file:",
       "javascript:",
       "ms-msdt:",

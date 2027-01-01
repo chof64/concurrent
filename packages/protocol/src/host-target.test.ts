@@ -67,6 +67,7 @@ test("pairing offers cannot publish a credential-bearing or malformed relay auth
   ]) {
     const offer = {
       v: 2,
+      product: "concurrent",
       serverId: "srv_test",
       daemonPublicKeyB64: "private-key",
       relay: { endpoint, useTls: false },
@@ -91,6 +92,7 @@ test("only targets whose bytes never leave this machine are local", () => {
   // A relay on this machine still forwards to a daemon that may be anywhere.
   const offer = {
     v: 2,
+    product: "concurrent",
     serverId: "srv_local_relay",
     daemonPublicKeyB64: "a".repeat(44),
     relay: { endpoint: "127.0.0.1:8787" },
@@ -113,6 +115,7 @@ test("v3 offers and relay://?route= URIs dial routeId while keeping HostTarget.d
   const routeId = "rt-2nrmx77olntinarpfhkhs7win5pheswrd3tjcup6foc3uqkiz4dq";
   const v3Offer = {
     v: 3,
+    product: "concurrent",
     serverId: "srv_host",
     daemonPublicKeyB64: "pk_test",
     relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -156,6 +159,7 @@ test("keeps HostTarget.description completely free of invite on tcp://, relay://
 
   const offer = {
     v: 3,
+    product: "concurrent",
     serverId: "srv_host",
     daemonPublicKeyB64: "pk_test",
     relay: {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * One entry per Paseo MCP tool: the timeline label, the context shown after it,
  * and how the expanded details lay out the call.
@@ -141,7 +142,7 @@ function browser(
   };
 }
 
-export const PASEO_TOOL_CATALOG = {
+export const CONCURRENT_TOOL_CATALOG = {
   // Agents
   create_agent: {
     label: "Create agent",
@@ -467,10 +468,10 @@ export const PASEO_TOOL_CATALOG = {
   browser_evaluate: browser("Run JavaScript", "Ran JavaScript", field("function")),
 } satisfies Record<string, PaseoToolEntry>;
 
-export type PaseoToolName = keyof typeof PASEO_TOOL_CATALOG;
+export type PaseoToolName = keyof typeof CONCURRENT_TOOL_CATALOG;
 
 export function getPaseoToolEntry(leafName: string): PaseoToolEntry | undefined {
-  return Object.prototype.hasOwnProperty.call(PASEO_TOOL_CATALOG, leafName)
-    ? PASEO_TOOL_CATALOG[leafName as PaseoToolName]
+  return Object.prototype.hasOwnProperty.call(CONCURRENT_TOOL_CATALOG, leafName)
+    ? CONCURRENT_TOOL_CATALOG[leafName as PaseoToolName]
     : undefined;
 }

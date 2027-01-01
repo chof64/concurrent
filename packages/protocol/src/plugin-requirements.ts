@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { PluginRequirements } from "./messages.js";
 import parse from "semver/functions/parse.js";
 import validRange from "semver/ranges/valid.js";
@@ -37,7 +38,7 @@ export function assertPluginCompatibility(input: PluginCompatibilityInput): void
   if (satisfies(version, range) || satisfies(stableCore, range)) return;
   const action =
     appRange === undefined && input.requirements?.paseo === undefined
-      ? "This plugin has no requirements.paseo and targets Paseo before 0.8. Ask its author to migrate it: https://paseo.sh/docs/plugins/migration"
+      ? "This plugin has no requirements.paseo and targets Paseo before 0.8. Ask its author to migrate it: https://github.com/chof64/concurrent"
       : `Use a compatible plugin version or update the ${input.runtime}.`;
   const subject = appRange === undefined ? "Paseo" : "Paseo app";
   throw new Error(

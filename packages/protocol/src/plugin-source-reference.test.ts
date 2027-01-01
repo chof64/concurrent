@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { parsePluginRegistryReference } from "./plugin-registry.js";
 import { describe, expect, it } from "vitest";
 import { parsePluginSourceReference } from "./plugin-source-reference.js";
@@ -76,7 +77,7 @@ describe("plugin source references", () => {
 
 it("addresses default and private registries without treating explicit sources as registry IDs", () => {
   expect(parsePluginRegistryReference("omercnet/dracula")).toEqual({
-    url: "https://plugins.paseo.sh",
+    url: "https://plugins.concurrent.invalid",
     id: "omercnet/dracula",
   });
   expect(parsePluginRegistryReference("acme/plugin", "https://internal.example/registry/")).toEqual(

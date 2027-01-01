@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { encodeConnectionOffer, parseConnectionOfferFromUrl } from "./connection-offer.js";
 import { parseHostTarget } from "./host-target.js";
@@ -5,6 +6,7 @@ import { composeInviteLinks } from "./invite-links.js";
 
 const offer = {
   v: 2 as const,
+  product: "concurrent" as const,
   serverId: "srv_test",
   daemonPublicKeyB64: "pubkey",
   relay: { endpoint: "relay.paseo.sh:443" },

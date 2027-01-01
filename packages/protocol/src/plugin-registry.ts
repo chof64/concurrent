@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import { isGitHubHost, parseGitHubRemoteIdentity, parseGitRemoteLocation } from "./git-remote.js";
 
@@ -358,7 +359,7 @@ export type PublishedPlugin = z.infer<typeof PublishedPluginSchema>;
 export type PublishedPluginDetail = z.infer<typeof PublishedPluginDetailSchema>;
 export type PluginRegistryIndex = z.infer<typeof PluginRegistryIndexSchema>;
 
-export const DEFAULT_PLUGIN_REGISTRY_URL = "https://plugins.paseo.sh";
+export const DEFAULT_PLUGIN_REGISTRY_URL = "https://plugins.concurrent.invalid";
 
 export type PluginMeterTone = "success" | "warning" | "danger";
 

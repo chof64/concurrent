@@ -1,4 +1,5 @@
-export const DEFAULT_RELAY_ENDPOINT = "relay.paseo.sh:443";
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+export const DEFAULT_RELAY_ENDPOINT = "relay.concurrent.invalid:443";
 
 export interface RelayEndpoint {
   /** Canonical `host:port`, or `[ipv6]:port`. */

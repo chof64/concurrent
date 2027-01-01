@@ -3624,7 +3624,7 @@ export const WorkspaceCreateRequestSchema = z.object({
       projectId: z.string().optional(),
     }),
     z.object({
-      // Daemon allocates an isolated directory under $PASEO_HOME/workspaces/<workspaceId>.
+      // Daemon allocates an isolated directory under $CONCURRENT_HOME/workspaces/<workspaceId>.
       kind: z.literal("managed_directory"),
     }),
     z.object({
@@ -4771,6 +4771,9 @@ export const ServerInfoStatusPayloadSchema = z
   .object({
     status: z.literal("server_info"),
     protocolVersion: z.number().int().optional(),
+    // Product gate: a Concurrent client only connects to daemons tagged "concurrent".
+    // Optional for parse tolerance; enforced by the client, never defaulted.
+    product: z.string().optional(),
     serverId: z.string().trim().min(1),
     hostname: ServerInfoHostnameSchema.optional(),
     version: ServerInfoVersionSchema.optional(),
@@ -6660,7 +6663,7 @@ export const DaemonRelayStatusSchema = z.object({
   // dropped) and in "error" (the latest attempt failed).
   state: z.enum(["off", "connecting", "connected", "reconnecting", "error"]).optional(),
   lastError: z.string().nullable().optional(),
-  // A launch override owns the setting. The source names it, like "PASEO_RELAY_ENABLED" or
+  // A launch override owns the setting. The source names it, like "CONCURRENT_RELAY_ENABLED" or
   // "--no-relay". Each endpoint lock covers the address and its TLS setting together.
   lockedBy: z.literal("launch").optional(),
   lockedBySource: z.string().optional(),
@@ -9915,6 +9918,9 @@ export const WSHelloMessageSchema = z.object({
   clientId: z.string().min(1),
   clientType: WSClientTypeSchema,
   protocolVersion: z.number().int(),
+  // Product gate: a Concurrent daemon only admits hellos tagged "concurrent".
+  // Optional for parse tolerance; enforced by the daemon, never defaulted.
+  product: z.string().optional(),
   auth: z
     .discriminatedUnion("kind", [
       z.object({ kind: z.literal("password"), password: z.string() }),
