@@ -1,4 +1,5 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
+import { normalizeImportSessionQuery } from "@chof64/concurrent-plugin/internal/session-search";
 import type { z } from "zod";
 import type { Logger } from "pino";
 import type { ProviderSnapshotManager } from "./provider-snapshot-manager.js";
@@ -210,11 +211,6 @@ export async function listImportableProviderSessions(
     filteredAlreadyImportedCount,
     providerErrors: listing.providerErrors,
   };
-}
-
-function normalizeImportSessionQuery(query: string | undefined): string | null {
-  const normalized = query?.trim().toLowerCase();
-  return normalized ? normalized : null;
 }
 
 export async function importProviderSession(
