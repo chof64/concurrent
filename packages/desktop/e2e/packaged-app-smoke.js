@@ -165,7 +165,9 @@ function getShellCommand(script) {
 
 function createDefaultDaemonEnv(extraEnv) {
   return {
-    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_"))),
+    ...Object.fromEntries(
+      Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
+    ),
     ...extraEnv,
   };
 }
@@ -173,10 +175,10 @@ function createDefaultDaemonEnv(extraEnv) {
 function createIsolatedDesktopEnv({ home, listen, userData, cdpPort }) {
   return {
     ...createDefaultDaemonEnv({ HOME: home, USERPROFILE: home }),
-    PASEO_HOME: home,
-    PASEO_LISTEN: listen,
-    PASEO_ELECTRON_USER_DATA_DIR: userData,
-    PASEO_ELECTRON_FLAGS: `--remote-debugging-address=127.0.0.1 --remote-debugging-port=${cdpPort}`,
+    CONCURRENT_HOME: home,
+    CONCURRENT_LISTEN: listen,
+    CONCURRENT_ELECTRON_USER_DATA_DIR: userData,
+    CONCURRENT_ELECTRON_FLAGS: `--remote-debugging-address=127.0.0.1 --remote-debugging-port=${cdpPort}`,
   };
 }
 
@@ -558,7 +560,7 @@ function assertDarwinSigningAndLibraryValidation(appPath, deps = {}) {
   const runSync = deps.spawnSync ?? spawnSync;
   const log = deps.log ?? console.log;
   const allowUnsigned =
-    deps.allowUnsigned ?? process.env.PASEO_DESKTOP_SMOKE_ALLOW_UNSIGNED === "1";
+    deps.allowUnsigned ?? process.env.CONCURRENT_DESKTOP_SMOKE_ALLOW_UNSIGNED === "1";
   assertDarwinBundleEntitlements(appPath, { runSync, log });
   assertDarwinAdhocAddonLibraryValidation(appPath, {
     runSync,
@@ -720,7 +722,7 @@ function formatLogs({
 }
 
 async function writeSmokeArtifacts({ page, stdout, stderr, userData, daemonHome, error }) {
-  const artifactDir = process.env.PASEO_DESKTOP_SMOKE_ARTIFACT_DIR?.trim();
+  const artifactDir = process.env.CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR?.trim();
   if (!artifactDir) {
     return;
   }

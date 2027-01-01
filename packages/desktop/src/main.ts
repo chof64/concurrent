@@ -152,16 +152,14 @@ log.transports.console.level = passthroughCliArgs === null ? "info" : false;
 log.initialize({ spyRendererConsole: true });
 
 const DEV_SERVER_URL = process.env.EXPO_DEV_URL ?? "http://localhost:8081";
-const PASEO_DEBUG = (process.env.CONCURRENT_DEBUG ?? process.env.PASEO_DEBUG) === "1";
-const DISABLE_SINGLE_INSTANCE_LOCK =
-  (process.env.CONCURRENT_DISABLE_SINGLE_INSTANCE_LOCK ??
-    process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK) === "1";
-const APP_NAME =
-  (process.env.CONCURRENT_TEST_APP_NAME ?? process.env.PASEO_TEST_APP_NAME)?.trim() || "Concurrent";
+const CONCURRENT_DEBUG = process.env.CONCURRENT_DEBUG === "1";
+const DISABLE_SINGLE_INSTANCE_LOCK = process.env.CONCURRENT_DISABLE_SINGLE_INSTANCE_LOCK === "1";
+const APP_NAME = process.env.CONCURRENT_TEST_APP_NAME?.trim() || "Concurrent";
 const DESKTOP_WINDOW_CHROME_MODE = resolveDesktopWindowChromeMode({
   platform: process.platform,
   override:
-    process.env.CONCURRENT_DESKTOP_WINDOW_CONTROLS ?? process.env.PASEO_DESKTOP_WINDOW_CONTROLS,
+    process.env.CONCURRENT_DESKTOP_WINDOW_CONTROLS ??
+    process.env.CONCURRENT_DESKTOP_WINDOW_CONTROLS,
   isPackaged: app.isPackaged,
 });
 const UPDATE_QUIT_DEADLINE_MS = 5_000;
@@ -366,9 +364,7 @@ function installBrowserWindowOpenHandler(input: {
 // In dev mode, detect git worktrees and isolate each instance so multiple
 // Electron windows can run side-by-side (separate userData = separate lock).
 let devWorktreeName: string | null = null;
-const forcedUserDataDir = (
-  process.env.CONCURRENT_ELECTRON_USER_DATA_DIR ?? process.env.PASEO_ELECTRON_USER_DATA_DIR
-)?.trim();
+const forcedUserDataDir = process.env.CONCURRENT_ELECTRON_USER_DATA_DIR?.trim();
 if (forcedUserDataDir) {
   app.setPath("userData", forcedUserDataDir);
   log.info("[dev-user-data] forced userData dir:", forcedUserDataDir);
@@ -383,9 +379,7 @@ if (forcedUserDataDir) {
 // Allow users to pass Chromium flags via CONCURRENT_ELECTRON_FLAGS for debugging
 // rendering issues (e.g. "--disable-gpu --ozone-platform=x11").
 // Must run before app.whenReady().
-const electronFlags = (
-  process.env.CONCURRENT_ELECTRON_FLAGS ?? process.env.PASEO_ELECTRON_FLAGS
-)?.trim();
+const electronFlags = process.env.CONCURRENT_ELECTRON_FLAGS?.trim();
 if (electronFlags) {
   for (const token of electronFlags.split(/\s+/)) {
     const [key, ...rest] = token.replace(/^--/, "").split("=");
@@ -402,7 +396,7 @@ if (process.platform === "linux") {
     enabled: !app.commandLine.hasSwitch("no-sandbox"),
     reason:
       process.env.CONCURRENT_DESKTOP_SANDBOX_REASON ??
-      process.env.PASEO_DESKTOP_SANDBOX_REASON ??
+      process.env.CONCURRENT_DESKTOP_SANDBOX_REASON ??
       "Chromium default",
   });
 }
@@ -440,7 +434,7 @@ const externalUrlOpener = createExternalUrlOpener({
 // racing a global.
 let desktopWindowOwner: DesktopWindowOwner<PaseoInternalLinkTarget>;
 
-if (PASEO_DEBUG) {
+if (CONCURRENT_DEBUG) {
   log.info("[open-project] argv:", process.argv);
   log.info("[open-project] isDefaultApp:", process.defaultApp);
   log.info("[open-project] pendingOpenProjectPath:", pendingOpenProjectPath);
@@ -785,7 +779,7 @@ function getDevBuildLabel(): string | null {
   if (app.isPackaged) {
     return null;
   }
-  return process.env.EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL?.trim() || null;
+  return process.env.EXPO_PUBLIC_CONCURRENT_DEV_BUILD_LABEL?.trim() || null;
 }
 
 let cachedEffectiveIconPath: string | null = null;
@@ -1139,7 +1133,7 @@ app.on("open-url", (event, url) => {
 
 function setupSingleInstanceLock(): boolean {
   if (DISABLE_SINGLE_INSTANCE_LOCK) {
-    log.info("[single-instance] disabled by PASEO_DISABLE_SINGLE_INSTANCE_LOCK");
+    log.info("[single-instance] disabled by CONCURRENT_DISABLE_SINGLE_INSTANCE_LOCK");
     return true;
   }
 

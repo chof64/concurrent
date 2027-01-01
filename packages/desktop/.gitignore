@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 # Build output
 dist/
 release/
@@ -8,5 +9,5 @@ node_modules/
 # TypeScript
 *.tsbuildinfo
 
-# Isolated dev environment (PASEO_HOME + Electron userData) created by scripts/dev.sh
+# Isolated dev environment (CONCURRENT_HOME + Electron userData) created by scripts/dev.sh
 .dev/

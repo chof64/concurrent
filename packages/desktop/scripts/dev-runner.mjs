@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -144,8 +145,8 @@ spawnChild("metro", "npx", ["expo", "start", "--port", String(expoPort)], {
     ...colorEnv,
     BROWSER: "none",
     APP_VARIANT: "development",
-    EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL: devBuildLabel,
-    PASEO_WEB_PLATFORM: "electron",
+    EXPO_PUBLIC_CONCURRENT_DEV_BUILD_LABEL: devBuildLabel,
+    CONCURRENT_WEB_PLATFORM: "electron",
   },
 });
 

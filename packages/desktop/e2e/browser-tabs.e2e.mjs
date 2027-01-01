@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import { Agent as IpcAgent } from "undici";
 import { execFileSync, spawn } from "node:child_process";
@@ -1729,20 +1730,20 @@ function requireXdotool() {
 
 function resolveArtifactDir() {
   return (
-    process.env.PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR ??
+    process.env.CONCURRENT_DESKTOP_BROWSER_E2E_ARTIFACT_DIR ??
     fs.mkdtempSync(path.join(os.tmpdir(), "paseo-desktop-browser-e2e-artifacts-"))
   );
 }
 
 async function main() {
   const only = {
-    browserProfiles: process.env.PASEO_DESKTOP_BROWSER_PROFILES_ONLY === "1",
-    browserTabDrag: process.env.PASEO_DESKTOP_BROWSER_TAB_DRAG_ONLY === "1",
-    browserPermissions: process.env.PASEO_DESKTOP_BROWSER_PERMISSIONS_ONLY === "1",
-    browserFocus: process.env.PASEO_DESKTOP_BROWSER_FOCUS_ONLY === "1",
-    workspaceSwitcher: process.env.PASEO_DESKTOP_WORKSPACE_SWITCHER_ONLY === "1",
-    pluginLinks: process.env.PASEO_DESKTOP_PLUGIN_LINKS_ONLY === "1",
-    settingsMemory: process.env.PASEO_DESKTOP_SETTINGS_MEMORY_ONLY === "1",
+    browserProfiles: process.env.CONCURRENT_DESKTOP_BROWSER_PROFILES_ONLY === "1",
+    browserTabDrag: process.env.CONCURRENT_DESKTOP_BROWSER_TAB_DRAG_ONLY === "1",
+    browserPermissions: process.env.CONCURRENT_DESKTOP_BROWSER_PERMISSIONS_ONLY === "1",
+    browserFocus: process.env.CONCURRENT_DESKTOP_BROWSER_FOCUS_ONLY === "1",
+    workspaceSwitcher: process.env.CONCURRENT_DESKTOP_WORKSPACE_SWITCHER_ONLY === "1",
+    pluginLinks: process.env.CONCURRENT_DESKTOP_PLUGIN_LINKS_ONLY === "1",
+    settingsMemory: process.env.CONCURRENT_DESKTOP_SETTINGS_MEMORY_ONLY === "1",
   };
   const runCloseTabShortcut = process.platform === "linux" && !Object.values(only).some(Boolean);
   if (runCloseTabShortcut) requireXdotool();
@@ -1777,13 +1778,13 @@ async function main() {
   try {
     const commonEnv = {
       ...process.env,
-      PASEO_HOME: paseoHome,
-      PASEO_LISTEN: listen,
-      PASEO_DAEMON_ENDPOINT: `localhost:${daemonPort}`,
-      PASEO_CORS_ORIGINS: "*",
-      PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
-      PASEO_DICTATION_ENABLED: "0",
-      PASEO_VOICE_MODE_ENABLED: "0",
+      CONCURRENT_HOME: paseoHome,
+      CONCURRENT_LISTEN: listen,
+      CONCURRENT_DAEMON_ENDPOINT: `localhost:${daemonPort}`,
+      CONCURRENT_CORS_ORIGINS: "*",
+      CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+      CONCURRENT_DICTATION_ENABLED: "0",
+      CONCURRENT_VOICE_MODE_ENABLED: "0",
       FORCE_COLOR: "0",
       NO_COLOR: "1",
     };
@@ -1796,7 +1797,7 @@ async function main() {
         cwd: rootDir,
         env: {
           ...createIsolatedTestDaemonEnv(commonEnv, daemonHome),
-          PASEO_NODE_ENV: "development",
+          CONCURRENT_NODE_ENV: "development",
         },
       },
       artifactDir,
@@ -1812,10 +1813,10 @@ async function main() {
         cwd: rootDir,
         env: {
           ...createIsolatedTestDaemonEnv(commonEnv, remoteDaemonHome),
-          PASEO_HOME: remoteHome,
-          PASEO_LISTEN: `127.0.0.1:${remotePort}`,
-          PASEO_SERVER_ID: "plugin-links-remote",
-          PASEO_NODE_ENV: "development",
+          CONCURRENT_HOME: remoteHome,
+          CONCURRENT_LISTEN: `127.0.0.1:${remotePort}`,
+          CONCURRENT_SERVER_ID: "plugin-links-remote",
+          CONCURRENT_NODE_ENV: "development",
         },
       },
       artifactDir,
@@ -1833,7 +1834,7 @@ async function main() {
       fs.writeFileSync(externalOpenLog, "");
       fs.writeFileSync(
         path.join(openerDirectory, "xdg-open"),
-        '#!/bin/sh\nprintf "%s\\n" "$1" >> "$PASEO_TEST_EXTERNAL_OPEN_LOG"\n',
+        '#!/bin/sh\nprintf "%s\\n" "$1" >> "$CONCURRENT_TEST_EXTERNAL_OPEN_LOG"\n',
         { mode: 0o755 },
       );
 
@@ -1844,7 +1845,7 @@ async function main() {
       });
       desktopEnv.SHELL = loginShell;
       desktopEnv.PATH = `${openerDirectory}${path.delimiter}${process.env.PATH}`;
-      desktopEnv.PASEO_TEST_EXTERNAL_OPEN_LOG = externalOpenLog;
+      desktopEnv.CONCURRENT_TEST_EXTERNAL_OPEN_LOG = externalOpenLog;
     }
 
     const prepared = await prepareDesktopLaunch({ expoPort, inspectorPort });
@@ -1863,9 +1864,9 @@ async function main() {
             EXPO_UNSTABLE_HEADLESS: "1",
             EXPO_PORT: String(rendererPort),
             EXPO_DEV_URL: `http://localhost:${rendererPort}`,
-            PASEO_ELECTRON_REMOTE_DEBUGGING_PORT: String(cdpPort),
-            PASEO_ELECTRON_USER_DATA_DIR: userData,
-            PASEO_ELECTRON_FLAGS: `--remote-debugging-address=127.0.0.1 --remote-debugging-port=${cdpPort}`,
+            CONCURRENT_ELECTRON_REMOTE_DEBUGGING_PORT: String(cdpPort),
+            CONCURRENT_ELECTRON_USER_DATA_DIR: userData,
+            CONCURRENT_ELECTRON_FLAGS: `--remote-debugging-address=127.0.0.1 --remote-debugging-port=${cdpPort}`,
           },
         },
         artifactDir,
@@ -1937,7 +1938,7 @@ async function main() {
         artifactDir,
       });
 
-    if (process.env.PASEO_DESKTOP_AUTHENTICATION_ONLY === "1") {
+    if (process.env.CONCURRENT_DESKTOP_AUTHENTICATION_ONLY === "1") {
       const authentication = await checkAuthentication();
       writeJson(path.join(artifactDir, "result.json"), { authentication });
       console.log("Desktop provider authentication external browser passed.");

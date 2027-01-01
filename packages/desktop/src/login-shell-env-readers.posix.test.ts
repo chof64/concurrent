@@ -35,7 +35,7 @@ vi.mock("./daemon/cli/entrypoints.js", () => ({
 const WINDOW_ID = 1;
 
 /**
- * The user's shell startup files set PASEO_HOME and add a directory to PATH. Every reader here is
+ * The user's shell startup files set CONCURRENT_HOME and add a directory to PATH. Every reader here is
  * called while that shell is still running, so one that does not wait uses the wrong home or
  * cannot find its command.
  */
@@ -106,10 +106,10 @@ describe.skipIf(process.platform === "win32")("main process readers of a slow lo
       `#!/bin/sh
 for command; do :; done
 while [ ! -e "${root}/finish" ]; do sleep 0.02; done
-PASEO_HOME="${customHome}" PATH="${shellPath}" exec /bin/sh -c "$command"
+CONCURRENT_HOME="${customHome}" PATH="${shellPath}" exec /bin/sh -c "$command"
 `,
     );
-    delete process.env.PASEO_HOME;
+    delete process.env.CONCURRENT_HOME;
     process.env.HOME = root;
     process.env.SHELL = shell;
     process.env.PATH = "/usr/bin:/bin";
@@ -146,7 +146,7 @@ PASEO_HOME="${customHome}" PATH="${shellPath}" exec /bin/sh -c "$command"
     // Settings and runtime info answer while the shell still runs.
     await commands.get_desktop_settings();
     expect(commands.desktop_get_runtime_info()).toMatchObject({ appVersion: expect.any(String) });
-    expect(process.env.PASEO_HOME).toBeUndefined();
+    expect(process.env.CONCURRENT_HOME).toBeUndefined();
     // A window that closes while its report waits must not count as "nothing is referenced".
     attachments.unregisterWindow(2);
 

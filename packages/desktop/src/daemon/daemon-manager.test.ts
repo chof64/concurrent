@@ -132,9 +132,9 @@ describe("daemon-manager commands", () => {
 
   beforeEach(() => {
     fixtureRoot = mkdtempSync(path.join(tmpdir(), "concurrent daemon manager "));
-    originalPaseoHome = process.env.PASEO_HOME;
+    originalPaseoHome = process.env.CONCURRENT_HOME;
     mocks.paseoHome = path.join(fixtureRoot, "home");
-    process.env.PASEO_HOME = mocks.paseoHome;
+    process.env.CONCURRENT_HOME = mocks.paseoHome;
     mocks.appLogPath = path.join(fixtureRoot, "main.log");
     mocks.settingsError = null;
     mocks.settings = DEFAULT_DESKTOP_SETTINGS;
@@ -154,9 +154,9 @@ describe("daemon-manager commands", () => {
 
   afterEach(() => {
     if (originalPaseoHome === undefined) {
-      delete process.env.PASEO_HOME;
+      delete process.env.CONCURRENT_HOME;
     } else {
-      process.env.PASEO_HOME = originalPaseoHome;
+      process.env.CONCURRENT_HOME = originalPaseoHome;
     }
     rmSync(fixtureRoot, { recursive: true, force: true });
   });
@@ -403,11 +403,11 @@ describe("starting the built-in daemon", () => {
 
   beforeEach(() => {
     fixtureRoot = mkdtempSync(path.join(tmpdir(), "concurrent daemon start "));
-    originalPaseoHome = process.env.PASEO_HOME;
+    originalPaseoHome = process.env.CONCURRENT_HOME;
     home = path.join(fixtureRoot, "home");
     mkdirSync(home);
     mocks.paseoHome = home;
-    process.env.PASEO_HOME = home;
+    process.env.CONCURRENT_HOME = home;
     mocks.isPackaged = true;
     mocks.settingsError = null;
     mocks.settings = DEFAULT_DESKTOP_SETTINGS;
@@ -419,9 +419,9 @@ describe("starting the built-in daemon", () => {
 
   afterEach(async () => {
     if (originalPaseoHome === undefined) {
-      delete process.env.PASEO_HOME;
+      delete process.env.CONCURRENT_HOME;
     } else {
-      process.env.PASEO_HOME = originalPaseoHome;
+      process.env.CONCURRENT_HOME = originalPaseoHome;
     }
     killFakeSupervisor();
     // Windows reports a killed process gone before it releases its working directory, and only
@@ -465,7 +465,7 @@ describe("starting the built-in daemon", () => {
     const script = `
       const { appendFileSync, existsSync, rmSync, writeFileSync } = require("node:fs");
       const { join } = require("node:path");
-      const home = process.env.PASEO_HOME;
+      const home = process.env.CONCURRENT_HOME;
       appendFileSync(join(home, "spawned.pids"), process.pid + "\\n");
       function publish() {
         if (${input.fails === true}) process.exit(1);
@@ -474,7 +474,7 @@ describe("starting the built-in daemon", () => {
           ...${JSON.stringify(input.booting ? { ...publishedLock, listen: null } : publishedLock)},
           pid: ${input.lockPid ?? "process.pid"},
           startedAt: new Date().toISOString(),
-          desktopManaged: process.env.PASEO_DESKTOP_MANAGED === "1",
+          desktopManaged: process.env.CONCURRENT_DESKTOP_MANAGED === "1",
         }), { flag: "wx" });
       }
       function publishWhenReleased() {
@@ -943,9 +943,9 @@ describe("desktop stops and terminals", () => {
   });
 
   it("scopes attachment writes and garbage collection by sender webContentsId", async () => {
-    const originalPaseoHome = process.env.PASEO_HOME;
+    const originalPaseoHome = process.env.CONCURRENT_HOME;
     const tempHome = mkdtempSync(path.join(tmpdir(), "paseo-daemon-attachments-"));
-    process.env.PASEO_HOME = tempHome;
+    process.env.CONCURRENT_HOME = tempHome;
     try {
       const attachments = createDesktopAttachmentManager();
       attachments.registerWindow(10);
@@ -979,9 +979,9 @@ describe("desktop stops and terminals", () => {
       ).resolves.toBe(Buffer.from([1, 2, 3]).toString("base64"));
     } finally {
       if (originalPaseoHome === undefined) {
-        delete process.env.PASEO_HOME;
+        delete process.env.CONCURRENT_HOME;
       } else {
-        process.env.PASEO_HOME = originalPaseoHome;
+        process.env.CONCURRENT_HOME = originalPaseoHome;
       }
       rmSync(tempHome, { recursive: true, force: true });
     }

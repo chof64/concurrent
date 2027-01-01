@@ -1,10 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import {
   DEFAULT_BROWSER_PROFILE_SLUG,
   getBrowserPartition,
   isNamedBrowserProfileSlug,
-  PASEO_BROWSER_PROFILE_PARTITION,
+  CONCURRENT_BROWSER_PROFILE_PARTITION,
   parseBrowserPartition,
 } from "./browser-partition.js";
 
@@ -78,7 +79,7 @@ export async function pruneOrphanedBrowserProfilePartitions(
   return [...orphanedSlugs];
 }
 
-const PASEO_BROWSER_STORAGE_TYPES = [
+const CONCURRENT_BROWSER_STORAGE_TYPES = [
   "cookies",
   "filesystem",
   "indexdb",
@@ -90,7 +91,7 @@ const PASEO_BROWSER_STORAGE_TYPES = [
 
 interface BrowserProfileSession {
   clearStorageData(options: {
-    storages: Array<(typeof PASEO_BROWSER_STORAGE_TYPES)[number]>;
+    storages: Array<(typeof CONCURRENT_BROWSER_STORAGE_TYPES)[number]>;
   }): Promise<void>;
   clearCache(): Promise<void>;
   clearAuthCache(): Promise<void>;
@@ -136,7 +137,7 @@ function isLegacyDirectory(name: string): boolean {
 export function getPaseoBrowserProfileSession<S extends BrowserProfileSession>(sessions: {
   fromPartition(partition: string): S;
 }): S {
-  return sessions.fromPartition(PASEO_BROWSER_PROFILE_PARTITION);
+  return sessions.fromPartition(CONCURRENT_BROWSER_PROFILE_PARTITION);
 }
 
 export function readLegacyPaseoBrowserIds(input: unknown): string[] {
@@ -261,7 +262,7 @@ export function listPaseoBrowserProfileGuests<W extends BrowserProfileWebContent
 export async function clearPaseoBrowserProfile(input: ClearBrowserProfileInput): Promise<void> {
   await Promise.all(
     input.profileSessions.flatMap((profileSession) => [
-      profileSession.clearStorageData({ storages: [...PASEO_BROWSER_STORAGE_TYPES] }),
+      profileSession.clearStorageData({ storages: [...CONCURRENT_BROWSER_STORAGE_TYPES] }),
       profileSession.clearCache(),
       profileSession.clearAuthCache(),
     ]),

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve as resolvePath } from "node:path";
 import { Script } from "node:vm";
@@ -1720,7 +1721,7 @@ function buildEvaluateScript(
   elementExpression: string | undefined,
 ): string {
   return String.raw`(async (readFunction) => {
-    const __PASEO_BROWSER_EVALUATE__ = true;
+    const __CONCURRENT_BROWSER_EVALUATE__ = true;
     try {
       const userFunction = readFunction();
       if (typeof userFunction !== 'function') {

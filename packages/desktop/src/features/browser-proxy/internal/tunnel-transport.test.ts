@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { once } from "node:events";
 import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer as createHttpServer } from "node:http";
@@ -145,7 +146,7 @@ async function httpGetThroughWire(wire: TunnelWireConnection, port: number): Pro
   ).toString("utf8");
 }
 
-/** A relay that pairs client and daemon sockets without decrypting, like relay.paseo.sh. */
+/** A relay that pairs client and daemon sockets without decrypting, like the hosted relay. */
 async function localRelay() {
   const server = createHttpServer();
   const wss = new WebSocketServer({ server, path: "/ws" });

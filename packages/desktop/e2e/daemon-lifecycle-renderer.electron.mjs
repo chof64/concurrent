@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { openSync, closeSync } from "node:fs";
 import { warmMetro } from "../../app/e2e/support/metro-warmup.mjs";
 import { spawn, execFileSync } from "node:child_process";
@@ -37,7 +38,7 @@ export async function verifyAttachedDaemonControls({ repo, root, env, home, port
         EXPO_NO_DOTENV: "1",
         EXPO_UNSTABLE_HEADLESS: "1",
         CI: "1",
-        PASEO_WEB_PLATFORM: "electron",
+        CONCURRENT_WEB_PLATFORM: "electron",
         EXPO_PUBLIC_LOCAL_DAEMON: `127.0.0.1:${port}`,
       },
     },
@@ -65,8 +66,8 @@ export async function verifyAttachedDaemonControls({ repo, root, env, home, port
       env: {
         ...env,
         EXPO_DEV_URL: `http://127.0.0.1:${metroPort}`,
-        PASEO_DISABLE_SINGLE_INSTANCE_LOCK: "1",
-        PASEO_ELECTRON_USER_DATA_DIR: path.join(root, "renderer-user-data"),
+        CONCURRENT_DISABLE_SINGLE_INSTANCE_LOCK: "1",
+        CONCURRENT_ELECTRON_USER_DATA_DIR: path.join(root, "renderer-user-data"),
       },
     });
     page = await desktop.firstWindow();

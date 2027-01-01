@@ -356,7 +356,7 @@ async function startDaemon(signal: AbortSignal): Promise<DesktopDaemonStatus> {
       timeoutMs: 30_000,
       signal,
       ...invocation,
-      env: { ...invocation.env, PASEO_CLI: getBundledCliShimPath() },
+      env: { ...invocation.env, CONCURRENT_CLI: getBundledCliShimPath() },
       mode: "managed",
       desktopManaged: true,
       onAcquired: (acquired) => {
@@ -611,7 +611,7 @@ export function createDaemonCommandHandlers(options: {
     desktop_sandbox_diagnostics: () =>
       describeSandbox({
         disabled: app.commandLine.hasSwitch("no-sandbox"),
-        launcherReason: process.env.PASEO_DESKTOP_SANDBOX_REASON,
+        launcherReason: process.env.CONCURRENT_DESKTOP_SANDBOX_REASON,
       }),
     desktop_app_logs: () => getDesktopAppLogs(),
     desktop_update_diagnostics: () => getDesktopUpdaterDiagnostics(),

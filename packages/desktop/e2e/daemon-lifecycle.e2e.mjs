@@ -21,11 +21,11 @@ const root = await mkdtemp(path.join(tmpdir(), "paseo desktop lifecycle "));
 const home = path.join(root, "daemon");
 const baseEnv = Object.fromEntries(
   Object.entries(process.env).filter(
-    ([key]) => !key.startsWith("PASEO_") && key !== "ELECTRON_RUN_AS_NODE",
+    ([key]) => !key.startsWith("CONCURRENT_") && key !== "ELECTRON_RUN_AS_NODE",
   ),
 );
 const env = createIsolatedTestDaemonEnv(baseEnv, root);
-env.PASEO_HOME = home;
+env.CONCURRENT_HOME = home;
 const server = net.createServer();
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
@@ -62,9 +62,9 @@ async function openDesktop(entry = main) {
     args: ["--no-sandbox", "--ozone-platform=headless", entry],
     env: {
       ...env,
-      PASEO_LISTEN: "127.0.0.1:1",
-      PASEO_WEB_UI_ENABLED: "false",
-      PASEO_HOST: "unused:1",
+      CONCURRENT_LISTEN: "127.0.0.1:1",
+      CONCURRENT_WEB_UI_ENABLED: "false",
+      CONCURRENT_HOST: "unused:1",
     },
   });
   await expect
@@ -106,12 +106,12 @@ async function preloadDaemon(file) {
 }
 try {
   // A daemon the user started through the CLI, which Desktop must never stop on its own.
-  // Older bundled CLIs exported PASEO_DESKTOP_MANAGED, and the CLI launch must not record it.
+  // Older bundled CLIs exported CONCURRENT_DESKTOP_MANAGED, and the CLI launch must not record it.
   const launch = await startDaemonInstance({
     home,
     command: process.execPath,
     args: [path.join(repo, "packages/server/dist/scripts/supervisor-entrypoint.js")],
-    env: { ...env, PASEO_DESKTOP_MANAGED: "1" },
+    env: { ...env, CONCURRENT_DESKTOP_MANAGED: "1" },
     mode: "deployment",
     timeoutMs: 30_000,
   });
@@ -289,7 +289,7 @@ if (process.argv[1]?.endsWith("daemon-worker.js")) {
   if (captured)
     await stopDaemonInstance(home, { instance: captured, force: true, timeoutMs: 2_000 });
   const artifacts =
-    process.env.PASEO_DESKTOP_LIFECYCLE_ARTIFACT_DIR ??
+    process.env.CONCURRENT_DESKTOP_LIFECYCLE_ARTIFACT_DIR ??
     (await mkdtemp(path.join(tmpdir(), "paseo-desktop-lifecycle-artifacts-")));
   await mkdir(artifacts, { recursive: true });
   for (const name of await readdir(root))

@@ -135,21 +135,21 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
     await useShell(`
       : > "$HOME/running"
       while [ ! -e "$HOME/finish" ]; do sleep 0.02; done
-      PASEO_HOME=/custom/home exec /bin/sh -c "$command"
+      CONCURRENT_HOME=/custom/home exec /bin/sh -c "$command"
     `);
 
     const loginShellEnv = start();
-    const homeWhenReady = loginShellEnv.whenReady().then((ready) => ready.PASEO_HOME);
+    const homeWhenReady = loginShellEnv.whenReady().then((ready) => ready.CONCURRENT_HOME);
     await waitUntil(() => existsSync(path.join(home, "running")));
-    expect(env.PASEO_HOME).toBeUndefined();
+    expect(env.CONCURRENT_HOME).toBeUndefined();
     await writeFile(path.join(home, "finish"), "");
 
     await expect(homeWhenReady).resolves.toBe("/custom/home");
-    expect(env.PASEO_HOME).toBe("/custom/home");
+    expect(env.CONCURRENT_HOME).toBe("/custom/home");
   });
 
   it("kills a shell that ignores SIGTERM, with its children, and does not use its output", async () => {
-    env.PASEO_SHELL_ENV_TIMEOUT_MS = "4000";
+    env.CONCURRENT_SHELL_ENV_TIMEOUT_MS = "4000";
     await useShell(`
       if [ "$1" = "-i" ]; then
         trap '' TERM
@@ -216,14 +216,14 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
     env.SHELL = bash;
     await writeFile(
       path.join(home, ".bash_profile"),
-      'read -r answer; export PASEO_TEST_STDIN="end of file:$?"\n' +
-        'read -r answer 2>/dev/null </dev/tty; export PASEO_TEST_TTY="end of file:$?"\n',
+      'read -r answer; export CONCURRENT_TEST_STDIN="end of file:$?"\n' +
+        'read -r answer 2>/dev/null </dev/tty; export CONCURRENT_TEST_TTY="end of file:$?"\n',
     );
 
     await start().whenReady();
 
-    expect(env.PASEO_TEST_STDIN).toBe("end of file:1");
-    expect(env.PASEO_TEST_TTY).toBe("end of file:1");
+    expect(env.CONCURRENT_TEST_STDIN).toBe("end of file:1");
+    expect(env.CONCURRENT_TEST_TTY).toBe("end of file:1");
     expect(logger.warnings).toEqual([]);
   });
 
@@ -291,11 +291,11 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
     env.SHELL = path.join(home, "tcsh");
     await symlink(bash, env.SHELL);
     await writeFile(path.join(home, ".bashrc"), "exit 3\n");
-    await writeFile(path.join(home, ".bash_profile"), "export PASEO_TEST_LOGIN=1\n");
+    await writeFile(path.join(home, ".bash_profile"), "export CONCURRENT_TEST_LOGIN=1\n");
 
     await start().whenReady();
 
-    expect(env.PASEO_TEST_LOGIN).toBe("1");
+    expect(env.CONCURRENT_TEST_LOGIN).toBe("1");
     expect(logger.warnings[0]?.fields).toMatchObject({ shellArgs: ["-ic"], status: 3 });
     expect(logger.infos[1]?.fields).toMatchObject({ argv0: "-tcsh", shellArgs: ["-c"] });
   });
@@ -336,12 +336,12 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
       const binDir = path.join(home, "tools");
       await mkdir(binDir);
       await writeFile(path.join(home, ".zprofile"), 'export PATH="$HOME/tools:$PATH"\n');
-      await writeFile(path.join(home, ".zshrc"), "export PASEO_TEST_ZSHRC_LOADED=1\n");
+      await writeFile(path.join(home, ".zshrc"), "export CONCURRENT_TEST_ZSHRC_LOADED=1\n");
 
       await start().whenReady();
 
       expect(env.PATH?.split(path.delimiter)[0]).toBe(binDir);
-      expect(env.PASEO_TEST_ZSHRC_LOADED).toBe("1");
+      expect(env.CONCURRENT_TEST_ZSHRC_LOADED).toBe("1");
       expect(messages(logger.infos)).toEqual(APPLIED);
       expect(logger.warnings).toEqual([]);
     });
@@ -366,7 +366,7 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
     });
 
     it("kills an interactive zsh stuck in its startup files, with its children", async () => {
-      env.PASEO_SHELL_ENV_TIMEOUT_MS = "4000";
+      env.CONCURRENT_SHELL_ENV_TIMEOUT_MS = "4000";
       await writeFile(path.join(home, ".zshrc"), `${hangWithChild}\n`);
 
       const ready = start().whenReady();
@@ -385,12 +385,12 @@ describe.skipIf(process.platform === "win32")("login shell env", { timeout: 20_0
         env.APPDIR = "/tmp/.mount_Paseo-zsh-test";
         await writeFile(
           path.join(home, ".zshrc"),
-          "export PASEO_TEST_SH_ARGV0=\"$(sh -c 'echo $0')\"\n",
+          "export CONCURRENT_TEST_SH_ARGV0=\"$(sh -c 'echo $0')\"\n",
         );
 
         await start("linux").whenReady();
 
-        expect(env.PASEO_TEST_SH_ARGV0).toBe("sh");
+        expect(env.CONCURRENT_TEST_SH_ARGV0).toBe("sh");
         expect(logger.warnings).toEqual([]);
       },
     );

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createWriteStream } from "node:fs";
 
 const GC_ATTEMPTS = 6;
@@ -134,8 +135,8 @@ export async function runSettingsMemoryRegression(page) {
     await rotateSettings(page);
   }
   const detachedAfterStress = await collectDetachedSettingsPanes(session);
-  if (process.env.PASEO_DESKTOP_SETTINGS_HEAP_SNAPSHOT) {
-    await captureHeapSnapshot(session, process.env.PASEO_DESKTOP_SETTINGS_HEAP_SNAPSHOT);
+  if (process.env.CONCURRENT_DESKTOP_SETTINGS_HEAP_SNAPSHOT) {
+    await captureHeapSnapshot(session, process.env.CONCURRENT_DESKTOP_SETTINGS_HEAP_SNAPSHOT);
   }
 
   assert(

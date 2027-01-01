@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { describe, expect, it, vi } from "vitest";
 import { runExternalCliJsonCommand, runExternalCliTextCommand } from "./external";
@@ -6,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   createNodeEntrypointInvocation: vi.fn(() => ({
     command: "node",
     args: ["runner.js", "node-script", "cli.js"],
-    env: { PASEO_NODE_ENV: "production" },
+    env: { CONCURRENT_NODE_ENV: "production" },
   })),
   resolveExternalCliEntrypoint: vi.fn(() => ({
     entryPath: "cli.js",
@@ -75,7 +76,7 @@ describe("external CLI", () => {
       ["runner.js", "node-script", "cli.js"],
       {
         envMode: "internal",
-        env: { PASEO_NODE_ENV: "production" },
+        env: { CONCURRENT_NODE_ENV: "production" },
         stdio: ["ignore", "pipe", "pipe"],
       },
     );

@@ -84,7 +84,7 @@ function createFakeMacBundle(options: {
       pluginHelperPath,
       [
         "#!/bin/sh",
-        'printf "plugin-helper env=%s/%s cli=%s\\n" "$ELECTRON_RUN_AS_NODE" "$PASEO_NODE_ENV" "$PASEO_CLI"',
+        'printf "plugin-helper env=%s/%s cli=%s\\n" "$ELECTRON_RUN_AS_NODE" "$CONCURRENT_NODE_ENV" "$CONCURRENT_CLI"',
         'printf "args=%s\\n" "$*"',
         "",
       ].join("\n"),
@@ -155,12 +155,12 @@ describe("desktop packaging", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
     expect(config).toContain("name: Concurrent agent link");
-    expect(config).toContain("- paseo");
+    expect(config).not.toContain("- paseo");
     expect(config).toContain("- concurrent");
   });
 
   // electron-builder packs production dependencies declared in package.json into
-  // app.asar. Runtime code in runtime-paths.ts and bin/paseo dynamically resolves
+  // app.asar. Runtime code in runtime-paths.ts and bin/concurrent dynamically resolves
   // these workspace packages by string, so static analysis (TypeScript, Knip) cannot
   // see the link. If a runtime-required workspace dep is dropped from
   // dependencies, the build still succeeds but ships a broken bundle. This

@@ -188,7 +188,7 @@ describe("window-manager", () => {
       editFlags: { canCut: false },
     } as never;
 
-    it("routes web, custom-scheme, and internal paseo:// links through onOpenLink in main window", () => {
+    it("routes web, custom-scheme, and internal concurrent:// links through onOpenLink in main window", () => {
       const opened: string[] = [];
       const onOpenLink = (url: string) => opened.push(url);
 
@@ -210,7 +210,7 @@ describe("window-manager", () => {
 
       const internalItems = buildStandardContextMenuItems(
         fakeContents,
-        { ...(baseParams as object), linkURL: "paseo://h/s1/agent/a1" } as never,
+        { ...(baseParams as object), linkURL: "concurrent://h/s1/agent/a1" } as never,
         { onOpenLink },
       );
       expect(internalItems[0]?.label).toBe("Open Link in Concurrent");
@@ -219,7 +219,7 @@ describe("window-manager", () => {
       expect(opened).toEqual([
         "https://example.com/",
         "vscode://file/a.ts",
-        "paseo://h/s1/agent/a1",
+        "concurrent://h/s1/agent/a1",
       ]);
     });
 
@@ -230,7 +230,7 @@ describe("window-manager", () => {
         "javascript:alert(1)",
         "file:///etc/passwd",
         "ms-msdt:/id",
-        "paseo://pair#offer=abc",
+        "concurrent://pair#offer=abc",
       ]) {
         const items = buildStandardContextMenuItems(
           fakeContents,
@@ -249,7 +249,7 @@ describe("window-manager", () => {
 
       const webviewInternal = buildStandardContextMenuItems(
         fakeContents,
-        { ...(baseParams as object), linkURL: "paseo://h/s1/agent/a1" } as never,
+        { ...(baseParams as object), linkURL: "concurrent://h/s1/agent/a1" } as never,
         { onOpenLink, httpOnlyLinks: true },
       );
       expect(hasOpenLinkAction(webviewInternal)).toBe(false);

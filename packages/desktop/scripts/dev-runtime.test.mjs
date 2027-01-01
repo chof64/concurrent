@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import {
@@ -33,7 +34,7 @@ describe("desktop dev runtime isolation", () => {
 
   test("lets Chromium atomically allocate the default CDP port", async () => {
     const runtime = await resolveDevRuntime({
-      PASEO_DEV_RUNTIME_FALLBACK_ROOT: "/checkouts/paseo",
+      CONCURRENT_DEV_RUNTIME_FALLBACK_ROOT: "/checkouts/paseo",
     });
 
     expect(runtime.electronFlags).toBe("--remote-debugging-port=0");
@@ -41,8 +42,8 @@ describe("desktop dev runtime isolation", () => {
 
   test("honors an explicit CDP port without silently changing it", async () => {
     const runtime = await resolveDevRuntime({
-      PASEO_DEV_RUNTIME_FALLBACK_ROOT: "/checkouts/paseo",
-      PASEO_ELECTRON_REMOTE_DEBUGGING_PORT: "9333",
+      CONCURRENT_DEV_RUNTIME_FALLBACK_ROOT: "/checkouts/paseo",
+      CONCURRENT_ELECTRON_REMOTE_DEBUGGING_PORT: "9333",
     });
 
     expect(runtime.electronFlags).toBe("--remote-debugging-port=9333");
