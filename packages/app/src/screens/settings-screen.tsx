@@ -1034,6 +1034,10 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
     [navigateRoute],
   );
 
+  const handleOpenPlugins = useCallback(() => {
+    confirmLeave(() => navigateRoute(buildPluginsRoute()));
+  }, [confirmLeave, navigateRoute]);
+
   const handleBackFromDetail = useCallback(() => {
     confirmLeave(() => returnFromSettings(view));
   }, [confirmLeave, view]);
@@ -1071,9 +1075,7 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
         if (view.kind !== "host") handleBackFromDetail();
         return;
       }
-      const target =
-        page === "plugins" ? buildPluginsRoute() : buildSettingsHostSectionRoute(serverId, page);
-      confirmLeave(() => navigateRoute(target));
+      confirmLeave(() => navigateRoute(buildSettingsHostSectionRoute(serverId, page)));
     },
     [confirmLeave, handleBackFromDetail, navigateRoute, view],
   );
@@ -1245,6 +1247,7 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
         <SettingsRootList
           onOpenAppPage={handleSelectSection}
           onOpenHost={handleOpenHostRoot}
+          onOpenPlugins={handleOpenPlugins}
           onAddHost={handleAddHost}
         />
       </CompactListScreen>
@@ -1275,6 +1278,7 @@ function SettingsScreenContent({ view, onContentLayout }: SettingsScreenProps) {
               onOpenAppPage={handleSelectSection}
               onOpenHostPage={handleOpenHostPage}
               onOpenHost={handleOpenHost}
+              onOpenPlugins={handleOpenPlugins}
               onAddHost={handleAddHost}
               onBackToWorkspace={handleBackToWorkspace}
             />
