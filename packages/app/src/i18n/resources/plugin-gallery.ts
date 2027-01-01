@@ -101,6 +101,7 @@ export const pluginGallery = {
     directory: {
       errorTitle: "Unable to load the plugin directory",
       update: "Update this host to browse plugins",
+      updateForReadAccess: "Update this host to browse plugins without admin access",
     },
     install: {
       title: "Install {{name}}?",
