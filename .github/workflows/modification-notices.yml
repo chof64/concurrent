@@ -1,0 +1,73 @@
+name: Modification notices
+
+on:
+  # Every base branch, so stacked PRs and PRs into any base get the same checks.
+  pull_request:
+  push:
+    branches: [main, "release/**"]
+  merge_group:
+
+# A newer push supersedes the run still in progress on every ref except main,
+# where a cancelled run would leave CANCELLED checks painting the commit red.
+concurrency:
+  group: notices-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  notices:
+    name: notices
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Resolve check range
+        id: range
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          MERGE_BASE: ${{ github.event.merge_group.base_sha }}
+          MERGE_HEAD: ${{ github.event.merge_group.head_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        run: |
+          base=""
+          head=""
+          skip="false"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base="$PR_BASE"
+            head="$PR_HEAD"
+          elif [ "$EVENT_NAME" = "merge_group" ]; then
+            base="$MERGE_BASE"
+            head="$MERGE_HEAD"
+          else
+            base="$PUSH_BEFORE"
+            head="$PUSH_AFTER"
+            if [ -z "${base//0/}" ]; then
+              if git rev-parse --verify --quiet "$head^" >/dev/null; then
+                base="$head^"
+                echo "Push has no parent ref; checking the head commit only."
+              else
+                echo "Push has no comparable parent; skipping modification notices."
+                skip="true"
+              fi
+            fi
+          fi
+          {
+            echo "base=$base"
+            echo "head=$head"
+            echo "skip=$skip"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check modification notices
+        if: steps.range.outputs.skip != 'true'
+        run: node scripts/check-modification-notices.mjs --base "${{ steps.range.outputs.base }}" --head "${{ steps.range.outputs.head }}"
