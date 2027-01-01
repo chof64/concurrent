@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd)"

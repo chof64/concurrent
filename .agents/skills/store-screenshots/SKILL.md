@@ -1,4 +1,5 @@
 ---
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 name: store-screenshots
 description: Refresh the App Store and Google Play screenshots for phones and tablets. Use when the user says "store screenshots", "app store screenshots", "play store screenshots", "iPad screenshots", "recapture the screenshots", or wants the store panels changed.
 user-invocable: true
