@@ -162,6 +162,7 @@ test("the NOTICE parser covers the repository's listed files", async () => {
     "package.json",
     "package-lock.json",
     "concurrent.json",
+    "paseo.json",
     "packages/app/eas.json",
     "packages/app/package.json",
     "packages/website/src/i18n/resources/en.json",
