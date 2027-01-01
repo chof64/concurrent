@@ -92,19 +92,19 @@ describe("daemon bearer validator", () => {
     expect(extractHttpBearerToken(undefined)).toBeNull();
   });
 
-  test("extracts WebSocket paseo bearer subprotocol tokens", () => {
-    const protocol = extractWsBearerProtocol("chat, paseo.bearer.secret.with.dots");
+  test("extracts WebSocket concurrent bearer subprotocol tokens", () => {
+    const protocol = extractWsBearerProtocol("chat, concurrent.bearer.secret.with.dots");
 
-    expect(protocol).toBe("paseo.bearer.secret.with.dots");
+    expect(protocol).toBe("concurrent.bearer.secret.with.dots");
     expect(extractWsBearerToken(protocol)).toBe("secret.with.dots");
-    expect(extractWsBearerToken("paseo.other.secret")).toBeNull();
+    expect(extractWsBearerToken("concurrent.other.secret")).toBeNull();
   });
 
   test("separates the password from the rest of an upgrade's headers, wherever it was sent", () => {
     const host = "daemon.local";
     const password = "secret";
     const authorization = "Bearer secret";
-    const protocol = { "sec-websocket-protocol": "paseo.bearer.secret" };
+    const protocol = { "sec-websocket-protocol": "concurrent.bearer.secret" };
     const separated = { password, otherHeaders: { host } };
 
     expect(separateUpgradePassword({ host, authorization })).toEqual(separated);

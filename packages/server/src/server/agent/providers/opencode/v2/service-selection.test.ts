@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createServer } from "node:http";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -52,7 +53,7 @@ test("selects the registered service with its credential unless the provider con
         env: {
           XDG_CONFIG_HOME: directory,
           OPENCODE_CONFIG_DIR: directory,
-          PASEO_OPENCODE_BRIDGE_URL: "http://127.0.0.1:1",
+          CONCURRENT_OPENCODE_BRIDGE_URL: "http://127.0.0.1:1",
         },
       }),
     ).toEqual({ kind: "discovered", server: { url, password: "secret" } });

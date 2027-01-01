@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test, vi } from "vitest";
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { buildVoiceModeToolPolicy } from "../../voice-config.js";
@@ -722,7 +723,7 @@ test.each(["create", "resume"] as const)(
     internals.goalsEnabledPromise = Promise.resolve(false);
     internals.autoReviewEnabledPromise = Promise.resolve(false);
     const agentId = "00000000-0000-4000-8000-000000000301";
-    const launchContext = { agentId, env: { PASEO_AGENT_ID: agentId } };
+    const launchContext = { agentId, env: { CONCURRENT_AGENT_ID: agentId } };
     const session =
       operation === "create"
         ? await provider.createSession(createConfig(), launchContext)
@@ -735,7 +736,7 @@ test.each(["create", "resume"] as const)(
       expect(spawnArgs).toEqual([
         "app-server",
         "-c",
-        `shell_environment_policy.set.PASEO_AGENT_ID="${agentId}"`,
+        `shell_environment_policy.set.CONCURRENT_AGENT_ID="${agentId}"`,
       ]);
     } finally {
       await session.close();
@@ -2104,7 +2105,7 @@ async function runCustomCodexProviderTurn(
     `
 const fs = require("node:fs");
 
-const capturePath = process.env.PASEO_FAKE_CODEX_CAPTURE;
+const capturePath = process.env.CONCURRENT_FAKE_CODEX_CAPTURE;
 if (process.argv.includes("--version")) {
   console.log("codex-cli 0.128.0");
   process.exit(0);
@@ -2158,7 +2159,7 @@ process.stdin.on("data", (chunk) => {
         env: {
           OPENAI_API_KEY: "sk-custom",
           OPENAI_BASE_URL: baseUrl,
-          PASEO_FAKE_CODEX_CAPTURE: capturedRequestsPath,
+          CONCURRENT_FAKE_CODEX_CAPTURE: capturedRequestsPath,
         },
       },
     },
@@ -2212,7 +2213,7 @@ async function withCustomCodexProviderHome<T>(
     `
 const fs = require("node:fs");
 
-const capturePath = process.env.PASEO_FAKE_CODEX_CAPTURE;
+const capturePath = process.env.CONCURRENT_FAKE_CODEX_CAPTURE;
 if (process.argv.includes("--version")) {
   console.log("codex-cli 0.128.0");
   process.exit(0);
@@ -2254,7 +2255,7 @@ process.stdin.on("data", (chunk) => {
         command: [process.execPath, fakeAppServerPath],
         env: {
           CODEX_HOME: providerCodexHome,
-          PASEO_FAKE_CODEX_CAPTURE: capturedRequestsPath,
+          CONCURRENT_FAKE_CODEX_CAPTURE: capturedRequestsPath,
         },
       },
     },
@@ -6948,22 +6949,22 @@ process.stdin.on("data", (chunk) => {
   test("builds app-server env from launch-context env overrides", () => {
     const launchContext: AgentLaunchContext = {
       env: {
-        PASEO_AGENT_ID: "00000000-0000-4000-8000-000000000301",
-        PASEO_TEST_FLAG: "codex-launch-value",
+        CONCURRENT_AGENT_ID: "00000000-0000-4000-8000-000000000301",
+        CONCURRENT_TEST_FLAG: "codex-launch-value",
       },
     };
     const env = buildCodexAppServerEnv(
       {
         env: {
-          PASEO_AGENT_ID: "runtime-value",
-          PASEO_TEST_FLAG: "runtime-test-value",
+          CONCURRENT_AGENT_ID: "runtime-value",
+          CONCURRENT_TEST_FLAG: "runtime-test-value",
         },
       },
       launchContext.env,
     );
 
-    expect(env.PASEO_AGENT_ID).toBe(launchContext.env?.PASEO_AGENT_ID);
-    expect(env.PASEO_TEST_FLAG).toBe(launchContext.env?.PASEO_TEST_FLAG);
+    expect(env.CONCURRENT_AGENT_ID).toBe(launchContext.env?.CONCURRENT_AGENT_ID);
+    expect(env.CONCURRENT_TEST_FLAG).toBe(launchContext.env?.CONCURRENT_TEST_FLAG);
   });
 
   test("projects request_user_input into a question permission and running timeline tool call", () => {

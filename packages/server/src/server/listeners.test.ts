@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createServer } from "node:http";
 import { createServer as createTcpServer } from "node:net";
 import { once } from "node:events";
@@ -98,7 +99,7 @@ test.each(["100.101.102.103", "0.0.0.0"])(
   },
 );
 
-test.each(["PASEO_LISTEN", "--listen"])(
+test.each(["CONCURRENT_LISTEN", "--listen"])(
   "reports lockedBySource %s when listen is overridden at launch",
   (overrideSource) => {
     const listeners = createDaemonListeners({
@@ -122,7 +123,7 @@ test("omits lockedBySource when listen is not overridden at launch", () => {
     http: createServer(),
     listen: "0.0.0.0:6767",
     overridden: false,
-    overrideSource: "PASEO_LISTEN",
+    overrideSource: "CONCURRENT_LISTEN",
     getMain: () => ({ type: "tcp", host: "0.0.0.0", port: 6767 }),
     getTailscaleNetwork: () => ({ addresses: ["100.101.102.103"], otherAddresses: new Set() }),
   });

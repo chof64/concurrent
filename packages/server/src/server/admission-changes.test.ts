@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterAll, afterEach, describe, expect, test } from "vitest";
 import {
   createDeviceKey,
@@ -778,7 +779,7 @@ describe("removing the password", () => {
 
   test.each([
     ["a wrong current password", "config.json", "not-the-password", "incorrect_password"],
-    ["a password set by the environment", "PASEO_PASSWORD", PASSWORD, "managed_by_env"],
+    ["a password set by the environment", "CONCURRENT_PASSWORD", PASSWORD, "managed_by_env"],
   ] as const)("signs nobody in when it refuses %s", async (_, source, current, code) => {
     const host = await hosts.start("off", source);
     const key = createDeviceKey();
@@ -930,7 +931,7 @@ describe("access control changes", () => {
     });
   });
 
-  test.each(["config.json", "PASEO_PASSWORD"] as const)(
+  test.each(["config.json", "CONCURRENT_PASSWORD"] as const)(
     "turning it off on a host with a password from %s signs nobody out, and the password stays",
     async (source) => {
       const host = await hosts.start("everywhere", source);
@@ -961,7 +962,7 @@ describe("access control changes", () => {
   test.each(["direct", "relay"] as const)(
     "a remote client with only the password can turn it on, %s",
     async (route) => {
-      const host = await hosts.start("off", "PASEO_PASSWORD");
+      const host = await hosts.start("off", "CONCURRENT_PASSWORD");
       const caller = await host.connect(route, { password: PASSWORD });
 
       const response = await caller.request({

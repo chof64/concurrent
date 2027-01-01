@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -75,7 +76,7 @@ describe("runGitCommand shell behavior", () => {
     writeFileSync(
       script,
       `const net = require("node:net");
-      const socket = net.connect(Number(process.env.PASEO_HELPER_PORT), "127.0.0.1");
+      const socket = net.connect(Number(process.env.CONCURRENT_HELPER_PORT), "127.0.0.1");
       socket.on("connect", () => process.stdout.write("too much output"));
     `,
     );
@@ -97,7 +98,7 @@ describe("runGitCommand shell behavior", () => {
           cwd: repo,
           timeout: 10000,
           maxOutputBytes: 1,
-          envOverlay: { PASEO_HELPER_PORT: String(address.port) },
+          envOverlay: { CONCURRENT_HELPER_PORT: String(address.port) },
         },
       );
       expect(result).toMatchObject({ truncated: true, stdout: "t" });
@@ -111,7 +112,7 @@ describe("runGitCommand shell behavior", () => {
 
   it("passes git arguments directly instead of through the platform shell", async () => {
     const repo = makeTempRepo();
-    const literalName = "%PASEO_GIT_SHELL_SENTINEL%";
+    const literalName = "%CONCURRENT_GIT_SHELL_SENTINEL%";
     const expandedName = "expanded-by-cmd";
 
     await runGitCommand(["init"], { cwd: repo });
@@ -122,7 +123,7 @@ describe("runGitCommand shell behavior", () => {
     const result = await runGitCommand(["ls-files", "--error-unmatch", literalName], {
       cwd: repo,
       envOverlay: {
-        PASEO_GIT_SHELL_SENTINEL: expandedName,
+        CONCURRENT_GIT_SHELL_SENTINEL: expandedName,
       },
     });
 

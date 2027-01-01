@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
@@ -19,7 +20,10 @@ async function offeredRelay(
 
 describe("the relay in a pairing offer", () => {
   test("is the hosted relay over TLS by default", async () => {
-    expect(await offeredRelay({})).toEqual({ endpoint: "relay.paseo.sh:443", useTls: true });
+    expect(await offeredRelay({})).toEqual({
+      endpoint: "relay.concurrent.invalid:443",
+      useTls: true,
+    });
   });
 
   test.each([

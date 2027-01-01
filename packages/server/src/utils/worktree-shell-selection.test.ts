@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createTestProjectConfigStore } from "../test-utils/project-config-store.js";
 import { type ChildProcess } from "node:child_process";
 import { EventEmitter } from "node:events";
@@ -58,7 +59,7 @@ describe("worktree shell selection", () => {
     try {
       mkdirSync(join(worktreePath, ".git"), { recursive: true });
       writeFileSync(
-        join(worktreePath, "paseo.json"),
+        join(worktreePath, "concurrent.json"),
         JSON.stringify({
           worktree: {
             teardown: ["Write-Output 'teardown'"],
@@ -111,7 +112,7 @@ describe("worktree shell selection", () => {
     process.env.BASH_ENV = "should-not-leak";
     try {
       writeFileSync(
-        join(worktreePath, "paseo.json"),
+        join(worktreePath, "concurrent.json"),
         JSON.stringify({
           worktree: {
             setup: ["Write-Output 'setup'"],
@@ -126,11 +127,11 @@ describe("worktree shell selection", () => {
         branchName: "main",
         projectConfigStore: createTestProjectConfigStore(),
         runtimeEnv: {
-          PASEO_SOURCE_CHECKOUT_PATH: worktreePath,
-          PASEO_ROOT_PATH: worktreePath,
-          PASEO_WORKTREE_PATH: worktreePath,
-          PASEO_BRANCH_NAME: "main",
-          PASEO_WORKTREE_PORT: "12345",
+          CONCURRENT_SOURCE_CHECKOUT_PATH: worktreePath,
+          CONCURRENT_ROOT_PATH: worktreePath,
+          CONCURRENT_WORKTREE_PATH: worktreePath,
+          CONCURRENT_BRANCH_NAME: "main",
+          CONCURRENT_WORKTREE_PORT: "12345",
         },
         onEvent: () => {},
       });

@@ -436,7 +436,9 @@ export default function contribute(server) {
 test("password-protected config reload preserves startup auth and session construction does not read config", async () => {
   const home = await createTempDir("paseo-protected-config-reload-");
   const password = "synthetic-audit-password";
-  const config = loadConfig(home, { env: { PASEO_PASSWORD: password, PASEO_RELAY_ENABLED: "0" } });
+  const config = loadConfig(home, {
+    env: { CONCURRENT_PASSWORD: password, CONCURRENT_RELAY_ENABLED: "0" },
+  });
   const daemon = await createPaseoDaemon(
     {
       ...config,
@@ -958,7 +960,7 @@ export default function contribute(server) {
 
   const directory = await createTempDir("workspace-sdk-directory-");
   await writeFile(
-    path.join(directory, "paseo.json"),
+    path.join(directory, "concurrent.json"),
     JSON.stringify({
       scripts: { greet: { command: `node -e "setInterval(() => {}, 1000)"` } },
     }),

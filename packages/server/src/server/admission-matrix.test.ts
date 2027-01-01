@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import {
   createDeviceKey,
@@ -258,7 +259,7 @@ const PASSWORDLESS: Record<StoredAccess, { websocket: Profile; http: HttpProfile
 };
 
 const STORED: readonly StoredAccess[] = ["off", "relay only", "everywhere"];
-const SOURCES: readonly PasswordSource[] = ["none", "config.json", "PASEO_PASSWORD"];
+const SOURCES: readonly PasswordSource[] = ["none", "config.json", "CONCURRENT_PASSWORD"];
 const HOSTS = SOURCES.flatMap((password) => STORED.map((stored) => ({ password, stored })));
 
 const hosts = createAdmissionHosts();
@@ -313,7 +314,7 @@ describe.each(HOSTS)("password from $password, stored access $stored", ({ passwo
   });
 });
 
-describe("PASEO_PASSWORD beside a config.json password (Docker)", () => {
+describe("CONCURRENT_PASSWORD beside a config.json password (Docker)", () => {
   test("only the environment password signs in, and it is reported as env-managed", async () => {
     const { host, managedByEnv } = await hosts.startFromPasswordInputs("off", {
       configFileHash: PASSWORD_HASH,

@@ -664,7 +664,7 @@ describe("bootstrapWorkspaceRegistries", () => {
     });
   });
 
-  test("never fabricates a project or overwrites managed workspaces for unstamped agents inside PASEO_HOME/workspaces", async () => {
+  test("never fabricates a project or overwrites managed workspaces for unstamped agents inside CONCURRENT_HOME/workspaces", async () => {
     const managedId = "wks_2222222222222222";
     const managedCwd = path.join(paseoHome, "workspaces", managedId);
     mkdirSync(managedCwd, { recursive: true });

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import Ajv from "ajv";
 import { expect, test } from "vitest";
@@ -7,14 +8,15 @@ import { PersistedConfigSchema } from "./persisted-config.js";
 
 const publishedSchema = JSON.parse(
   readFileSync(
-    new URL("../../../website/public/schemas/paseo.config.v1.json", import.meta.url),
+    new URL("../../../website/public/schemas/concurrent.config.v1.json", import.meta.url),
     "utf8",
   ),
 );
 
 test("editors accept the daemon's browser, profile, plugin and metadata configuration", () => {
   const config = {
-    $schema: "https://paseo.sh/schemas/paseo.config.v1.json",
+    $schema:
+      "https://raw.githubusercontent.com/chof64/concurrent/main/packages/website/public/schemas/concurrent.config.v1.json",
     version: 1,
     daemon: {
       browserTools: { enabled: true },
@@ -43,7 +45,7 @@ test("the published schema stays current with the daemon's configuration schema"
     unrepresentable: "any",
     io: "input",
   });
-  generated.title = "PaseoConfigV1";
+  generated.title = "ConcurrentConfigV1";
   expect(
     publishedSchema,
     "Run npm run generate:config-schema --workspace=@getpaseo/server",

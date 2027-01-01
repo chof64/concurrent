@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -270,7 +271,7 @@ describe("checkoutExistingBranch", () => {
     }
   });
 
-  test("rejects branch switches inside a non-git managed workspace even when PASEO_HOME sits inside an enclosing git repo", async () => {
+  test("rejects branch switches inside a non-git managed workspace even when CONCURRENT_HOME sits inside an enclosing git repo", async () => {
     const enclosingRepo = initRepo("feature");
     const paseoHome = join(enclosingRepo, ".dev", "paseo-home");
     const managedDir = join(paseoHome, "workspaces", "wks_1111111111111111");

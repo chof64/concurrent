@@ -519,10 +519,10 @@ it("delivers rapid small writes complete and in order through worker coalescing"
     await manager.createTerminal({
       workspaceId: "ws-test",
       cwd,
-      env: { PASEO_TERMINAL_BURST_GATE: burstGatePath },
+      env: { CONCURRENT_TERMINAL_BURST_GATE: burstGatePath },
       ...nodeTerminalCommand(`
       const fs = require("node:fs");
-      const gatePath = process.env.PASEO_TERMINAL_BURST_GATE;
+      const gatePath = process.env.CONCURRENT_TERMINAL_BURST_GATE;
       const gate = setInterval(() => {
         if (!gatePath || !fs.existsSync(gatePath)) {
           return;
@@ -630,10 +630,10 @@ it.skipIf(isPlatform("win32"))(
       await manager.createTerminal({
         workspaceId: "ws-test",
         cwd,
-        env: { PASEO_OSC7501_GATE: gatePath },
+        env: { CONCURRENT_OSC7501_GATE: gatePath },
         ...nodeTerminalCommand(`
           const fs = require("node:fs");
-          const gatePath = process.env.PASEO_OSC7501_GATE;
+          const gatePath = process.env.CONCURRENT_OSC7501_GATE;
           const gate = setInterval(() => {
             if (!gatePath || !fs.existsSync(gatePath)) return;
             clearInterval(gate);
@@ -898,10 +898,10 @@ it("injects terminal id and Paseo CLI PATH without legacy hook env vars", async 
         writeFileSync(
           pendingPath,
           JSON.stringify({
-            terminalId: process.env.PASEO_TERMINAL_ID,
-            token: process.env.PASEO_ACTIVITY_TOKEN,
-            url: process.env.PASEO_TERMINAL_ACTIVITY_URL,
-            hookCli: process.env.PASEO_HOOK_CLI,
+            terminalId: process.env.CONCURRENT_TERMINAL_ID,
+            token: process.env.CONCURRENT_ACTIVITY_TOKEN,
+            url: process.env.CONCURRENT_TERMINAL_ACTIVITY_URL,
+            hookCli: process.env.CONCURRENT_HOOK_CLI,
             path: process.env.PATH ?? process.env.Path,
           }),
         );
@@ -946,7 +946,7 @@ it("adopts a detached worker's terminals and keeps them usable", async () => {
       const envPath = ${JSON.stringify(envPath)};
       const pendingPath = envPath + ".tmp";
       // Publish the file only after the parent can read complete JSON.
-      writeFileSync(pendingPath, JSON.stringify({ terminalId: process.env.PASEO_TERMINAL_ID }));
+      writeFileSync(pendingPath, JSON.stringify({ terminalId: process.env.CONCURRENT_TERMINAL_ID }));
       renameSync(pendingPath, envPath);
       process.stdin.on("data", (chunk) => {
         process.stdout.write("adopted-output:" + chunk.toString());

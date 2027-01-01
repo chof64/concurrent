@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -74,10 +75,10 @@ describe("daemon relay config", () => {
       version: 1,
       daemon: { relay: { enabled: false } },
     });
-    const config = loadConfig(home, { env: { PASEO_RELAY_ENABLED: "true" } });
+    const config = loadConfig(home, { env: { CONCURRENT_RELAY_ENABLED: "true" } });
     expect(config.relayEnabled).toBe(true);
-    expect(resolveRelayLaunchSources({ PASEO_RELAY_ENABLED: "true" })).toEqual({
-      enabled: "PASEO_RELAY_ENABLED",
+    expect(resolveRelayLaunchSources({ CONCURRENT_RELAY_ENABLED: "true" })).toEqual({
+      enabled: "CONCURRENT_RELAY_ENABLED",
     });
   });
 
@@ -88,14 +89,14 @@ describe("daemon relay config", () => {
         version: 1,
         daemon: { relay: { enabled: false } },
       });
-      const config = loadConfig(home, { env: { PASEO_RELAY_ENABLED: value } });
+      const config = loadConfig(home, { env: { CONCURRENT_RELAY_ENABLED: value } });
       expect(config.relayEnabled).toBe(false);
-      expect(resolveRelayLaunchSources({ PASEO_RELAY_ENABLED: value })).toEqual({});
+      expect(resolveRelayLaunchSources({ CONCURRENT_RELAY_ENABLED: value })).toEqual({});
     },
   );
 
   test("a command line flag is named ahead of the environment variable it overrides", () => {
-    const env = { PASEO_RELAY_ENABLED: "true", PASEO_RELAY_USE_TLS: "false" };
+    const env = { CONCURRENT_RELAY_ENABLED: "true", CONCURRENT_RELAY_USE_TLS: "false" };
     expect(resolveRelayLaunchSources(env, { relayEnabled: false, relayUseTls: true })).toEqual({
       enabled: "--no-relay",
       useTls: "--relay-use-tls",
@@ -106,16 +107,16 @@ describe("daemon relay config", () => {
   test("names every relay address override", () => {
     expect(
       resolveRelayLaunchSources({
-        PASEO_RELAY_ENDPOINT: "relay.example.com",
-        PASEO_RELAY_USE_TLS: "true",
-        PASEO_RELAY_PUBLIC_ENDPOINT: "public.example.com",
-        PASEO_RELAY_PUBLIC_USE_TLS: "true",
+        CONCURRENT_RELAY_ENDPOINT: "relay.example.com",
+        CONCURRENT_RELAY_USE_TLS: "true",
+        CONCURRENT_RELAY_PUBLIC_ENDPOINT: "public.example.com",
+        CONCURRENT_RELAY_PUBLIC_USE_TLS: "true",
       }),
     ).toEqual({
-      endpoint: "PASEO_RELAY_ENDPOINT",
-      useTls: "PASEO_RELAY_USE_TLS",
-      publicEndpoint: "PASEO_RELAY_PUBLIC_ENDPOINT",
-      publicUseTls: "PASEO_RELAY_PUBLIC_USE_TLS",
+      endpoint: "CONCURRENT_RELAY_ENDPOINT",
+      useTls: "CONCURRENT_RELAY_USE_TLS",
+      publicEndpoint: "CONCURRENT_RELAY_PUBLIC_ENDPOINT",
+      publicUseTls: "CONCURRENT_RELAY_PUBLIC_USE_TLS",
     });
   });
 
@@ -133,7 +134,9 @@ describe("daemon relay config", () => {
     expect(loadConfig(saved, { env: {} })).toMatchObject(expected);
 
     const empty = await createPaseoHome({ version: 1 });
-    expect(loadConfig(empty, { env: { PASEO_RELAY_ENDPOINT: endpoint } })).toMatchObject(expected);
+    expect(loadConfig(empty, { env: { CONCURRENT_RELAY_ENDPOINT: endpoint } })).toMatchObject(
+      expected,
+    );
   });
 
   test("a saved useTls: false keeps port 443 without TLS", async () => {
@@ -147,9 +150,9 @@ describe("daemon relay config", () => {
   test("rejects an unusable relay address from the environment by name", async () => {
     const home = await createPaseoHome({ version: 1 });
     expect(() =>
-      loadConfig(home, { env: { PASEO_RELAY_ENDPOINT: "relay.example.com:99999" } }),
+      loadConfig(home, { env: { CONCURRENT_RELAY_ENDPOINT: "relay.example.com:99999" } }),
     ).toThrow(
-      'Invalid PASEO_RELAY_ENDPOINT value "relay.example.com:99999". Port must be between 1 and 65535.',
+      'Invalid CONCURRENT_RELAY_ENDPOINT value "relay.example.com:99999". Port must be between 1 and 65535.',
     );
   });
 
@@ -174,7 +177,9 @@ describe("daemon relay config", () => {
         },
       },
     });
-    expect(loadConfig(envHome, { env: { PASEO_RELAY_USE_TLS: "true" } }).relayUseTls).toBe(true);
+    expect(loadConfig(envHome, { env: { CONCURRENT_RELAY_USE_TLS: "true" } }).relayUseTls).toBe(
+      true,
+    );
 
     const hostedHome = await createPaseoHome({
       version: 1,
@@ -192,22 +197,24 @@ describe("daemon relay config", () => {
     ["FALSE", false],
     ["0", false],
     [" no ", false],
-  ])("accepts %j for PASEO_RELAY_USE_TLS", async (value, expected) => {
+  ])("accepts %j for CONCURRENT_RELAY_USE_TLS", async (value, expected) => {
     const home = await createPaseoHome({ version: 1, daemon: { relay: { useTls: !expected } } });
-    expect(loadConfig(home, { env: { PASEO_RELAY_USE_TLS: value } }).relayUseTls).toBe(expected);
+    expect(loadConfig(home, { env: { CONCURRENT_RELAY_USE_TLS: value } }).relayUseTls).toBe(
+      expected,
+    );
   });
 
   test.each([
     ["true", true],
     ["NO", false],
-  ])("accepts %j for PASEO_RELAY_PUBLIC_USE_TLS", async (value, expected) => {
+  ])("accepts %j for CONCURRENT_RELAY_PUBLIC_USE_TLS", async (value, expected) => {
     const home = await createPaseoHome({
       version: 1,
       daemon: { relay: { publicUseTls: !expected } },
     });
-    expect(loadConfig(home, { env: { PASEO_RELAY_PUBLIC_USE_TLS: value } }).relayPublicUseTls).toBe(
-      expected,
-    );
+    expect(
+      loadConfig(home, { env: { CONCURRENT_RELAY_PUBLIC_USE_TLS: value } }).relayPublicUseTls,
+    ).toBe(expected);
   });
 
   test.each(["", "   "])("treats %j as unset and inherits persisted config", async (value) => {
@@ -216,24 +223,24 @@ describe("daemon relay config", () => {
       daemon: { relay: { useTls: true, publicUseTls: true } },
     });
     const config = loadConfig(home, {
-      env: { PASEO_RELAY_USE_TLS: value, PASEO_RELAY_PUBLIC_USE_TLS: value },
+      env: { CONCURRENT_RELAY_USE_TLS: value, CONCURRENT_RELAY_PUBLIC_USE_TLS: value },
     });
     expect(config.relayUseTls).toBe(true);
     expect(config.relayPublicUseTls).toBe(true);
   });
 
-  test("rejects an unrecognized PASEO_RELAY_USE_TLS instead of disabling TLS", async () => {
+  test("rejects an unrecognized CONCURRENT_RELAY_USE_TLS instead of disabling TLS", async () => {
     const home = await createPaseoHome({ version: 1, daemon: { relay: { useTls: true } } });
-    expect(() => loadConfig(home, { env: { PASEO_RELAY_USE_TLS: "ture" } })).toThrow(
-      expect.objectContaining({ variable: "PASEO_RELAY_USE_TLS", reason: "invalid_boolean" }),
+    expect(() => loadConfig(home, { env: { CONCURRENT_RELAY_USE_TLS: "ture" } })).toThrow(
+      expect.objectContaining({ variable: "CONCURRENT_RELAY_USE_TLS", reason: "invalid_boolean" }),
     );
   });
 
-  test("rejects an unrecognized PASEO_RELAY_PUBLIC_USE_TLS instead of disabling TLS", async () => {
+  test("rejects an unrecognized CONCURRENT_RELAY_PUBLIC_USE_TLS instead of disabling TLS", async () => {
     const home = await createPaseoHome({ version: 1, daemon: { relay: { useTls: true } } });
-    expect(() => loadConfig(home, { env: { PASEO_RELAY_PUBLIC_USE_TLS: "ture" } })).toThrow(
+    expect(() => loadConfig(home, { env: { CONCURRENT_RELAY_PUBLIC_USE_TLS: "ture" } })).toThrow(
       expect.objectContaining({
-        variable: "PASEO_RELAY_PUBLIC_USE_TLS",
+        variable: "CONCURRENT_RELAY_PUBLIC_USE_TLS",
         reason: "invalid_boolean",
       }),
     );
@@ -245,18 +252,18 @@ describe("daemon relay config", () => {
     expect(loadConfig(home, { env: {} }).relayPublicUseTls).toBe(true);
   });
 
-  test("PASEO_RELAY_PUBLIC_USE_TLS overrides relayUseTls for public side", async () => {
+  test("CONCURRENT_RELAY_PUBLIC_USE_TLS overrides relayUseTls for public side", async () => {
     const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
     const config = loadConfig(home, {
-      env: { PASEO_RELAY_USE_TLS: "false", PASEO_RELAY_PUBLIC_USE_TLS: "true" },
+      env: { CONCURRENT_RELAY_USE_TLS: "false", CONCURRENT_RELAY_PUBLIC_USE_TLS: "true" },
     });
     expect(config.relayUseTls).toBe(false);
     expect(config.relayPublicUseTls).toBe(true);
   });
 
-  test("relayPublicUseTls falls back to relayUseTls when only PASEO_RELAY_USE_TLS is set", async () => {
+  test("relayPublicUseTls falls back to relayUseTls when only CONCURRENT_RELAY_USE_TLS is set", async () => {
     const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
-    const config = loadConfig(home, { env: { PASEO_RELAY_USE_TLS: "false" } });
+    const config = loadConfig(home, { env: { CONCURRENT_RELAY_USE_TLS: "false" } });
     expect(config.relayUseTls).toBe(false);
     expect(config.relayPublicUseTls).toBe(false);
   });
@@ -335,18 +342,18 @@ describe("deprecated daemon serviceProxy config", () => {
     ]);
   });
 
-  test("ignores legacy PASEO_SERVICE_PROXY_* env vars and records a deprecation warning", async () => {
+  test("ignores legacy CONCURRENT_SERVICE_PROXY_* env vars and records a deprecation warning", async () => {
     const home = await createPaseoHome({ version: 1 });
 
     const config = loadConfig(home, {
       env: {
-        PASEO_SERVICE_PROXY_ENABLED: "false",
-        PASEO_SERVICE_PROXY_PUBLIC_BASE_URL: "not-even-a-url",
+        CONCURRENT_SERVICE_PROXY_ENABLED: "false",
+        CONCURRENT_SERVICE_PROXY_PUBLIC_BASE_URL: "not-even-a-url",
       },
     });
 
     expect(config.deprecatedConfigWarnings).toEqual([
-      "PASEO_SERVICE_PROXY_ENABLED, PASEO_SERVICE_PROXY_PUBLIC_BASE_URL were removed in favor of tunnel providers and are now ignored.",
+      "CONCURRENT_SERVICE_PROXY_ENABLED, CONCURRENT_SERVICE_PROXY_PUBLIC_BASE_URL were removed in favor of tunnel providers and are now ignored.",
     ]);
   });
 
@@ -379,7 +386,7 @@ describe("daemon trusted proxy config", () => {
     expect(loadConfig(home, { env: {} }).trustedProxies).toEqual(["loopback", "10.0.0.0/8"]);
   });
 
-  test("PASEO_TRUSTED_PROXIES overrides persisted config", async () => {
+  test("CONCURRENT_TRUSTED_PROXIES overrides persisted config", async () => {
     const home = await createPaseoHome({
       version: 1,
       daemon: {
@@ -388,21 +395,21 @@ describe("daemon trusted proxy config", () => {
     });
 
     const config = loadConfig(home, {
-      env: { PASEO_TRUSTED_PROXIES: "loopback,172.16.0.0/12" },
+      env: { CONCURRENT_TRUSTED_PROXIES: "loopback,172.16.0.0/12" },
     });
 
     expect(config.trustedProxies).toEqual(["loopback", "172.16.0.0/12"]);
   });
 
-  test("PASEO_TRUSTED_PROXIES supports explicit trust-all and trust-none modes", async () => {
+  test("CONCURRENT_TRUSTED_PROXIES supports explicit trust-all and trust-none modes", async () => {
     const trustAllHome = await createPaseoHome({ version: 1 });
     expect(
-      loadConfig(trustAllHome, { env: { PASEO_TRUSTED_PROXIES: "true" } }).trustedProxies,
+      loadConfig(trustAllHome, { env: { CONCURRENT_TRUSTED_PROXIES: "true" } }).trustedProxies,
     ).toBe(true);
 
     const trustNoneHome = await createPaseoHome({ version: 1 });
     expect(
-      loadConfig(trustNoneHome, { env: { PASEO_TRUSTED_PROXIES: "false" } }).trustedProxies,
+      loadConfig(trustNoneHome, { env: { CONCURRENT_TRUSTED_PROXIES: "false" } }).trustedProxies,
     ).toEqual([]);
   });
 });
@@ -412,7 +419,7 @@ describe("daemon worktree root config", () => {
     await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
   });
 
-  test("resolves relative worktrees.root against PASEO_HOME", async () => {
+  test("resolves relative worktrees.root against CONCURRENT_HOME", async () => {
     const home = await createPaseoHome({
       version: 1,
       worktrees: { root: "custom-worktrees" },

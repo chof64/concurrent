@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import type pino from "pino";
 import { describe, expect, test } from "vitest";
@@ -151,7 +152,7 @@ function buildHarness(opts: { emitCwdRejects?: boolean } = {}) {
   function changeConfig(cwd: string): void {
     const listener = configListeners.get(cwd);
     if (!listener) {
-      throw new Error(`no paseo.json listener registered for ${cwd}`);
+      throw new Error(`no concurrent.json listener registered for ${cwd}`);
     }
     listener();
   }
@@ -435,7 +436,7 @@ describe("teardown", () => {
   });
 });
 
-describe("paseo.json observation", () => {
+describe("concurrent.json observation", () => {
   const directory = (id: string, workspaceDirectory: string) =>
     makeDescriptor({
       id,
@@ -444,7 +445,7 @@ describe("paseo.json observation", () => {
       workspaceKind: "directory",
     });
 
-  test("observes paseo.json via ProjectConfigStore for Git and directory workspaces without a connect-time refresh burst", async () => {
+  test("observes concurrent.json via ProjectConfigStore for Git and directory workspaces without a connect-time refresh burst", async () => {
     const h = buildHarness();
     h.service.syncObservers([
       directory("ws1", WS1),
@@ -492,7 +493,7 @@ describe("paseo.json observation", () => {
     expect(h.configUnwatchCalls).toEqual([WS1, WS2]);
   });
 
-  test("logs and swallows an emit failure on paseo.json change", async () => {
+  test("logs and swallows an emit failure on concurrent.json change", async () => {
     const h = buildHarness({ emitCwdRejects: true });
     h.service.syncObservers([directory("ws1", WS1)]);
     expect(() => h.changeConfig(WS1)).not.toThrow();
@@ -502,7 +503,7 @@ describe("paseo.json observation", () => {
 });
 
 describe("Forge-only observation (Mode 2)", () => {
-  test("observes Forge-only workspaces with zero registerWorkspace or paseo.json watches and emits updates", async () => {
+  test("observes Forge-only workspaces with zero registerWorkspace or concurrent.json watches and emits updates", async () => {
     const h = buildHarness();
     const ws1 = makeDescriptor({ id: "ws1", workspaceDirectory: WS1 });
 

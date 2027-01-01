@@ -867,7 +867,7 @@ describe("concurrent daemon bootstrap", () => {
   test("pushes live script_status_update on workspace service tunnel transitions and closes tunnels on archive", async () => {
     const workspaceDir = await mkdtemp(path.join(os.tmpdir(), "paseo-service-tunnel-ws-"));
     await writeFile(
-      path.join(workspaceDir, "paseo.json"),
+      path.join(workspaceDir, "concurrent.json"),
       JSON.stringify({
         scripts: {
           web: { type: "service", command: "npm run dev", port: 4123 },

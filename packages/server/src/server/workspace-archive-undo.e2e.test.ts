@@ -57,10 +57,10 @@ function createRepoWithGatedTeardown(): GatedRepo {
   git(repoDir, ["config", "user.name", "Paseo Test"]);
   const teardown = `node -e "const fs=require('fs');fs.writeFileSync('${teardownStartedPath}','started');const timer=setInterval(()=>{if(fs.existsSync('${releasePath}'))clearInterval(timer)},20)"`;
   writeFileSync(
-    path.join(repoDir, "paseo.json"),
+    path.join(repoDir, "concurrent.json"),
     JSON.stringify({ worktree: { teardown: [teardown] } }),
   );
-  git(repoDir, ["add", "paseo.json"]);
+  git(repoDir, ["add", "concurrent.json"]);
   git(repoDir, ["-c", "commit.gpgsign=false", "commit", "-m", "gated teardown"]);
   return {
     repoDir,
@@ -146,7 +146,7 @@ test.skipIf(process.platform === "win32")(
     git(repoDir, ["config", "user.email", "test@getpaseo.local"]);
     git(repoDir, ["config", "user.name", "Paseo Test"]);
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           teardown: `sleep 600 & echo $! > ${JSON.stringify(pidFile)}; wait`,
@@ -154,7 +154,7 @@ test.skipIf(process.platform === "win32")(
         },
       }),
     );
-    git(repoDir, ["add", "paseo.json"]);
+    git(repoDir, ["add", "concurrent.json"]);
     git(repoDir, ["-c", "commit.gpgsign=false", "commit", "-m", "hanging teardown"]);
     const { workspaceId, directory, agentId } = await createWorktreeWorkspaceWithAgent(
       repoDir,
@@ -359,10 +359,10 @@ test("an undone archive starts without the setup history from before the archive
   git(repoDir, ["config", "user.email", "test@getpaseo.local"]);
   git(repoDir, ["config", "user.name", "Paseo Test"]);
   writeFileSync(
-    path.join(repoDir, "paseo.json"),
+    path.join(repoDir, "concurrent.json"),
     JSON.stringify({ worktree: { setup: ["echo ready"] } }),
   );
-  git(repoDir, ["add", "paseo.json"]);
+  git(repoDir, ["add", "concurrent.json"]);
   git(repoDir, ["-c", "commit.gpgsign=false", "commit", "-m", "setup"]);
   const created = await ctx.client.createWorkspace({
     source: { kind: "worktree", cwd: repoDir, worktreeSlug: "undo-setup", baseBranch: "main" },

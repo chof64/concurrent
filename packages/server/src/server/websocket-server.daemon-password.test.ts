@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import { WebSocket } from "ws";
 import { createMemoryDeviceKeyStore, DaemonRpcError, type DeviceKeyStore } from "@getpaseo/client";
@@ -554,7 +555,7 @@ describe("live daemon password management and session eviction", () => {
     await localClient.close();
   }, 20_000);
 
-  test("reports passwordManagedByEnv=true and rejects mutations with managed_by_env when PASEO_PASSWORD is set", async () => {
+  test("reports passwordManagedByEnv=true and rejects mutations with managed_by_env when CONCURRENT_PASSWORD is set", async () => {
     const testDaemon = await createTestPaseoDaemon({
       relayEnabled: false,
       lazyTerminalWorker: true,

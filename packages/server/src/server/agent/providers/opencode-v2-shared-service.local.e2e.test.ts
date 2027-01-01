@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { OpenCode } from "@opencode/client";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { createServer, request as requestHttp } from "node:http";
@@ -127,7 +128,7 @@ async function startFixture(mode: Mode, options: FixtureOptions = {}): Promise<F
         [EXTERNAL_SERVER_PASSWORD_ENV]: service.password,
         ...(bridgeProxy
           ? {
-              PASEO_OPENCODE_BRIDGE_URL: `http://127.0.0.1:${(bridgeProxy.address() as AddressInfo).port}`,
+              CONCURRENT_OPENCODE_BRIDGE_URL: `http://127.0.0.1:${(bridgeProxy.address() as AddressInfo).port}`,
             }
           : {}),
       },
@@ -189,10 +190,10 @@ function hubLaunch(input: {
       agentId: input.agentId,
       env: {
         HUB_SECRET: input.secret,
-        PASEO_AGENT_PROVIDER: "opencode",
-        PASEO_HUB_CONFIG_JSON: JSON.stringify({ execution: input.agentId }),
-        PASEO_AGENT_ID: input.agentId,
-        PASEO_AGENT_CWD: input.cwd,
+        CONCURRENT_AGENT_PROVIDER: "opencode",
+        CONCURRENT_HUB_CONFIG_JSON: JSON.stringify({ execution: input.agentId }),
+        CONCURRENT_AGENT_ID: input.agentId,
+        CONCURRENT_AGENT_CWD: input.cwd,
       },
     },
   };

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // POSIX-only: git worktree reuse fixtures
 /* eslint-disable max-nested-callbacks */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -2288,7 +2289,7 @@ exit 1
       expect(result.intent).toEqual({
         kind: "branch-off",
         baseBranch: "refs/remotes/origin/daemon-shutdown-diagnostics",
-        startPoint: "refs/paseo/change-requests/1790",
+        startPoint: "refs/concurrent/change-requests/1790",
         branchName: "follow-up",
       });
       expect(result.worktree.branchName).toBe("follow-up");
@@ -2359,7 +2360,7 @@ exit 1
       expect(result.intent).toEqual({
         kind: "branch-off",
         baseBranch: "refs/remotes/upstream/daemon-shutdown-diagnostics",
-        startPoint: "refs/paseo/change-requests/1790",
+        startPoint: "refs/concurrent/change-requests/1790",
         branchName: "follow-up",
       });
     });
@@ -2566,7 +2567,7 @@ exit 1
       expect(result.intent).toEqual({
         kind: "branch-off",
         baseBranch: "refs/remotes/origin/main",
-        startPoint: "refs/paseo/change-requests/526",
+        startPoint: "refs/concurrent/change-requests/526",
         branchName: "follow-up",
         untrustedSource: {
           kind: "change_request",
@@ -2630,7 +2631,7 @@ exit 1
       expect(result.intent).toEqual({
         kind: "branch-off",
         baseBranch: "refs/remotes/upstream/main",
-        startPoint: "refs/paseo/change-requests/526",
+        startPoint: "refs/concurrent/change-requests/526",
         branchName: "follow-up",
         untrustedSource: {
           kind: "change_request",

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -59,7 +60,7 @@ function reloadableConfig(
       maxProcessesPerSecond: git.maxProcessesPerSecond ?? 64,
       maxProcessConcurrency: git.maxProcessConcurrency ?? 8,
     },
-    app: { baseUrl: "https://app.paseo.sh" },
+    app: { baseUrl: "https://app.concurrent.invalid" },
     pluginsEnabled: persisted.pluginsEnabled ?? false,
     plugins: persisted.plugins ?? {},
   };
@@ -207,7 +208,7 @@ describe("DaemonConfigStore", () => {
       },
       undefined,
       // A launch override owns relay.enabled; the security requirement is still editable.
-      { relayLocks: { enabled: "PASEO_RELAY_ENABLED" } },
+      { relayLocks: { enabled: "CONCURRENT_RELAY_ENABLED" } },
     );
     const changes: unknown[] = [];
     store.onFieldChange("relay.requireProtectedSecurity", (value) => changes.push(value));
@@ -783,11 +784,11 @@ describe("DaemonConfigStore", () => {
         appendSystemPrompt: "",
       },
       undefined,
-      { relayLocks: { enabled: "PASEO_RELAY_ENABLED" } },
+      { relayLocks: { enabled: "CONCURRENT_RELAY_ENABLED" } },
     );
 
     await expect(store.patch({ relay: { enabled: true } })).rejects.toThrow(
-      "Relay is set by PASEO_RELAY_ENABLED. Remove it and restart the daemon to change it here.",
+      "Relay is set by CONCURRENT_RELAY_ENABLED. Remove it and restart the daemon to change it here.",
     );
   });
 
@@ -815,7 +816,7 @@ describe("DaemonConfigStore", () => {
         appendSystemPrompt: "",
       },
       undefined,
-      { relayLocks: { enabled: "PASEO_RELAY_ENABLED" } },
+      { relayLocks: { enabled: "CONCURRENT_RELAY_ENABLED" } },
     );
 
     await store.patch({ browserTools: { enabled: true } });
@@ -846,7 +847,7 @@ describe("DaemonConfigStore", () => {
         appendSystemPrompt: "",
       },
       undefined,
-      { relayLocks: { enabled: "PASEO_RELAY_ENABLED" } },
+      { relayLocks: { enabled: "CONCURRENT_RELAY_ENABLED" } },
     );
 
     await store.patch({
@@ -1969,7 +1970,7 @@ describe("DaemonConfigStore reload", () => {
   test("a launch override locks only the relay setting it controls", async () => {
     const { store } = createReloadableStore({
       initialPersisted: { version: 1, daemon: { relay: { enabled: true } } },
-      relayLocks: { endpoint: "PASEO_RELAY_ENDPOINT" },
+      relayLocks: { endpoint: "CONCURRENT_RELAY_ENDPOINT" },
     });
 
     await expect(
@@ -1977,7 +1978,7 @@ describe("DaemonConfigStore reload", () => {
     ).rejects.toMatchObject({
       code: "config_locked_by_launch",
       message:
-        "The relay address is set by PASEO_RELAY_ENDPOINT. Remove it and restart the daemon to change it here.",
+        "The relay address is set by CONCURRENT_RELAY_ENDPOINT. Remove it and restart the daemon to change it here.",
     });
     expect(await store.updateRelay({ enabled: false }, () => true)).toBe(true);
     expect(store.get().relay?.enabled).toBe(false);
@@ -2175,11 +2176,11 @@ describe("DaemonConfigStore speech settings", () => {
   test("reports language env overrides for both local STT sites", async () => {
     const { store } = createSpeechStore(
       {},
-      { PASEO_DICTATION_LANGUAGE: "fr", PASEO_VOICE_LANGUAGE: "de" },
+      { CONCURRENT_DICTATION_LANGUAGE: "fr", CONCURRENT_VOICE_LANGUAGE: "de" },
     );
     expect(store.get().envOverrides).toMatchObject({
-      "features.dictation.stt.language": "PASEO_DICTATION_LANGUAGE",
-      "features.voiceMode.stt.language": "PASEO_VOICE_LANGUAGE",
+      "features.dictation.stt.language": "CONCURRENT_DICTATION_LANGUAGE",
+      "features.voiceMode.stt.language": "CONCURRENT_VOICE_LANGUAGE",
     });
   });
 
@@ -2343,13 +2344,13 @@ describe("DaemonConfigStore speech settings", () => {
     const { store } = createSpeechStore(
       { features: { voiceMode: { stt: { provider: "openai", model: "configured" } } } },
       {
-        PASEO_VOICE_STT_PROVIDER: "local",
+        CONCURRENT_VOICE_STT_PROVIDER: "local",
         OPENAI_API_KEY: "env-secret",
       },
     );
     expect(store.get().features?.voiceMode.stt.provider).toBe("local");
     expect(store.get().envOverrides).toEqual({
-      "features.voiceMode.stt.provider": "PASEO_VOICE_STT_PROVIDER",
+      "features.voiceMode.stt.provider": "CONCURRENT_VOICE_STT_PROVIDER",
     });
     const other = createSpeechStore(
       { features: { voiceMode: { stt: { provider: "openai" } } } },

@@ -1077,7 +1077,7 @@ describe("WorkspaceGitServiceImpl", () => {
   test("getSnapshot keeps plain git classification when shortstat lookup fails", async () => {
     const getCheckoutShortstat = vi.fn(async () => {
       throw new Error(
-        "Missing Paseo worktree base metadata: /tmp/repo/.git/worktrees/feature/paseo/worktree.json",
+        "Missing Concurrent worktree base metadata: /tmp/repo/.git/worktrees/feature/concurrent/worktree.json",
       );
     });
     const service = createService({

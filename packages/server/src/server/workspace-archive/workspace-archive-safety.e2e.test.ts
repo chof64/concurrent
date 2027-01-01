@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile, execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -92,9 +93,9 @@ async function runCli(
         cwd,
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+            Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
           ),
-          PASEO_HOME: ctx.daemon.paseoHome,
+          CONCURRENT_HOME: ctx.daemon.paseoHome,
         },
         timeout: 30_000,
       },
@@ -572,12 +573,12 @@ test("workspace.archive.inspect evaluates shared worktree disposal against the i
 test("failed WorktreeTeardownError surfaces in directoryLeftBehind (#8599)", async () => {
   const repoDir = createGitRepo();
   writeFileSync(
-    path.join(repoDir, "paseo.json"),
+    path.join(repoDir, "concurrent.json"),
     JSON.stringify({
       worktree: { teardown: ["node -e \"console.error('td-failed'); process.exit(1)\""] },
     }),
   );
-  execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+  execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
   execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "failing teardown"], {
     cwd: repoDir,
     stdio: "pipe",
@@ -1005,12 +1006,12 @@ test("CLI project delete exits 1 with PROJECT_REMOVE_BLOCKED and succeeds with -
 test("project.remove.request keeps the project when worktree disposal leaves a directory behind", async () => {
   const repoDir = createGitRepo();
   writeFileSync(
-    path.join(repoDir, "paseo.json"),
+    path.join(repoDir, "concurrent.json"),
     JSON.stringify({
       worktree: { teardown: ["node -e \"console.error('proj-td-failed'); process.exit(1)\""] },
     }),
   );
-  execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+  execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
   execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "failing teardown"], {
     cwd: repoDir,
     stdio: "pipe",

@@ -858,10 +858,10 @@ describe("Checkout Git spawn budgets", () => {
       git(created.worktreePath, "commit", "-m", `commit ${index}`);
       worktreePaths.push(created.worktreePath);
     }
-    // Remove paseo/worktree.json from worktree 1 to exercise the legacy-worktree default-branch path
+    // Remove concurrent/worktree.json from worktree 1 to exercise the legacy-worktree default-branch path
     // in getCheckoutIdentity and verify 0 `git remote` spawns.
     const legacyGitDir = git(worktreePaths[0]!, "rev-parse", "--absolute-git-dir").trim();
-    unlinkSync(join(legacyGitDir, "paseo", "worktree.json"));
+    unlinkSync(join(legacyGitDir, "concurrent", "worktree.json"));
 
     const service = new WorkspaceGitServiceImpl({
       paseoHome,
@@ -924,9 +924,9 @@ describe("Checkout Git spawn budgets", () => {
       });
       worktreePaths.push(created.worktreePath);
     }
-    // Include one legacy worktree without paseo/worktree.json so reconciliation exercises refs lookup too.
+    // Include one legacy worktree without concurrent/worktree.json so reconciliation exercises refs lookup too.
     const legacyRecGitDir = git(worktreePaths[0]!, "rev-parse", "--absolute-git-dir").trim();
-    unlinkSync(join(legacyRecGitDir, "paseo", "worktree.json"));
+    unlinkSync(join(legacyRecGitDir, "concurrent", "worktree.json"));
 
     const service = new WorkspaceGitServiceImpl({
       paseoHome,

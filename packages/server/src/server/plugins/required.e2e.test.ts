@@ -287,11 +287,11 @@ test("supervised daemon exits non-zero without boot-looping when a required plug
   );
 
   const cleanEnv = Object.fromEntries(
-    Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+    Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
   );
   const supervisor = spawn(process.execPath, ["--import", "tsx", SUPERVISOR_ENTRYPOINT, "--dev"], {
     cwd: REPO_ROOT,
-    env: { ...cleanEnv, HOME: root, PASEO_HOME: paseoHome, PASEO_NODE_INSPECT: "0" },
+    env: { ...cleanEnv, HOME: root, CONCURRENT_HOME: paseoHome, CONCURRENT_NODE_INSPECT: "0" },
     stdio: ["ignore", "pipe", "pipe"],
   });
 
@@ -382,11 +382,11 @@ test("supervised daemon refuses startup without boot-looping when a required plu
   );
 
   const cleanEnv = Object.fromEntries(
-    Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+    Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
   );
   const supervisor = spawn(process.execPath, ["--import", "tsx", SUPERVISOR_ENTRYPOINT, "--dev"], {
     cwd: REPO_ROOT,
-    env: { ...cleanEnv, HOME: root, PASEO_HOME: paseoHome, PASEO_NODE_INSPECT: "0" },
+    env: { ...cleanEnv, HOME: root, CONCURRENT_HOME: paseoHome, CONCURRENT_NODE_INSPECT: "0" },
     stdio: ["ignore", "pipe", "pipe"],
   });
 

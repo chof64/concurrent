@@ -379,7 +379,7 @@ describe("DaemonPasswordStore", () => {
     expect(compares).toBe(2);
   });
 
-  test("warms, fast-paths, and coalesces 128-byte PASEO_PASSWORD secrets", async () => {
+  test("warms, fast-paths, and coalesces 128-byte CONCURRENT_PASSWORD secrets", async () => {
     const longSecret = "a".repeat(128);
     const seed = createEnvironmentPasswordSeed(longSecret);
     expect(Object.keys(seed)).toEqual(["hash"]);
@@ -646,7 +646,7 @@ describe("DaemonPasswordStore", () => {
       await mkdir(paseoHome, { recursive: true });
       await writeFile(path.join(paseoHome, "config.json"), JSON.stringify({ version: 1 }));
 
-      const config = loadConfig(paseoHome, { env: { PASEO_PASSWORD: "env-shared-secret" } });
+      const config = loadConfig(paseoHome, { env: { CONCURRENT_PASSWORD: "env-shared-secret" } });
       expect(config.auth?.passwordStore).toBeUndefined();
       expect(config.auth?.envSeed).toBeDefined();
       expect(Object.keys(config.auth!.envSeed!)).toEqual(["hash"]);

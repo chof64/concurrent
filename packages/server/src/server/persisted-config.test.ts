@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolveSpeechConfig } from "./speech/speech-config-resolver.js";
 import {
   chmodSync,
@@ -742,7 +743,8 @@ describe("loadPersistedConfig", () => {
         configPath,
         `${JSON.stringify(
           {
-            $schema: "https://paseo.sh/schemas/paseo.config.v1.json",
+            $schema:
+              "https://raw.githubusercontent.com/chof64/concurrent/main/packages/website/public/schemas/concurrent.config.v1.json",
             version: 1,
             daemon: {
               listen: "127.0.0.1:6767",
@@ -1056,7 +1058,7 @@ describe("speech provider config normalization", () => {
       const resolved = resolveSpeechConfig({
         paseoHome: home,
         persisted: config,
-        env: { PASEO_VOICE_TTS_PROVIDER: "openai" },
+        env: { CONCURRENT_VOICE_TTS_PROVIDER: "openai" },
       });
       expect(resolved.speech.providers.voiceTts.provider).toBe("openai");
       expect(resolved.openai).toBeUndefined();

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -57,8 +58,8 @@ describe("daemon Git process config", () => {
     expect(
       loadConfig(home, {
         env: {
-          PASEO_GIT_MAX_PROCESSES_PER_SECOND: "12",
-          PASEO_GIT_MAX_PROCESS_CONCURRENCY: "6",
+          CONCURRENT_GIT_MAX_PROCESSES_PER_SECOND: "12",
+          CONCURRENT_GIT_MAX_PROCESS_CONCURRENCY: "6",
         },
       }).git,
     ).toEqual({
@@ -67,21 +68,21 @@ describe("daemon Git process config", () => {
     });
   });
 
-  test("accepts legacy PASEO_GIT_CONCURRENCY below the renamed variable", async () => {
+  test("accepts legacy CONCURRENT_GIT_CONCURRENCY below the renamed variable", async () => {
     const home = await createHome();
 
     expect(
       loadConfig(home, {
         env: {
-          PASEO_GIT_CONCURRENCY: "3",
+          CONCURRENT_GIT_CONCURRENCY: "3",
         },
       }).git?.maxProcessConcurrency,
     ).toBe(3);
     expect(
       loadConfig(home, {
         env: {
-          PASEO_GIT_CONCURRENCY: "3",
-          PASEO_GIT_MAX_PROCESS_CONCURRENCY: "7",
+          CONCURRENT_GIT_CONCURRENCY: "3",
+          CONCURRENT_GIT_MAX_PROCESS_CONCURRENCY: "7",
         },
       }).git?.maxProcessConcurrency,
     ).toBe(7);

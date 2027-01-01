@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it } from "vitest";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -95,7 +96,7 @@ async function waitUntilGone(pid: number): Promise<void> {
 
 // A member of the terminal "t1" carries its id, as every program a terminal starts does.
 function terminalEnv(terminalId: string): NodeJS.ProcessEnv {
-  return { ...process.env, PASEO_TERMINAL_ID: terminalId };
+  return { ...process.env, CONCURRENT_TERMINAL_ID: terminalId };
 }
 
 // A process's start environment: /proc where the real inspector reads it (Linux), `ps -E` on

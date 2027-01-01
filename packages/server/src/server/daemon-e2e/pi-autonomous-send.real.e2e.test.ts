@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -14,7 +15,7 @@ import {
   getRealProviderRuntimeSettings,
 } from "./real-provider-test-config.js";
 
-process.env.PASEO_SUPERVISED = "0";
+process.env.CONCURRENT_SUPERVISED = "0";
 
 const TIMEOUT_MS = 240_000;
 const MODEL = getRealProviderConfig("pi").model;

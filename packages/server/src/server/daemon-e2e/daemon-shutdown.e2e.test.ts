@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { fork } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
@@ -13,14 +14,14 @@ async function withDaemon(run: (listen: string, shutdown: () => Promise<void>) =
     silent: true,
     env: {
       ...Object.fromEntries(
-        Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+        Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
       ),
       HOME: home,
       USERPROFILE: home,
-      PASEO_HOME: home,
-      PASEO_LISTEN: "127.0.0.1:0",
-      PASEO_RELAY_ENABLED: "false",
-      PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+      CONCURRENT_HOME: home,
+      CONCURRENT_LISTEN: "127.0.0.1:0",
+      CONCURRENT_RELAY_ENABLED: "false",
+      CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
     },
   });
   let output = "";
@@ -48,7 +49,7 @@ async function withDaemon(run: (listen: string, shutdown: () => Promise<void>) =
   async function waitForReady() {
     const ready = new Promise<string>((resolve, reject) => {
       worker.on("message", (message) => {
-        if (message?.type === "paseo:ready" && typeof message.listen === "string") {
+        if (message?.type === "concurrent:ready" && typeof message.listen === "string") {
           resolve(message.listen);
         }
       });

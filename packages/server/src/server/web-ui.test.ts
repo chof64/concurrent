@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, writeFile, rm } from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
@@ -142,7 +143,7 @@ describe("daemon web UI route module", () => {
 
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toBe("text/html; charset=utf-8");
-    expect(res.body).toContain("window.__PASEO_INITIAL_DAEMON_CONNECTION__");
+    expect(res.body).toContain("window.__CONCURRENT_INITIAL_DAEMON_CONNECTION__");
     expect(res.body).toContain('"listen":"localhost:');
     expect(res.body).toContain('"useTls":false');
     expect(res.body).toContain('"label":"test-label"');
@@ -153,7 +154,7 @@ describe("daemon web UI route module", () => {
 
     const res = await request(app, "GET", "/index.html");
 
-    expect(res.body).toMatch(/window\.__PASEO_INITIAL_DAEMON_CONNECTION__.*<\/head>/);
+    expect(res.body).toMatch(/window\.__CONCURRENT_INITIAL_DAEMON_CONNECTION__.*<\/head>/);
   });
 
   test("escapes the injected host hint for inline script safety", async () => {
@@ -174,7 +175,7 @@ describe("daemon web UI route module", () => {
     const res = await request(app, "GET", "/h/some-server-id/agent/123");
 
     expect(res.status).toBe(200);
-    expect(res.body).toContain("window.__PASEO_INITIAL_DAEMON_CONNECTION__");
+    expect(res.body).toContain("window.__CONCURRENT_INITIAL_DAEMON_CONNECTION__");
     expect(res.body).toContain("app");
   });
 

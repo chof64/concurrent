@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   chmod,
   mkdir as makeDir,
@@ -3575,19 +3576,19 @@ describe("plugin provider launch and status", () => {
         {
           env: {
             SESSION_TOKEN: "session",
-            PASEO_AGENT_ID: "agent",
+            CONCURRENT_AGENT_ID: "agent",
             CLAUDECODE: "parent",
-            PASEO_NODE_ENV: "development",
+            CONCURRENT_NODE_ENV: "development",
           },
         },
       );
       const input = harness.inputs.find((value) => value.type === "session.open");
       expect(input).toMatchObject({
-        config: { env: { SESSION_TOKEN: "session", PASEO_AGENT_ID: "agent" } },
+        config: { env: { SESSION_TOKEN: "session", CONCURRENT_AGENT_ID: "agent" } },
       });
       if (input?.type !== "session.open") throw new Error("Expected session.open");
       expect(input.config.env).not.toHaveProperty("CLAUDECODE");
-      expect(input.config.env).not.toHaveProperty("PASEO_NODE_ENV");
+      expect(input.config.env).not.toHaveProperty("CONCURRENT_NODE_ENV");
     } finally {
       await registry.shutdown();
     }
@@ -3604,9 +3605,9 @@ describe("plugin provider launch and status", () => {
         {
           env: {
             HOME: "/session-home",
-            PASEO_AGENT_ID: "agent-1",
-            PASEO_AGENT_CWD: "/workspace",
-            PASEO_WORKSPACE_ID: "ws-1",
+            CONCURRENT_AGENT_ID: "agent-1",
+            CONCURRENT_AGENT_CWD: "/workspace",
+            CONCURRENT_WORKSPACE_ID: "ws-1",
           },
         },
       );
@@ -3615,9 +3616,9 @@ describe("plugin provider launch and status", () => {
         config: {
           env: {
             HOME: "/session-home",
-            PASEO_AGENT_ID: "agent-1",
-            PASEO_AGENT_CWD: "/workspace",
-            PASEO_WORKSPACE_ID: "ws-1",
+            CONCURRENT_AGENT_ID: "agent-1",
+            CONCURRENT_AGENT_CWD: "/workspace",
+            CONCURRENT_WORKSPACE_ID: "ws-1",
           },
         },
       });
@@ -3629,12 +3630,12 @@ describe("plugin provider launch and status", () => {
         launch: { command: process.execPath, args: ["acp"], env: { HOME: "/session-home" } },
         sessionKey: expect.any(String),
       });
-      expect(usageSession?.env).not.toHaveProperty("PASEO_AGENT_ID");
-      expect(usageSession?.env).not.toHaveProperty("PASEO_AGENT_CWD");
-      expect(usageSession?.env).not.toHaveProperty("PASEO_WORKSPACE_ID");
-      expect(usageSession?.launch?.env).not.toHaveProperty("PASEO_AGENT_ID");
-      expect(usageSession?.launch?.env).not.toHaveProperty("PASEO_AGENT_CWD");
-      expect(usageSession?.launch?.env).not.toHaveProperty("PASEO_WORKSPACE_ID");
+      expect(usageSession?.env).not.toHaveProperty("CONCURRENT_AGENT_ID");
+      expect(usageSession?.env).not.toHaveProperty("CONCURRENT_AGENT_CWD");
+      expect(usageSession?.env).not.toHaveProperty("CONCURRENT_WORKSPACE_ID");
+      expect(usageSession?.launch?.env).not.toHaveProperty("CONCURRENT_AGENT_ID");
+      expect(usageSession?.launch?.env).not.toHaveProperty("CONCURRENT_AGENT_CWD");
+      expect(usageSession?.launch?.env).not.toHaveProperty("CONCURRENT_WORKSPACE_ID");
       await session.close();
       expect(session.usageSession?.()).toBeNull();
     } finally {
@@ -3779,7 +3780,7 @@ describe("plugin provider launch and status", () => {
             env: { PLUGIN_SETTING: "custom" },
           });
           expect(launch!.env).not.toHaveProperty("CLAUDECODE");
-          expect(launch!.env).not.toHaveProperty("PASEO_NODE_ENV");
+          expect(launch!.env).not.toHaveProperty("CONCURRENT_NODE_ENV");
         }
         expect(launches[0]).toEqual(launches[1]);
         expect(launches[1]).toEqual(launches[2]);

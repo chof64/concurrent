@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { it, expect, afterEach } from "vitest";
 import { isPlatform } from "../test-utils/platform.js";
 import { createTerminalManager, type TerminalManager } from "./terminal-manager.js";
@@ -190,7 +191,7 @@ it("inherits registered env for the worktree root cwd", async () => {
 
   manager.registerCwdEnv({
     cwd,
-    env: { PASEO_WORKTREE_PORT: "45678" },
+    env: { CONCURRENT_WORKTREE_PORT: "45678" },
   });
   await manager.createTerminal({
     workspaceId: "ws-test",
@@ -198,7 +199,7 @@ it("inherits registered env for the worktree root cwd", async () => {
     command: process.execPath,
     args: [
       "-e",
-      `require('fs').writeFileSync(${JSON.stringify(markerPath)}, process.env.PASEO_WORKTREE_PORT ?? '')`,
+      `require('fs').writeFileSync(${JSON.stringify(markerPath)}, process.env.CONCURRENT_WORKTREE_PORT ?? '')`,
     ],
   });
 
@@ -219,7 +220,7 @@ it("inherits registered env for subdirectories within the worktree", async () =>
 
   manager.registerCwdEnv({
     cwd: rootCwd,
-    env: { PASEO_WORKTREE_PORT: "45679" },
+    env: { CONCURRENT_WORKTREE_PORT: "45679" },
   });
   await manager.createTerminal({
     workspaceId: "ws-test",
@@ -227,7 +228,7 @@ it("inherits registered env for subdirectories within the worktree", async () =>
     command: process.execPath,
     args: [
       "-e",
-      `require('fs').writeFileSync(${JSON.stringify(markerPath)}, process.env.PASEO_WORKTREE_PORT ?? '')`,
+      `require('fs').writeFileSync(${JSON.stringify(markerPath)}, process.env.CONCURRENT_WORKTREE_PORT ?? '')`,
     ],
   });
 

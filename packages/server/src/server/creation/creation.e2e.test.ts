@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import type { z } from "zod";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
@@ -791,7 +792,7 @@ test.each(["create_agent_request", "agent.create.request", "directory", "worktre
 async function initializeSetupRepository(directory: string): Promise<void> {
   execFileSync("git", ["init", "-b", "main", directory], { stdio: "pipe" });
   await writeFile(
-    join(directory, "paseo.json"),
+    join(directory, "concurrent.json"),
     JSON.stringify({
       worktree: {
         setup: [
@@ -800,7 +801,7 @@ async function initializeSetupRepository(directory: string): Promise<void> {
       },
     }),
   );
-  execFileSync("git", ["add", "paseo.json"], { cwd: directory });
+  execFileSync("git", ["add", "concurrent.json"], { cwd: directory });
   execFileSync(
     "git",
     [

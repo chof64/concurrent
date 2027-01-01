@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import net from "node:net";
 import os, { homedir } from "node:os";
@@ -21,7 +22,7 @@ import {
   getRealProviderRuntimeSettings,
 } from "./real-provider-test-config.js";
 
-process.env.PASEO_SUPERVISED = "0";
+process.env.CONCURRENT_SUPERVISED = "0";
 
 const TEST_BROWSER_ID = "11111111-1111-4111-8111-111111111111";
 const TEST_FAILING_BROWSER_ID = "22222222-2222-4222-8222-222222222222";
@@ -617,7 +618,7 @@ test("Scenario C: Pi with codemode active calls Paseo tools as structured object
       "} catch (err) {",
       "  failedError = err instanceof Error ? err.message : String(err);",
       "}",
-      'return "PASEO_CODEMODE_RESULT=" + JSON.stringify({',
+      'return "CONCURRENT_CODEMODE_RESULT=" + JSON.stringify({',
       '  isObject: typeof res === "object" && res !== null,',
       "  isProfilesArray: Array.isArray(res?.profiles),",
       "  profileNames: (res?.profiles ?? []).map((p) => p.name),",
@@ -649,7 +650,7 @@ test("Scenario C: Pi with codemode active calls Paseo tools as structured object
     isProfilesArray: boolean;
     profileNames: string[];
     failedError: string | null;
-  }>(codemodeResults, "PASEO_CODEMODE_RESULT=");
+  }>(codemodeResults, "CONCURRENT_CODEMODE_RESULT=");
   expect(parsedResult).toMatchObject({
     isObject: true,
     isProfilesArray: true,
@@ -803,7 +804,7 @@ test("Scenario E: live Pi codemode api(), browser_screenshot image handoff, time
       `const shotOk = await tools.browser_screenshot({ browserId: "${TEST_BROWSER_ID}" });`,
       "if (shotOk.ok) image(shotOk.image);",
       `const shotFail = await tools.browser_screenshot({ browserId: "${TEST_FAILING_BROWSER_ID}" });`,
-      'return "PASEO_BROWSER_E2E_RESULT=" + JSON.stringify({',
+      'return "CONCURRENT_BROWSER_E2E_RESULT=" + JSON.stringify({',
       "  apiListAgents,",
       "  apiListProviders,",
       "  apiBrowserListTabs,",
@@ -842,7 +843,7 @@ test("Scenario E: live Pi codemode api(), browser_screenshot image handoff, time
     shotFailOk: boolean;
     shotFailErrorCode: string | null;
     shotFailHasImage: boolean;
-  }>(codemodeResults, "PASEO_BROWSER_E2E_RESULT=");
+  }>(codemodeResults, "CONCURRENT_BROWSER_E2E_RESULT=");
 
   // Verify the exact PNG image block came from the same codemode call carrying the marker.
   expect(markedResultImages).toEqual(

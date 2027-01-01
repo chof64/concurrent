@@ -561,7 +561,7 @@ describe("daemon accounts & admission integration", () => {
     expect(await ipcFetch(daemon.ownerEndpoint!, "/_internal/mcp/agents", "POST")).not.toBe(401);
 
     // Remote WS bearer fails with 4401 on protected passwordless daemon
-    const bearerWs = new WebSocket(wsUrl, ["paseo.bearer.not-valid"]);
+    const bearerWs = new WebSocket(wsUrl, ["concurrent.bearer.not-valid"]);
     bearerWs.once("open", () =>
       bearerWs.send(
         JSON.stringify({

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { measureMainThreadWork } from "../test-utils/main-thread-work.js";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -23,7 +24,7 @@ describe("server config", () => {
   test("resolves reloadable settings without resolving the startup password", async () => {
     const paseoHome = await mkdtemp(path.join(os.tmpdir(), "paseo-config-auth-reload-"));
     roots.push(paseoHome);
-    const env = { PASEO_PASSWORD: "synthetic-audit-password" };
+    const env = { CONCURRENT_PASSWORD: "synthetic-audit-password" };
     const persisted = loadPersistedConfig(paseoHome);
     const startup = resolveConfigFromPersisted(paseoHome, persisted, { env });
     const { result: reloaded, blockingMs } = await measureMainThreadWork(
@@ -58,12 +59,12 @@ describe("server config", () => {
     },
   );
 
-  test("records when the daemon is managed by Paseo Desktop", async () => {
+  test("records when the daemon is managed by Concurrent Desktop", async () => {
     const paseoHome = await mkdtemp(path.join(os.tmpdir(), "paseo-config-desktop-managed-"));
     roots.push(paseoHome);
 
     const desktopConfig = loadConfig(paseoHome, {
-      env: { PASEO_DESKTOP_MANAGED: "1" },
+      env: { CONCURRENT_DESKTOP_MANAGED: "1" },
     });
     const standaloneConfig = loadConfig(paseoHome, { env: {} });
 
@@ -118,13 +119,13 @@ describe("server config", () => {
     roots.push(paseoHome);
     const config = loadConfig(paseoHome, {
       env: {
-        PASEO_LISTEN: "127.0.0.1:7000",
-        PASEO_PASSWORD: "secret",
-        PASEO_RELAY_ENDPOINT: "relay.example.test:443",
-        PASEO_TRUSTED_PROXIES: "true",
-        PASEO_WEB_UI_ENABLED: "true",
-        PASEO_LOG_FILE_PATH: "custom.log",
-        PASEO_VOICE_LLM_PROVIDER: "codex",
+        CONCURRENT_LISTEN: "127.0.0.1:7000",
+        CONCURRENT_PASSWORD: "secret",
+        CONCURRENT_RELAY_ENDPOINT: "relay.example.test:443",
+        CONCURRENT_TRUSTED_PROXIES: "true",
+        CONCURRENT_WEB_UI_ENABLED: "true",
+        CONCURRENT_LOG_FILE_PATH: "custom.log",
+        CONCURRENT_VOICE_LLM_PROVIDER: "codex",
       },
       cli: { relayUseTls: false },
     });
@@ -140,28 +141,28 @@ describe("server config", () => {
       "log.file.path",
     ]);
     expect(config.listen).toBe("127.0.0.1:7000");
-    expect(config.configReload?.listenOverrideSource).toBe("PASEO_LISTEN");
+    expect(config.configReload?.listenOverrideSource).toBe("CONCURRENT_LISTEN");
     expect(config.trustedProxies).toBe(true);
     expect(config.log?.file?.path).toBe("custom.log");
     expect(config.voiceLlmProvider).toBe("codex");
   });
 
-  test("resolves listen address and override source with --listen taking precedence over PASEO_LISTEN", async () => {
+  test("resolves listen address and override source with --listen taking precedence over CONCURRENT_LISTEN", async () => {
     const paseoHome = await mkdtemp(path.join(os.tmpdir(), "paseo-config-listen-precedence-"));
     roots.push(paseoHome);
 
     const both = loadConfig(paseoHome, {
-      env: { PASEO_LISTEN: "127.0.0.1:7000" },
+      env: { CONCURRENT_LISTEN: "127.0.0.1:7000" },
       cli: { listen: "127.0.0.1:7001" },
     });
     expect(both.listen).toBe("127.0.0.1:7001");
     expect(both.configReload?.listenOverrideSource).toBe("--listen");
 
     const envOnly = loadConfig(paseoHome, {
-      env: { PASEO_LISTEN: "127.0.0.1:7000" },
+      env: { CONCURRENT_LISTEN: "127.0.0.1:7000" },
     });
     expect(envOnly.listen).toBe("127.0.0.1:7000");
-    expect(envOnly.configReload?.listenOverrideSource).toBe("PASEO_LISTEN");
+    expect(envOnly.configReload?.listenOverrideSource).toBe("CONCURRENT_LISTEN");
 
     const persistedOnly = loadConfig(paseoHome, { env: {} });
     expect(persistedOnly.configReload?.listenOverrideSource).toBeUndefined();
@@ -220,9 +221,9 @@ describe("server config", () => {
       {
         env: {
           OPENAI_API_KEY: "test-api-key",
-          PASEO_DICTATION_LOCAL_STT_MODEL: "parakeet-tdt-0.6b-v2-int8",
-          PASEO_VOICE_LOCAL_STT_MODEL: "parakeet-tdt-0.6b-v2-int8",
-          PASEO_VOICE_LOCAL_TTS_MODEL: "kokoro-en-v0_19",
+          CONCURRENT_DICTATION_LOCAL_STT_MODEL: "parakeet-tdt-0.6b-v2-int8",
+          CONCURRENT_VOICE_LOCAL_STT_MODEL: "parakeet-tdt-0.6b-v2-int8",
+          CONCURRENT_VOICE_LOCAL_TTS_MODEL: "kokoro-en-v0_19",
           STT_CONFIDENCE_THRESHOLD: "0.5",
           STT_MODEL: "whisper-1",
           TTS_MODEL: "tts-1",
@@ -289,7 +290,7 @@ test("loads private plugin registry settings through the configuration boundary"
     const pluginRegistries = { "plugins.example.test": { authorization: "Bearer fixture" } };
     await writeFile(path.join(home, "config.json"), JSON.stringify({ pluginRegistries }));
     const config = loadConfig(home, {
-      env: { PASEO_PLUGIN_REGISTRY: "https://plugins.example.test/internal" },
+      env: { CONCURRENT_PLUGIN_REGISTRY: "https://plugins.example.test/internal" },
     });
     expect(config.pluginRegistryUrl).toBe("https://plugins.example.test/internal");
     expect(config.pluginRegistries).toEqual(pluginRegistries);

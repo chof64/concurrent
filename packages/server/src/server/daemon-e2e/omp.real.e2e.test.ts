@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
@@ -409,12 +410,12 @@ describe("daemon E2E (real OMP)", () => {
             title: "system prompts",
             provider: "omp",
             model: "offline/offline-1",
-            systemPrompt: "PASEO_APPEND_PROMPT",
+            systemPrompt: "CONCURRENT_APPEND_PROMPT",
           });
           await harness.client.sendMessage(agent.id, "Say hi.");
           const finish = await harness.client.waitForFinish(agent.id, TIMEOUT_MS);
           expect(finish.status).toBe("idle");
-          expect(prompts).toEqual([expect.stringContaining("PASEO_APPEND_PROMPT")]);
+          expect(prompts).toEqual([expect.stringContaining("CONCURRENT_APPEND_PROMPT")]);
           expect(prompts[0]?.includes("OMP_WORKSPACE_PROMPT")).toBe(true);
         } finally {
           await closeHarness(harness);

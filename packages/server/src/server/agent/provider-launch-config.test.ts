@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -387,7 +388,7 @@ describe("createProviderEnv", () => {
     const sparse = sanitizeProviderEnvOverlay({
       SESSION_TOKEN: "session",
       CLAUDECODE: "parent",
-      PASEO_NODE_ENV: "development",
+      CONCURRENT_NODE_ENV: "development",
     });
     expect(sparse).toEqual({ SESSION_TOKEN: "session" });
 

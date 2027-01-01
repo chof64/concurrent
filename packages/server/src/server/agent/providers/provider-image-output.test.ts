@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { AsyncLocalStorage, createHook } from "node:async_hooks";
 import {
   existsSync,
@@ -24,13 +25,13 @@ const HASH = "a".repeat(64);
 
 // Materialized images live under the paseo home now, so without this every test
 // run would read and delete the developer's real provider images.
-const originalPaseoHome = process.env.PASEO_HOME;
+const originalPaseoHome = process.env.CONCURRENT_HOME;
 let testHome: string | null = null;
 let materializeProviderImage: typeof import("./provider-image-output.js").materializeProviderImage;
 
 function useTempPaseoHome(): string {
   testHome = mkdtempSync(path.join(os.tmpdir(), "paseo-provider-images-"));
-  process.env.PASEO_HOME = testHome;
+  process.env.CONCURRENT_HOME = testHome;
   return testHome;
 }
 
@@ -180,9 +181,9 @@ beforeEach(async () => {
 
 afterEach(() => {
   if (originalPaseoHome === undefined) {
-    delete process.env.PASEO_HOME;
+    delete process.env.CONCURRENT_HOME;
   } else {
-    process.env.PASEO_HOME = originalPaseoHome;
+    process.env.CONCURRENT_HOME = originalPaseoHome;
   }
   if (testHome) {
     rmSync(testHome, { recursive: true, force: true });

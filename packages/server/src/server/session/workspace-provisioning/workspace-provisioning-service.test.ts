@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -1664,7 +1665,7 @@ describe("checkout approval state on open and unarchive", () => {
     expect(publishedIds).toEqual([record.workspaceId]);
   });
 
-  test("createWorkspaceForManagedDirectory allocates isolated $PASEO_HOME/workspaces directories in parallel without a project", async () => {
+  test("createWorkspaceForManagedDirectory allocates isolated $CONCURRENT_HOME/workspaces directories in parallel without a project", async () => {
     const managedProvisioning = createWorkspaceProvisioningService({
       paseoHome: tmpDir,
       unarchiveWorkspaceAgents: async () => {},

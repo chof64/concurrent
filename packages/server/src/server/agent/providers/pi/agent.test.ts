@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   closeSync,
   existsSync,
@@ -147,7 +148,7 @@ function piAssistantEntry(id: string, parentId: string): PiSessionEntry {
 }
 
 function parseEntryCapture(notification: string): unknown {
-  const prefix = "PASEO_ENTRY_CAPTURE ";
+  const prefix = "CONCURRENT_ENTRY_CAPTURE ";
   expect(notification.startsWith(prefix)).toBe(true);
   return JSON.parse(notification.slice(prefix.length));
 }
@@ -2557,7 +2558,7 @@ describe("PiRpcAgentSession", () => {
     );
 
     expect(notifications).toEqual([
-      'PASEO_SUBMITTED_USER_ENTRY {"entry":{"id":"entry-new","parentId":"entry-old-assistant","text":"new prompt"}}',
+      'CONCURRENT_SUBMITTED_USER_ENTRY {"entry":{"id":"entry-new","parentId":"entry-old-assistant","text":"new prompt"}}',
     ]);
 
     await session.close();
@@ -4690,19 +4691,19 @@ describe("PiRpcAgentClient", () => {
     };
 
     const first = await client.createSession(createConfig({ cwd: "/tmp/paseo-wt-1", mcpServers }), {
-      env: { PASEO_AGENT_ID: "agent-1", PASEO_WORKSPACE_ID: "ws-1" },
+      env: { CONCURRENT_AGENT_ID: "agent-1", CONCURRENT_WORKSPACE_ID: "ws-1" },
     });
     onTestFinished(() => first.close());
     const persistence = first.describePersistence()!;
     const resumed = await client.resumeSession(
       persistence,
       { mcpServers },
-      { env: { PASEO_AGENT_ID: "agent-1", PASEO_WORKSPACE_ID: "ws-1" } },
+      { env: { CONCURRENT_AGENT_ID: "agent-1", CONCURRENT_WORKSPACE_ID: "ws-1" } },
     );
     onTestFinished(() => resumed.close());
     const second = await client.createSession(
       createConfig({ cwd: "/tmp/paseo-wt-2", mcpServers }),
-      { env: { PASEO_AGENT_ID: "agent-2", PASEO_WORKSPACE_ID: "ws-2" } },
+      { env: { CONCURRENT_AGENT_ID: "agent-2", CONCURRENT_WORKSPACE_ID: "ws-2" } },
     );
     onTestFinished(() => second.close());
 
@@ -4768,9 +4769,9 @@ describe("PiRpcAgentClient", () => {
     const first = await client.createSession(createConfig({ mcpServers }), {
       env: {
         PI_CODING_AGENT_DIR: agentDir,
-        PASEO_AGENT_ID: "agent-1",
-        PASEO_AGENT_CWD: "/tmp/paseo-pi-rpc-test",
-        PASEO_WORKSPACE_ID: "ws-1",
+        CONCURRENT_AGENT_ID: "agent-1",
+        CONCURRENT_AGENT_CWD: "/tmp/paseo-pi-rpc-test",
+        CONCURRENT_WORKSPACE_ID: "ws-1",
       },
     });
     onTestFinished(() => first.close());
@@ -4780,9 +4781,9 @@ describe("PiRpcAgentClient", () => {
     const second = await client.createSession(createConfig({ mcpServers }), {
       env: {
         PI_CODING_AGENT_DIR: agentDir,
-        PASEO_AGENT_ID: "agent-2",
-        PASEO_AGENT_CWD: "/tmp/other-agent-cwd-value",
-        PASEO_WORKSPACE_ID: "ws-2",
+        CONCURRENT_AGENT_ID: "agent-2",
+        CONCURRENT_AGENT_CWD: "/tmp/other-agent-cwd-value",
+        CONCURRENT_WORKSPACE_ID: "ws-2",
       },
     });
     onTestFinished(() => second.close());
@@ -4797,9 +4798,9 @@ describe("PiRpcAgentClient", () => {
       {
         env: {
           PI_CODING_AGENT_DIR: agentDir,
-          PASEO_AGENT_ID: "agent-3",
-          PASEO_AGENT_CWD: "/tmp/paseo-pi-rpc-test",
-          PASEO_WORKSPACE_ID: "ws-3",
+          CONCURRENT_AGENT_ID: "agent-3",
+          CONCURRENT_AGENT_CWD: "/tmp/paseo-pi-rpc-test",
+          CONCURRENT_WORKSPACE_ID: "ws-3",
         },
       },
     );
@@ -5017,7 +5018,7 @@ describe("PiRpcAgentClient history resume", () => {
     source: "extension",
     sourceInfo: { path: "builtin:mcp" },
   } as const;
-  const PASEO_MCP_SERVERS = {
+  const CONCURRENT_MCP_SERVERS = {
     paseo: { type: "http", url: "http://127.0.0.1:6767/_internal/mcp/agents" },
   } as const;
 
@@ -5269,7 +5270,7 @@ readline.createInterface({ input: process.stdin }).on("line", (line) => {
     pi.queueCommands([BUILTIN_MCP_COMMAND]);
 
     const session = await resumeArchived(createClient(pi), archived, "history", {
-      mcpServers: PASEO_MCP_SERVERS,
+      mcpServers: CONCURRENT_MCP_SERVERS,
     });
     onTestFinished(() => session.close());
 
@@ -5310,7 +5311,7 @@ readline.createInterface({ input: process.stdin }).on("line", (line) => {
     });
 
     const session = await resumeArchived(client, archived, "history", {
-      mcpServers: PASEO_MCP_SERVERS,
+      mcpServers: CONCURRENT_MCP_SERVERS,
     });
     onTestFinished(() => session.close());
 

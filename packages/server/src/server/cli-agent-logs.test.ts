@@ -75,7 +75,7 @@ test.concurrent("logs --since filters history and live output through the CLI an
         cwd,
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+            Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
           ),
           ...env,
           HOME: cliHome,
@@ -433,7 +433,7 @@ test.concurrent("one-shot logs preserve history order across pages and exit when
           cwd: ctx.daemon.paseoHome,
           env: {
             ...Object.fromEntries(
-              Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+              Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
             ),
             HOME: ctx.daemon.paseoHome,
             USERPROFILE: ctx.daemon.paseoHome,
@@ -641,7 +641,7 @@ test("text tail retains older items when curation merges across turns", async ()
       cwd: ctx.daemon.paseoHome,
       env: {
         ...Object.fromEntries(
-          Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+          Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
         ),
         HOME: ctx.daemon.paseoHome,
         USERPROFILE: ctx.daemon.paseoHome,

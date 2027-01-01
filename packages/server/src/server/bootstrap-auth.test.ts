@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { connect } from "node:net";
 import { WebSocket } from "ws";
 import { hash } from "bcryptjs";
@@ -51,7 +52,7 @@ describe("daemon bearer auth", () => {
   beforeEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
-    process.env = { ...originalEnv, PASEO_SUPERVISED: "0" };
+    process.env = { ...originalEnv, CONCURRENT_SUPERVISED: "0" };
   });
 
   test("leaves HTTP and WebSocket open when no password is configured", async () => {
@@ -150,14 +151,26 @@ describe("daemon bearer auth", () => {
         port: daemonHandle.port,
         code: 4401,
         reason: "Password required",
-        hello: { type: "hello", clientId: "missing", clientType: "cli", protocolVersion: 1 },
+        hello: {
+          type: "hello",
+          clientId: "missing",
+          clientType: "cli",
+          protocolVersion: 2,
+          product: "concurrent",
+        },
       });
       await expectWebSocketCloses({
         port: daemonHandle.port,
-        protocol: "paseo.bearer.wrong-password",
+        protocol: "concurrent.bearer.wrong-password",
         code: 4401,
         reason: "Incorrect password",
-        hello: { type: "hello", clientId: "wrong-bearer", clientType: "cli", protocolVersion: 1 },
+        hello: {
+          type: "hello",
+          clientId: "wrong-bearer",
+          clientType: "cli",
+          protocolVersion: 2,
+          product: "concurrent",
+        },
       });
 
       await expectWebSocketCloses({
@@ -168,15 +181,16 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "old-local",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
           auth: { kind: "localCredential", token: "a".repeat(43) },
         },
       });
       const { ws, protocol } = await connectWebSocket({
         port: daemonHandle.port,
-        protocol: "paseo.bearer.correct-password",
+        protocol: "concurrent.bearer.correct-password",
       });
-      expect(protocol).toBe("paseo.bearer.correct-password");
+      expect(protocol).toBe("concurrent.bearer.correct-password");
       const serverInfo = new Promise<unknown>((resolve) => {
         ws.once("message", (data) => resolve(JSON.parse(data.toString())));
       });
@@ -185,7 +199,8 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "legacy",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
         }),
       );
       await expect(serverInfo).resolves.toMatchObject({
@@ -215,12 +230,13 @@ describe("daemon bearer auth", () => {
           clientId: `test-${auth.kind}`,
           clientType: "cli",
           protocolVersion: 2,
+          product: "concurrent",
           auth,
         }),
       );
       await expect(serverInfo).resolves.toMatchObject({
         type: "session",
-        message: { payload: { status: "server_info", protocolVersion: 1 } },
+        message: { payload: { status: "server_info", protocolVersion: 2 } },
       });
       ws.close();
     } finally {
@@ -267,13 +283,19 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "wrong",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
           auth: { kind: "password", password: "wrong" },
         }),
       );
       await expect(closed).resolves.toEqual({ code: 4401, reason: "Incorrect password" });
       expect(frames).toEqual([
-        { type: "hello.rejected", reason: "incorrect_password", accepts: ["password"] },
+        {
+          type: "hello.rejected",
+          reason: "incorrect_password",
+          accepts: ["password"],
+          message: "Incorrect password",
+        },
       ]);
     } finally {
       await daemonHandle.close();
@@ -343,7 +365,8 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "behind-basic-proxy",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
           auth: { kind: "password", password: "correct-password" },
         }),
       );
@@ -371,13 +394,19 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "capable",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
           capabilities: { hello_rejection: true },
         }),
       );
       await expect(closed).resolves.toBe(4401);
       expect(frames).toEqual([
-        { type: "hello.rejected", reason: "password_required", accepts: ["password"] },
+        {
+          type: "hello.rejected",
+          reason: "password_required",
+          accepts: ["password"],
+          message: "Host password required",
+        },
       ]);
     } finally {
       await daemonHandle.close();
@@ -401,10 +430,10 @@ describe("daemon bearer auth", () => {
     }
   });
 
-  test("sends accepts: [] for incompatible_protocol to capable clients and omits frame for oldest clients", async () => {
+  test("sends accepts: [] for incompatible_protocol to every client", async () => {
     const daemonHandle = await createTestPaseoDaemon({});
     try {
-      // Oldest client: no hello_rejection / evolvable_hello_rejection / hello.auth -> close code only
+      // A hello without capabilities still gets the full rejection frame.
       {
         const { ws } = await connectWebSocket({ port: daemonHandle.port });
         const frames: unknown[] = [];
@@ -415,7 +444,7 @@ describe("daemon bearer auth", () => {
         ws.send(
           JSON.stringify({
             type: "hello",
-            clientId: "oldest-client",
+            clientId: "capability-less-client",
             clientType: "cli",
             protocolVersion: 0,
           }),
@@ -424,10 +453,12 @@ describe("daemon bearer auth", () => {
           code: 4003,
           reason: "Incompatible protocol version",
         });
-        expect(frames).toEqual([]);
+        expect(frames).toEqual([
+          { type: "hello.rejected", reason: "incompatible_protocol", accepts: [] },
+        ]);
       }
 
-      // Legacy hello_rejection-only client -> incompatible_protocol with accepts: []
+      // hello_rejection-only client -> incompatible_protocol with accepts: []
       {
         const { ws } = await connectWebSocket({ port: daemonHandle.port });
         const frames: unknown[] = [];
@@ -478,80 +509,40 @@ describe("daemon bearer auth", () => {
           { type: "hello.rejected", reason: "incompatible_protocol", accepts: [] },
         ]);
       }
+
+      // Version-1 hello without a product tag (every Paseo client) is refused.
+      {
+        const { ws } = await connectWebSocket({ port: daemonHandle.port });
+        const frames: unknown[] = [];
+        const closed = new Promise<{ code: number; reason: string }>((resolve) => {
+          ws.on("message", (data) => frames.push(JSON.parse(data.toString())));
+          ws.once("close", (code, reason) => resolve({ code, reason: reason.toString() }));
+        });
+        ws.send(
+          JSON.stringify({
+            type: "hello",
+            clientId: "paseo-era-client",
+            clientType: "cli",
+            protocolVersion: 1,
+            capabilities: { hello_rejection: true, evolvable_hello_rejection: true },
+          }),
+        );
+        await expect(closed).resolves.toEqual({
+          code: 4003,
+          reason: "Incompatible protocol version",
+        });
+        expect(frames).toEqual([
+          { type: "hello.rejected", reason: "incompatible_protocol", accepts: [] },
+        ]);
+      }
     } finally {
       await daemonHandle.close();
     }
   });
 
-  test("formatHelloRejectedFrame enforces the wire compatibility matrix across client generations", () => {
-    const oldestHello = {
-      type: "hello" as const,
-      clientId: "oldest",
-      clientType: "cli" as const,
-      protocolVersion: 1,
-    };
-    const legacyHello = {
-      ...oldestHello,
-      clientId: "legacy",
-      capabilities: { hello_rejection: true },
-    };
-    const evolvableHello = {
-      ...oldestHello,
-      clientId: "evolvable",
-      capabilities: { hello_rejection: true, evolvable_hello_rejection: true },
-    };
-
-    // Oldest client never gets a hello.rejected frame.
+  test("formatHelloRejectedFrame always sends the full rejection payload", () => {
     expect(
-      formatHelloRejectedFrame(oldestHello, {
-        reason: "pairing_required",
-        accepts: ["invite"],
-        message: "Pair again",
-      }),
-    ).toBeNull();
-
-    // Legacy client: unknown reason without password -> incompatible_protocol, accepts: [], no message.
-    expect(
-      formatHelloRejectedFrame(legacyHello, {
-        reason: "pairing_required",
-        accepts: ["invite"],
-        message: "Pair again",
-      }),
-    ).toEqual({
-      type: "hello.rejected",
-      reason: "incompatible_protocol",
-      accepts: [],
-    });
-
-    // Legacy client: unknown reason accepting password -> password_required, accepts: ["password"], no message.
-    expect(
-      formatHelloRejectedFrame(legacyHello, {
-        reason: "password_expired",
-        accepts: ["password", "invite"],
-        message: "Rotate password",
-      }),
-    ).toEqual({
-      type: "hello.rejected",
-      reason: "password_required",
-      accepts: ["password"],
-    });
-
-    // Legacy client: known reason strips message and keeps compatible accepts.
-    expect(
-      formatHelloRejectedFrame(legacyHello, {
-        reason: "incorrect_password",
-        accepts: ["password", "invite"],
-        message: "Try again",
-      }),
-    ).toEqual({
-      type: "hello.rejected",
-      reason: "incorrect_password",
-      accepts: ["password"],
-    });
-
-    // Evolvable client receives full open payload.
-    expect(
-      formatHelloRejectedFrame(evolvableHello, {
+      formatHelloRejectedFrame({
         reason: "pairing_required",
         accepts: ["invite"],
         message: "Pair again",
@@ -561,6 +552,28 @@ describe("daemon bearer auth", () => {
       reason: "pairing_required",
       accepts: ["invite"],
       message: "Pair again",
+    });
+
+    expect(
+      formatHelloRejectedFrame({
+        reason: "incorrect_password",
+        accepts: ["password", "invite"],
+      }),
+    ).toEqual({
+      type: "hello.rejected",
+      reason: "incorrect_password",
+      accepts: ["password", "invite"],
+    });
+
+    expect(
+      formatHelloRejectedFrame({
+        reason: "incompatible_protocol",
+        accepts: [],
+      }),
+    ).toEqual({
+      type: "hello.rejected",
+      reason: "incompatible_protocol",
+      accepts: [],
     });
   });
 
@@ -585,7 +598,8 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "stale-passwordless-local-cred",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
           auth: { kind: "localCredential", token: "stale-local-token" },
         }),
       );
@@ -659,7 +673,8 @@ describe("daemon bearer auth", () => {
           type: "hello",
           clientId: "owner-graceful-stop",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: 2,
+          product: "concurrent",
         }),
       );
       await admitted;

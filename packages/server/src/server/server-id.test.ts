@@ -31,7 +31,7 @@ describe("getOrCreateServerId", () => {
 
   beforeEach(() => {
     process.env = { ...originalEnv };
-    delete process.env.PASEO_SERVER_ID;
+    delete process.env.CONCURRENT_SERVER_ID;
     delete process.env.CONCURRENT_SERVER_ID;
     home = tmpHome();
   });
@@ -41,7 +41,7 @@ describe("getOrCreateServerId", () => {
     rmSync(home, { recursive: true, force: true });
   });
 
-  it("creates and persists a stable id per PASEO_HOME", () => {
+  it("creates and persists a stable id per CONCURRENT_HOME", () => {
     const first = getOrCreateServerId(home);
     const second = getOrCreateServerId(home);
     expect(first).toBe(second);
@@ -52,8 +52,8 @@ describe("getOrCreateServerId", () => {
     expect(readFileSync(idPath, "utf8").trim()).toBe(first);
   });
 
-  it("respects and persists PASEO_SERVER_ID override", () => {
-    process.env.PASEO_SERVER_ID = "test-daemon-id";
+  it("respects and persists CONCURRENT_SERVER_ID override", () => {
+    process.env.CONCURRENT_SERVER_ID = "test-daemon-id";
     const id = getOrCreateServerId(home);
     expect(id).toBe("test-daemon-id");
 
@@ -63,7 +63,7 @@ describe("getOrCreateServerId", () => {
   });
 
   it("prefers CONCURRENT_SERVER_ID over the legacy override", () => {
-    process.env.PASEO_SERVER_ID = "legacy-daemon-id";
+    process.env.CONCURRENT_SERVER_ID = "legacy-daemon-id";
     process.env.CONCURRENT_SERVER_ID = "test-daemon-id";
     const id = getOrCreateServerId(home);
     expect(id).toBe("test-daemon-id");
@@ -90,7 +90,7 @@ describe("getOrCreateServerId", () => {
 
     it("repairs existing server-id permissions when using an env override", () => {
       const idPath = path.join(home, "server-id");
-      process.env.PASEO_SERVER_ID = "test-daemon-id";
+      process.env.CONCURRENT_SERVER_ID = "test-daemon-id";
       writeFileSync(idPath, "srv_existing\n", { mode: PERMISSIVE_FILE_MODE });
       chmodSync(idPath, PERMISSIVE_FILE_MODE);
 

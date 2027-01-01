@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { getEventListeners } from "node:events";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -66,7 +67,7 @@ test("reports a bridge port change that has not been applied", async () => {
     logger: createTestLogger(),
     bridge,
     selection: { kind: "explicit", server: { url: "http://127.0.0.1:1" } },
-    settings: { env: { PASEO_OPENCODE_BRIDGE_PORT: actual === 1 ? "2" : "1" } },
+    settings: { env: { CONCURRENT_OPENCODE_BRIDGE_PORT: actual === 1 ? "2" : "1" } },
   });
   try {
     await expect(runtime.acquire()).rejects.toThrow("restart Paseo to apply the bridge port");

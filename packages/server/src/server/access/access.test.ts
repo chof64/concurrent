@@ -1284,7 +1284,7 @@ describe("AccessService", () => {
 
   test.each([
     ["config.json", false],
-    ["PASEO_PASSWORD", true],
+    ["CONCURRENT_PASSWORD", true],
   ])("a password from %s leaves access control as stored, on or off", async (_, fromEnv) => {
     const harness = await createHarness({ password: "secret-pass", passwordFromEnv: fromEnv });
     const off = { mode: "open", relayRequiresAuth: false };

@@ -536,7 +536,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       execFileSync("git", ["checkout", "-b", "contributor/feature"], { cwd: remoteCloneDir });
       writeFileSync(join(remoteCloneDir, "file.txt"), "from-pr\n");
       writeFileSync(
-        join(remoteCloneDir, "paseo.json"),
+        join(remoteCloneDir, "concurrent.json"),
         JSON.stringify({ worktree: { setup: ['echo "setup ran" > setup.log'] } }),
       );
       execFileSync("git", ["add", "."], { cwd: remoteCloneDir });
@@ -938,22 +938,22 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(branches).toContain("hello-2");
     });
 
-    it("runs setup commands from paseo.json", async () => {
-      // Create paseo.json with setup commands
+    it("runs setup commands from concurrent.json", async () => {
+      // Create concurrent.json with setup commands
       const paseoConfig = {
         worktree: {
           setup: [
-            'echo "source=$PASEO_SOURCE_CHECKOUT_PATH" > setup.log',
-            'echo "root_alias=$PASEO_ROOT_PATH" >> setup.log',
-            'echo "worktree=$PASEO_WORKTREE_PATH" >> setup.log',
-            'echo "branch=$PASEO_BRANCH_NAME" >> setup.log',
-            'echo "port=$PASEO_WORKTREE_PORT" >> setup.log',
+            'echo "source=$CONCURRENT_SOURCE_CHECKOUT_PATH" > setup.log',
+            'echo "root_alias=$CONCURRENT_ROOT_PATH" >> setup.log',
+            'echo "worktree=$CONCURRENT_WORKTREE_PATH" >> setup.log',
+            'echo "branch=$CONCURRENT_BRANCH_NAME" >> setup.log',
+            'echo "port=$CONCURRENT_WORKTREE_PORT" >> setup.log',
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
-      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json"], {
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
+      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json"], {
         cwd: repoDir,
       });
 
@@ -993,7 +993,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         { mode: 0o755 },
       );
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           worktree: {
             setup: [
@@ -1008,14 +1008,14 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         worktreePath: repoDir,
         branchName: "main",
         runtimeEnv: {
-          PASEO_SOURCE_CHECKOUT_PATH: repoDir,
-          PASEO_ROOT_PATH: repoDir,
-          PASEO_WORKTREE_PATH: repoDir,
-          PASEO_BRANCH_NAME: "main",
-          PASEO_WORKTREE_PORT: "12345",
+          CONCURRENT_SOURCE_CHECKOUT_PATH: repoDir,
+          CONCURRENT_ROOT_PATH: repoDir,
+          CONCURRENT_WORKTREE_PATH: repoDir,
+          CONCURRENT_BRANCH_NAME: "main",
+          CONCURRENT_WORKTREE_PORT: "12345",
         },
         prepareCommand: async ({ command, env }) => {
-          seen.push(`${command} ${env.PASEO_BRANCH_NAME}`);
+          seen.push(`${command} ${env.CONCURRENT_BRANCH_NAME}`);
           if (command.startsWith("echo refused")) throw new Error("not in this workspace");
           return { env: { ...env, HOOK_MARK: "prepared" }, wrap: [launcher, "--profile", "a b"] };
         },
@@ -1048,7 +1048,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       // Node refuses a null byte in an argument before it starts the process, as the SDK refuses a
       // line break for a Windows cmd.exe launch.
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({ worktree: { setup: "echo a\0b" } }),
       );
       const events: string[] = [];
@@ -1056,11 +1056,11 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         worktreePath: repoDir,
         branchName: "main",
         runtimeEnv: {
-          PASEO_SOURCE_CHECKOUT_PATH: repoDir,
-          PASEO_ROOT_PATH: repoDir,
-          PASEO_WORKTREE_PATH: repoDir,
-          PASEO_BRANCH_NAME: "main",
-          PASEO_WORKTREE_PORT: "12345",
+          CONCURRENT_SOURCE_CHECKOUT_PATH: repoDir,
+          CONCURRENT_ROOT_PATH: repoDir,
+          CONCURRENT_WORKTREE_PATH: repoDir,
+          CONCURRENT_BRANCH_NAME: "main",
+          CONCURRENT_WORKTREE_PORT: "12345",
         },
         signal: new AbortController().signal,
         onEvent: (event) => events.push(event.type),
@@ -1078,14 +1078,14 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(events).toEqual(["command_started", "output", "command_completed"]);
     });
 
-    it("runs string setup scripts from paseo.json as a single shell command", async () => {
+    it("runs string setup scripts from concurrent.json as a single shell command", async () => {
       const paseoConfig = {
         worktree: {
           setup: 'greeting="hello from string setup"\necho "$greeting" > setup.log',
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add string setup"], {
         cwd: repoDir,
       });
@@ -1123,7 +1123,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       const bashEnvPath = join(home, "bash-env");
       writeFileSync(bashEnvPath, "export PATH=/usr/bin:/bin\n");
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           worktree: {
             setup: "command -v paseo-shim >/dev/null && paseo-shim ok > setup-path.log",
@@ -1143,11 +1143,11 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
           worktreePath: repoDir,
           branchName: "main",
           runtimeEnv: {
-            PASEO_SOURCE_CHECKOUT_PATH: repoDir,
-            PASEO_ROOT_PATH: repoDir,
-            PASEO_WORKTREE_PATH: repoDir,
-            PASEO_BRANCH_NAME: "main",
-            PASEO_WORKTREE_PORT: "12345",
+            CONCURRENT_SOURCE_CHECKOUT_PATH: repoDir,
+            CONCURRENT_ROOT_PATH: repoDir,
+            CONCURRENT_WORKTREE_PATH: repoDir,
+            CONCURRENT_BRANCH_NAME: "main",
+            CONCURRENT_WORKTREE_PORT: "12345",
           },
         });
       } finally {
@@ -1173,7 +1173,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
 
     it("treats blank lifecycle strings as empty", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           worktree: {
             setup: " \n\t ",
@@ -1188,7 +1188,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
 
     it("filters non-string and blank entries from lifecycle arrays", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           worktree: {
             setup: [
@@ -1198,10 +1198,10 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
               'echo "second" >> setup-array.log',
             ],
             teardown: [
-              'echo "first" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown-array.log"',
+              'echo "first" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-array.log"',
               null,
               "",
-              'echo "second" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown-array.log"',
+              'echo "second" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-array.log"',
             ],
           },
         }),
@@ -1212,8 +1212,8 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         'echo "second" >> setup-array.log',
       ]);
       expect(await getWorktreeTeardownCommands(repoDir)).toEqual([
-        'echo "first" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown-array.log"',
-        'echo "second" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown-array.log"',
+        'echo "first" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-array.log"',
+        'echo "second" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-array.log"',
       ]);
     });
 
@@ -1223,9 +1223,9 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
           setup: ['echo "setup ran" > setup.log'],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
-      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json"], {
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
+      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json"], {
         cwd: repoDir,
       });
 
@@ -1248,8 +1248,8 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
           setup: ['echo "first line"; echo "second line" 1>&2'],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add streaming setup"], {
         cwd: repoDir,
       });
@@ -1288,7 +1288,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         branchName: result.branchName,
       });
 
-      expect(second.PASEO_WORKTREE_PORT).toBe(first.PASEO_WORKTREE_PORT);
+      expect(second.CONCURRENT_WORKTREE_PORT).toBe(first.CONCURRENT_WORKTREE_PORT);
     });
 
     it("fails runtime env resolution when persisted port is in use", async () => {
@@ -1305,7 +1305,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         worktreePath: result.worktreePath,
         branchName: result.branchName,
       });
-      const port = Number(env.PASEO_WORKTREE_PORT);
+      const port = Number(env.CONCURRENT_WORKTREE_PORT);
 
       const server = net.createServer();
       await new Promise<void>((resolve, reject) => {
@@ -1331,7 +1331,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       });
     });
 
-    it("reads worktree terminal specs from paseo.json with optional name", async () => {
+    it("reads worktree terminal specs from concurrent.json with optional name", async () => {
       const paseoConfig = {
         worktree: {
           terminals: [
@@ -1340,7 +1340,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
 
       expect(await getWorktreeTerminalSpecs(repoDir)).toEqual([
         { name: "Dev Server", command: "npm run dev" },
@@ -1360,7 +1360,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
 
       expect(await getWorktreeTerminalSpecs(repoDir)).toEqual([
         { name: "Watch", command: "npm run watch" },
@@ -1370,7 +1370,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
 
     it("parses omitted script type as a plain script", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           scripts: {
             typecheck: {
@@ -1392,7 +1392,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
 
     it("parses service scripts and preserves optional port", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           scripts: {
             server: {
@@ -1418,7 +1418,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
 
     it("ignores invalid script entries gracefully", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           scripts: {
             valid: {
@@ -1453,9 +1453,9 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       );
     });
 
-    it("seeds an uncommitted paseo.json from the main repo into a new worktree", async () => {
+    it("seeds an uncommitted concurrent.json from the main repo into a new worktree", async () => {
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({ scripts: { dev: { command: "echo hi" } } }),
       );
 
@@ -1467,22 +1467,22 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         paseoHome,
       });
 
-      const worktreeConfigPath = join(result.worktreePath, "paseo.json");
+      const worktreeConfigPath = join(result.worktreePath, "concurrent.json");
       expect(existsSync(worktreeConfigPath)).toBe(true);
       expect(JSON.parse(readFileSync(worktreeConfigPath, "utf8"))).toEqual({
         scripts: { dev: { command: "echo hi" } },
       });
     });
 
-    it("keeps a new worktree clean when its upstream ref has a newer paseo.json", async () => {
+    it("keeps a new worktree clean when its upstream ref has a newer concurrent.json", async () => {
       const remoteDir = join(tempDir, "remote.git");
       const updaterDir = join(tempDir, "updater");
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({ worktree: { setup: "echo old" } }),
       );
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
-      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json"], {
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
+      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json"], {
         cwd: repoDir,
       });
       execFileSync("git", ["clone", "--bare", repoDir, remoteDir]);
@@ -1491,13 +1491,17 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       execFileSync("git", ["config", "user.email", "test@test.com"], { cwd: updaterDir });
       execFileSync("git", ["config", "user.name", "Test"], { cwd: updaterDir });
       writeFileSync(
-        join(updaterDir, "paseo.json"),
+        join(updaterDir, "concurrent.json"),
         JSON.stringify({ worktree: { setup: "echo new" } }),
       );
-      execFileSync("git", ["add", "paseo.json"], { cwd: updaterDir });
-      execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "update paseo.json"], {
-        cwd: updaterDir,
-      });
+      execFileSync("git", ["add", "concurrent.json"], { cwd: updaterDir });
+      execFileSync(
+        "git",
+        ["-c", "commit.gpgsign=false", "commit", "-m", "update concurrent.json"],
+        {
+          cwd: updaterDir,
+        },
+      );
       execFileSync("git", ["push", "origin", "main"], { cwd: updaterDir });
       execFileSync("git", ["fetch", "origin"], { cwd: repoDir });
 
@@ -1513,7 +1517,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         paseoHome,
       });
 
-      const worktreeConfigPath = join(result.worktreePath, "paseo.json");
+      const worktreeConfigPath = join(result.worktreePath, "concurrent.json");
       expect(JSON.parse(readFileSync(worktreeConfigPath, "utf8"))).toEqual({
         worktree: { setup: "echo new" },
       });
@@ -1525,19 +1529,19 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       ).toBe("");
     });
 
-    it("preserves a dangling paseo.json symlink from the selected ref", async () => {
-      const externalConfigPath = join(tempDir, "outside-paseo.json");
+    it("preserves a dangling concurrent.json symlink from the selected ref", async () => {
+      const externalConfigPath = join(tempDir, "outside-concurrent.json");
       execFileSync("git", ["checkout", "-b", "symlink-config"], { cwd: repoDir });
-      symlinkSync(externalConfigPath, join(repoDir, "paseo.json"));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      symlinkSync(externalConfigPath, join(repoDir, "concurrent.json"));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync(
         "git",
-        ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json symlink"],
+        ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json symlink"],
         { cwd: repoDir },
       );
       execFileSync("git", ["checkout", "main"], { cwd: repoDir });
       writeFileSync(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({ worktree: { setup: "echo source" } }),
       );
 
@@ -1553,7 +1557,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         paseoHome,
       });
 
-      const worktreeConfigPath = join(result.worktreePath, "paseo.json");
+      const worktreeConfigPath = join(result.worktreePath, "concurrent.json");
       expect(lstatSync(worktreeConfigPath).isSymbolicLink()).toBe(true);
       expect(readlinkSync(worktreeConfigPath)).toBe(externalConfigPath);
       expect(existsSync(externalConfigPath)).toBe(false);
@@ -1565,7 +1569,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       ).toBe("");
     });
 
-    it("creates a worktree without error when no paseo.json exists in the main repo", async () => {
+    it("creates a worktree without error when no concurrent.json exists in the main repo", async () => {
       const result = await createLegacyWorktreeForTest({
         cwd: repoDir,
         worktreeSlug: "no-config",
@@ -1574,7 +1578,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
         paseoHome,
       });
 
-      expect(existsSync(join(result.worktreePath, "paseo.json"))).toBe(false);
+      expect(existsSync(join(result.worktreePath, "concurrent.json"))).toBe(false);
     });
   });
 
@@ -1817,13 +1821,13 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(metadata).not.toBeNull();
 
       // A plain directory with a .git file pointing at a copied admin dir
-      // that holds a paseo/worktree.json. Git does not list it as a
+      // that holds a concurrent/worktree.json. Git does not list it as a
       // worktree, so the copied marker must not prove ownership.
       const fakeDir = join(tempDir, "fake-worktree");
       const fakeAdmin = join(tempDir, "fake-admin");
-      mkdirSync(join(fakeAdmin, "paseo"), { recursive: true });
+      mkdirSync(join(fakeAdmin, "concurrent"), { recursive: true });
       mkdirSync(fakeDir, { recursive: true });
-      writeFileSync(join(fakeAdmin, "paseo", "worktree.json"), JSON.stringify(metadata));
+      writeFileSync(join(fakeAdmin, "concurrent", "worktree.json"), JSON.stringify(metadata));
       writeFileSync(join(fakeDir, ".git"), `gitdir: ${fakeAdmin}\n`);
 
       const ownership = await isPaseoOwnedWorktreeCwd(fakeDir, { paseoHome });
@@ -1997,20 +2001,20 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(remaining.some((worktree) => worktree.path === created.worktreePath)).toBe(false);
     });
 
-    it("runs teardown commands from paseo.json before deleting a worktree", async () => {
+    it("runs teardown commands from concurrent.json before deleting a worktree", async () => {
       const paseoConfig = {
         worktree: {
           teardown: [
-            'echo "source=$PASEO_SOURCE_CHECKOUT_PATH" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
-            'echo "root_alias=$PASEO_ROOT_PATH" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
-            'echo "worktree=$PASEO_WORKTREE_PATH" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
-            'echo "branch=$PASEO_BRANCH_NAME" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
-            'echo "port=$PASEO_WORKTREE_PORT" >> "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'echo "source=$CONCURRENT_SOURCE_CHECKOUT_PATH" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'echo "root_alias=$CONCURRENT_ROOT_PATH" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'echo "worktree=$CONCURRENT_WORKTREE_PATH" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'echo "branch=$CONCURRENT_BRANCH_NAME" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'echo "port=$CONCURRENT_WORKTREE_PORT" >> "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add teardown commands"], {
         cwd: repoDir,
       });
@@ -2035,18 +2039,18 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(teardownLog).toContain(`root_alias=${repoDir}`);
       expect(teardownLog).toContain(`worktree=${created.worktreePath}`);
       expect(teardownLog).toContain("branch=teardown-branch");
-      expect(teardownLog).toContain(`port=${runtimeEnv.PASEO_WORKTREE_PORT}`);
+      expect(teardownLog).toContain(`port=${runtimeEnv.CONCURRENT_WORKTREE_PORT}`);
     });
 
-    it("runs string teardown scripts from paseo.json as a single shell command", async () => {
+    it("runs string teardown scripts from concurrent.json as a single shell command", async () => {
       const paseoConfig = {
         worktree: {
           teardown:
-            'cleanup_message="teardown string"\necho "$cleanup_message" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
+            'cleanup_message="teardown string"\necho "$cleanup_message" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add string teardown"], {
         cwd: repoDir,
       });
@@ -2062,21 +2066,21 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       await deletePaseoWorktree({ cwd: repoDir, worktreePath: created.worktreePath, paseoHome });
 
       expect(await getWorktreeTeardownCommands(repoDir)).toEqual([
-        'cleanup_message="teardown string"\necho "$cleanup_message" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown.log"',
+        'cleanup_message="teardown string"\necho "$cleanup_message" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown.log"',
       ]);
       expect(readFileSync(join(repoDir, "teardown.log"), "utf8").trim()).toBe("teardown string");
     });
 
-    it("omits PASEO_WORKTREE_PORT from teardown env when runtime metadata is missing", async () => {
+    it("omits CONCURRENT_WORKTREE_PORT from teardown env when runtime metadata is missing", async () => {
       const paseoConfig = {
         worktree: {
           teardown: [
-            'echo "port=${PASEO_WORKTREE_PORT-unset}" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown-port.log"',
+            'echo "port=${CONCURRENT_WORKTREE_PORT-unset}" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-port.log"',
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync(
         "git",
         ["-c", "commit.gpgsign=false", "commit", "-m", "add teardown port logging"],
@@ -2101,13 +2105,13 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       const paseoConfig = {
         worktree: {
           teardown: [
-            'echo "started" > "$PASEO_SOURCE_CHECKOUT_PATH/teardown-start.log"',
+            'echo "started" > "$CONCURRENT_SOURCE_CHECKOUT_PATH/teardown-start.log"',
             "echo boom 1>&2; exit 9",
           ],
         },
       };
-      writeFileSync(join(repoDir, "paseo.json"), JSON.stringify(paseoConfig));
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir });
+      writeFileSync(join(repoDir, "concurrent.json"), JSON.stringify(paseoConfig));
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir });
       execFileSync(
         "git",
         ["-c", "commit.gpgsign=false", "commit", "-m", "add failing teardown commands"],
@@ -2215,7 +2219,7 @@ describe.skipIf(isPlatform("win32"))("async worktree metadata", () => {
 
   it("rejects oversized metadata and named pipes without reading them whole", async () => {
     const root = mkdtempSync(join(tmpdir(), "worktree-metadata-admission-"));
-    mkdirSync(join(root, ".git", "paseo"), { recursive: true });
+    mkdirSync(join(root, ".git", "concurrent"), { recursive: true });
     try {
       const path = await getPaseoWorktreeMetadataPath(root);
       writeFileSync(path, JSON.stringify({ version: 1, baseRefName: "x".repeat(64 * 1024) }));

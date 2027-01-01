@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test, vi } from "vitest";
 import {
   applyWindowsNoDefaultCurrentDirectoryInExePath,
@@ -14,23 +15,23 @@ import { stripAppImageRuntimeEnv as stripFromProcess } from "../utils/spawn.js";
 
 describe("paseo env contract", () => {
   const ELECTRON_RUN_AS_NODE = "ELECTRON_RUN_AS_NODE";
-  const PASEO_NODE_ENV = "PASEO_NODE_ENV";
+  const CONCURRENT_NODE_ENV = "CONCURRENT_NODE_ENV";
   const baseEnv = {
     [ELECTRON_RUN_AS_NODE]: "1",
     ELECTRON_NO_ATTACH_CONSOLE: "1",
     NODE_ENV: "development",
     PATH: "/usr/bin",
-    PASEO_AGENT_ID: "agent-123",
-    PASEO_DESKTOP_MANAGED: "1",
-    [PASEO_NODE_ENV]: "production",
-    PASEO_SUPERVISED: "1",
+    CONCURRENT_AGENT_ID: "agent-123",
+    CONCURRENT_DESKTOP_MANAGED: "1",
+    [CONCURRENT_NODE_ENV]: "production",
+    CONCURRENT_SUPERVISED: "1",
     ESBUILD_BINARY_PATH: "/Applications/Paseo.app/Contents/Resources/app.asar.unpacked/esbuild",
   };
   const runtimeControlEnvKeys = [
     "ELECTRON_RUN_AS_NODE",
-    "PASEO_NODE_ENV",
-    "PASEO_DESKTOP_MANAGED",
-    "PASEO_SUPERVISED",
+    "CONCURRENT_NODE_ENV",
+    "CONCURRENT_DESKTOP_MANAGED",
+    "CONCURRENT_SUPERVISED",
     "ELECTRON_NO_ATTACH_CONSOLE",
     "ESBUILD_BINARY_PATH",
   ] as const;
@@ -43,10 +44,10 @@ describe("paseo env contract", () => {
       ELECTRON_NO_ATTACH_CONSOLE: "1",
       NODE_ENV: "development",
       PATH: "/usr/bin",
-      PASEO_DESKTOP_MANAGED: "1",
-      [PASEO_NODE_ENV]: "production",
-      PASEO_SUPERVISED: "1",
-      PASEO_AGENT_ID: "agent-123",
+      CONCURRENT_DESKTOP_MANAGED: "1",
+      [CONCURRENT_NODE_ENV]: "production",
+      CONCURRENT_SUPERVISED: "1",
+      CONCURRENT_AGENT_ID: "agent-123",
     });
   });
 
@@ -55,9 +56,9 @@ describe("paseo env contract", () => {
       ELECTRON_NO_ATTACH_CONSOLE: "1",
       ELECTRON_RUN_AS_NODE: "0",
       EXTRA_VALUE: "from-overlay",
-      PASEO_DESKTOP_MANAGED: "1",
-      PASEO_NODE_ENV: "test",
-      PASEO_SUPERVISED: "1",
+      CONCURRENT_DESKTOP_MANAGED: "1",
+      CONCURRENT_NODE_ENV: "test",
+      CONCURRENT_SUPERVISED: "1",
       PATH: "/custom/bin",
     });
 
@@ -65,17 +66,17 @@ describe("paseo env contract", () => {
       expect(env[key]).toBeUndefined();
     }
     expect(env.NODE_ENV).toBe("development");
-    expect(env.PASEO_AGENT_ID).toBe("agent-123");
+    expect(env.CONCURRENT_AGENT_ID).toBe("agent-123");
     expect(env.PATH).toBe("/custom/bin");
   });
 
   test.runIf(process.platform === "linux")("strips Paseo desktop metadata after overlays", () => {
     const env = createExternalProcessEnv(baseEnv, {
       CHROME_DESKTOP: "Paseo.desktop",
-      PASEO_DESKTOP_SANDBOX_REASON: "user namespaces available",
+      CONCURRENT_DESKTOP_SANDBOX_REASON: "user namespaces available",
     });
     expect(env.CHROME_DESKTOP).toBeUndefined();
-    expect(env.PASEO_DESKTOP_SANDBOX_REASON).toBeUndefined();
+    expect(env.CONCURRENT_DESKTOP_SANDBOX_REASON).toBeUndefined();
   });
 
   test("applies non-control overlays to external process env", () => {
@@ -89,17 +90,17 @@ describe("paseo env contract", () => {
   test("builds external command env without process.execPath special-casing", () => {
     const env = createExternalCommandProcessEnv(process.execPath, baseEnv, {
       ELECTRON_RUN_AS_NODE: "0",
-      PASEO_NODE_ENV: "test",
+      CONCURRENT_NODE_ENV: "test",
     });
 
     expect(env[ELECTRON_RUN_AS_NODE]).toBeUndefined();
     expect(env.NODE_ENV).toBe("development");
-    expect(env.PASEO_AGENT_ID).toBe("agent-123");
+    expect(env.CONCURRENT_AGENT_ID).toBe("agent-123");
     expect(env.PATH).toBe("/usr/bin");
     expect(env.ELECTRON_NO_ATTACH_CONSOLE).toBeUndefined();
-    expect(env.PASEO_DESKTOP_MANAGED).toBeUndefined();
-    expect(env[PASEO_NODE_ENV]).toBeUndefined();
-    expect(env.PASEO_SUPERVISED).toBeUndefined();
+    expect(env.CONCURRENT_DESKTOP_MANAGED).toBeUndefined();
+    expect(env[CONCURRENT_NODE_ENV]).toBeUndefined();
+    expect(env.CONCURRENT_SUPERVISED).toBeUndefined();
   });
 
   test("builds self node command with Electron node mode", () => {
@@ -112,17 +113,17 @@ describe("paseo env contract", () => {
     expect(command.env[ELECTRON_RUN_AS_NODE]).toBe("1");
     expect(command.env.CUSTOM).toBe("value");
     expect(command.env.ELECTRON_NO_ATTACH_CONSOLE).toBeUndefined();
-    expect(command.env.PASEO_DESKTOP_MANAGED).toBeUndefined();
-    expect(command.env[PASEO_NODE_ENV]).toBeUndefined();
-    expect(command.env.PASEO_SUPERVISED).toBeUndefined();
+    expect(command.env.CONCURRENT_DESKTOP_MANAGED).toBeUndefined();
+    expect(command.env[CONCURRENT_NODE_ENV]).toBeUndefined();
+    expect(command.env.CONCURRENT_SUPERVISED).toBeUndefined();
   });
 
   test("builds self node command env from the given env, not the daemon env", () => {
-    vi.stubEnv("PASEO_TEST_DAEMON_ONLY", "daemon");
+    vi.stubEnv("CONCURRENT_TEST_DAEMON_ONLY", "daemon");
     try {
       const command = buildSelfNodeCommand(["script.js"], { CUSTOM: "value", REMOVED: undefined });
 
-      expect(command.env.PASEO_TEST_DAEMON_ONLY).toBeUndefined();
+      expect(command.env.CONCURRENT_TEST_DAEMON_ONLY).toBeUndefined();
       expect(command.env.REMOVED).toBeUndefined();
       expect(command.env.CUSTOM).toBe("value");
       expect(command.env[ELECTRON_RUN_AS_NODE]).toBe("1");
@@ -175,10 +176,10 @@ describe("paseo env contract", () => {
 
   test("does not use user NODE_ENV as Paseo runtime mode", () => {
     expect(resolvePaseoNodeEnv({ NODE_ENV: "development" })).toBeUndefined();
-    expect(resolvePaseoNodeEnv({ NODE_ENV: "development", PASEO_NODE_ENV: "production" })).toBe(
-      "production",
-    );
-    expect(resolvePaseoNodeEnv({ NODE_ENV: "test", PASEO_NODE_ENV: "local" })).toBeUndefined();
+    expect(
+      resolvePaseoNodeEnv({ NODE_ENV: "development", CONCURRENT_NODE_ENV: "production" }),
+    ).toBe("production");
+    expect(resolvePaseoNodeEnv({ NODE_ENV: "test", CONCURRENT_NODE_ENV: "local" })).toBeUndefined();
   });
 
   test.runIf(process.platform === "linux")(
@@ -379,16 +380,16 @@ describe("stripAgentIdentityEnv", () => {
   test("removes per-agent Paseo identity variables without mutating the input", () => {
     const input = {
       HOME: "/home/alice",
-      PASEO_AGENT_ID: "agent-1",
-      PASEO_AGENT_CWD: "/repo",
-      PASEO_WORKSPACE_ID: "ws-1",
-      PASEO_CUSTOM: "keep",
+      CONCURRENT_AGENT_ID: "agent-1",
+      CONCURRENT_AGENT_CWD: "/repo",
+      CONCURRENT_WORKSPACE_ID: "ws-1",
+      CONCURRENT_CUSTOM: "keep",
     };
     expect(stripAgentIdentityEnv(input, { platform: "linux" })).toEqual({
       HOME: "/home/alice",
-      PASEO_CUSTOM: "keep",
+      CONCURRENT_CUSTOM: "keep",
     });
-    expect(input.PASEO_AGENT_ID).toBe("agent-1");
+    expect(input.CONCURRENT_AGENT_ID).toBe("agent-1");
   });
 
   test("matches identity variables case-insensitively on Windows", () => {
@@ -396,9 +397,9 @@ describe("stripAgentIdentityEnv", () => {
       stripAgentIdentityEnv(
         {
           HOME: "C:\\Users\\alice",
-          paseo_agent_id: "agent-1",
-          Paseo_Agent_Cwd: "C:\\repo",
-          PASEO_WORKSPACE_ID: "ws-1",
+          concurrent_agent_id: "agent-1",
+          Concurrent_Agent_Cwd: "C:\\repo",
+          CONCURRENT_WORKSPACE_ID: "ws-1",
         },
         { platform: "win32" },
       ),
