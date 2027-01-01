@@ -31,7 +31,7 @@ Default is cross-platform. Import `isWeb`, `isNative`, and `getIsElectron` from 
 | Hover-to-show UI        | `isHovered \|\| revealsWithoutHover` (`useRevealsWithoutHover()`) |
 | iOS or Android only     | `Platform.OS === "ios"` / `"android"`                             |
 
-Prefer `.web.*`, `.native.*`, and `.electron.*` (`PASEO_WEB_PLATFORM=electron`) over large `if` blocks. `onHoverIn`/`onHoverOut` fail on native iOS/iPad, and iPad Safari reports `isWeb`; use the `View` pattern in [docs/hover.md](docs/hover.md).
+Prefer `.web.*`, `.native.*`, and `.electron.*` (`CONCURRENT_WEB_PLATFORM=electron`) over large `if` blocks. `onHoverIn`/`onHoverOut` fail on native iOS/iPad, and iPad Safari reports `isWeb`; use the `View` pattern in [docs/hover.md](docs/hover.md).
 
 ## Docs index
 
