@@ -185,7 +185,7 @@ export declare function getPaseoClient(serverId: string): import("@getpaseo/clie
  * Open a URL using Paseo's unified link policy:
  * - HTTP(S) URLs open in the system browser
  * - custom app schemes (such as `vscode://` or `mailto:`) go through platform consent
- * - navigable `paseo://` links route inside Paseo
+ * - navigable `concurrent://` links route inside Concurrent
  * - blocked or malformed URLs are ignored
  */
 export declare function openExternalUrl(url: string): Promise<void>;

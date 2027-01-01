@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { WebSocket } from "ws";
 import net from "node:net";
@@ -58,7 +59,7 @@ function spawnRelayDevServer(port: number): ChildProcess {
       "--local",
       // Local execution still inherits production vars; exercise the local Durable Object.
       "--var",
-      "PASEO_RELAY_UPSTREAM:",
+      "CONCURRENT_RELAY_UPSTREAM:",
       "--ip",
       "127.0.0.1",
       "--port",

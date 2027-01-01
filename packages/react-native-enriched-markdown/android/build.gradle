@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 buildscript {
   ext.getExtOrDefault = {name ->
     return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties['EnrichedMarkdown_' + name]
@@ -94,9 +95,9 @@ if (consumerConfig.containsKey("enableMath")) {
 } else {
     enableMath = true
 }
-if (System.getenv("PASEO_FDROID_BUILD") == "1") {
+if (System.getenv("CONCURRENT_FDROID_BUILD") == "1") {
     if (enableMath) {
-        logger.lifecycle("[ReactNativeEnrichedMarkdown] F-Droid build (PASEO_FDROID_BUILD=1); disabling native RaTeX math.")
+        logger.lifecycle("[ReactNativeEnrichedMarkdown] F-Droid build (CONCURRENT_FDROID_BUILD=1); disabling native RaTeX math.")
     }
     enableMath = false
 }

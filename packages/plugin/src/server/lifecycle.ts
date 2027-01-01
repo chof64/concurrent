@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { AgentToolDefinition } from "./agent-tools.js";
 import type {
   AgentPermissionRequest,
@@ -101,8 +102,8 @@ export interface PluginTerminalCreateRequest {
   readonly workspaceId: string;
   readonly cwd: string;
   /**
-   * `agent`: an agent's Paseo tool. `script`: a `paseo.json` script or service. `worktree`: a
-   * `paseo.json` worktree terminal. `client`: everything else (the app, CLI, SDK, plugins).
+   * `agent`: an agent's Paseo tool. `script`: a `concurrent.json` script or service. `worktree`: a
+   * `concurrent.json` worktree terminal. `client`: everything else (the app, CLI, SDK, plugins).
    */
   readonly source: "client" | "agent" | "script" | "worktree";
   readonly name: string | null;
@@ -118,8 +119,8 @@ export interface PluginTerminalCreateRequest {
 }
 
 /**
- * A command Paseo is about to run outside a terminal: a `paseo.json` worktree setup or teardown
- * command, or the `servicePorts.portScript` that picks a service's port (from `paseo.json` or the
+ * A command Paseo is about to run outside a terminal: a `concurrent.json` worktree setup or teardown
+ * command, or the `servicePorts.portScript` that picks a service's port (from `concurrent.json` or the
  * daemon config).
  */
 export interface PluginCommandRunRequest {

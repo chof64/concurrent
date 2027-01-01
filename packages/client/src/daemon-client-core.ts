@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { appendFileChunk, type FileReadBuffer } from "./file-read-buffer.js";
 import {
   DiffStreamRouter,
@@ -83,6 +84,7 @@ import type { SessionEventSubscription, WSOutboundMessage } from "@getpaseo/prot
 import type { WirePath } from "@getpaseo/protocol/validation/unknown-variants";
 import type { LocalSpeechModel } from "@getpaseo/protocol/speech/rpc-schemas";
 import { CLIENT_CAPS, type ClientCapability } from "@getpaseo/protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import type { AgentAttentionNotificationPayload } from "@getpaseo/protocol/agent-attention-notification";
 import type { NotificationPreferences } from "@getpaseo/protocol/notification-preferences";
 import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
@@ -373,8 +375,6 @@ function compatibleBearerPassword(password: string | null): string | null {
 
 type HelloAuth =
   | { kind: "password"; password: string }
-  // COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
-  | { kind: "localCredential"; token: string }
   | { kind: "plugin"; pluginId?: string; payload?: Record<string, unknown> }
   | undefined;
 
@@ -611,12 +611,8 @@ function chooseConnectionAuth(config: DaemonClientConfig): {
   protocols?: string[];
 } {
   const password = normalizePassword(config.password);
-  // COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
-  const legacyLocalCredential = normalizePassword(config.legacyLocalCredential);
   let helloAuth: HelloAuth;
   if (password) helloAuth = { kind: "password", password };
-  else if (legacyLocalCredential)
-    helloAuth = { kind: "localCredential", token: legacyLocalCredential };
   else if (config.pluginAuth)
     helloAuth = {
       kind: "plugin",
@@ -631,7 +627,7 @@ function chooseConnectionAuth(config: DaemonClientConfig): {
   return {
     helloAuth,
     headers,
-    ...(compatibleBearer ? { protocols: [`paseo.bearer.${compatibleBearer}`] } : {}),
+    ...(compatibleBearer ? { protocols: [`concurrent.bearer.${compatibleBearer}`] } : {}),
   };
 }
 
@@ -786,9 +782,6 @@ export interface DaemonClientConfig {
   acceptServerId?: (serverId: string) => boolean;
   /** Expected daemon public key; verified against hello.challenge before signing. */
   pinnedDaemonPublicKeyB64?: string;
-  // COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
-  // Client-only upgrade auth for already-running pre-IPC password-protected daemons.
-  legacyLocalCredential?: string;
   /** Optional plugin-defined credential payload sent as `hello.auth` with `kind: "plugin"`. */
   pluginAuth?: { pluginId?: string; payload?: Record<string, unknown> };
   authHeader?: string;
@@ -10064,7 +10057,8 @@ export class DaemonClientCore {
           : {}),
         clientId: this.config.clientId,
         clientType: this.config.clientType ?? "cli",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         ...(auth ? { auth } : {}),
         ...(keypair ? { device: this.buildHelloDevicePayload(keypair) } : {}),
         ...(invite ? { invite } : {}),
@@ -10816,6 +10810,18 @@ export class DaemonClientCore {
   }
 
   private applyServerInfo(serverInfo: ServerInfoStatusPayload): boolean {
+    // Product gate: only Concurrent daemons are accepted. Anything else (a Paseo
+    // daemon or a pre-independence build) ends the attempt instead of connecting.
+    if (
+      serverInfo.protocolVersion !== WS_PROTOCOL_VERSION ||
+      serverInfo.product !== CONCURRENT_PRODUCT_ID
+    ) {
+      this.failDeviceAuthHandshake(
+        "Incompatible daemon: this host is not running a compatible Concurrent daemon",
+        "DAEMON_IDENTITY_MISMATCH",
+      );
+      return false;
+    }
     const expectedServerId = this.signedChallengeServerId ?? this.resolvePinnedServerId();
     if (expectedServerId !== null && serverInfo.serverId !== expectedServerId) {
       this.failDeviceAuthHandshake("Daemon serverId mismatch", "DAEMON_IDENTITY_MISMATCH");

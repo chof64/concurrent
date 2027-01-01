@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { PaseoApi } from "@getpaseo/client";
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
 import type { PluginRpcContract, PluginSubscriptionContract, PluginWireInput } from "../rpc.js";
@@ -62,7 +63,7 @@ export interface PluginServerHost {
 export interface PluginServerContext extends PluginLifecycleRegistration {
   readonly host: PluginServerHost;
   /**
-   * This plugin's writable directory on this daemon, `<PASEO_HOME>/plugin-data/<pluginId>`. It
+   * This plugin's writable directory on this daemon, `<CONCURRENT_HOME>/plugin-data/<pluginId>`. It
    * exists before the server entry runs. Paseo keeps it across reload, disable and remove.
    */
   readonly dataDir: string;
