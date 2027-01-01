@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * Regressions on one supervised daemon:
@@ -58,7 +59,7 @@ import('node:fs').then(({appendFileSync}) => {
       }),
     );
   }
-  console.log("Test 1: start supervisor-entrypoint in dev mode with isolated PASEO_HOME");
+  console.log("Test 1: start supervisor-entrypoint in dev mode with isolated CONCURRENT_HOME");
 
   supervisorProcess = startDevSupervisor({ paseoHome, listen: host });
 

@@ -124,13 +124,11 @@ describe("runCli", () => {
   }, 30_000);
 
   it.each([
-    ["CONCURRENT_HOME", "empty", ""],
-    ["CONCURRENT_HOME", "whitespace", "   "],
-    ["PASEO_HOME", "empty", ""],
-    ["PASEO_HOME", "whitespace", "   "],
+    ["empty", ""],
+    ["whitespace", "   "],
   ])(
-    "leaves the working directory alone when %s is %s",
-    async (envKey, _label, homeValue) => {
+    "leaves the working directory alone when CONCURRENT_HOME is %s",
+    async (_label, homeValue) => {
       const root = mkdtempSync(path.join(tmpdir(), "paseo-cli-blank-home-"));
       const userHome = path.join(root, "user");
       const workingDirectory = path.join(root, "project");
@@ -140,15 +138,12 @@ describe("runCli", () => {
 
       try {
         // The client ID is written before the connection attempt, so no daemon is needed.
-        // The helper also uses `paseoHome` as the child's HOME, and presets a non-blank
-        // legacy PASEO_HOME that must be blanked too when the primary variable is under test.
         const result = await runPaseoCli(
           { paseoHome: userHome, workDir: workingDirectory },
           ["ls", "--host", "127.0.0.1:1"],
           {
             env: {
-              [envKey]: homeValue,
-              ...(envKey === "CONCURRENT_HOME" ? { PASEO_HOME: homeValue } : {}),
+              CONCURRENT_HOME: homeValue,
             },
             timeout: 25_000,
           },

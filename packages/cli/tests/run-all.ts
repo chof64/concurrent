@@ -6,7 +6,7 @@
  *
  * Runs all test phases as separate subprocesses with a bounded worker pool
  * so independent tests run concurrently. Each test file already isolates
- * its own daemon (ephemeral port + tmp PASEO_HOME), so parallelism is safe.
+ * its own daemon (ephemeral port + tmp CONCURRENT_HOME), so parallelism is safe.
  */
 
 import { spawn } from "child_process";
@@ -24,13 +24,13 @@ const repoRoot = join(__dirname, "..", "..", "..");
 const rootNodeModulesBin = join(repoRoot, "node_modules", ".bin");
 const args = process.argv.slice(2);
 const testEnvDefaults = {
-  PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: process.env.PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD ?? "0",
-  PASEO_DICTATION_ENABLED: process.env.PASEO_DICTATION_ENABLED ?? "0",
-  PASEO_VOICE_MODE_ENABLED: process.env.PASEO_VOICE_MODE_ENABLED ?? "0",
+  CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: process.env.CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD ?? "0",
+  CONCURRENT_DICTATION_ENABLED: process.env.CONCURRENT_DICTATION_ENABLED ?? "0",
+  CONCURRENT_VOICE_MODE_ENABLED: process.env.CONCURRENT_VOICE_MODE_ENABLED ?? "0",
 };
 
 const DEFAULT_CONCURRENCY = 4;
-const concurrencyEnv = process.env.PASEO_CLI_TEST_CONCURRENCY;
+const concurrencyEnv = process.env.CONCURRENT_CLI_TEST_CONCURRENCY;
 const parsedConcurrency = concurrencyEnv ? Number.parseInt(concurrencyEnv, 10) : NaN;
 const concurrency =
   Number.isFinite(parsedConcurrency) && parsedConcurrency > 0
@@ -43,11 +43,11 @@ function parsePositiveInt(value: string | undefined, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-const shardTotal = parsePositiveInt(process.env.PASEO_CLI_TEST_SHARD_TOTAL, 1);
-const shardIndexRaw = parsePositiveInt(process.env.PASEO_CLI_TEST_SHARD, 1);
+const shardTotal = parsePositiveInt(process.env.CONCURRENT_CLI_TEST_SHARD_TOTAL, 1);
+const shardIndexRaw = parsePositiveInt(process.env.CONCURRENT_CLI_TEST_SHARD, 1);
 if (shardIndexRaw < 1 || shardIndexRaw > shardTotal) {
   throw new Error(
-    `PASEO_CLI_TEST_SHARD=${shardIndexRaw} out of range for SHARD_TOTAL=${shardTotal}`,
+    `CONCURRENT_CLI_TEST_SHARD=${shardIndexRaw} out of range for SHARD_TOTAL=${shardTotal}`,
   );
 }
 const shardIndex = shardIndexRaw - 1;
@@ -204,15 +204,16 @@ async function runSingleTest(testFile: string): Promise<TestOutcome> {
       const proc = spawn("npx", ["tsx", testPath], {
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+            Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
           ),
           HOME: osHome,
           USERPROFILE: osHome,
           PATH: [rootNodeModulesBin, process.env.PATH].filter(Boolean).join(delimiter),
           npm_config_cache: npmCache,
-          PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: testEnvDefaults.PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD,
-          PASEO_DICTATION_ENABLED: testEnvDefaults.PASEO_DICTATION_ENABLED,
-          PASEO_VOICE_MODE_ENABLED: testEnvDefaults.PASEO_VOICE_MODE_ENABLED,
+          CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD:
+            testEnvDefaults.CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD,
+          CONCURRENT_DICTATION_ENABLED: testEnvDefaults.CONCURRENT_DICTATION_ENABLED,
+          CONCURRENT_VOICE_MODE_ENABLED: testEnvDefaults.CONCURRENT_VOICE_MODE_ENABLED,
         },
         stdio: ["ignore", "pipe", "pipe"],
       });

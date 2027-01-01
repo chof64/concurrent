@@ -53,6 +53,8 @@ async function startFakeHost(state: HostState) {
           type: "status",
           payload: {
             status: "server_info",
+            protocolVersion: 2,
+            product: "concurrent",
             serverId: "srv_cli_access_test",
             passwordConfigured: state.passwordConfigured,
             features: {
@@ -257,7 +259,7 @@ describe("access policy commands", () => {
   beforeEach(async () => {
     home = await mkdtemp(path.join(tmpdir(), "paseo-cli-access-"));
     // A `--host` command keeps its client id in the caller's home.
-    vi.stubEnv("PASEO_HOME", home);
+    vi.stubEnv("CONCURRENT_HOME", home);
   });
 
   afterEach(async () => {

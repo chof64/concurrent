@@ -4,17 +4,17 @@ import { createIsolatedTestDaemonEnv } from "../../../server/src/test-utils/isol
 
 /** What every test daemon runs with: no relay, and speech off unless the shell turns it on. */
 export const TEST_DAEMON_ENV_DEFAULTS: Record<string, string> = {
-  PASEO_RELAY_ENABLED: "false",
-  PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: process.env.PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD ?? "0",
-  PASEO_DICTATION_ENABLED: process.env.PASEO_DICTATION_ENABLED ?? "0",
-  PASEO_VOICE_MODE_ENABLED: process.env.PASEO_VOICE_MODE_ENABLED ?? "0",
+  CONCURRENT_RELAY_ENABLED: "false",
+  CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: process.env.CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD ?? "0",
+  CONCURRENT_DICTATION_ENABLED: process.env.CONCURRENT_DICTATION_ENABLED ?? "0",
+  CONCURRENT_VOICE_MODE_ENABLED: process.env.CONCURRENT_VOICE_MODE_ENABLED ?? "0",
 };
 
 /** `base` without inherited daemon settings, so a child only gets what a test passes. */
 export function envWithoutDaemonEnv(base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   return Object.fromEntries(
     Object.entries(base).filter(
-      ([key]) => !key.startsWith("PASEO_") && !key.startsWith("CONCURRENT_"),
+      ([key]) => !key.startsWith("CONCURRENT_") && !key.startsWith("CONCURRENT_"),
     ),
   );
 }
@@ -24,8 +24,8 @@ export function isolatedDaemonEnv(input: { paseoHome: string; listen: string }):
   return {
     ...createIsolatedTestDaemonEnv(envWithoutDaemonEnv(), input.paseoHome),
     ...TEST_DAEMON_ENV_DEFAULTS,
-    PASEO_HOME: input.paseoHome,
-    PASEO_LISTEN: input.listen,
+    CONCURRENT_HOME: input.paseoHome,
+    CONCURRENT_LISTEN: input.listen,
     CI: "true",
   };
 }

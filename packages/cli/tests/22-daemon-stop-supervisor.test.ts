@@ -34,7 +34,7 @@ async function readLockPid(): Promise<number | null> {
 }
 
 try {
-  console.log("Test 1: start supervisor-entrypoint in dev mode with isolated PASEO_HOME");
+  console.log("Test 1: start supervisor-entrypoint in dev mode with isolated CONCURRENT_HOME");
   await waitUntil(
     async () => (await readDaemonStatus()).localDaemon === "running",
     "daemon did not become running in time",

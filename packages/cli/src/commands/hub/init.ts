@@ -117,7 +117,7 @@ export async function runHubGuidedSetup(
   state: HubGuidedSetupState = {},
 ): Promise<void> {
   requireInteractiveTerminal(environment);
-  intro("Set up Paseo Hub");
+  intro("Set up Concurrent Hub");
 
   const cwd = environment.cwd();
   const activeLogin = environment.credentials.active();
@@ -208,7 +208,7 @@ export async function continueHubGuidedSetup(
   } else if (
     await requiredConfirm(
       environment,
-      "Connect this daemon to Paseo Hub?\n\nConnecting lets Hub identify this daemon and show whether it is online.\nIt does not allow Hub to create workspaces or run agents.",
+      "Connect this daemon to Concurrent Hub?\n\nConnecting lets Hub identify this daemon and show whether it is online.\nIt does not allow Hub to create workspaces or run agents.",
       true,
     )
   ) {
@@ -245,7 +245,7 @@ async function ensureLogin(
     initialValue:
       activeOrigin === undefined || activeOrigin === DEFAULT_HUB_ORIGIN ? "hosted" : "custom",
     options: [
-      { value: "hosted", label: "hub.paseo.sh" },
+      { value: "hosted", label: "hub.concurrent.invalid" },
       { value: "custom", label: "Custom endpoint…" },
     ],
   });
@@ -256,7 +256,7 @@ async function ensureLogin(
           message: "Custom Hub URL",
           initialValue:
             activeOrigin === undefined || activeOrigin === DEFAULT_HUB_ORIGIN
-              ? (environment.env.CONCURRENT_HUB_URL ?? environment.env.PASEO_HUB_URL)
+              ? environment.env.CONCURRENT_HUB_URL
               : activeOrigin,
           validate(value) {
             try {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import { isCompleteGitRemote } from "@getpaseo/protocol/git-remote";
 import { connectToDaemon } from "../utils/client.js";
@@ -52,7 +53,7 @@ export async function runCloneCommand(
     throw cmdError(
       "UNSUPPORTED_BY_HOST",
       "This daemon does not support cloning GitHub repos.",
-      "Update the host to a newer Paseo version.",
+      "Update the host to a newer Concurrent version.",
     );
   }
 

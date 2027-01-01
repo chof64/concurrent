@@ -15,7 +15,7 @@ import { join } from "path";
 const TARGET_AGENT_ID = "11111111-2222-4333-8444-555555555555";
 
 /**
- * A PASEO_HOME whose archive-inclusive agent listing overflows one page.
+ * A CONCURRENT_HOME whose archive-inclusive agent listing overflows one page.
  * `fetch_agents` answers at most 200 entries, so the older unarchived agent
  * sits behind 201 newer archived ones and never appears on the first page.
  */

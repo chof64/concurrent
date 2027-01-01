@@ -1,7 +1,5 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
-import { readFileSync } from "node:fs";
 import { hostname } from "node:os";
-import path from "node:path";
 import {
   createFileDeviceKeyStore,
   createLeanHostClient,
@@ -12,7 +10,6 @@ import {
 import type { HelloClientInfo, HelloClientPlatform } from "@getpaseo/protocol/daemon-clients";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import {
-  readDaemonInstance,
   waitForDaemonReady,
   resolvePaseoHome,
   readProductEnv,
@@ -20,10 +17,6 @@ import {
 } from "@getpaseo/server/daemon-files";
 import { describeDaemonTarget, type DaemonTarget } from "./daemon-target.js";
 export type { DaemonTarget } from "./daemon-target.js";
-import {
-  normalizeLoopbackToLocalhost,
-  parseConnectionUri,
-} from "@getpaseo/protocol/daemon-endpoints";
 import { getOrCreateCliClientId } from "./client-id.js";
 import { resolveCliVersion } from "../version.js";
 
@@ -127,7 +120,6 @@ function resolveDaemonPasswordFromTarget(
   target: ReturnType<typeof parseHostTarget>,
 ): string | undefined {
   if (target.password) return target.password;
-  // COMPAT(paseoEnvFallback): readProductEnv prefers CONCURRENT_PASSWORD over PASEO_PASSWORD.
   const fromEnv = readProductEnv(process.env, "PASSWORD");
   return fromEnv && fromEnv.length > 0 ? fromEnv : undefined;
 }
@@ -139,53 +131,6 @@ export function shouldAttachCliDeviceKeyStore(input: {
 }): boolean {
   if (input.hasOwnerEndpoint) return false;
   return Boolean(input.invite) || !input.password;
-}
-
-// COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
-// Client-only fallback for authenticating against an already-running pre-IPC daemon
-// whose concurrent.pid publishes `listen` with no `ownerEndpoint` (status, stop --keep-terminals,
-// restart, and Desktop auto-upgrade version probing). New daemons never accept this token.
-const LEGACY_LOCAL_CREDENTIAL_PATTERN = /^[A-Za-z0-9_-]{43}$/;
-
-function readLegacyLocalCredential(home: string): string | undefined {
-  try {
-    const token = readFileSync(path.join(home, "local-credential"), "utf8").trim();
-    return LEGACY_LOCAL_CREDENTIAL_PATTERN.test(token) ? token : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function normalizeLegacyTarget(target: string): string | null {
-  try {
-    const trimmed = target.trim();
-    if (trimmed.startsWith("tcp://")) {
-      const parsed = parseConnectionUri(trimmed);
-      const endpoint = parsed.isIpv6
-        ? `[${parsed.host}]:${parsed.port}`
-        : `${parsed.host}:${parsed.port}`;
-      return normalizeLoopbackToLocalhost(endpoint);
-    }
-    if (trimmed.startsWith("unix://") || trimmed.startsWith("pipe://")) return trimmed;
-    if (trimmed.startsWith("/")) return `unix://${trimmed}`;
-    if (trimmed.startsWith("\\\\.\\pipe\\")) return `pipe://${trimmed}`;
-    if (/^\d+$/.test(trimmed)) return `localhost:${trimmed}`;
-    return normalizeLoopbackToLocalhost(trimmed);
-  } catch {
-    return null;
-  }
-}
-
-async function resolveLegacyLocalCredentialForPreIpcEndpoint(
-  home: string,
-  host: string,
-): Promise<string | undefined> {
-  const instance = await readDaemonInstance(home).catch(() => null);
-  if (!instance || instance.ownerEndpoint || !instance.listen) return undefined;
-  const selected = normalizeLegacyTarget(host);
-  const listening = normalizeLegacyTarget(instance.listen);
-  if (!selected || !listening || selected !== listening) return undefined;
-  return readLegacyLocalCredential(home);
 }
 
 function mapNodePlatform(platform: NodeJS.Platform): HelloClientPlatform {
@@ -219,8 +164,6 @@ function resolveCliClientInfo(): HelloClientInfo {
 async function connectSelectedDaemon(options: ConnectOptions): Promise<DaemonClient> {
   const timeout = options.timeout ?? defaultConnectTimeout(options.target);
   const home = resolveClientPaseoHome(options.target);
-  // COMPAT(ownerIpc): added in v0.21.4, remove after 2027-06-15.
-  // Already running pre-IPC supervisors publish only listen (no ownerEndpoint).
   // Never retry a failed owner socket over TCP.
   const target =
     options.target.kind === "instance"
@@ -230,13 +173,6 @@ async function connectSelectedDaemon(options: ConnectOptions): Promise<DaemonCli
   const parsedTarget = target.ownerEndpoint ? null : parseHostTarget(host);
   const password = parsedTarget ? resolveDaemonPasswordFromTarget(parsedTarget) : undefined;
   const invite = parsedTarget?.kind === "socket" ? parsedTarget.invite : undefined;
-  let legacyLocalCredential: string | undefined;
-  if (!target.ownerEndpoint && !password) {
-    legacyLocalCredential =
-      options.target.kind === "instance"
-        ? readLegacyLocalCredential(home)
-        : await resolveLegacyLocalCredentialForPreIpcEndpoint(home, host);
-  }
   const client = createLeanHostClient(host, {
     clientId: await getOrCreateCliClientId(home),
     clientType: "cli",
@@ -247,7 +183,6 @@ async function connectSelectedDaemon(options: ConnectOptions): Promise<DaemonCli
       [CLIENT_CAPS.workspaceArchiveWarnings]: true,
     },
     ...(password ? { password } : {}),
-    ...(legacyLocalCredential ? { legacyLocalCredential } : {}),
     // Owner IPC admits without a key; password-only CLI commands stay stateless instead of
     // silently enrolling a lasting device key, while invite and key-auth flows use the key store.
     // An invite enrolls a new key, so one home can move to another account on a host.

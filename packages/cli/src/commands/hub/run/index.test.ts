@@ -140,7 +140,7 @@ describe("Hub manual run", () => {
   it("reads the prompt from a file and takes explicit Hub authority and project", async () => {
     const hub = await startHub();
     const cli = harness({
-      env: { PASEO_HUB_URL: hub.origin, PASEO_HUB_API_KEY: "env-secret" },
+      env: { CONCURRENT_HUB_URL: hub.origin, CONCURRENT_HUB_API_KEY: "env-secret" },
       login: { origin: "https://other.test", credential: "stored-secret" },
     });
     const directory = await mkdtemp(path.join(tmpdir(), "paseo-hub-run-"));
@@ -250,7 +250,9 @@ legacy_multistep:
     const hub = await startHub({
       list: problem(403, "insufficient_scope", "Insufficient scope"),
     });
-    const cli = harness({ env: { PASEO_HUB_URL: hub.origin, PASEO_HUB_API_KEY: "ci-secret" } });
+    const cli = harness({
+      env: { CONCURRENT_HUB_URL: hub.origin, CONCURRENT_HUB_API_KEY: "ci-secret" },
+    });
 
     await cli.run("deploy", undefined, { input: ["environment=staging"], json: true });
 
@@ -380,13 +382,13 @@ legacy_multistep:
 
   it("offers a safe retry when Hub cannot be reached", async () => {
     const cli = harness({
-      env: { PASEO_HUB_URL: "http://127.0.0.1:1", PASEO_HUB_API_KEY: "secret" },
+      env: { CONCURRENT_HUB_URL: "http://127.0.0.1:1", CONCURRENT_HUB_API_KEY: "secret" },
     });
 
     const error = await rejectsWith(
       cli.run("deploy", undefined, { deliveryKey: "build-42" }),
       "HUB_NETWORK_ERROR",
-      /Could not reach Paseo Hub at http:\/\/127\.0\.0\.1:1/u,
+      /Could not reach Concurrent Hub at http:\/\/127\.0\.0\.1:1/u,
     );
 
     assert.match(error.details ?? "", /--delivery-key build-42/u);
@@ -404,7 +406,7 @@ legacy_multistep:
   });
 
   it("points at hub login when there is no credential", async () => {
-    const cli = harness({ env: { PASEO_HUB_URL: "https://hub.test" } });
+    const cli = harness({ env: { CONCURRENT_HUB_URL: "https://hub.test" } });
 
     await rejectsWith(
       cli.run("deploy", undefined),
@@ -550,7 +552,9 @@ legacy_multistep:
       list: problem(403, "insufficient_scope", "Insufficient scope"),
       run: problem(503, "infrastructure_unavailable", "Service unavailable"),
     });
-    const cli = harness({ env: { PASEO_HUB_URL: hub.origin, PASEO_HUB_API_KEY: "ci-secret" } });
+    const cli = harness({
+      env: { CONCURRENT_HUB_URL: hub.origin, CONCURRENT_HUB_API_KEY: "ci-secret" },
+    });
 
     await assert.rejects(cli.run("deploy", undefined, { input: ["a=b"], json: true }));
 

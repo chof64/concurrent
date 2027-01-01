@@ -10,7 +10,7 @@
  * - a dead owner: a reachable worker the home does not own is left running
  * - a live owner, forced: its whole tree dies, including detached process groups
  *
- * Each case has its own PASEO_HOME.
+ * Each case has its own CONCURRENT_HOME.
  */
 
 import assert from "node:assert";
@@ -37,7 +37,9 @@ async function withHome(name: string, run: (home: string) => Promise<void>): Pro
 }
 
 async function paseo(home: string, args: string[]) {
-  const result = await runLocalPaseo([...args, "--home", home, "--json"], { PASEO_HOME: home });
+  const result = await runLocalPaseo([...args, "--home", home, "--json"], {
+    CONCURRENT_HOME: home,
+  });
   assert.strictEqual(
     result.exitCode,
     0,
@@ -71,7 +73,7 @@ function spawnBystander(home: string, args: string[] = []) {
         `setTimeout(() => {}, 120_000);`,
       ...args,
     ],
-    { env: { ...envWithoutDaemonEnv(), PASEO_HOME: home }, stdio: "ignore" },
+    { env: { ...envWithoutDaemonEnv(), CONCURRENT_HOME: home }, stdio: "ignore" },
   );
   const { pid } = child;
   assert(pid, "bystander process should have a pid");

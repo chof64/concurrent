@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -18,13 +19,13 @@ const eventsPath = join(paseoHome, "acp-events.jsonl");
 const resumePrompt = "Continue the interrupted test.";
 const watchDependencies = process.argv.includes("--dev-watch");
 const env = {
-  PASEO_HOME: paseoHome,
-  PASEO_NODE_INSPECT: "0",
-  PASEO_RELAY_ENABLED: "false",
-  PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
-  PASEO_DICTATION_ENABLED: "0",
-  PASEO_VOICE_MODE_ENABLED: "0",
-  PASEO_LOG_FORMAT: "json",
+  CONCURRENT_HOME: paseoHome,
+  CONCURRENT_NODE_INSPECT: "0",
+  CONCURRENT_RELAY_ENABLED: "false",
+  CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+  CONCURRENT_DICTATION_ENABLED: "0",
+  CONCURRENT_VOICE_MODE_ENABLED: "0",
+  CONCURRENT_LOG_FORMAT: "json",
 };
 
 type AcpEvent =
@@ -63,14 +64,14 @@ async function startSupervisor() {
       cwd: join(import.meta.dirname, watchDependencies ? "../../.." : ".."),
       env: {
         ...Object.fromEntries(
-          Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+          Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
         ),
         HOME: paseoHome,
         USERPROFILE: paseoHome,
         ...env,
         // The daemon binds a free port itself and publishes it in its PID record. A port the
         // test reserved and released could be taken by another test before the daemon binds it.
-        PASEO_LISTEN: "127.0.0.1:0",
+        CONCURRENT_LISTEN: "127.0.0.1:0",
         CI: "true",
       },
       stdio: ["ignore", "pipe", "pipe"],

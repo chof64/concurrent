@@ -5,13 +5,13 @@
  * A terminal worker survives an upgrade of the installation that started it. Two disposable
  * installations A and B (built dist, real copies of @getpaseo/server, @getpaseo/cli and
  * node-pty, every other dependency a symlink into this repo) each get their own CLI shim, so
- * each daemon's PASEO_CLI is a distinct path:
+ * each daemon's CONCURRENT_CLI is a distinct path:
  *
- * 1. A daemon from A runs its worker from a copy in $PASEO_HOME/terminal-worker/. After
+ * 1. A daemon from A runs its worker from a copy in $CONCURRENT_HOME/terminal-worker/. After
  *    `stop --keep-terminals` and moving A's node-pty, worker bundle and shell integration away,
  *    a daemon from B adopts the same worker and opens a new, working terminal in it with B's
  *    environment and CLI, while the first terminal keeps A's.
- * 2. Worker protocol versions (PASEO_TERMINAL_WORKER_PROTOCOL_OVERRIDE): protocols 0–7
+ * 2. Worker protocol versions (CONCURRENT_TERMINAL_WORKER_PROTOCOL_OVERRIDE): protocols 0–7
  *    are obsolete wires, so their programs/workers/copies are closed and a current
  *    worker serves new terminals. A truly newer protocol is left running, reported as
  *    terminal_worker_incompatible, and closed by `daemon stop`.
@@ -189,16 +189,18 @@ function run(
   extraEnv: Record<string, string> = {},
 ): Promise<RunResult> {
   const env = {
-    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_"))),
+    ...Object.fromEntries(
+      Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
+    ),
     HOME: cliHome,
     USERPROFILE: cliHome,
-    PASEO_HOME: paseoHome,
-    PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
-    PASEO_DICTATION_ENABLED: "0",
-    PASEO_VOICE_MODE_ENABLED: "0",
+    CONCURRENT_HOME: paseoHome,
+    CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+    CONCURRENT_DICTATION_ENABLED: "0",
+    CONCURRENT_VOICE_MODE_ENABLED: "0",
     // Each daemon hands its terminals its own installation's CLI.
-    PASEO_CLI: installation.shim,
-    PASEO_TEST_INSTALL: installation.name,
+    CONCURRENT_CLI: installation.shim,
+    CONCURRENT_TEST_INSTALL: installation.name,
     SHELL: "/bin/sh",
     ...extraEnv,
   };
@@ -369,7 +371,7 @@ async function leaveWorkerWithProtocol(
   name: string,
 ): Promise<{ terminal: { id: string; pid: number }; workerPid: number; runtime: string }> {
   await startDaemon(installation, {
-    PASEO_TERMINAL_WORKER_PROTOCOL_OVERRIDE: String(protocolVersion),
+    CONCURRENT_TERMINAL_WORKER_PROTOCOL_OVERRIDE: String(protocolVersion),
   });
   const terminal = await openTerminal(installation, name);
   const [worker] = workerRecords();
@@ -412,7 +414,7 @@ try {
     (await commandLineOf(firstWorker.pid)).includes(join(copyA, "terminal-worker.mjs")),
     "the worker runs the copy's bundle",
   );
-  assert.equal(await echoVariable(a, t1.id, "CLI1", "PASEO_CLI"), a.shim, "T1 has A's CLI");
+  assert.equal(await echoVariable(a, t1.id, "CLI1", "CONCURRENT_CLI"), a.shim, "T1 has A's CLI");
   console.log("✓ worker runs from", copyA, "\n");
 
   console.log("Test 2: B adopts the worker after A's runtime files are gone");
@@ -432,8 +434,8 @@ try {
   );
   assert((await terminalIds(b)).includes(t1.id), "T1 is listed by B");
   const t2 = await openTerminal(b, "t2");
-  assert.equal(await echoVariable(b, t2.id, "INSTALL2", "PASEO_TEST_INSTALL"), "B");
-  assert.equal(await echoVariable(b, t2.id, "CLI2", "PASEO_CLI"), b.shim, "T2 has B's CLI");
+  assert.equal(await echoVariable(b, t2.id, "INSTALL2", "CONCURRENT_TEST_INSTALL"), "B");
+  assert.equal(await echoVariable(b, t2.id, "CLI2", "CONCURRENT_CLI"), b.shim, "T2 has B's CLI");
   if (zsh) {
     // Creating a zsh terminal reads Paseo's integration from the worker's copy (A's is gone);
     // a missing file would have failed the create.
@@ -442,7 +444,11 @@ try {
   } else {
     console.log("  (zsh is not installed: the shell-integration check is skipped)");
   }
-  assert.equal(await echoVariable(b, t1.id, "CLI1AGAIN", "PASEO_CLI"), a.shim, "T1 keeps A's CLI");
+  assert.equal(
+    await echoVariable(b, t1.id, "CLI1AGAIN", "CONCURRENT_CLI"),
+    a.shim,
+    "T1 keeps A's CLI",
+  );
   console.log("✓ same worker, T2 uses B's environment, T1 still works\n");
 
   console.log("Test 3: daemon stop closes both terminals and deletes the copy");

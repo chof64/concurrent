@@ -74,7 +74,7 @@ const offlineHome = offlineDirs.paseoHome;
 const daemon = await startTestDaemon();
 const owner = (...args: string[]) => runLocalPaseo(["access", ...args, "--home", daemon.paseoHome]);
 const remote = (home: string, host: string, ...args: string[]) =>
-  runLocalPaseo([...args, "--host", host], { PASEO_HOME: home });
+  runLocalPaseo([...args, "--host", host], { CONCURRENT_HOME: home });
 const tcp = `tcp://127.0.0.1:${daemon.port}`;
 let restartedDaemon: Awaited<ReturnType<typeof startTestDaemon>> | null = null;
 
@@ -338,14 +338,14 @@ try {
       )?.devices;
 
       const envPasswordRun = await runLocalPaseo(["ls", "--host", tcp, "--json"], {
-        PASEO_HOME: passwordCliHome,
-        PASEO_PASSWORD: initialPassword,
+        CONCURRENT_HOME: passwordCliHome,
+        CONCURRENT_PASSWORD: initialPassword,
       });
       assert.strictEqual(envPasswordRun.exitCode, 0, envPasswordRun.stderr);
 
       const queryPasswordRun = await runLocalPaseo(
         ["ls", "--host", `${tcp}?password=${encodeURIComponent(initialPassword)}`, "--json"],
-        { PASEO_HOME: passwordCliHome },
+        { CONCURRENT_HOME: passwordCliHome },
       );
       assert.strictEqual(queryPasswordRun.exitCode, 0, queryPasswordRun.stderr);
 
@@ -373,16 +373,16 @@ try {
         "CLI must not silently authenticate with an enrolled device key after password-only use",
       );
       const stalePasswordAfterRotate = await runLocalPaseo(["ls", "--host", tcp, "--json"], {
-        PASEO_HOME: passwordCliHome,
-        PASEO_PASSWORD: initialPassword,
+        CONCURRENT_HOME: passwordCliHome,
+        CONCURRENT_PASSWORD: initialPassword,
       });
       assert.strictEqual(parseError(stalePasswordAfterRotate).code, "AUTH_FAILED");
 
       // A password is a way back in, so a remote CLI with no device key can turn access control on.
       const passwordOnly = (...args: string[]) =>
         runLocalPaseo(["access", ...args, "--host", tcp], {
-          PASEO_HOME: passwordCliHome,
-          PASEO_PASSWORD: rotatedPassword,
+          CONCURRENT_HOME: passwordCliHome,
+          CONCURRENT_PASSWORD: rotatedPassword,
         });
       for (const [command, mode] of [
         ["enable", "protected"],

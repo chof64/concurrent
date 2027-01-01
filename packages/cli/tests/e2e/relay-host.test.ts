@@ -58,7 +58,7 @@ function spawnRelayDevServer(port: number): ChildProcess {
       "--live-reload=false",
       "--show-interactive-dev-session=false",
       "--var",
-      "PASEO_RELAY_UPSTREAM:",
+      "CONCURRENT_RELAY_UPSTREAM:",
     ],
     {
       cwd: relayDir,
@@ -218,9 +218,9 @@ async function waitForDaemonRelayRegistered(offerUrl: string, timeoutMs = 30_000
     ctx = await createE2ETestContext({
       timeout: 60_000,
       env: {
-        PASEO_RELAY_ENABLED: "true",
-        PASEO_RELAY_ENDPOINT: relayEndpoint,
-        PASEO_RELAY_PUBLIC_ENDPOINT: relayEndpoint,
+        CONCURRENT_RELAY_ENABLED: "true",
+        CONCURRENT_RELAY_ENDPOINT: relayEndpoint,
+        CONCURRENT_RELAY_PUBLIC_ENDPOINT: relayEndpoint,
       },
     });
 
@@ -258,7 +258,7 @@ async function waitForDaemonRelayRegistered(offerUrl: string, timeoutMs = 30_000
 
     const relay = await ctx.paseo(["ls", "--json", "--host", offerUrl], {
       timeout: 30_000,
-      env: { PASEO_HOST: offerUrl },
+      env: { CONCURRENT_HOST: offerUrl },
     });
     expect(relay.exitCode, `relay ls failed: ${relay.stderr}\nstdout: ${relay.stdout}`).toBe(0);
     const relayAgents = JSON.parse(relay.stdout.trim() || "[]");

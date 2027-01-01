@@ -30,16 +30,16 @@ async function testStatus() {
   // Keep host-installed provider CLIs out so a slow runner cannot time out these checks.
   const emptyPath = await mkdtemp(join(tmpdir(), "concurrent status empty path "));
   const daemon = await startTestDaemon({
-    env: { PASEO_PASSWORD: "shared-secret", PATH: emptyPath },
+    env: { CONCURRENT_PASSWORD: "shared-secret", PATH: emptyPath },
   });
 
   try {
     {
       console.log("Test 1: local status uses the owner socket");
       const result = await runLocalPaseo(["daemon", "status", "--json"], {
-        PASEO_HOME: daemon.paseoHome,
-        PASEO_HOST: "",
-        PASEO_PASSWORD: "",
+        CONCURRENT_HOME: daemon.paseoHome,
+        CONCURRENT_HOST: "",
+        CONCURRENT_PASSWORD: "",
       });
 
       assert.strictEqual(result.exitCode, 0, "status should still succeed");
@@ -56,8 +56,8 @@ async function testStatus() {
     {
       console.log("Test 2: local IPC ignores stale network credentials");
       const result = await runLocalPaseo(["daemon", "status", "--json"], {
-        PASEO_HOME: daemon.paseoHome,
-        PASEO_PASSWORD: "wrong-secret",
+        CONCURRENT_HOME: daemon.paseoHome,
+        CONCURRENT_PASSWORD: "wrong-secret",
       });
       assert.strictEqual(result.exitCode, 0, result.stderr);
       assert.strictEqual(JSON.parse(result.stdout).connectedDaemon, "reachable");
@@ -65,14 +65,14 @@ async function testStatus() {
     {
       console.log("Test 3: explicit TCP uses network authentication even with the same home");
       const args = ["daemon", "status", "--json", "--host", `127.0.0.1:${daemon.port}`];
-      const env = { PASEO_HOME: daemon.paseoHome };
-      const denied = await runLocalPaseo(args, { ...env, PASEO_PASSWORD: "wrong-secret" });
+      const env = { CONCURRENT_HOME: daemon.paseoHome };
+      const denied = await runLocalPaseo(args, { ...env, CONCURRENT_PASSWORD: "wrong-secret" });
       assert.strictEqual(denied.exitCode, 1);
       const { error } = JSON.parse(denied.stderr);
       assert.strictEqual(error.code, "AUTH_FAILED");
       assert.match(error.message, /Incorrect password/i);
       assert.doesNotMatch(error.message, /not reachable/i);
-      const accepted = await runLocalPaseo(args, { ...env, PASEO_PASSWORD: "shared-secret" });
+      const accepted = await runLocalPaseo(args, { ...env, CONCURRENT_PASSWORD: "shared-secret" });
       assert.strictEqual(accepted.exitCode, 0, accepted.stderr);
       assert.strictEqual(JSON.parse(accepted.stdout).connectedDaemon, "reachable");
     }
@@ -85,8 +85,8 @@ async function testStatus() {
         { password: "wrong-secret", code: "AUTH_FAILED", message: /Incorrect password/ },
       ]) {
         const result = await runLocalPaseo(["ls", "--json"], {
-          PASEO_HOST: `127.0.0.1:${daemon.port}`,
-          PASEO_PASSWORD: password,
+          CONCURRENT_HOST: `127.0.0.1:${daemon.port}`,
+          CONCURRENT_PASSWORD: password,
         });
         assert.notStrictEqual(result.exitCode, 0, "ls should fail without a valid password");
         const { error } = JSON.parse(result.stderr);
@@ -100,8 +100,8 @@ async function testStatus() {
     {
       console.log("Regression: workspace ls preserves connection errors");
       const env = {
-        PASEO_HOME: daemon.paseoHome,
-        PASEO_PASSWORD: "wrong-secret",
+        CONCURRENT_HOME: daemon.paseoHome,
+        CONCURRENT_PASSWORD: "wrong-secret",
       };
       const endpoint =
         process.platform === "win32"
@@ -138,7 +138,7 @@ async function testStatus() {
 
       const success = await runLocalPaseo(["workspace", "ls", "--json"], {
         ...env,
-        PASEO_PASSWORD: "shared-secret",
+        CONCURRENT_PASSWORD: "shared-secret",
       });
       assert.strictEqual(success.exitCode, 0, success.stderr);
       assert.deepStrictEqual(JSON.parse(success.stdout), []);
@@ -168,9 +168,9 @@ async function testStatus() {
       });
       try {
         const env = {
-          PASEO_HOME: daemon.paseoHome,
-          PASEO_HOST: "",
-          PASEO_PASSWORD: "shared-secret",
+          CONCURRENT_HOME: daemon.paseoHome,
+          CONCURRENT_HOST: "",
+          CONCURRENT_PASSWORD: "shared-secret",
         };
         const json = await runLocalPaseo(["daemon", "status", "--json"], env);
         const human = await runLocalPaseo(
@@ -209,7 +209,7 @@ async function testStatus() {
       async ({ home, marker }) => {
         console.log("Test 4: local status separates authenticated reachability from slow details");
         const local = await runLocalPaseo(["daemon", "status", "--home", home, "--json"], {
-          PASEO_PASSWORD: "shared-secret",
+          CONCURRENT_PASSWORD: "shared-secret",
         });
         assert.strictEqual(local.exitCode, 0, local.stderr);
         const status = JSON.parse(local.stdout);
@@ -270,7 +270,7 @@ import('node:fs').then(({appendFileSync}) => {
     slowDaemon = await startTestDaemon({
       paseoHome: home,
       workDir,
-      env: { PASEO_PASSWORD: "shared-secret" },
+      env: { CONCURRENT_PASSWORD: "shared-secret" },
     });
     return await fn({ home, marker, daemon: slowDaemon });
   } finally {
@@ -329,7 +329,7 @@ async function runStatusWithReplyHeld({ port, marker }: { port: number; marker: 
     assert(address && typeof address === "object");
     const remote = await runLocalPaseo(
       ["daemon", "status", "--host", `127.0.0.1:${address.port}`, "--json"],
-      { PASEO_PASSWORD: "shared-secret" },
+      { CONCURRENT_PASSWORD: "shared-secret" },
     );
     if (socketError) throw socketError;
     return remote;

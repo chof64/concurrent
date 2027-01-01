@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import { describe, expect, test, vi } from "vitest";
 
@@ -66,8 +67,8 @@ describe("parseScheduleCreateInput cwd/host validation", () => {
     );
   });
 
-  test("PASEO_HOST without cwd → throws MISSING_CWD", () => {
-    const daemonTarget = selectDaemonTarget({}, { PASEO_HOST: "dev:12345" });
+  test("CONCURRENT_HOST without cwd → throws MISSING_CWD", () => {
+    const daemonTarget = selectDaemonTarget({}, { CONCURRENT_HOST: "dev:12345" });
 
     expect(() => parseScheduleCreateInput({ ...baseOptions, daemonTarget })).toThrow(
       expect.objectContaining({
@@ -77,8 +78,11 @@ describe("parseScheduleCreateInput cwd/host validation", () => {
     );
   });
 
-  test("explicit home beats PASEO_HOST and defaults cwd locally", () => {
-    const daemonTarget = selectDaemonTarget({ home: process.cwd() }, { PASEO_HOST: "dev:12345" });
+  test("explicit home beats CONCURRENT_HOST and defaults cwd locally", () => {
+    const daemonTarget = selectDaemonTarget(
+      { home: process.cwd() },
+      { CONCURRENT_HOST: "dev:12345" },
+    );
     expect(parseScheduleCreateInput({ ...baseOptions, daemonTarget }).target).toEqual({
       type: "new-agent",
       config: { provider: "claude", cwd: process.cwd() },
