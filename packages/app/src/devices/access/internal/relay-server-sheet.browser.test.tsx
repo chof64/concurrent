@@ -1,8 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
 import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { SettingsCard } from "@/components/settings";
@@ -16,8 +17,8 @@ type RelayChange = Parameters<DaemonClient["setRelayConfig"]>[0];
 
 const HOSTED: DaemonRelayStatus = {
   enabled: true,
-  endpoint: "relay.paseo.sh:443",
-  publicEndpoint: "relay.paseo.sh:443",
+  endpoint: DEFAULT_RELAY_ENDPOINT,
+  publicEndpoint: DEFAULT_RELAY_ENDPOINT,
   useTls: true,
   publicUseTls: true,
   state: "connected",

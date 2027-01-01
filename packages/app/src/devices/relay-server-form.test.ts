@@ -1,5 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
 import { describe, expect, it } from "vitest";
 import {
   describeRelayServerForm,
@@ -9,8 +10,8 @@ import {
 
 const HOSTED: DaemonRelayStatus = {
   enabled: true,
-  endpoint: "relay.paseo.sh:443",
-  publicEndpoint: "relay.paseo.sh:443",
+  endpoint: DEFAULT_RELAY_ENDPOINT,
+  publicEndpoint: DEFAULT_RELAY_ENDPOINT,
   useTls: true,
   publicUseTls: true,
   state: "connected",
@@ -53,7 +54,7 @@ describe("opening the form", () => {
     {
       name: "the hosted relay behind another public address",
       status: { ...HOSTED, publicEndpoint: "relay.example.com:443" },
-      draft: ["custom", "relay.paseo.sh:443", "relay.example.com:443"],
+      draft: ["custom", DEFAULT_RELAY_ENDPOINT, "relay.example.com:443"],
     },
     {
       name: "the hosted relay with a public address fixed at startup",
@@ -149,7 +150,7 @@ describe("going back to the default", () => {
 
   it("names the hosted relay when a locked public address must stay", () => {
     const form = edit({ ...SPLIT, ...PUBLIC_LOCK }, { choice: "default" });
-    expect(form.change).toEqual({ endpoint: "relay.paseo.sh:443", useTls: true });
+    expect(form.change).toEqual({ endpoint: DEFAULT_RELAY_ENDPOINT, useTls: true });
     expect(form.impact).toBe("reconnects");
   });
 });

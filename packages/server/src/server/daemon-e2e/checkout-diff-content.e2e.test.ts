@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile, execFileSync } from "node:child_process";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
@@ -402,7 +404,8 @@ async function openDiffWireProbe(port: number, cwd: string) {
       type: "hello",
       clientId: "diff-wire-test",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       capabilities: { owned_subscriptions: true },
     }),
   );

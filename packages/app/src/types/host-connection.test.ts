@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { parseHostTarget } from "@getpaseo/protocol/host-target";
@@ -842,7 +842,7 @@ describe("upsertHostConnectionInProfiles identity replacement", () => {
     ).toBe(false);
   });
 
-  it("prefers owner IPC over legacy direct TCP and replaces stale random Windows owner pipes", () => {
+  it("prefers owner IPC over legacy direct TCP and keeps legacy Paseo owner pipes side by side", () => {
     const legacy: HostProfile = {
       ...makeHost("srv-local"),
       connections: [{ id: "direct:localhost:6767", type: "directTcp", endpoint: "localhost:6767" }],
@@ -886,8 +886,11 @@ describe("upsertHostConnectionInProfiles identity replacement", () => {
     expect(winSecond.profiles[0].preferredConnectionId).toBe(
       "pipe:\\\\.\\pipe\\paseo-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     );
+    // Legacy Paseo owner pipes are foreign: stale-pipe replacement only applies to the
+    // concurrent-owner- namespace, so both entries are kept.
     expect(winSecond.profiles[0].connections.map((c) => c.id)).toEqual([
       "direct:localhost:6767",
+      "pipe:\\\\.\\pipe\\paseo-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "pipe:\\\\.\\pipe\\paseo-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     ]);
   });

@@ -1,3 +1,5 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { createWorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import { SessionDelivery } from "./session/owned-subscriptions/index.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -146,13 +148,23 @@ const TEST_DAEMON_VERSION = "1.2.3-test";
 
 const WireEnvelopeSchema = z.object({
   type: z.string().optional(),
+  // Rejection frames carry a human-readable string; session frames carry an object.
   message: z
-    .object({
-      type: z.string().optional(),
-      payload: z.unknown().optional(),
-    })
+    .union([
+      z.object({
+        type: z.string().optional(),
+        payload: z.unknown().optional(),
+      }),
+      z.string(),
+    ])
     .optional(),
 });
+
+type WireEnvelope = z.infer<typeof WireEnvelopeSchema>;
+
+function envelopeMessage(envelope: WireEnvelope): { type?: string; payload?: unknown } | undefined {
+  return typeof envelope.message === "object" ? envelope.message : undefined;
+}
 
 function parseSentEnvelope(data: unknown): z.infer<typeof WireEnvelopeSchema> {
   if (typeof data !== "string") throw new Error("Expected string frame");
@@ -165,7 +177,7 @@ function sentEnvelopes(socket: MockSocket): z.infer<typeof WireEnvelopeSchema>[]
 
 function sentServerInfoEnvelopes(socket: MockSocket): z.infer<typeof WireEnvelopeSchema>[] {
   return sentEnvelopes(socket).filter(
-    (envelope) => parseServerInfoStatusPayload(envelope.message?.payload) !== null,
+    (envelope) => parseServerInfoStatusPayload(envelopeMessage(envelope)?.payload) !== null,
   );
 }
 
@@ -439,7 +451,8 @@ function createHelloMessage(
     type: "hello" as const,
     clientId,
     clientType: "cli" as const,
-    protocolVersion: 1,
+    protocolVersion: WS_PROTOCOL_VERSION,
+    product: CONCURRENT_PRODUCT_ID,
     ...(options?.capabilities ? { capabilities: options.capabilities } : {}),
   };
 }
@@ -468,8 +481,8 @@ async function attachRelayAndHello(params: {
   await vi.waitFor(() => expect(params.socket.sent.length).toBeGreaterThan(0));
   const envelope = parseSentEnvelope(params.socket.sent[0]);
   expect(envelope.type).toBe("session");
-  const serverInfo = parseServerInfoStatusPayload(envelope.message?.payload);
-  expect(envelope.message?.type).toBe("status");
+  const serverInfo = parseServerInfoStatusPayload(envelopeMessage(envelope)?.payload);
+  expect(envelopeMessage(envelope)?.type).toBe("status");
   expect(serverInfo).not.toBeNull();
   return serverInfo!;
 }
@@ -487,8 +500,8 @@ async function attachDirectAndHello(params: {
   await vi.waitFor(() => expect(params.socket.sent.length).toBeGreaterThan(0));
   const envelope = parseSentEnvelope(params.socket.sent[0]);
   expect(envelope.type).toBe("session");
-  const serverInfo = parseServerInfoStatusPayload(envelope.message?.payload);
-  expect(envelope.message?.type).toBe("status");
+  const serverInfo = parseServerInfoStatusPayload(envelopeMessage(envelope)?.payload);
+  expect(envelopeMessage(envelope)?.type).toBe("status");
   expect(serverInfo).not.toBeNull();
   return serverInfo!;
 }
@@ -663,7 +676,7 @@ describe("relay external socket reconnect behavior", () => {
       );
       expect(
         parseServerInfoStatusPayload(
-          sentServerInfoEnvelopes(passwordlessStaleSocket)[0]?.message?.payload,
+          envelopeMessage(sentServerInfoEnvelopes(passwordlessStaleSocket)[0]!)?.payload,
         )?.localCredentialAuth,
       ).toBe(false);
     } finally {
@@ -934,7 +947,7 @@ describe("relay external socket reconnect behavior", () => {
     hubSocket.emit("message", JSON.stringify(createHelloMessage(clientId)));
     await vi.waitFor(() => expect(hubSocket.sent.length).toBeGreaterThan(0));
     const hubEnvelope = parseSentEnvelope(hubSocket.sent[0]);
-    const hubInfo = parseServerInfoStatusPayload(hubEnvelope.message?.payload);
+    const hubInfo = parseServerInfoStatusPayload(envelopeMessage(hubEnvelope)?.payload);
 
     expect(sessionMock.instances).toHaveLength(2);
     expect(ownerInfo.permissions).toEqual(DAEMON_PERMISSIONS);

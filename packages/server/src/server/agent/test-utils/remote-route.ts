@@ -1,3 +1,5 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import type { createToolHosts } from "../host-operations/index.js";
 
 type OpenRoute = Parameters<typeof createToolHosts>[0]["openRoute"];
@@ -35,7 +37,13 @@ export function remoteRoute(
           typeof data === "string" ? data : new TextDecoder().decode(data),
         ) as { type: string; message?: Record<string, unknown> };
         if (envelope.type === "hello") {
-          const payload = { status: "server_info", serverId: "srv_remote", features };
+          const payload = {
+            status: "server_info",
+            serverId: "srv_remote",
+            protocolVersion: WS_PROTOCOL_VERSION,
+            product: CONCURRENT_PRODUCT_ID,
+            features,
+          };
           reply({ type: "status", payload: { ...payload, hostname: null, version: null } });
           return;
         }

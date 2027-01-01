@@ -1,7 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import type { z } from "zod";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
 import { WebSocket } from "ws";
 import { SessionInboundMessageSchema, WSOutboundMessageSchema } from "@getpaseo/protocol/messages";
@@ -168,7 +169,8 @@ async function connectCreationPeer(port: number) {
       type: "hello",
       clientType: "browser",
       clientId: randomUUID(),
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       appVersion: "0.8.0",
     }),
   );

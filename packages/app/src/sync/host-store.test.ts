@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AgentQueueCollection,
   ArchivedWorkspaceHead,
@@ -6,6 +7,7 @@ import {
   type SyncStore,
 } from "@getpaseo/client";
 import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { IDBKeyRange as FakeIDBKeyRange, indexedDB as fakeIndexedDb } from "fake-indexeddb";
 import { afterEach, describe, expect, it } from "vitest";
 import { type WebSocket, WebSocketServer } from "ws";
@@ -136,6 +138,8 @@ async function startLoopbackSyncServer(options: { port?: number; accountId: stri
             serverId: SERVER_ID,
             hostname: "loopback",
             version: "0.23.0",
+            protocolVersion: WS_PROTOCOL_VERSION,
+            product: CONCURRENT_PRODUCT_ID,
             features: {
               ownedSubscriptions: true,
               syncErrorCodes: true,
@@ -265,6 +269,8 @@ function makeServerInfo(accountId: string | null): ServerInfoStatusPayload {
     serverId: SERVER_ID,
     hostname: "fake",
     version: "0.23.0",
+    protocolVersion: WS_PROTOCOL_VERSION,
+    product: CONCURRENT_PRODUCT_ID,
     features: { agentMessageQueue: true },
     ...(accountId
       ? {

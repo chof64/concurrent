@@ -1,9 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PaseoAgentAttentionEvent,
   PaseoProviderSubagentEvent,
   PaseoTerminalStreamEvent,
   PaseoWorkspaceLabelUpdate,
 } from "@getpaseo/client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import {
   encodeTerminalStreamFrame,
@@ -112,6 +114,8 @@ async function connectHost(subscriptionId: string, labels: object[] = []) {
     payload: {
       status: "server_info",
       serverId: "host-a",
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       features: {
         ownedSubscriptions: true,
         providerSubagents: true,

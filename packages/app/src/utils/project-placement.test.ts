@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { deriveProjectPlacementFromCwd, resolveProjectPlacement } from "./project-placement";
 
@@ -12,11 +12,11 @@ describe("project-placement", () => {
     expect(placement.checkout.isGit).toBe(false);
   });
 
-  it("normalizes concurrent worktree paths into the parent repo key", () => {
+  it("uses a worktree checkout path as-is instead of sniffing the Paseo worktree marker", () => {
     const placement = deriveProjectPlacementFromCwd("/Users/test/repo/.paseo/worktrees/feature-x");
 
-    expect(placement.projectKey).toBe("/Users/test/repo");
-    expect(placement.projectName).toBe("repo");
+    expect(placement.projectKey).toBe("/Users/test/repo/.paseo/worktrees/feature-x");
+    expect(placement.projectName).toBe("feature-x");
     expect(placement.checkout.cwd).toBe("/Users/test/repo/.paseo/worktrees/feature-x");
   });
 

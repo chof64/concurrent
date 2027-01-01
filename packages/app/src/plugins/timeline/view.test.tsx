@@ -1,10 +1,10 @@
-/**
- * @vitest-environment jsdom
- */
+// @vitest-environment jsdom
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import appPackage from "../../../package.json";
 import { router } from "expo-router";
 import { buildHostAgentDetailRoute } from "@/utils/host-routes";
 import { DaemonClient, type DaemonTransport } from "@getpaseo/client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import React, { act, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -384,6 +384,8 @@ it("a renderer releases its observation on the plugin's client when it crashes, 
               serverId: "host-1",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: { ownedSubscriptions: true },
             },
           });

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import { WebSocket } from "ws";
 import { createMemoryDeviceKeyStore, DaemonRpcError, type DeviceKeyStore } from "@getpaseo/client";
@@ -7,6 +7,7 @@ import {
   type WebSocketLike,
 } from "@getpaseo/client/internal/daemon-client";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { createTestPaseoDaemon, DaemonClient, type TestPaseoDaemon } from "./test-utils/index.js";
 import { gate } from "./test-utils/gate.js";
 import { createCountingPassword } from "./test-utils/admission-host.js";
@@ -278,7 +279,8 @@ describe("live daemon password management and session eviction", () => {
       type: "hello",
       clientId: "remote-b",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
     const clientBClosePromise = waitForClose(clientBWs);
 
@@ -336,7 +338,8 @@ describe("live daemon password management and session eviction", () => {
       type: "hello",
       clientId: "remote-c-retained",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
     clientCWs.close();
     await waitForClose(clientCWs);
@@ -398,7 +401,8 @@ describe("live daemon password management and session eviction", () => {
         type: "hello",
         clientId: "remote-b",
         clientType: "browser",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
       }),
     );
     expect(await rejectedClose).toEqual({ code: 4401, reason: "Password required" });
@@ -409,7 +413,8 @@ describe("live daemon password management and session eviction", () => {
       type: "hello",
       clientId: "remote-b",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       auth: { kind: "password", password: "initial-password-123" },
     });
     const clientB2Close = waitForClose(clientB2Ws);
@@ -463,7 +468,8 @@ describe("live daemon password management and session eviction", () => {
       type: "hello",
       clientId: "remote-open-again",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
     expect(openInfo.passwordConfigured).toBe(false);
 
@@ -524,7 +530,8 @@ describe("live daemon password management and session eviction", () => {
       type: "hello",
       clientId: "remote-before-reload",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
     const remoteClose = waitForClose(remoteWs);
 
@@ -682,7 +689,8 @@ describe("live daemon password management and session eviction", () => {
             type: "hello",
             clientId: "cid_header_during_change",
             clientType: "cli",
-            protocolVersion: 1,
+            protocolVersion: WS_PROTOCOL_VERSION,
+            product: CONCURRENT_PRODUCT_ID,
           }),
         ),
       );
@@ -837,7 +845,8 @@ describe("live daemon password management and session eviction", () => {
         type: "hello",
         clientId: "flood-1",
         clientType: "browser",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         auth: { kind: "password", password: "wrong" },
       }),
     );
@@ -851,7 +860,8 @@ describe("live daemon password management and session eviction", () => {
         type: "hello",
         clientId: "legit-client",
         clientType: "browser",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         auth: { kind: "password", password: "correct-secret" },
       }),
     );
@@ -1075,7 +1085,13 @@ describe("live daemon password management and session eviction", () => {
     try {
       // Published clients wait for the reply to their hello before they send anything else.
       const answer = await upgradeWith(url, "correct-secret", [
-        { type: "hello", clientId: "cid_eager", clientType: "cli", protocolVersion: 1 },
+        {
+          type: "hello",
+          clientId: "cid_eager",
+          clientType: "cli",
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
+        },
         { type: "session", message: { type: "ping", requestId: "eager" } },
       ]);
 

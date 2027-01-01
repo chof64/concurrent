@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import {
   createExternalProtocolPolicy,
@@ -27,7 +28,7 @@ function createMemoryStorage(initial: string[] = []): ExternalProtocolStorage & 
 }
 
 describe("shared external protocol policy", () => {
-  it("allows web URLs and rejects blocked or internal paseo:// URLs without prompting", async () => {
+  it("allows web URLs, rejects blocked and internal links without prompting, and prompts for foreign paseo:// URLs", async () => {
     const prompt =
       vi.fn<(request: ExternalProtocolPromptRequest) => Promise<ExternalProtocolPromptResult>>();
     const policy = createExternalProtocolPolicy({
@@ -37,12 +38,20 @@ describe("shared external protocol policy", () => {
 
     expect(await policy.authorize("https://paseo.sh/docs")).toBe(true);
     expect(await policy.authorize("http://localhost:3000")).toBe(true);
-    expect(await policy.authorize("paseo://h/s1/agent/a1")).toBe(false);
-    expect(await policy.authorize("paseo://pair#offer=abc")).toBe(false);
+    expect(await policy.authorize("concurrent://settings/general")).toBe(false);
     expect(await policy.authorize("file:///etc/passwd")).toBe(false);
     expect(await policy.authorize("intent://scan")).toBe(false);
     expect(await policy.authorize("ms-msdt:/id")).toBe(false);
     expect(prompt).not.toHaveBeenCalled();
+
+    // Foreign paseo:// links are third-party external protocols: the user decides.
+    prompt.mockResolvedValue({ allowed: false, alwaysAllow: false });
+    expect(await policy.authorize("paseo://h/s1/agent/a1")).toBe(false);
+    expect(prompt).toHaveBeenCalledWith({
+      protocol: "paseo:",
+      url: "paseo://h/s1/agent/a1",
+      context: undefined,
+    });
   });
 
   it("prompts for custom schemes, remembers alwaysAllow, and resets cleanly", async () => {
@@ -113,10 +122,10 @@ describe("shared external protocol policy", () => {
       version: 1,
       allowedProtocols: ["file:", "paseo:", "intent:", "VSCODE:", "cursor:", "bad scheme"],
     });
-    expect(parsePersistedExternalProtocols(json)).toEqual(["cursor:", "vscode:"]);
+    expect(parsePersistedExternalProtocols(json)).toEqual(["cursor:", "paseo:", "vscode:"]);
 
     const serialized = serializePersistedExternalProtocols(["ZED:", "file:", "paseo:", "zed:"]);
-    expect(parsePersistedExternalProtocols(serialized)).toEqual(["zed:"]);
+    expect(parsePersistedExternalProtocols(serialized)).toEqual(["paseo:", "zed:"]);
     expect(() => parsePersistedExternalProtocols("{bad")).toThrow();
     expect(() =>
       parsePersistedExternalProtocols(JSON.stringify({ version: 2, allowedProtocols: ["zed:"] })),

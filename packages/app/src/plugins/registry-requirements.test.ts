@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getPluginClientApi } from "./client-state/api";
 import { createPluginHosts } from "./hosts";
 import { afterEach, expect, it } from "vitest";
@@ -89,7 +90,7 @@ it("rejects catalogs without requirements from pre-0.8 daemons", () => {
   });
   expect(starts()).toBe(0);
   expect(result.getEvaluationError("host", "example")).toContain(
-    "https://paseo.sh/docs/plugins/migration",
+    "https://github.com/chof64/concurrent",
   );
 });
 

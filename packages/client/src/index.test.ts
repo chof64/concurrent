@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -14,6 +14,7 @@ import {
   TerminalStreamOpcode,
 } from "@getpaseo/protocol/binary-frames/terminal-wire";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient } from "./daemon-client.js";
 import type {
   PaseoAgent,
@@ -158,7 +159,8 @@ async function connectClient(
   expect(hello).toMatchObject({
     type: "hello",
     clientType: "cli",
-    protocolVersion: 1,
+    protocolVersion: WS_PROTOCOL_VERSION,
+    product: CONCURRENT_PRODUCT_ID,
   });
   expect(hello.clientId).toEqual(expect.stringMatching(/^paseo-sdk-/));
   ws.message(
@@ -169,6 +171,8 @@ async function connectClient(
         serverId: "srv_sdk_test",
         hostname: null,
         version: null,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         features,
       },
     }),
@@ -213,6 +217,8 @@ async function reconnect(
         serverId: "srv_sdk_test",
         hostname: null,
         version: null,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         features,
       },
     }),
@@ -2562,6 +2568,8 @@ test("agent queue subscriptions sync with cursor, drop stale updates, and resync
         serverId: "srv_sdk_test",
         hostname: null,
         version: null,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         features: AGENT_QUEUE_FEATURES,
       },
     }),

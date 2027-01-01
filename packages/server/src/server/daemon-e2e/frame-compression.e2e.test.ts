@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
@@ -11,6 +11,7 @@ import { createPaseoApi } from "@getpaseo/client";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { createHostChannelTransport } from "@getpaseo/client/node";
 import { ConnectionOfferSchema } from "@getpaseo/protocol/connection-offer";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
 import {
   DEFAULT_FRAME_COMPRESSION_MIN_BYTES,
@@ -291,7 +292,8 @@ describe("FrameTransport deflate-raw E2E", () => {
           type: "hello",
           clientId: "server-info-plain-text",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           capabilities: { binary_chunking_v1: true, frame_codecs: [FRAME_CODEC_DEFLATE_RAW] },
         }),
       );
@@ -407,7 +409,8 @@ describe("FrameTransport deflate-raw E2E", () => {
           type: "hello",
           clientId: "bomb-attacker",
           clientType: "cli",
-          protocolVersion: 1,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           capabilities: {
             binary_chunking_v1: true,
             frame_codecs: [FRAME_CODEC_DEFLATE_RAW],
@@ -455,6 +458,8 @@ describe("FrameTransport deflate-raw E2E", () => {
             serverId: "malicious-srv",
             hostname,
             version: "0.19.1",
+            protocolVersion: WS_PROTOCOL_VERSION,
+            product: CONCURRENT_PRODUCT_ID,
             features: {
               binaryChunkingV1: true,
               frameCodecs: [FRAME_CODEC_DEFLATE_RAW],

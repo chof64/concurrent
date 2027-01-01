@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient, type DaemonTransport } from "../daemon-client.js";
 import {
   encodeDiffFrame,
@@ -64,6 +66,8 @@ function socket() {
           serverId: "srv_test",
           hostname: null,
           version: null,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           features: { ownedSubscriptions: true, diffSubscription: modern, checkoutDiffAll: true },
         },
       });

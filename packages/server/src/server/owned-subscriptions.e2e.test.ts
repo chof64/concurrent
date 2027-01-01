@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   MockLoadTestAgentClient,
   MockLoadTestAgentSession,
@@ -20,6 +20,7 @@ import {
   FileTransferOpcode,
   TerminalStreamOpcode,
 } from "@getpaseo/protocol/binary-frames/index";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient } from "./test-utils/daemon-client.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
 import { createTestPaseoDaemon } from "./test-utils/paseo-daemon.js";
@@ -59,7 +60,8 @@ class SubscriptionPeer {
         type: "hello",
         clientType: "browser",
         clientId,
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         appVersion: "0.8.0",
         capabilities: { owned_subscriptions: true, ...capabilities },
       }),
@@ -1674,7 +1676,8 @@ test("Hub bootstrap sends its server ID before the producer's synchronous snapsh
         type: "hello",
         clientId: "local-hub",
         clientType: "hub",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         capabilities: { owned_subscriptions: true },
       }),
     );

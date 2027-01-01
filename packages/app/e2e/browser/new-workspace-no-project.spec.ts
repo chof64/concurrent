@@ -1,7 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
-import { type IsolatedHostDaemon } from "../support/helpers/isolated-host-daemon";
 import { openNewWorkspaceComposer } from "../support/helpers/new-workspace";
 import {
   chooseProjectOption,

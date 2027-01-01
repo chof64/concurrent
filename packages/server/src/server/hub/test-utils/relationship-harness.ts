@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { execFileSync } from "node:child_process";
 import { EventEmitter } from "node:events";
@@ -23,6 +23,7 @@ import type {
   CreateAgentWorktreeTarget,
   SessionOutboundMessage,
 } from "../../messages.js";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { createPaseoDaemon, type PaseoDaemon, type PaseoDaemonConfig } from "../../bootstrap.js";
 import { BuiltinPluginLoader } from "../../plugins/builtin/index.js";
 import type { WebSocketLike } from "../../websocket-server.js";
@@ -802,7 +803,8 @@ export class HubRelationshipHarness {
       type: "hello",
       clientId: `hub:${socket.input.daemonId}`,
       clientType: "hub",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
   }
 
@@ -837,7 +839,8 @@ export class HubRelationshipHarness {
       type: "hello",
       clientId: `hub:${socket.input.daemonId}`,
       clientType: "hub",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     });
   }
 
@@ -1323,7 +1326,8 @@ export class HubRelationshipHarness {
       type: "hello",
       clientId: "hub-must-not-resume",
       clientType: "browser",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       capabilities: { voice: true, pushNotifications: true },
     });
     return socket.closeCode;
@@ -1673,7 +1677,8 @@ export class HubRelationshipHarness {
         type: "hello",
         clientId: "external-claimed-cli",
         clientType: "cli",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
       }),
     );
     await this.nextSocketEnvelope(socket);

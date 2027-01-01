@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import {
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
-const APP_SCRIPT_URL = "paseo://app/app.js";
+const APP_SCRIPT_URL = "concurrent://app/app.js";
 const SHARED_DEADLINE_MS = 60_000;
 const PIPE_DRAIN_AFTER_EXIT_MS = 250;
 
@@ -434,4 +434,4 @@ app.whenReady().then(async () => {
 }
 
 await runAppSchemeCodeCacheE2E();
-console.log("Verified paseo://app V8 bytecode caching and bundle invalidation");
+console.log("Verified concurrent://app V8 bytecode caching and bundle invalidation");
