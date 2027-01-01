@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
 import net from "node:net";
@@ -64,10 +65,11 @@ export async function startLocalElixirRelay(): Promise<LocalElixirRelay> {
   }
 
   const relayRoot =
-    process.env.PASEO_RELAY_CHECKOUT ?? path.resolve(__dirname, "../../../../../..", "paseo-relay");
+    process.env.CONCURRENT_RELAY_CHECKOUT ??
+    path.resolve(__dirname, "../../../../../..", "paseo-relay");
   if (!existsSync(path.join(relayRoot, "mix.exs"))) {
     throw new Error(
-      `Expected the Elixir relay checkout at ${relayRoot}. Set PASEO_RELAY_CHECKOUT to override it.`,
+      `Expected the Elixir relay checkout at ${relayRoot}. Set CONCURRENT_RELAY_CHECKOUT to override it.`,
     );
   }
 
@@ -85,9 +87,9 @@ export async function startLocalElixirRelay(): Promise<LocalElixirRelay> {
       env: {
         ...process.env,
         MIX_ENV: "prod",
-        PASEO_RELAY_HOST: "127.0.0.1",
-        PASEO_RELAY_PORT: String(port),
-        PASEO_RELAY_MIN_CLUSTER_SIZE: "1",
+        CONCURRENT_RELAY_HOST: "127.0.0.1",
+        CONCURRENT_RELAY_PORT: String(port),
+        CONCURRENT_RELAY_MIN_CLUSTER_SIZE: "1",
       },
       stdio: ["ignore", "pipe", "pipe"],
     });

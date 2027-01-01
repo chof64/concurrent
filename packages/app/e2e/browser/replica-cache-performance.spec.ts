@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test as base } from "../support/fixtures";
 import { expectAgentIdle } from "../support/helpers/agent-stream";
 import { expectComposerVisible, submitMessage } from "../support/helpers/composer";
@@ -12,7 +13,7 @@ import {
   readReplicaCacheMeasurement,
 } from "../support/helpers/replica-cache-perf";
 
-const RUN_REPLICA_CACHE_PERF = process.env.PASEO_REPLICA_CACHE_PERF_E2E === "1";
+const RUN_REPLICA_CACHE_PERF = process.env.CONCURRENT_REPLICA_CACHE_PERF_E2E === "1";
 const MAX_STREAM_WRITES = 12;
 const MAX_SERIALIZED_CHARS = 45_000;
 

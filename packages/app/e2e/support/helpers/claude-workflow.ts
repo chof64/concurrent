@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { writeFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 import { submitMessage } from "./composer";
@@ -5,7 +6,7 @@ import type { AgentHandle } from "./rewind-flow";
 import { openSubagentsTrack } from "./subagents";
 
 export const WORKFLOW_ROW_DESCRIPTION = "Verify the workflow row lifecycle";
-export const WORKFLOW_ROW_MARKER = "PASEO_WORKFLOW_ROW_OK";
+export const WORKFLOW_ROW_MARKER = "CONCURRENT_WORKFLOW_ROW_OK";
 
 export async function askClaudeToRunWorkflow(
   handle: AgentHandle,

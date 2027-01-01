@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
@@ -13,7 +14,7 @@ import { connectNewWorkspaceDaemonClient } from "./new-workspace";
 import { pluginRequirements } from "./plugin-fixture";
 import { openHostSection } from "./settings";
 
-const ARTIFACT_DIR = process.env.PASEO_MCP_ARTIFACT_DIR?.trim() || null;
+const ARTIFACT_DIR = process.env.CONCURRENT_MCP_ARTIFACT_DIR?.trim() || null;
 
 interface McpServerResetClient {
   configureMcpServer(patch: {
@@ -46,7 +47,7 @@ function getE2EDaemonOrigin(): string {
 }
 
 /**
- * Saves a named full-page screenshot when `PASEO_MCP_ARTIFACT_DIR` is set. Settings scroll inside
+ * Saves a named full-page screenshot when `CONCURRENT_MCP_ARTIFACT_DIR` is set. Settings scroll inside
  * their own container, so pass `focus` to bring a section below the fold into view first.
  */
 export async function captureMcpScreenshot(

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -114,7 +115,7 @@ function parseSessionRequest(message: string | Buffer): SessionRequest | null {
 }
 
 export interface GatedTeardown {
-  /** The `paseo.json` config whose worktree teardown parks until released. */
+  /** The `concurrent.json` config whose worktree teardown parks until released. */
   paseoConfig: Record<string, unknown>;
   expectStarted(): Promise<void>;
   release(): void;

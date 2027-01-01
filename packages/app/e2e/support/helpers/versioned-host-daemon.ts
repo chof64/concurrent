@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import net from "node:net";
 import { tmpdir } from "node:os";
@@ -109,7 +110,7 @@ interface VersionedHostDaemonOptions {
   pluginRegistryUrl?: string;
 }
 
-// Starts the versioned test daemon on an explicit port with a caller-owned PASEO_HOME. The caller
+// Starts the versioned test daemon on an explicit port with a caller-owned CONCURRENT_HOME. The caller
 // removes the home root.
 async function startVersionedHostDaemon(
   options: VersionedHostDaemonOptions,
@@ -121,7 +122,7 @@ async function startVersionedHostDaemon(
     {
       stdio: ["ignore", "pipe", "pipe", "ipc"],
       env: options.pluginRegistryUrl
-        ? { ...isolatedEnv, PASEO_PLUGIN_REGISTRY: options.pluginRegistryUrl }
+        ? { ...isolatedEnv, CONCURRENT_PLUGIN_REGISTRY: options.pluginRegistryUrl }
         : isolatedEnv,
     },
   );

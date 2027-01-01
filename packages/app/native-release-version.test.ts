@@ -14,11 +14,11 @@ const {
 
 const MANAGED_ENV_KEYS = [
   "APP_VARIANT",
-  "PASEO_FDROID_BUILD",
-  "PASEO_IOS_NIGHTLY",
-  "PASEO_ANDROID_NIGHTLY",
-  "PASEO_NIGHTLY_VERSION",
-  "PASEO_NIGHTLY_COMMIT",
+  "CONCURRENT_FDROID_BUILD",
+  "CONCURRENT_IOS_NIGHTLY",
+  "CONCURRENT_ANDROID_NIGHTLY",
+  "CONCURRENT_NIGHTLY_VERSION",
+  "CONCURRENT_NIGHTLY_COMMIT",
   "GOOGLE_SERVICES_FILE_PROD",
   "GOOGLE_SERVICES_FILE_NIGHTLY",
 ] as const;
@@ -162,9 +162,9 @@ describe("native release version", () => {
 
   it("builds iOS Nightly app.config.js with pinned 0.999.0 version, YYYYMMDDNN build number, and shared com.madebydev.concurrent bundle ID", () => {
     withEnv({
-      PASEO_IOS_NIGHTLY: "1",
-      PASEO_NIGHTLY_VERSION: "0.21.4-nightly.20261214.2",
-      PASEO_NIGHTLY_COMMIT: "428d938735f8abcdef0123456789abcdef012345",
+      CONCURRENT_IOS_NIGHTLY: "1",
+      CONCURRENT_NIGHTLY_VERSION: "0.21.4-nightly.20261214.2",
+      CONCURRENT_NIGHTLY_COMMIT: "428d938735f8abcdef0123456789abcdef012345",
     });
 
     const iosNightly = loadAppConfig({ config: { version: "0.21.3" } });
@@ -177,11 +177,11 @@ describe("native release version", () => {
     expect(iosNightly.extra.nightlyCommit).toBe("428d938735f8abcdef0123456789abcdef012345");
   });
 
-  it("supports iOS Nightly from a stamped package version when PASEO_NIGHTLY_VERSION is unset", () => {
+  it("supports iOS Nightly from a stamped package version when CONCURRENT_NIGHTLY_VERSION is unset", () => {
     withEnv({
-      PASEO_IOS_NIGHTLY: "1",
-      PASEO_NIGHTLY_VERSION: undefined,
-      PASEO_NIGHTLY_COMMIT: undefined,
+      CONCURRENT_IOS_NIGHTLY: "1",
+      CONCURRENT_NIGHTLY_VERSION: undefined,
+      CONCURRENT_NIGHTLY_COMMIT: undefined,
     });
 
     const iosNightly = loadAppConfig({ config: { version: "0.21.4-nightly.20261214.3" } });
@@ -192,9 +192,9 @@ describe("native release version", () => {
 
   it("builds Android Nightly app.config.js with com.madebydev.concurrent.nightly, Concurrent Nightly name, YYYYMMDDNN versionCode, and optional Firebase file", () => {
     withEnv({
-      PASEO_ANDROID_NIGHTLY: "1",
-      PASEO_NIGHTLY_VERSION: "0.21.4-nightly.20261214.1",
-      PASEO_NIGHTLY_COMMIT: "428d938735f8",
+      CONCURRENT_ANDROID_NIGHTLY: "1",
+      CONCURRENT_NIGHTLY_VERSION: "0.21.4-nightly.20261214.1",
+      CONCURRENT_NIGHTLY_COMMIT: "428d938735f8",
       GOOGLE_SERVICES_FILE_PROD: "/tmp/prod-google-services.json",
       GOOGLE_SERVICES_FILE_NIGHTLY: undefined,
     });
@@ -216,22 +216,22 @@ describe("native release version", () => {
 
   it("rejects conflicting or non-nightly mobile Nightly env flags", () => {
     withEnv({
-      PASEO_IOS_NIGHTLY: "1",
-      PASEO_ANDROID_NIGHTLY: "1",
-      PASEO_NIGHTLY_VERSION: "0.21.4-nightly.20261214.1",
+      CONCURRENT_IOS_NIGHTLY: "1",
+      CONCURRENT_ANDROID_NIGHTLY: "1",
+      CONCURRENT_NIGHTLY_VERSION: "0.21.4-nightly.20261214.1",
     });
     expect(() => loadAppConfig({ config: { version: "0.21.3" } })).toThrow(/mutually exclusive/i);
 
     withEnv({
-      PASEO_IOS_NIGHTLY: "1",
-      PASEO_ANDROID_NIGHTLY: undefined,
-      PASEO_NIGHTLY_VERSION: undefined,
+      CONCURRENT_IOS_NIGHTLY: "1",
+      CONCURRENT_ANDROID_NIGHTLY: undefined,
+      CONCURRENT_NIGHTLY_VERSION: undefined,
     });
     expect(() => loadAppConfig({ config: { version: "0.21.3" } })).toThrow(/unsupported version/i);
   });
 
   it("keeps F-Droid build config untouched", () => {
-    withEnv({ PASEO_FDROID_BUILD: "1" });
+    withEnv({ CONCURRENT_FDROID_BUILD: "1" });
     const fdroid = loadAppConfig({ config: { version: "0.21.4" } });
     expect(fdroid.version).toBe("0.21.4");
     expect(fdroid.android.package).toBe("com.madebydev.concurrent");
@@ -246,7 +246,7 @@ describe("native release version", () => {
       environment: "production",
       env: {
         APP_VARIANT: "production",
-        PASEO_IOS_NIGHTLY: "1",
+        CONCURRENT_IOS_NIGHTLY: "1",
       },
     });
     expect(easConfig.build["nightly-apk"]).toMatchObject({
@@ -254,7 +254,7 @@ describe("native release version", () => {
       environment: "production",
     });
     expect(easConfig.build["nightly-apk"].env).toEqual({
-      PASEO_ANDROID_NIGHTLY: "1",
+      CONCURRENT_ANDROID_NIGHTLY: "1",
     });
   });
 });

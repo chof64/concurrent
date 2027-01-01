@@ -365,7 +365,7 @@ const devBundleTest = test.extend<object, { devMetroOrigin: string }>({
   e2eDaemonEnvironment: [
     async ({ devMetroOrigin }, provide) => {
       await provide(
-        process.env.E2E_WEB_DIST_DIR?.trim() ? { PASEO_CORS_ORIGINS: devMetroOrigin } : {},
+        process.env.E2E_WEB_DIST_DIR?.trim() ? { CONCURRENT_CORS_ORIGINS: devMetroOrigin } : {},
       );
     },
     { scope: "worker" },

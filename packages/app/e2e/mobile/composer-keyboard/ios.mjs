@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Composer autocomplete placement on iOS with the software keyboard: chat, workspace
 // draft tab, and New workspace. Run where agent-device reaches the simulator, with the
 // development app connected to the fixture host. See docs/mobile-testing.md.
@@ -11,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { resolveAutocompletePlacement } from "./autocomplete-placement.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
-const env = (name, fallback) => process.env[`PASEO_COMPOSER_KEYBOARD_${name}`] ?? fallback;
+const env = (name, fallback) => process.env[`CONCURRENT_COMPOSER_KEYBOARD_${name}`] ?? fallback;
 const serverId = env("SERVER_ID");
 const agentId = env("AGENT_ID");
 const workspaceId = env("WORKSPACE_ID");
@@ -22,7 +23,7 @@ if (
   (["all", "send"].includes(scenario) && !agentId)
 ) {
   throw new Error(
-    "Set PASEO_COMPOSER_KEYBOARD_SERVER_ID, _AGENT_ID (an idle chat) and _WORKSPACE_ID (its workspace)",
+    "Set CONCURRENT_COMPOSER_KEYBOARD_SERVER_ID, _AGENT_ID (an idle chat) and _WORKSPACE_ID (its workspace)",
   );
 }
 const draftId = env("DRAFT_ID", "composer-keyboard");

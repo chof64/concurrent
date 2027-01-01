@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 # Android Maestro harness for the workspace-creation redirect crash.
 #
 # Starts from a clean app state, connects the Android app to the local daemon,
@@ -14,10 +15,10 @@
 #   bash packages/app/maestro/test-workspace-create-android-crash.sh
 #
 # Optional environment:
-#   PASEO_MAESTRO_APP_ID=sh.paseo.debug
-#   PASEO_MAESTRO_DIRECT_ENDPOINT=127.0.0.1:6767
-#   PASEO_MAESTRO_DAEMON_WS_URL=ws://127.0.0.1:6767/ws
-#   PASEO_MAESTRO_PROJECT_PATH=/path/to/git/repo
+#   CONCURRENT_MAESTRO_APP_ID=sh.paseo.debug
+#   CONCURRENT_MAESTRO_DIRECT_ENDPOINT=127.0.0.1:6767
+#   CONCURRENT_MAESTRO_DAEMON_WS_URL=ws://127.0.0.1:6767/ws
+#   CONCURRENT_MAESTRO_PROJECT_PATH=/path/to/git/repo
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -26,9 +27,9 @@ FLOW_TEMPLATE_DIR="$REPO_ROOT/packages/app/maestro"
 OUT_DIR="/tmp/paseo-workspace-create-android-$(date +%s)"
 CLIENT_EXPORTS="$REPO_ROOT/packages/client/dist/daemon-client.js"
 
-export PASEO_MAESTRO_APP_ID="${PASEO_MAESTRO_APP_ID:-sh.paseo.debug}"
-export PASEO_MAESTRO_DIRECT_ENDPOINT="${PASEO_MAESTRO_DIRECT_ENDPOINT:-127.0.0.1:6767}"
-export PASEO_MAESTRO_DAEMON_WS_URL="${PASEO_MAESTRO_DAEMON_WS_URL:-ws://127.0.0.1:6767/ws}"
+export CONCURRENT_MAESTRO_APP_ID="${CONCURRENT_MAESTRO_APP_ID:-sh.paseo.debug}"
+export CONCURRENT_MAESTRO_DIRECT_ENDPOINT="${CONCURRENT_MAESTRO_DIRECT_ENDPOINT:-127.0.0.1:6767}"
+export CONCURRENT_MAESTRO_DAEMON_WS_URL="${CONCURRENT_MAESTRO_DAEMON_WS_URL:-ws://127.0.0.1:6767/ws}"
 
 require_command() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -48,9 +49,9 @@ render_flow() {
   local target="$2"
   mkdir -p "$(dirname "$target")"
   perl -0pe '
-    s/\$\{PASEO_MAESTRO_APP_ID\}/$ENV{PASEO_MAESTRO_APP_ID}/g;
-    s/\$\{PASEO_MAESTRO_DIRECT_ENDPOINT\}/$ENV{PASEO_MAESTRO_DIRECT_ENDPOINT}/g;
-    s/\$\{PASEO_MAESTRO_PROJECT_NAME\}/$ENV{PASEO_MAESTRO_PROJECT_NAME}/g;
+    s/\$\{CONCURRENT_MAESTRO_APP_ID\}/$ENV{CONCURRENT_MAESTRO_APP_ID}/g;
+    s/\$\{CONCURRENT_MAESTRO_DIRECT_ENDPOINT\}/$ENV{CONCURRENT_MAESTRO_DIRECT_ENDPOINT}/g;
+    s/\$\{CONCURRENT_MAESTRO_PROJECT_NAME\}/$ENV{CONCURRENT_MAESTRO_PROJECT_NAME}/g;
   ' "$source" > "$target"
 }
 
@@ -70,31 +71,31 @@ fi
 
 mkdir -p "$OUT_DIR"
 
-if [ -z "${PASEO_MAESTRO_PROJECT_PATH:-}" ]; then
+if [ -z "${CONCURRENT_MAESTRO_PROJECT_PATH:-}" ]; then
   PROJECT_PARENT="$(mktemp -d /tmp/paseo-maestro-project-XXXXXX)"
   PROJECT_BASENAME="aaa-workspace-create-android-$(basename "$PROJECT_PARENT")"
-  export PASEO_MAESTRO_PROJECT_PATH="$PROJECT_PARENT/$PROJECT_BASENAME"
-  mkdir -p "$PASEO_MAESTRO_PROJECT_PATH"
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" init >/dev/null
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" checkout -b main >/dev/null 2>&1 || true
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" config user.name "Paseo Maestro"
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" config user.email "maestro@getpaseo.local"
-  printf "# Workspace create Android repro\n" > "$PASEO_MAESTRO_PROJECT_PATH/README.md"
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" add README.md
-  git -C "$PASEO_MAESTRO_PROJECT_PATH" commit -m "Initial commit" >/dev/null
+  export CONCURRENT_MAESTRO_PROJECT_PATH="$PROJECT_PARENT/$PROJECT_BASENAME"
+  mkdir -p "$CONCURRENT_MAESTRO_PROJECT_PATH"
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" init >/dev/null
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" checkout -b main >/dev/null 2>&1 || true
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" config user.name "Paseo Maestro"
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" config user.email "maestro@getpaseo.local"
+  printf "# Workspace create Android repro\n" > "$CONCURRENT_MAESTRO_PROJECT_PATH/README.md"
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" add README.md
+  git -C "$CONCURRENT_MAESTRO_PROJECT_PATH" commit -m "Initial commit" >/dev/null
 else
   PROJECT_PARENT=""
 fi
 
-export PASEO_MAESTRO_PROJECT_NAME="${PASEO_MAESTRO_PROJECT_NAME:-$(basename "$PASEO_MAESTRO_PROJECT_PATH")}"
+export CONCURRENT_MAESTRO_PROJECT_NAME="${CONCURRENT_MAESTRO_PROJECT_NAME:-$(basename "$CONCURRENT_MAESTRO_PROJECT_PATH")}"
 
 echo "=== Workspace Create Android Crash Harness ==="
 echo "Output dir: $OUT_DIR"
-echo "App id: $PASEO_MAESTRO_APP_ID"
-echo "Android direct endpoint: $PASEO_MAESTRO_DIRECT_ENDPOINT"
-echo "Daemon websocket: $PASEO_MAESTRO_DAEMON_WS_URL"
-echo "Project: $PASEO_MAESTRO_PROJECT_PATH"
-echo "Project name: $PASEO_MAESTRO_PROJECT_NAME"
+echo "App id: $CONCURRENT_MAESTRO_APP_ID"
+echo "Android direct endpoint: $CONCURRENT_MAESTRO_DIRECT_ENDPOINT"
+echo "Daemon websocket: $CONCURRENT_MAESTRO_DAEMON_WS_URL"
+echo "Project: $CONCURRENT_MAESTRO_PROJECT_PATH"
+echo "Project name: $CONCURRENT_MAESTRO_PROJECT_NAME"
 
 FLOW="$OUT_DIR/workspace-create-android-crash.rendered.yaml"
 render_flow_tree
@@ -111,8 +112,8 @@ import { pathToFileURL } from "node:url";
 import WebSocket from "ws";
 
 const repoRoot = process.env.REPO_ROOT;
-const projectPath = process.env.PASEO_MAESTRO_PROJECT_PATH;
-const daemonUrl = process.env.PASEO_MAESTRO_DAEMON_WS_URL;
+const projectPath = process.env.CONCURRENT_MAESTRO_PROJECT_PATH;
+const daemonUrl = process.env.CONCURRENT_MAESTRO_DAEMON_WS_URL;
 if (!repoRoot || !projectPath || !daemonUrl) {
   throw new Error("Missing required environment for daemon project setup.");
 }

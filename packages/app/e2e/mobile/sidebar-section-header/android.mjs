@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // A tap on a sidebar section header's label folds the section, like a tap anywhere else on the bar.
 // Android ignores `pointerEvents` on a Text, so a label drawn over the bar's press target took the
 // touch and dropped it. Open the phone sidebar with Pinned, Workspaces and any Plugins expanded and
@@ -9,7 +10,7 @@ import { setTimeout } from "node:timers/promises";
 
 const serial = process.env.ANDROID_SERIAL;
 assert.ok(serial, "Set ANDROID_SERIAL to the device owned by this test");
-const session = process.env.PASEO_DEVICE_SESSION ?? "sidebar-section-header";
+const session = process.env.CONCURRENT_DEVICE_SESSION ?? "sidebar-section-header";
 
 // Each header, and a node that is on screen only while its section is open. Plugins shows only
 // when a plugin adds sidebar items.

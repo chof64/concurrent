@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -101,7 +102,7 @@ async function runBrowserShards() {
             invocations[index],
             {
               ...vitestEnv,
-              PASEO_VITEST_CACHE_DIR: cacheDirs[index],
+              CONCURRENT_VITEST_CACHE_DIR: cacheDirs[index],
             },
             `[browser ${index + 1}/${BROWSER_SHARDS}] `,
           );

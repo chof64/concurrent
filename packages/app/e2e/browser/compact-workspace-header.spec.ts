@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Page, TestInfo } from "@playwright/test";
 import { test, expect } from "../support/fixtures";
 import { pauseWorkspaceTerminalWorker } from "../support/helpers/workspace-setup";
@@ -111,7 +112,7 @@ for (const width of [320, 390]) {
 
 const KEEP_ALIVE = 'node -e "setInterval(() => {}, 1000)"';
 const WEB_SERVER =
-  "node -e \"require('http').createServer((q, r) => r.end('ok')).listen(process.env.PASEO_PORT)\"";
+  "node -e \"require('http').createServer((q, r) => r.end('ok')).listen(process.env.CONCURRENT_PORT)\"";
 
 async function openWorkspaceWithScripts(page: Page) {
   const workspace = await seedWorkspace({

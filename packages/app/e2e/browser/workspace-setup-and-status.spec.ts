@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { daemonTest, expect, test, type Page } from "../support/fixtures";
 import {
@@ -365,7 +366,7 @@ test.describe("Workspace setup runtime and streaming", () => {
   test("keeps a workspace usable when its setup config cannot be parsed", async ({ page }) => {
     const client = await connectWorkspaceSetupClient();
     const repo = await createTempGitRepo("setup-invalid-config-", {
-      files: [{ path: "paseo.json", content: "{ invalid json\n" }],
+      files: [{ path: "concurrent.json", content: "{ invalid json\n" }],
     });
 
     try {
@@ -379,7 +380,7 @@ test.describe("Workspace setup runtime and streaming", () => {
         worktreeSlug: "workspace-setup-invalid-config",
       });
       const failedPayload = await failed;
-      expect(failedPayload.error).toContain("Failed to parse paseo.json");
+      expect(failedPayload.error).toContain("Failed to parse concurrent.json");
       expect(failedPayload.detail.commands).toEqual([]);
 
       await openHomeWithProject(page, repo.path);
@@ -390,7 +391,7 @@ test.describe("Workspace setup runtime and streaming", () => {
       await clickNewChat(page);
       await expectComposerVisible(page);
       await openFileExplorer(page);
-      await expectExplorerEntryVisible(page, "paseo.json");
+      await expectExplorerEntryVisible(page, "concurrent.json");
     } finally {
       await client.close();
       await repo.cleanup();

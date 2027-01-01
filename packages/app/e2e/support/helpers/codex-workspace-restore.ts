@@ -244,7 +244,7 @@ async function createCodexRestoreJourney(page: Page, client: SeedDaemonClient, i
         errors.push(error);
       }
       const cleanup: Array<() => Promise<unknown>> = [() => mcp.close()];
-      if (!testFailed || process.env.E2E_KEEP_PASEO_HOME !== "1") {
+      if (!testFailed || process.env.E2E_KEEP_CONCURRENT_HOME !== "1") {
         const projectId = workspace?.projectId;
         if (projectId) cleanup.push(() => client.removeProject(projectId));
         cleanup.push(() => repo.cleanup());

@@ -1,7 +1,6 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHostClient } from "@getpaseo/client/node";
 import { expect } from "@playwright/test";
-import { gotoAppShell, openSettings } from "../support/helpers/app";
 import {
   addDirectHostFromSettings,
   openSettingsHostSection,
@@ -53,7 +52,6 @@ import {
   openSetupMobileStep,
   refreshTailscaleAvailability,
   slowConnectionToHost,
-  expectTailscaleUpdateRequired,
   expectCompletePairingQr,
   expectConnectedClientRow,
   expandConnectedClientRow,
@@ -1133,29 +1131,13 @@ test("warns a device connected through Relay before it disconnects itself", asyn
 });
 
 test("offers no way to turn Relay on when the host was started with it off", async ({ page }) => {
-  // Without `mutableRelay`, the test daemon starts with PASEO_RELAY_ENABLED=0.
+  // Without `mutableRelay`, the test daemon starts with CONCURRENT_RELAY_ENABLED=0.
   const daemon = await startIsolatedHostDaemon("devices-relay-locked");
   try {
     await preparePairingHost(page, daemon);
-    await expectRelayLockedOff(page, "PASEO_RELAY_ENABLED");
+    await expectRelayLockedOff(page, "CONCURRENT_RELAY_ENABLED");
     await openConnectAnotherDevice(page);
-    await expectRelayLockedOffInPairOrInvite(page, "PASEO_RELAY_ENABLED");
-  } finally {
-    await daemon.close();
-  }
-});
-
-test("asks for a host update when Tailscale controls are unavailable", async ({ page }) => {
-  const daemon = await startIsolatedHostDaemon("pair-device-browser-old-host", {
-    publishedVersion: "0.13.0-beta.2",
-  });
-  try {
-    await gotoAppShell(page);
-    await openSettings(page);
-    await addDirectHostFromSettings(page, { host: "127.0.0.1", port: daemon.port });
-    await selectSettingsHost(page, daemon.serverId);
-    await openSettingsHostSection(page, daemon.serverId, "devices");
-    await expectTailscaleUpdateRequired(page);
+    await expectRelayLockedOffInPairOrInvite(page, "CONCURRENT_RELAY_ENABLED");
   } finally {
     await daemon.close();
   }

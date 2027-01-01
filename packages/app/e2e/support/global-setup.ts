@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { COLD_BUNDLE_TIMEOUT_MS, warmMetro } from "./metro-warmup.mjs";
 export { warmMetro } from "./metro-warmup.mjs";
 import { startStaticWebServer } from "./static-web-server";
@@ -138,7 +139,7 @@ function startMetro(port: number, buffer: ReturnType<typeof createLineBuffer>): 
       BROWSER: "none",
       // Automation never opens native DevTools or installs its desktop shell.
       EXPO_UNSTABLE_HEADLESS: "1",
-      ...(process.env.E2E_DESKTOP_RUNTIME === "1" ? { PASEO_WEB_PLATFORM: "electron" } : {}),
+      ...(process.env.E2E_DESKTOP_RUNTIME === "1" ? { CONCURRENT_WEB_PLATFORM: "electron" } : {}),
     },
     stdio: ["ignore", "pipe", "pipe"],
     detached: false,
@@ -202,9 +203,9 @@ export async function startMetroServer(options?: {
 }
 
 export default async function globalSetup() {
-  if (process.env.PASEO_REPLICA_CACHE_MEASUREMENT === "1") {
-    if (!process.env.PASEO_REPLICA_CACHE_MEASUREMENT_URL) {
-      throw new Error("PASEO_REPLICA_CACHE_MEASUREMENT_URL must be set for live measurement");
+  if (process.env.CONCURRENT_REPLICA_CACHE_MEASUREMENT === "1") {
+    if (!process.env.CONCURRENT_REPLICA_CACHE_MEASUREMENT_URL) {
+      throw new Error("CONCURRENT_REPLICA_CACHE_MEASUREMENT_URL must be set for live measurement");
     }
     return;
   }

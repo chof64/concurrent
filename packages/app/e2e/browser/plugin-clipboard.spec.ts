@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { stripTypeScriptTypes } from "node:module";
@@ -39,7 +40,7 @@ let port: number;
 
 test.use({
   launchOptions: {
-    executablePath: process.env.PASEO_TEST_CHROMIUM_PATH,
+    executablePath: process.env.CONCURRENT_TEST_CHROMIUM_PATH,
     args: ["--host-resolver-rules=MAP paseo-clipboard.test 127.0.0.1", "--no-proxy-server"],
   },
 });

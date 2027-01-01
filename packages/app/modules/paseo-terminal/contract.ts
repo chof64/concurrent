@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * Native terminal renderer. The caller owns terminal state (xterm), input and gestures; this view
  * shapes and paints one frame of terminal cells on the authoritative cell grid and reports the
@@ -50,7 +51,7 @@ export interface PaseoTerminalCellMetrics {
   cellHeight: number;
 }
 
-export const PASEO_TERMINAL_STYLE_FLAGS = {
+export const CONCURRENT_TERMINAL_STYLE_FLAGS = {
   bold: 1,
   italic: 2,
   underline: 4,

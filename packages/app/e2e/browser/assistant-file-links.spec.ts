@@ -23,9 +23,9 @@ const CONTEXT_MENU_REPLY = [
 ].join(" ");
 
 const UNIFIED_LINKS_REPLY = [
-  "Open [general settings](paseo://settings/general),",
+  "Open [general settings](concurrent://settings/general),",
   "[editor link](vscode://file/tmp/example.ts),",
-  "[blocked pairing](paseo://pair#offer=secret),",
+  "[blocked pairing](concurrent://pair#offer=secret),",
   "or [blocked script](javascript:alert(1)).",
 ].join(" ");
 
@@ -469,7 +469,7 @@ test.describe("Assistant link context menus and URL classification", () => {
       await expect(replyLink(page, "blocked pairing")).toHaveCount(0);
       await expect(replyLink(page, "blocked script")).toHaveCount(0);
 
-      // Middle-clicking an internal paseo:// link opens its SPA route in a new browser tab.
+      // Middle-clicking an internal concurrent:// link opens its SPA route in a new browser tab.
       const popupPromise = context.waitForEvent("page");
       await internalLink.click({ button: "middle" });
       const popup = await popupPromise;
@@ -479,7 +479,7 @@ test.describe("Assistant link context menus and URL classification", () => {
         await popup.close();
       }
 
-      // Left-clicking an internal paseo:// link navigates inside Paseo without opening a new tab.
+      // Left-clicking an internal concurrent:// link navigates inside Paseo without opening a new tab.
       const pagesBeforeClick = context.pages().length;
       await internalLink.click();
       await expect(page).toHaveURL(/\/settings\/general$/);

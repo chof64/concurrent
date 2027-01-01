@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createRequire } from "node:module";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -13,7 +14,7 @@ interface ManifestEntry {
   $: Record<string, string>;
 }
 
-const originalFdroidFlag = process.env.PASEO_FDROID_BUILD;
+const originalFdroidFlag = process.env.CONCURRENT_FDROID_BUILD;
 
 async function resolveAndroidMods() {
   const { exp } = await getPrebuildConfigAsync(__dirname, { platforms: ["android"] });
@@ -52,9 +53,9 @@ async function resolveAndroidAppThemeItems(): Promise<Record<string, string>> {
 describe("Android app config", () => {
   afterEach(() => {
     if (originalFdroidFlag === undefined) {
-      delete process.env.PASEO_FDROID_BUILD;
+      delete process.env.CONCURRENT_FDROID_BUILD;
     } else {
-      process.env.PASEO_FDROID_BUILD = originalFdroidFlag;
+      process.env.CONCURRENT_FDROID_BUILD = originalFdroidFlag;
     }
   });
 
@@ -64,7 +65,7 @@ describe("Android app config", () => {
   ])(
     "%s build installs on devices without a camera",
     async (_build, fdroidFlag) => {
-      process.env.PASEO_FDROID_BUILD = fdroidFlag;
+      process.env.CONCURRENT_FDROID_BUILD = fdroidFlag;
       const manifest = (await resolveAndroidMods()).manifest.manifest;
       const permissions = (manifest["uses-permission"] ?? []).map(
         (entry: ManifestEntry) => entry.$["android:name"],
@@ -94,7 +95,7 @@ describe("Android app config", () => {
   ])(
     "%s release enables code and resource shrinking through prebuild",
     async (_build, fdroidFlag) => {
-      process.env.PASEO_FDROID_BUILD = fdroidFlag;
+      process.env.CONCURRENT_FDROID_BUILD = fdroidFlag;
       const android = await resolveAndroidMods();
 
       expect(android.gradleProperties).toEqual(
@@ -392,9 +393,9 @@ describe("F-Droid shared-root Android autolinking", () => {
 
   afterEach(() => {
     if (originalFdroidFlag === undefined) {
-      delete process.env.PASEO_FDROID_BUILD;
+      delete process.env.CONCURRENT_FDROID_BUILD;
     } else {
-      process.env.PASEO_FDROID_BUILD = originalFdroidFlag;
+      process.env.CONCURRENT_FDROID_BUILD = originalFdroidFlag;
     }
   });
 
@@ -440,9 +441,9 @@ describe("F-Droid shared-root Android autolinking", () => {
     const { execFileSync } = await import("node:child_process");
     const env = { ...process.env };
     if (fdroidFlag === undefined) {
-      delete env.PASEO_FDROID_BUILD;
+      delete env.CONCURRENT_FDROID_BUILD;
     } else {
-      env.PASEO_FDROID_BUILD = fdroidFlag;
+      env.CONCURRENT_FDROID_BUILD = fdroidFlag;
     }
 
     const script = `
