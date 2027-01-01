@@ -4,7 +4,7 @@
 
 ## App variants and EAS profiles
 
-`APP_VARIANT` and `PASEO_ANDROID_NIGHTLY` drive variants in `packages/app/app.config.js`:
+`APP_VARIANT` and `CONCURRENT_ANDROID_NIGHTLY` drive variants in `packages/app/app.config.js`:
 
 | Variant       | App name           | Package ID                         | Firebase config secret         |
 | ------------- | ------------------ | ---------------------------------- | ------------------------------ |
@@ -39,12 +39,12 @@ Alternative: run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:$CONCURREN
 
 ## Dogfood APKs and diagnostics
 
-`npm run build:apk` writes `artifacts/concurrent-dogfood-universal.apk`; `npm run build:apk:arm64` writes `artifacts/concurrent-dogfood-arm64.apk`. Both enable `PASEO_WATCHDOG_BUILD=1` and the React profiling renderer while keeping package ID `com.madebydev.concurrent`.
+`npm run build:apk` writes `artifacts/concurrent-dogfood-universal.apk`; `npm run build:apk:arm64` writes `artifacts/concurrent-dogfood-arm64.apk`. Both enable `CONCURRENT_WATCHDOG_BUILD=1` and the React profiling renderer while keeping package ID `com.madebydev.concurrent`.
 
 - Collect logs from Files → Downloads → **Paseo diagnostics** (eight rotating `.jsonl` files, ~5 MiB each). Reinstall can orphan older files.
 - `android.frame.metrics` uses native `monoMs`; JS events use `jsMonoMs`. Convert using `workspace.switch.press` (`monoMs = jsMonoMs - clockJsMonoMs + clockMonoMs`).
 - A heartbeat overdue by more than 500 ms (250 ms interval) logs a stall gap; it bounds unresponsive time rather than naming a blocked stack. `recorder.dropped` means the queue overflowed, so missing events do not prove inactivity.
-- Set `PASEO_REACT_PROFILING=0` to disable React commit timings. System trace markers (`perfetto`) require `PASEO_PROFILE_BUILD=1` and do not write Downloads files.
+- Set `CONCURRENT_REACT_PROFILING=0` to disable React commit timings. System trace markers (`perfetto`) require `CONCURRENT_PROFILE_BUILD=1` and do not write Downloads files.
 
 ## Native runtime traps
 
@@ -54,16 +54,16 @@ Alternative: run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:$CONCURREN
 
 ## F-Droid source-only builds
 
-`expo prebuild` edits `packages/app/package.json` in place under F-Droid mode, and `--clean` does not undo it. Always build in a disposable clone (`git clone --local --no-hardlinks`), and pass `PASEO_FDROID_BUILD=1` to **install, prebuild, and Gradle**:
+`expo prebuild` edits `packages/app/package.json` in place under F-Droid mode, and `--clean` does not undo it. Always build in a disposable clone (`git clone --local --no-hardlinks`), and pass `CONCURRENT_FDROID_BUILD=1` to **install, prebuild, and Gradle**:
 
 ```bash
 BUILD_DIR="$(mktemp -d)" && git clone --local --no-hardlinks . "$BUILD_DIR" && cd "$BUILD_DIR"
-PASEO_FDROID_BUILD=1 npm ci
+CONCURRENT_FDROID_BUILD=1 npm ci
 npm run build:app-deps
 cd packages/app
-PASEO_FDROID_BUILD=1 APP_VARIANT=production npx expo prebuild --platform android --clean --non-interactive
+CONCURRENT_FDROID_BUILD=1 APP_VARIANT=production npx expo prebuild --platform android --clean --non-interactive
 cd android
-PASEO_FDROID_BUILD=1 ./gradlew assembleRelease --no-daemon --max-workers=1 -Dorg.gradle.parallel=false
+CONCURRENT_FDROID_BUILD=1 ./gradlew assembleRelease --no-daemon --max-workers=1 -Dorg.gradle.parallel=false
 ```
 
 - Keep the Gradle run serial and daemon-free; parallel workers exhaust memory when compiling all Expo modules from source.

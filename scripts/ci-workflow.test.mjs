@@ -309,7 +309,7 @@ test("focused contracts stay inside existing required checks", () => {
   assert.match(server, /npm run test --workspace=@getpaseo\/server/);
   assert.ok(!jobs.has("hub-cli-contract"));
 
-  assert.match(desktop, /PASEO_WEB_PLATFORM=electron npx expo export --platform web/);
+  assert.match(desktop, /CONCURRENT_WEB_PLATFORM=electron npx expo export --platform web/);
   assert.match(desktop, /E2E_WEB_DIST_DIR: packages\/app\/dist/);
   assert.match(desktop, /test:e2e:renderer/);
   assert.match(desktop, /test:e2e:browser-tabs/);
@@ -689,7 +689,7 @@ test("eight Playwright shards share three-worker coverage", () => {
   assert.match(webBundle, /^    needs: changes$/m);
   assert.match(
     webBundle,
-    /cd packages\/app && PASEO_WEB_PROFILING=1 npx expo export --platform web/,
+    /cd packages\/app && CONCURRENT_WEB_PROFILING=1 npx expo export --platform web/,
   );
   assert.match(webBundle, /name: e2e-build-outputs/);
   for (let shard = 1; shard <= 8; shard++) {
@@ -1193,7 +1193,7 @@ process.exit(next.code);
           encoding: "utf8",
           env: {
             ...process.env,
-            PASEO_REAL_XCRUN: realXcrun,
+            CONCURRENT_REAL_XCRUN: realXcrun,
             XCRUN_STATE: statePath,
             PATH: `${directory}:${process.env.PATH}`,
           },
@@ -1235,7 +1235,7 @@ test("macOS jobs use latest runners for Apple Silicon releases", () => {
   );
   const release = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   assert.match(release, /runner: macos-latest\n\s+electron_arch: arm64/);
-  assert.match(release, /PASEO_MAC_ADHOC_SIGN=1/);
+  assert.match(release, /CONCURRENT_MAC_ADHOC_SIGN=1/);
   assert.match(release, /scripts\/render-homebrew-cask\.mjs/);
   assert.match(release, /^  update-homebrew-cask:/m);
 });

@@ -151,8 +151,8 @@ jobs:
           const eas = JSON.parse(fs.readFileSync(easPath, "utf8"));
           eas.build["nightly-apk"].env = {
             ...eas.build["nightly-apk"].env,
-            PASEO_NIGHTLY_VERSION: version,
-            PASEO_NIGHTLY_COMMIT: commit,
+            CONCURRENT_NIGHTLY_VERSION: version,
+            CONCURRENT_NIGHTLY_COMMIT: commit,
           };
           fs.writeFileSync(easPath, `${JSON.stringify(eas, null, 2)}\n`);
           NODE

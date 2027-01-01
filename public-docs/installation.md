@@ -22,7 +22,7 @@ To connect a phone or another device to your desktop daemon, open **Settings →
 
 ## Mobile app
 
-The mobile apps speak the same protocol as any daemon, so the Concurrent mobile apps from [paseo.sh/download](https://paseo.sh/download) (Apple App Store, Google Play) connect to a Concurrent daemon. Pair through **Settings → your host → Pair Device**, or enter your daemon address manually over Tailscale or another private network.
+The mobile apps speak the same protocol as any daemon, so the Concurrent mobile apps from [github.com/chof64/concurrent](https://github.com/chof64/concurrent (Apple App Store, Google Play) connect to a Concurrent daemon. Pair through **Settings → your host → Pair Device**, or enter your daemon address manually over Tailscale or another private network.
 
 Android users can also side-load the fork's APK from the [GitHub releases page](https://github.com/chof64/concurrent/releases): Stable installs as **Concurrent** (`com.madebydev.concurrent`), Nightly side-loads separately as **Concurrent Nightly** (`com.madebydev.concurrent.nightly`).
 
@@ -72,19 +72,19 @@ Concurrent and Concurrent are fully independent installs with separate defaults,
 | npm package       | `@chof64/concurrent-cli`           | `@getpaseo/cli`          |
 | Daemon home       | `~/.concurrent`                    | `~/.paseo`               |
 | Default listen    | `127.0.0.1:6777`                   | `127.0.0.1:6767`         |
-| Settings env vars | `CONCURRENT_*`                     | `PASEO_*`                |
+| Settings env vars | `CONCURRENT_*`                     | `CONCURRENT_*`           |
 | systemd service   | `concurrent`                       | `paseo`                  |
 | Docker image      | `ghcr.io/chof64/concurrent`        | `ghcr.io/getpaseo/paseo` |
 | IPC sockets       | `concurrent-<uid>`, `concurrent-*` | `paseo-<uid>`, `paseo-*` |
 | Lock file         | `concurrent.pid`                   | `paseo.pid`              |
 | Agent database    | `concurrent.db`                    | `paseo.db`               |
 
-Each daemon keeps its own `config.json`, agent database, credentials, worktrees, and logs under its own home. Repository-level project files (`paseo.json`, `.paseo/` workflows and triggers) are intentionally shared: they describe the project, like `.git`, not the daemon.
+Each daemon keeps its own `config.json`, agent database, credentials, worktrees, and logs under its own home. Repository-level project files (`concurrent.json`, `.paseo/` workflows and triggers) are intentionally shared: they describe the project, like `.git`, not the daemon.
 
 Three notes for running both:
 
-- Every `CONCURRENT_*` setting also accepts its legacy `PASEO_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set; an empty `CONCURRENT_*` value counts as unset and falls back. Concurrent never adopts a Concurrent home: it always opens its own `concurrent.db`, leaving agents, workspaces, and timelines behind in the Concurrent home. To carry history over by hand, stop both daemons and copy `paseo.db` to `concurrent.db` (plus `paseo.db-wal` and `paseo.db-shm`, renamed to match, if Concurrent didn't shut down cleanly) in the Concurrent home before the first start.
-- Do not export `PASEO_HOME` (or other `PASEO_*` settings) globally in your shell profile when running both: through the legacy fallback, Concurrent would follow it too. Scope per-service settings with systemd `Environment=` lines or per-invocation `--home` flags instead.
+- Every `CONCURRENT_*` setting also accepts its legacy `CONCURRENT_*` spelling as a fallback, so installs created before the rename keep working. `CONCURRENT_*` always wins when both are set; an empty `CONCURRENT_*` value counts as unset and falls back. Concurrent never adopts a Concurrent home: it always opens its own `concurrent.db`, leaving agents, workspaces, and timelines behind in the Concurrent home. To carry history over by hand, stop both daemons and copy `paseo.db` to `concurrent.db` (plus `paseo.db-wal` and `paseo.db-shm`, renamed to match, if Concurrent didn't shut down cleanly) in the Concurrent home before the first start.
+- Do not export `CONCURRENT_HOME` (or other `CONCURRENT_*` settings) globally in your shell profile when running both: through the legacy fallback, Concurrent would follow it too. Scope per-service settings with systemd `Environment=` lines or per-invocation `--home` flags instead.
 - Never run both daemons against the same home directory: they would share one `config.json`, server identity, and workspace tree. Keep one home per product.
 
 ## Updates and release channels

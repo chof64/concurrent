@@ -78,7 +78,7 @@ Send follow-up corrections to that workspace's agent session. For an independent
 
 In the workspace, open **New terminal** from the Command Center to install dependencies, run tests, or start a local development server.
 
-Because processes across worktrees share the machine's network ports, give each running server its own port. To automate setup commands and allocate distinct service ports automatically for every worktree, configure [`paseo.json`](/docs/worktrees#paseojson).
+Because processes across worktrees share the machine's network ports, give each running server its own port. To automate setup commands and allocate distinct service ports automatically for every worktree, configure [`concurrent.json`](/docs/worktrees#paseojson).
 
 For a web app, open **New browser** in the desktop app and navigate to that workspace's dev server URL. Verify the first implementation, then switch workspaces to test the second one.
 

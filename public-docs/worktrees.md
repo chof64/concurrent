@@ -11,7 +11,7 @@ category: Features
 
 A git worktree backs a [workspace](/docs/workspaces) with its own working directory and branch, so parallel agent sessions edit code without interfering with each other.
 
-This page covers where worktrees live, how branches and pull requests are checked out, how `.worktreeinclude` copies gitignored files, and how `paseo.json` configures setup hooks, scripts, services, and terminals.
+This page covers where worktrees live, how branches and pull requests are checked out, how `.worktreeinclude` copies gitignored files, and how `concurrent.json` configures setup hooks, scripts, services, and terminals.
 
 ## Layout and workflow
 
@@ -143,9 +143,9 @@ The built-in `worktree-include` plugin reads `.worktreeinclude` from the source 
 
 Use `.worktreeinclude` for files that already exist locally. Use a [setup hook](#setup-and-teardown) to install dependencies, generate files, or fetch secrets. Copied files are already on disk when setup runs.
 
-## paseo.json
+## concurrent.json
 
-Place a `paseo.json` file in your repository root to configure worktree hooks, scripts, services, and automatic terminals. When a new worktree checkout already contains a committed `paseo.json`, Concurrent keeps and reads that file; if the checkout does not have one, Concurrent copies `paseo.json` from the source working directory (including uncommitted changes). See the full schema in [Configuration reference](/docs/reference/configuration#paseojson).
+Place a `concurrent.json` file in your repository root to configure worktree hooks, scripts, services, and automatic terminals. When a new worktree checkout already contains a committed `concurrent.json`, Concurrent keeps and reads that file; if the checkout does not have one, Concurrent copies `concurrent.json` from the source working directory (including uncommitted changes). See the full schema in [Configuration reference](/docs/reference/configuration#paseojson).
 
 ```json
 {
@@ -177,7 +177,7 @@ Plugins can use [`worktree.create.after`](/docs/reference/plugins#worktreecreate
 
 Both fields accept either a multiline shell script or an array of commands. Commands run sequentially either way.
 
-Commands run with the worktree directory as `cwd`. Use `$PASEO_SOURCE_CHECKOUT_PATH` to reach files in the original checkout, such as untracked configuration or local caches.
+Commands run with the worktree directory as `cwd`. Use `$CONCURRENT_SOURCE_CHECKOUT_PATH` to reach files in the original checkout, such as untracked configuration or local caches.
 
 Teardown commands share a one-minute timeout by default. Set `teardownTimeoutMs` to override it in milliseconds:
 
@@ -217,24 +217,24 @@ Run scripts from the **Scripts** menu in the app, or manage them from automation
   "scripts": {
     "web": {
       "type": "service",
-      "command": "npm run dev -- --port $PASEO_PORT",
+      "command": "npm run dev -- --port $CONCURRENT_PORT",
       "port": 3000
     },
     "api": {
       "type": "service",
-      "command": "npm run api -- --port $PASEO_PORT"
+      "command": "npm run api -- --port $CONCURRENT_PORT"
     }
   }
 }
 ```
 
-Omit `port` to let Concurrent allocate one automatically. Bind your server to `$PASEO_PORT` instead of hard-coding a port so each worktree runs its own copy without port collisions.
+Omit `port` to let Concurrent allocate one automatically. Bind your server to `$CONCURRENT_PORT` instead of hard-coding a port so each worktree runs its own copy without port collisions.
 
-`paseo.json` has no `healthcheck` field. Concurrent automatically monitors every running `service` script by TCP-probing its allocated port every 3 seconds and reports whether the service is healthy or unhealthy in the workspace row and **Scripts** menu.
+`concurrent.json` has no `healthcheck` field. Concurrent automatically monitors every running `service` script by TCP-probing its allocated port every 3 seconds and reports whether the service is healthy or unhealthy in the workspace row and **Scripts** menu.
 
 ### Dynamic port allocation
 
-By default, Concurrent requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.concurrent/config.json` or per project in `paseo.json`:
+By default, Concurrent requests an available ephemeral port from the operating system. You can configure an inclusive port range globally in `~/.concurrent/config.json` or per project in `concurrent.json`:
 
 ```json
 // ~/.concurrent/config.json
@@ -246,7 +246,7 @@ By default, Concurrent requests an available ephemeral port from the operating s
 ```
 
 ```json
-// paseo.json
+// concurrent.json
 {
   "worktree": {
     "servicePorts": { "range": "3000-4000" }
@@ -266,7 +266,7 @@ To use an external allocator, configure `portScript` instead:
 }
 ```
 
-Concurrent executes `portScript` directly without a shell in the workspace directory, passing four positional arguments: service name, workspace ID, branch name (empty string if detached), and worktree path. The same values are set in `PASEO_SCRIPTNAME`, `PASEO_WORKSPACE_ID`, `PASEO_BRANCH_NAME`, and `PASEO_WORKTREE_PATH`. Because no shell is invoked, `portScript` must point to a real executable (a compiled binary or a script with a shebang such as `#!/bin/bash`), not an inline shell command or pipeline.
+Concurrent executes `portScript` directly without a shell in the workspace directory, passing four positional arguments: service name, workspace ID, branch name (empty string if detached), and worktree path. The same values are set in `CONCURRENT_SCRIPTNAME`, `CONCURRENT_WORKSPACE_ID`, `CONCURRENT_BRANCH_NAME`, and `CONCURRENT_WORKTREE_PATH`. Because no shell is invoked, `portScript` must point to a real executable (a compiled binary or a script with a shebang such as `#!/bin/bash`), not an inline shell command or pipeline.
 
 The executable must print one valid TCP port to stdout. Within the same block, `portScript` takes precedence over `range`. Concurrent trusts the returned port even if it is already in use, such as by an existing service you want to attach to.
 
@@ -279,15 +279,15 @@ Every running service listens on its assigned `http://localhost:<port>`. To expo
 Services started in the same workspace receive each other's local ports and URLs in environment variables. With the `web` and `api` services above, each process receives:
 
 ```text
-PASEO_PORT=3000                         # this service's port
-PASEO_URL=http://localhost:3000         # this service's local URL
-PASEO_SERVICE_API_PORT=51732
-PASEO_SERVICE_API_URL=http://localhost:51732
-PASEO_SERVICE_WEB_PORT=3000
-PASEO_SERVICE_WEB_URL=http://localhost:3000
+CONCURRENT_PORT=3000                         # this service's port
+CONCURRENT_URL=http://localhost:3000         # this service's local URL
+CONCURRENT_SERVICE_API_PORT=51732
+CONCURRENT_SERVICE_API_URL=http://localhost:51732
+CONCURRENT_SERVICE_WEB_PORT=3000
+CONCURRENT_SERVICE_WEB_URL=http://localhost:3000
 ```
 
-Script names are upper-cased and non-alphanumeric characters become `_`. Point your frontend at `$PASEO_SERVICE_API_URL` instead of hard-coding a port.
+Script names are upper-cased and non-alphanumeric characters become `_`. Point your frontend at `$CONCURRENT_SERVICE_API_URL` instead of hard-coding a port.
 
 ## Terminals
 
@@ -308,16 +308,16 @@ Configure `worktree.terminals` to open terminals automatically when a worktree i
 
 Setup hooks, teardown hooks, plain scripts, and services all receive:
 
-- `$PASEO_SOURCE_CHECKOUT_PATH`: the original repository root.
-- `$PASEO_WORKTREE_PATH`: the worktree directory.
-- `$PASEO_BRANCH_NAME`: the worktree's branch.
-- `$PASEO_WORKTREE_PORT`: legacy per-worktree port (prefer `$PASEO_PORT` inside services).
+- `$CONCURRENT_SOURCE_CHECKOUT_PATH`: the original repository root.
+- `$CONCURRENT_WORKTREE_PATH`: the worktree directory.
+- `$CONCURRENT_BRANCH_NAME`: the worktree's branch.
+- `$CONCURRENT_WORKTREE_PORT`: legacy per-worktree port (prefer `$CONCURRENT_PORT` inside services).
 
 Services additionally receive:
 
-- `$PASEO_PORT`: this service's assigned port.
-- `$PASEO_URL`: this service's local URL (`http://localhost:<port>`). Use a [public tunnel](#public-tunnels) to reach the service from another machine.
-- `$PASEO_SERVICE_<NAME>_PORT` and `$PASEO_SERVICE_<NAME>_URL`: peer service ports and URLs.
+- `$CONCURRENT_PORT`: this service's assigned port.
+- `$CONCURRENT_URL`: this service's local URL (`http://localhost:<port>`). Use a [public tunnel](#public-tunnels) to reach the service from another machine.
+- `$CONCURRENT_SERVICE_<NAME>_PORT` and `$CONCURRENT_SERVICE_<NAME>_URL`: peer service ports and URLs.
 - `$HOST`: `127.0.0.1` for local-only daemons, or `0.0.0.0` when the daemon binds all interfaces.
 
 ## Manage the workspace

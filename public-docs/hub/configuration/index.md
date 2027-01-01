@@ -109,7 +109,7 @@ Origin precedence:
 1. Explicit command origin or `--hub`
 2. `CONCURRENT_HUB_URL`
 3. Active stored CLI login
-4. `https://hub.paseo.sh`
+4. `https://hub.concurrent.invalid`
 
 Credential precedence:
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Stages the demo host used for store screenshots.
 //
 //   npx tsx assets/store-screenshots/demo/stage.mts
@@ -43,9 +44,9 @@ async function prepareRepos(): Promise<void> {
   execFileSync("git", ["clone", "-q", "--local", repoRoot, paseo]);
   git(paseo, "checkout", "-q", "-B", "main", DEMO_COMMIT);
   git(paseo, "remote", "remove", "origin");
-  const config = JSON.parse(await readFile(path.join(paseo, "paseo.json"), "utf8"));
+  const config = JSON.parse(await readFile(path.join(paseo, "concurrent.json"), "utf8"));
   delete config.worktree;
-  await writeFile(path.join(paseo, "paseo.json"), `${JSON.stringify(config, null, 2)}\n`);
+  await writeFile(path.join(paseo, "concurrent.json"), `${JSON.stringify(config, null, 2)}\n`);
   git(paseo, "commit", "-qam", "chore: skip worktree setup in demo");
   const dotfiles = path.join(codeRoot, "dotfiles");
   if (!existsSync(dotfiles)) {

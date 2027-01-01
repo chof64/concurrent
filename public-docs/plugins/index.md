@@ -28,7 +28,7 @@ A plugin is a TypeScript project installed into one Concurrent daemon. It can ad
 [custom sidebar view](/docs/plugins/sidebar-views). Client contributions run on every Concurrent client
 connected to that daemon, including mobile.
 
-Browse [published plugins](https://paseo.sh/plugins), then install one on your daemon:
+Browse [published plugins](https://github.com/chof64/concurrent then install one on your daemon:
 
 ```bash
 concurrent plugin add owner/slug

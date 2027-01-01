@@ -39,7 +39,7 @@ Daemon A connects to daemon B using any standard Concurrent daemon endpoint:
 | Unix socket / Windows pipe | `/run/paseo/daemon.sock` or `\\.\pipe\paseo`         |
 | `ssh://`                   | `ssh://dev@buildbox:2222?daemonPort=6777`            |
 | `relay://`                 | `relay://...` (from `concurrent daemon pair --json`) |
-| Pairing URL                | `https://app.paseo.sh/#offer=...`                    |
+| Pairing URL                | `https://app.concurrent.invalid/#offer=...`          |
 
 Credentials supplied in a connection URI are stored inside `$CONCURRENT_HOME/hosts.json` and are never returned by read APIs. Keep `$CONCURRENT_HOME/hosts.json` private when backing up daemon state or collecting diagnostics.
 

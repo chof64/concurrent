@@ -42,7 +42,7 @@ concurrent run --provider codex --no-wait \
 concurrent ls -a
 ```
 
-The first command starts a worker and returns immediately. The second lists archived and background agents as well. When an agent inside Concurrent runs `concurrent run` against its own daemon, Concurrent validates `PASEO_AGENT_ID` and creates the worker as a subagent in the same workspace. From your own terminal, `concurrent run` starts in a new local workspace.
+The first command starts a worker and returns immediately. The second lists archived and background agents as well. When an agent inside Concurrent runs `concurrent run` against its own daemon, Concurrent validates `CONCURRENT_AGENT_ID` and creates the worker as a subagent in the same workspace. From your own terminal, `concurrent run` starts in a new local workspace.
 
 ## Pick settings once with agent profiles
 
@@ -91,7 +91,7 @@ Agents can prompt each other by **agent ID**, including agents in other workspac
 
 The receiving agent gets the prompt in its existing conversation. Underneath, the sending agent calls [`send_agent_prompt`](/docs/reference/mcp#send_agent_prompt) or [`concurrent send`](/docs/reference/cli#paseo-send). Agents can also discover IDs with `list_agents` or `concurrent ls`.
 
-When an agent sends a prompt to a recipient that is currently running a turn (via `send_agent_prompt` or `concurrent send` with `PASEO_AGENT_ID` set), Concurrent defaults to `steer`. Pass MCP `activeTurnBehavior` or CLI `--behavior` to override how an active turn handles the prompt:
+When an agent sends a prompt to a recipient that is currently running a turn (via `send_agent_prompt` or `concurrent send` with `CONCURRENT_AGENT_ID` set), Concurrent defaults to `steer`. Pass MCP `activeTurnBehavior` or CLI `--behavior` to override how an active turn handles the prompt:
 
 | Value       | Behavior when the receiving agent is mid-turn                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------------------------------- |

@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Protocol Compatibility
 
 The app and daemon ship separately, and dev reloads can also run new app code against an old daemon. Check the connected daemon version when diagnosing cross-boundary behavior.
@@ -8,7 +10,7 @@ Old apps must parse messages from new daemons, and new daemons must parse messag
 
 - New fields are `.optional()`. Never flip optional to required, remove a field, or narrow a type (`string` to enum, nullable to non-null). Keep reading fields you stop sending.
 - Wire objects ignore unknown keys. Do not put `.strict()` on wire schemas. The one exception is browser automation requests, which reject legacy tab targeting.
-- **`hello.rejected` downgrade rules:** Emit `hello.rejected` only when the client sent `hello.auth` or advertised `hello_rejection` or `evolvable_hello_rejection`. Never send it for transient restarts (it stops reconnects). For `hello_rejection`-only clients, downgrade unknown reasons to `password_required` or `incompatible_protocol`, restrict `accepts` to `["password"]` or `[]`, and omit `message`.
+- **`hello.rejected` rules:** The daemon always sends the full frame when it refuses a hello; there is no downgrade for old clients. A hello whose `protocolVersion` is not 2 or whose `product` is not `"concurrent"` is refused with `incompatible_protocol`, so only Concurrent apps and daemons pair. Never send it for transient restarts (it stops reconnects).
 - **Unknown-variant pruning:** `safeParseSkippingUnknownVariants` drops unknown elements inside arrays, keeping the message. Pruning traverses only objects, arrays, and discriminated unions; lists inside plain `z.union()` branches or record values are not pruned. Skipping is not support: gate new values at serialization with `session.supports(...)` when old clients must see something.
 
 ## The feature contract: per feature, gated once

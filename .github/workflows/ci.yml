@@ -511,7 +511,7 @@ jobs:
         if: ${{ runner.os == 'Linux' }}
         run: |
           npm run build --workspace=@getpaseo/expo-two-way-audio
-          cd packages/app && PASEO_WEB_PLATFORM=electron npx expo export --platform web
+          cd packages/app && CONCURRENT_WEB_PLATFORM=electron npx expo export --platform web
 
       - name: Verify Windows daemon process control
         if: ${{ runner.os == 'Windows' }}
@@ -521,7 +521,7 @@ jobs:
         if: ${{ runner.os == 'Linux' }}
         run: xvfb-run -a --server-args="-screen 0 1280x800x24" npm run test:e2e:lifecycle --workspace=@getpaseo/desktop
         env:
-          PASEO_DESKTOP_LIFECYCLE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-lifecycle
+          CONCURRENT_DESKTOP_LIFECYCLE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-lifecycle
 
       - name: Upload desktop lifecycle screenshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -548,7 +548,7 @@ jobs:
         run: npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
         env:
           E2E_WEB_DIST_DIR: packages/app/dist
-          PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR: ${{ runner.temp }}/desktop-browser-e2e
+          CONCURRENT_DESKTOP_BROWSER_E2E_ARTIFACT_DIR: ${{ runner.temp }}/desktop-browser-e2e
 
       - name: Upload desktop browser diagnostics
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -652,7 +652,7 @@ jobs:
         run: |
           npx concurrently --kill-others-on-fail --names server,web \
             "npm run build --workspace=@getpaseo/server && npm run build --workspace=@getpaseo/cli" \
-            "cd packages/app && PASEO_WEB_PROFILING=1 npx expo export --platform web"
+            "cd packages/app && CONCURRENT_WEB_PROFILING=1 npx expo export --platform web"
 
       - name: Package E2E build outputs
         run: |
@@ -828,11 +828,11 @@ jobs:
     if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.cli != 'false') }}
     runs-on: ubuntu-latest
     env:
-      PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
-      PASEO_DICTATION_ENABLED: "0"
-      PASEO_VOICE_MODE_ENABLED: "0"
-      PASEO_CLI_TEST_SHARD: "1"
-      PASEO_CLI_TEST_SHARD_TOTAL: "3"
+      CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
+      CONCURRENT_DICTATION_ENABLED: "0"
+      CONCURRENT_VOICE_MODE_ENABLED: "0"
+      CONCURRENT_CLI_TEST_SHARD: "1"
+      CONCURRENT_CLI_TEST_SHARD_TOTAL: "3"
     steps: &cli_test_steps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -852,15 +852,15 @@ jobs:
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/node-compile-cache
 
-      # Source tests do not read PASEO_CLI_TEST_SHARD. Run them once, on shard 1/3
+      # Source tests do not read CONCURRENT_CLI_TEST_SHARD. Run them once, on shard 1/3
       # (shorter than shard 2/3's E2E load), after its runner has built the server stack.
       - name: Run CLI source tests
-        if: ${{ env.PASEO_CLI_TEST_SHARD == '1' }}
+        if: ${{ env.CONCURRENT_CLI_TEST_SHARD == '1' }}
         run: npm run test:unit --workspace=@getpaseo/cli
 
       # The dependency watchers write build outputs, so run them after the parallel CLI tests.
       - name: Run dev watch shutdown regression
-        if: ${{ env.PASEO_CLI_TEST_SHARD == '3' }}
+        if: ${{ env.CONCURRENT_CLI_TEST_SHARD == '3' }}
         run: node --import tsx packages/cli/tests/23-daemon-sigint-supervisor.test.ts --dev-watch
 
   cli-tests-2:
@@ -869,11 +869,11 @@ jobs:
     if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.cli != 'false') }}
     runs-on: ubuntu-latest
     env:
-      PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
-      PASEO_DICTATION_ENABLED: "0"
-      PASEO_VOICE_MODE_ENABLED: "0"
-      PASEO_CLI_TEST_SHARD: "2"
-      PASEO_CLI_TEST_SHARD_TOTAL: "3"
+      CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
+      CONCURRENT_DICTATION_ENABLED: "0"
+      CONCURRENT_VOICE_MODE_ENABLED: "0"
+      CONCURRENT_CLI_TEST_SHARD: "2"
+      CONCURRENT_CLI_TEST_SHARD_TOTAL: "3"
     steps: *cli_test_steps
 
   cli-tests-3:
@@ -882,11 +882,11 @@ jobs:
     if: ${{ !cancelled() && (needs.changes.outputs.full != 'false' || needs.changes.outputs.cli != 'false') }}
     runs-on: ubuntu-latest
     env:
-      PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
-      PASEO_DICTATION_ENABLED: "0"
-      PASEO_VOICE_MODE_ENABLED: "0"
-      PASEO_CLI_TEST_SHARD: "3"
-      PASEO_CLI_TEST_SHARD_TOTAL: "3"
+      CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0"
+      CONCURRENT_DICTATION_ENABLED: "0"
+      CONCURRENT_VOICE_MODE_ENABLED: "0"
+      CONCURRENT_CLI_TEST_SHARD: "3"
+      CONCURRENT_CLI_TEST_SHARD_TOTAL: "3"
     steps: *cli_test_steps
 
   # One stable check name for the jobs behind the checks `main` requires, so a shard

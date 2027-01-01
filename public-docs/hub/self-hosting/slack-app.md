@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Slack for Hub
 description: Connect Slack to your self-hosted Hub over Socket Mode or webhooks.
 nav: Slack app
@@ -46,10 +47,10 @@ Choose **Webhooks** when Slack sends events to a public Hub. Open Hub at its [pu
 
 Slack calls these Hub URLs:
 
-| Provider setting | Hub URL                                               |
-| ---------------- | ----------------------------------------------------- |
-| Redirect URL     | `<PASEO_HUB_APP_URL>/api/integrations/slack/callback` |
-| Request URL      | `<PASEO_HUB_APP_URL>/api/integrations/slack/events`   |
+| Provider setting | Hub URL                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| Redirect URL     | `<CONCURRENT_HUB_APP_URL>/api/integrations/slack/callback` |
+| Request URL      | `<CONCURRENT_HUB_APP_URL>/api/integrations/slack/events`   |
 
 ## Configure from environment
 

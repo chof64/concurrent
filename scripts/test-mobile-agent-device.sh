@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${PASEO_MOBILE_E2E_STATE_DIR:-${REPO_ROOT}/.dev/agent-device-e2e}"
-ARTIFACTS_DIR="${PASEO_MOBILE_E2E_ARTIFACTS_DIR:-${REPO_ROOT}/.dev/agent-device-artifacts}"
-METRO_PORT="${PASEO_MOBILE_E2E_METRO_PORT:-8081}"
+STATE_DIR="${CONCURRENT_MOBILE_E2E_STATE_DIR:-${REPO_ROOT}/.dev/agent-device-e2e}"
+ARTIFACTS_DIR="${CONCURRENT_MOBILE_E2E_ARTIFACTS_DIR:-${REPO_ROOT}/.dev/agent-device-artifacts}"
+METRO_PORT="${CONCURRENT_MOBILE_E2E_METRO_PORT:-8081}"
 METRO_PID=0
 
 cleanup() {

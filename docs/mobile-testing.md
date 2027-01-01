@@ -8,7 +8,7 @@ Agent Device `.ad` scripts are the primary mobile E2E format (`npm run test:e2e:
 
 - `agent-device close --session <name>` writes the recorded `.ad` script. Keep selectors based on stable IDs and assert with `wait`, `get`, `is`, or `find`. Screenshots are evidence, not assertions.
 - `--update` is retained for compatibility but no longer rewrites scripts. Edit diverged scripts deliberately and rerun from the start.
-- Set `PASEO_MOBILE_E2E_METRO_PORT` when reusing an existing worktree Metro port.
+- Set `CONCURRENT_MOBILE_E2E_METRO_PORT` when reusing an existing worktree Metro port.
 
 ## Emulator and simulator traps
 

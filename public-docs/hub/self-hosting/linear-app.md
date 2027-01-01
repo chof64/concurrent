@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Linear for Hub
 description: Create a Linear OAuth app and connect a Linear workspace to your self-hosted Hub.
 nav: Linear app
@@ -22,10 +23,10 @@ Verify the connected workspace under **Integrations** in Hub. Each connected wor
 
 Linear calls these Hub URLs:
 
-| Setting      | Hub URL                                                |
-| ------------ | ------------------------------------------------------ |
-| Redirect URL | `<PASEO_HUB_APP_URL>/api/integrations/linear/callback` |
-| Webhook URL  | `<PASEO_HUB_APP_URL>/api/integrations/linear/events`   |
+| Setting      | Hub URL                                                     |
+| ------------ | ----------------------------------------------------------- |
+| Redirect URL | `<CONCURRENT_HUB_APP_URL>/api/integrations/linear/callback` |
+| Webhook URL  | `<CONCURRENT_HUB_APP_URL>/api/integrations/linear/events`   |
 
 Hub requests the `read` and `comments:create` OAuth scopes and posts replies as the Linear app. Next, create a workflow with [Linear triggers](/docs/hub/triggers/linear).
 

@@ -41,7 +41,7 @@ For unattended setup, pass an organization API key through the environment:
 CONCURRENT_HUB_URL=https://hub.example.com CONCURRENT_HUB_API_KEY=paseo_pk_... concurrent hub connect
 ```
 
-Origin precedence is explicit `[origin]` or `--hub`, then `CONCURRENT_HUB_URL`, then the active stored login, then `https://hub.paseo.sh`. An explicit `--api-key <secret>` takes precedence over environment variables and stored logins.
+Origin precedence is explicit `[origin]` or `--hub`, then `CONCURRENT_HUB_URL`, then the active stored login, then `https://hub.concurrent.invalid`. An explicit `--api-key <secret>` takes precedence over environment variables and stored logins.
 
 Check status or disconnect a daemon:
 

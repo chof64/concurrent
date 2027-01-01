@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createReadStream, createWriteStream } from "node:fs";
 import { readdir } from "node:fs/promises";
 import os from "node:os";
@@ -23,7 +24,7 @@ export function parseBrotliQualityEnv(raw) {
     value > zlibConstants.BROTLI_MAX_QUALITY
   ) {
     throw new Error(
-      `Invalid PASEO_PRECOMPRESS_BROTLI_QUALITY=${JSON.stringify(raw)} (expected integer ${zlibConstants.BROTLI_MIN_QUALITY}..${zlibConstants.BROTLI_MAX_QUALITY})`,
+      `Invalid CONCURRENT_PRECOMPRESS_BROTLI_QUALITY=${JSON.stringify(raw)} (expected integer ${zlibConstants.BROTLI_MIN_QUALITY}..${zlibConstants.BROTLI_MAX_QUALITY})`,
     );
   }
   return value;
@@ -87,7 +88,7 @@ if (isMainModule(import.meta.url)) {
   }
   const started = Date.now();
   try {
-    const brotliQuality = parseBrotliQualityEnv(process.env.PASEO_PRECOMPRESS_BROTLI_QUALITY);
+    const brotliQuality = parseBrotliQualityEnv(process.env.CONCURRENT_PRECOMPRESS_BROTLI_QUALITY);
     await precompressAssets(path.resolve(dir), { brotliQuality });
     console.log(`Precompressed ${dir} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
   } catch (error) {

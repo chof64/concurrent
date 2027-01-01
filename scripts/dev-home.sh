@@ -1,15 +1,6 @@
 #!/usr/bin/env bash
 # Modified in 2026 for Concurrent (@chof64/concurrent)
 
-# COMPAT(paseoEnvFallback): CONCURRENT_* wins; PASEO_* is the legacy fallback.
-: "${CONCURRENT_HOME:=${PASEO_HOME:-}}"
-: "${CONCURRENT_LISTEN:=${PASEO_LISTEN:-}}"
-: "${CONCURRENT_DEV_SEED_HOME:=${PASEO_DEV_SEED_HOME:-}}"
-: "${CONCURRENT_DEV_ROOT:=${PASEO_DEV_ROOT:-}}"
-: "${CONCURRENT_DEV_MANAGED_HOME:=${PASEO_DEV_MANAGED_HOME:-}}"
-: "${CONCURRENT_DEV_DAEMON_ENDPOINT:=${PASEO_DEV_DAEMON_ENDPOINT:-}}"
-: "${CONCURRENT_SERVICE_DAEMON_PORT:=${PASEO_SERVICE_DAEMON_PORT:-}}"
-
 default_dev_concurrent_root() {
   git rev-parse --show-toplevel 2>/dev/null || pwd
 }

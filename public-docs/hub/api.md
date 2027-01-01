@@ -13,8 +13,8 @@ The Hub public API lets scripts and CI pipelines manage triggers, webhook secret
 
 ## API reference
 
-- [Interactive API reference](https://hub.paseo.sh/api/reference)
-- [OpenAPI 3.1 document](https://hub.paseo.sh/api/openapi.json)
+- [Interactive API reference](https://hub.concurrent.invalid/api/reference)
+- [OpenAPI 3.1 document](https://hub.concurrent.invalid/api/openapi.json)
 
 A self-hosted Hub serves the same `/api/reference` and `/api/openapi.json` endpoints on its own origin.
 
@@ -45,7 +45,7 @@ API errors return RFC 9457 `application/problem+json` with an `X-Request-ID` hea
 
 ```json
 {
-  "type": "https://paseo.sh/problems/unauthorized",
+  "type": "https://hub.concurrent.invalid/problems/unauthorized",
   "title": "Authentication required",
   "status": 401,
   "detail": "Provide an active Concurrent organization credential in the Authorization: Bearer header.",
