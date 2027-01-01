@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, test, expect, beforeEach, afterEach } from "vitest";
 import { mkdirSync, writeFileSync, readdirSync, readlinkSync, realpathSync, symlinkSync } from "fs";
 import { once } from "node:events";
@@ -90,7 +91,7 @@ describe("daemon E2E", () => {
         expect.objectContaining({ path: "hosts.json" }),
       );
 
-      // Owner can read settings/logs and list $PASEO_HOME with secrets hidden
+      // Owner can read settings/logs and list $CONCURRENT_HOME with secrets hidden
       const configFile = await ctx.client.readFile(home, "config.json");
       expect(new TextDecoder().decode(configFile.bytes)).toBe('{"daemon":{}}');
       const logFile = await ctx.client.readFile(home, "daemon.log");

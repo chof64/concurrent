@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { ChildProcess } from "node:child_process";
 import diagnosticsChannel from "node:diagnostics_channel";
 import { existsSync } from "node:fs";
@@ -1034,7 +1035,7 @@ describe("runAcpProvider", () => {
 
   it("spawns the daemon-resolved launch for probes, catalogues, listing, and sessions", async () => {
     const executable = await fakeAcp(`
-if (process.env.LAUNCH_TOKEN !== "resolved" || process.env.CLAUDECODE || process.env.PASEO_NODE_ENV) process.exit(1);
+if (process.env.LAUNCH_TOKEN !== "resolved" || process.env.CLAUDECODE || process.env.CONCURRENT_NODE_ENV) process.exit(1);
 const readline = require("node:readline");
 const lines = readline.createInterface({ input: process.stdin });
 const send = (message) => process.stdout.write(JSON.stringify(message) + "\\n");

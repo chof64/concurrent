@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import {
   copyFileSync,
@@ -22,10 +23,10 @@ import { OpenCodeAgentClient } from "./opencode-agent.js";
 import { OpenCodeServerManager } from "./opencode/server-manager.js";
 
 const MODEL = "openai/gpt-5.4";
-const NORMAL_SENTINEL = "PASEO_NORMAL_RECOVERY_SENTINEL_7F31";
-const ROOT_SENTINEL = "PASEO_ROOT_RECOVERY_SENTINEL_8C42";
-const CHILD_SENTINEL = "PASEO_CHILD_RECOVERY_SENTINEL_5A19";
-const PARENT_SENTINEL = "PASEO_PARENT_RECOVERY_SENTINEL_6B20";
+const NORMAL_SENTINEL = "CONCURRENT_NORMAL_RECOVERY_SENTINEL_7F31";
+const ROOT_SENTINEL = "CONCURRENT_ROOT_RECOVERY_SENTINEL_8C42";
+const CHILD_SENTINEL = "CONCURRENT_CHILD_RECOVERY_SENTINEL_5A19";
+const PARENT_SENTINEL = "CONCURRENT_PARENT_RECOVERY_SENTINEL_6B20";
 const TIMEOUT_MS = 240_000;
 
 describe.sequential("OpenCode real event recovery", () => {
@@ -155,7 +156,7 @@ async function createRealHarness() {
     const isolatedEnv = {
       ...process.env,
       HOME: home,
-      PASEO_HOME: paseoHome,
+      CONCURRENT_HOME: paseoHome,
       XDG_CONFIG_HOME: xdgConfig,
       XDG_DATA_HOME: xdgData,
       XDG_CACHE_HOME: xdgCache,

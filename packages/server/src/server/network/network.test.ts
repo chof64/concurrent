@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { fork } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
@@ -148,11 +149,11 @@ test("daemon starts with an ignored proxy and writes one redacted warning to dae
     silent: true,
     env: {
       ...env,
-      PASEO_HOME: home,
+      CONCURRENT_HOME: home,
       HOME: home,
       USERPROFILE: home,
-      PASEO_LISTEN: "127.0.0.1:0",
-      PASEO_RELAY_ENABLED: "0",
+      CONCURRENT_LISTEN: "127.0.0.1:0",
+      CONCURRENT_RELAY_ENABLED: "0",
       https_proxy: "socks5://private:secret@127.0.0.1:7890",
     },
   });
@@ -168,7 +169,7 @@ test("daemon starts with an ignored proxy and writes one redacted warning to dae
           typeof message === "object" &&
           message !== null &&
           "type" in message &&
-          message.type === "paseo:ready"
+          message.type === "concurrent:ready"
         )
           resolve();
       });

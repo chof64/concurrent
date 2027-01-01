@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -35,7 +36,10 @@ function createWorkspaceRepo(options?: {
   execFileSync("git", ["config", "user.name", "Test"], { cwd: repoDir, stdio: "pipe" });
   writeFileSync(path.join(repoDir, "README.md"), "hello\n");
   if (options?.paseoConfig) {
-    writeFileSync(path.join(repoDir, "paseo.json"), JSON.stringify(options.paseoConfig, null, 2));
+    writeFileSync(
+      path.join(repoDir, "concurrent.json"),
+      JSON.stringify(options.paseoConfig, null, 2),
+    );
   }
   execFileSync("git", ["add", "."], { cwd: repoDir, stdio: "pipe" });
   execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "initial"], {
@@ -424,9 +428,9 @@ describe("script-status-projection", () => {
     }
   });
 
-  it("ProjectConfigStore.read fails with configPath and error when paseo.json is malformed", async () => {
+  it("ProjectConfigStore.read fails with configPath and error when concurrent.json is malformed", async () => {
     const workspace = createWorkspaceRepo();
-    const configPath = path.join(workspace.repoDir, "paseo.json");
+    const configPath = path.join(workspace.repoDir, "concurrent.json");
     writeFileSync(
       configPath,
       '{\n<<<<<<< HEAD\n  "scripts": {}\n=======\n  "scripts": {}\n>>>>>>> origin/main\n}\n',
@@ -443,13 +447,13 @@ describe("script-status-projection", () => {
     }
   });
 
-  it("keeps every workspace's scripts when a listing's paseo.json checks do not finish in time", async () => {
+  it("keeps every workspace's scripts when a listing's concurrent.json checks do not finish in time", async () => {
     const tempDir = realpathSync(mkdtempSync(path.join(tmpdir(), "script-projection-many-")));
     const workspaces = Array.from({ length: 300 }, (_, index) => {
       const directory = path.join(tempDir, `workspace-${index}`);
       mkdirSync(directory);
       writeFileSync(
-        path.join(directory, "paseo.json"),
+        path.join(directory, "concurrent.json"),
         JSON.stringify({ scripts: { api: { type: "service", command: "npm run dev" } } }),
       );
       return directory;
@@ -496,7 +500,7 @@ describe("script-status-projection", () => {
     const projectConfigStore = createTestProjectConfigStore();
     try {
       const current = await projectConfigStore.readForEdit(workspace.repoDir);
-      if (!current.ok) throw new Error("expected a readable paseo.json");
+      if (!current.ok) throw new Error("expected a readable concurrent.json");
       const saved = await projectConfigStore.write({
         repoRoot: workspace.repoDir,
         config: { scripts: { web: { type: "service", command: "npm run web" } } },
@@ -520,7 +524,7 @@ describe("script-status-projection", () => {
     }
   });
 
-  it("shows an external paseo.json edit on the next listing", async () => {
+  it("shows an external concurrent.json edit on the next listing", async () => {
     const workspace = createWorkspaceRepo({
       paseoConfig: { scripts: { api: { type: "service", command: "npm run dev" } } },
     });
@@ -532,7 +536,7 @@ describe("script-status-projection", () => {
         projectConfigStore,
       });
       writeFileSync(
-        path.join(workspace.repoDir, "paseo.json"),
+        path.join(workspace.repoDir, "concurrent.json"),
         JSON.stringify({ scripts: { web: { type: "service", command: "npm run web" } } }),
       );
 

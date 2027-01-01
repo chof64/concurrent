@@ -18,9 +18,9 @@ const app = path.join(root, "packages/app");
 const env = {
   ...process.env,
   APP_VARIANT: "production",
-  PASEO_WATCHDOG_BUILD: "1",
-  PASEO_DIAGNOSTIC_BUILD_TIME: new Date().toISOString(),
-  PASEO_DIAGNOSTIC_REVISION:
+  CONCURRENT_WATCHDOG_BUILD: "1",
+  CONCURRENT_DIAGNOSTIC_BUILD_TIME: new Date().toISOString(),
+  CONCURRENT_DIAGNOSTIC_REVISION:
     execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).trim() +
     (execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim()
       ? "-dirty"

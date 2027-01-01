@@ -30,7 +30,7 @@ describe("owner-ipc", () => {
     async () => {
       const root = await mkdtemp(join("/tmp", "p-own-xdg-"));
       const xdgRuntimeDir = join(root, "xdg");
-      // Deliberately long PASEO_HOME (> 110 bytes) with mode 0755 to verify no symlink hack and no home chmod.
+      // Deliberately long CONCURRENT_HOME (> 110 bytes) with mode 0755 to verify no symlink hack and no home chmod.
       const paseoHome = join(
         root,
         "a-very-long-home-path-segment-that-exceeds-sockaddr-un-limits-on-macos-and-linux",
@@ -55,7 +55,7 @@ describe("owner-ipc", () => {
         expect((await stat(dirname(endpoint))).mode & 0o777).toBe(0o700);
         expect((await lstat(dirname(endpoint))).isSymbolicLink()).toBe(false);
         expect((await stat(endpoint)).mode & 0o777).toBe(0o600);
-        // PASEO_HOME permissions must not be mutated.
+        // CONCURRENT_HOME permissions must not be mutated.
         expect((await stat(paseoHome)).mode & 0o777).toBe(0o755);
 
         // Connected sockets are marked as owner sockets and forwarded to httpServer.

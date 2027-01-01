@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -71,6 +72,9 @@ test("parseBrotliQualityEnv accepts unset or 0..11 and rejects invalid values", 
   assert.equal(parseBrotliQualityEnv(""), undefined);
   assert.equal(parseBrotliQualityEnv("1"), 1);
   assert.equal(parseBrotliQualityEnv("11"), 11);
-  assert.throws(() => parseBrotliQualityEnv("12"), /Invalid PASEO_PRECOMPRESS_BROTLI_QUALITY/);
-  assert.throws(() => parseBrotliQualityEnv("fast"), /Invalid PASEO_PRECOMPRESS_BROTLI_QUALITY/);
+  assert.throws(() => parseBrotliQualityEnv("12"), /Invalid CONCURRENT_PRECOMPRESS_BROTLI_QUALITY/);
+  assert.throws(
+    () => parseBrotliQualityEnv("fast"),
+    /Invalid CONCURRENT_PRECOMPRESS_BROTLI_QUALITY/,
+  );
 });

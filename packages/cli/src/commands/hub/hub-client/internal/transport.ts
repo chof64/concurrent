@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { z } from "zod";
 import { HubCommandError } from "../../error.js";
 import { hubRequestFailure } from "./problem.js";
@@ -30,7 +31,7 @@ export async function requestHub<T>(input: HubRequest<T>): Promise<T> {
   } catch {
     throw new HubCommandError(
       "HUB_NETWORK_ERROR",
-      `Could not reach Paseo Hub at ${input.origin}. Check the Hub URL and network connection.`,
+      `Could not reach Concurrent Hub at ${input.origin}. Check the Hub URL and network connection.`,
     );
   }
   if (response.status !== input.successStatus) {

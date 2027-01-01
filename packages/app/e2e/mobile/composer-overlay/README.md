@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Late composer pill clearance
 
 This regression opens a completed conversation, relaunches the Android app, and
@@ -21,7 +23,7 @@ Set `WORKSPACE_ID` and `AGENT_ID` to that conversation, then run from the
 repository root, substituting the session and ports:
 
 ```sh
-PASEO_OVERLAY_ARTIFACTS_DIR=.dev/composer-overlay-evidence \
+CONCURRENT_OVERLAY_ARTIFACTS_DIR=.dev/composer-overlay-evidence \
   node packages/app/e2e/mobile/composer-overlay/android.mjs \
   composer-overlay ws://127.0.0.1:6843/ws "$WORKSPACE_ID" "$AGENT_ID" sh.paseo.debug 8193
 ```

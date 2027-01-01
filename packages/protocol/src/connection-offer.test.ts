@@ -1,11 +1,14 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
 import {
+  assertConcurrentOfferProduct,
   ConnectionOfferSchema,
   ConnectionOfferV2Schema,
   ConnectionOfferV3Schema,
   decodeOfferFragmentPayload,
   encodeConnectionOffer,
+  ForeignProductOfferError,
   parseConnectionOffer,
   parseConnectionOfferFromUrl,
 } from "./connection-offer.js";
@@ -37,6 +40,7 @@ describe("connection offer", () => {
   it("parses connection offers from QR-style URLs", () => {
     const offer = ConnectionOfferSchema.parse({
       v: 2,
+      product: "concurrent",
       serverId: "server-123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.paseo.sh:443" },
@@ -50,12 +54,14 @@ describe("connection offer", () => {
     expect(
       ConnectionOfferSchema.parse({
         v: 2,
+        product: "concurrent",
         serverId: "server-123",
         daemonPublicKeyB64: "pubkey",
         relay: { endpoint: "relay.example.com:80" },
       }),
     ).toEqual({
       v: 2,
+      product: "concurrent",
       serverId: "server-123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.example.com:80" },
@@ -65,6 +71,7 @@ describe("connection offer", () => {
   it("round-trips relay TLS in offers without rejecting extra relay fields", () => {
     const offer = ConnectionOfferSchema.parse({
       v: 2,
+      product: "concurrent",
       serverId: "server-123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.example.com:443", useTls: true, extra: "future" },
@@ -73,6 +80,7 @@ describe("connection offer", () => {
 
     expect(parseConnectionOfferFromUrl(`https://app.paseo.sh/#offer=${encoded}`)).toEqual({
       v: 2,
+      product: "concurrent",
       serverId: "server-123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.example.com:443", useTls: true },
@@ -86,6 +94,7 @@ describe("connection offer", () => {
   it("keeps v: 2 encoding byte-identical to JSON base64url", () => {
     const v2 = ConnectionOfferV2Schema.parse({
       v: 2,
+      product: "concurrent",
       serverId: "srv_legacy",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.paseo.sh:443", useTls: true },
@@ -100,6 +109,7 @@ describe("connection offer", () => {
   it("encodes and parses v: 3 offers with routeId and optional security mode", () => {
     const v3 = ConnectionOfferV3Schema.parse({
       v: 3,
+      product: "concurrent",
       serverId: "srv_123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId: VALID_ROUTE_ID },
@@ -114,6 +124,7 @@ describe("connection offer", () => {
   it("encodes and parses v: 2 and v: 3 offers with optional invite", () => {
     const v2WithInvite = ConnectionOfferV2Schema.parse({
       v: 2,
+      product: "concurrent",
       serverId: "srv_123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.paseo.sh:443", useTls: true },
@@ -127,6 +138,7 @@ describe("connection offer", () => {
 
     const v3WithInvite = ConnectionOfferV3Schema.parse({
       v: 3,
+      product: "concurrent",
       serverId: "srv_123",
       daemonPublicKeyB64: "pubkey",
       relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId: VALID_ROUTE_ID },
@@ -145,12 +157,44 @@ describe("connection offer", () => {
     (badRouteId) => {
       const invalid = {
         v: 3,
+        product: "concurrent",
         serverId: "srv_123",
         daemonPublicKeyB64: "pubkey",
         relay: { endpoint: "relay.paseo.sh:443", routeId: badRouteId },
       };
       expect(() => ConnectionOfferSchema.parse(invalid)).toThrow();
       expect(() => parseConnectionOffer(invalid)).toThrow();
+    },
+  );
+
+  it.each([{ product: "paseo" }, {}])("rejects non-Concurrent offers %j", (productField) => {
+    const foreign = {
+      v: 2,
+      ...productField,
+      serverId: "srv_123",
+      daemonPublicKeyB64: "pubkey",
+      relay: { endpoint: "relay.example.com:443" },
+    };
+    expect(() => ConnectionOfferSchema.parse(foreign)).toThrow();
+    expect(() => parseConnectionOffer(foreign)).toThrow(ForeignProductOfferError);
+    expect(() => parseConnectionOffer(foreign)).toThrow("This pairing link is for Paseo");
+    const encoded = encodeBase64UrlNoPadUtf8(JSON.stringify(foreign));
+    expect(() => parseConnectionOfferFromUrl(`https://example.com/#offer=${encoded}`)).toThrow(
+      ForeignProductOfferError,
+    );
+  });
+
+  it.each([{ v: 2 }, { v: 3 }])(
+    "assertConcurrentOfferProduct flags foreign v$v offers only",
+    ({ v }) => {
+      expect(() => assertConcurrentOfferProduct({ v, product: "paseo" })).toThrow(
+        ForeignProductOfferError,
+      );
+      expect(() => assertConcurrentOfferProduct({ v })).toThrow(ForeignProductOfferError);
+      expect(() => assertConcurrentOfferProduct({ v, product: "concurrent" })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct({ v: 99 })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct({ nope: true })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct(null)).not.toThrow();
     },
   );
 });

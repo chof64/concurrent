@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 
 import {
@@ -233,8 +234,8 @@ describe("relay websocket URLs", () => {
 });
 
 describe("shouldUseTlsForDefaultHostedRelay", () => {
-  test("returns true for the hosted Paseo relay on port 443", () => {
-    expect(shouldUseTlsForDefaultHostedRelay("relay.paseo.sh:443")).toBe(true);
+  test("returns true for the hosted relay on port 443", () => {
+    expect(shouldUseTlsForDefaultHostedRelay("relay.concurrent.invalid:443")).toBe(true);
   });
 
   test("returns true for any self-hosted relay on port 443", () => {
@@ -259,6 +260,7 @@ describe("relay connection URI", () => {
     const parts = {
       offer: {
         v: 2 as const,
+        product: "concurrent" as const,
         serverId: "srv_test",
         daemonPublicKeyB64: "abc+/=",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true },
@@ -278,6 +280,7 @@ describe("relay connection URI security mode", () => {
     const uri = serializeRelayConnectionUri({
       offer: {
         v: 2,
+        product: "concurrent",
         serverId: "srv_test",
         daemonPublicKeyB64: "key",
         relay: { endpoint: "relay.example.com:443", useTls: true },
@@ -293,6 +296,7 @@ describe("relay connection URI security mode", () => {
     const uri = serializeRelayConnectionUri({
       offer: {
         v: 2,
+        product: "concurrent",
         serverId: "srv_test",
         daemonPublicKeyB64: "key",
         relay: { endpoint: "relay.example.com:443", useTls: true },
@@ -314,6 +318,7 @@ describe("relay connection URI security mode", () => {
     const parts = {
       offer: {
         v: 3 as const,
+        product: "concurrent" as const,
         serverId: "srv_test",
         daemonPublicKeyB64: "abc+/=",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -337,6 +342,7 @@ describe("relay connection URI security mode", () => {
     const omittedTlsUri = serializeRelayConnectionUri({
       offer: {
         v: 3,
+        product: "concurrent",
         serverId: "srv_test",
         daemonPublicKeyB64: "abc",
         relay: { endpoint: "relay.paseo.sh:443", routeId },
@@ -348,6 +354,7 @@ describe("relay connection URI security mode", () => {
     const explicitFalseUri = serializeRelayConnectionUri({
       offer: {
         v: 3,
+        product: "concurrent",
         serverId: "srv_test",
         daemonPublicKeyB64: "abc",
         relay: { endpoint: "relay.paseo.sh:443", useTls: false, routeId },
@@ -371,6 +378,7 @@ describe("relay connection URI security mode", () => {
     const parts = {
       offer: {
         v: 3 as const,
+        product: "concurrent" as const,
         serverId: "srv_test",
         daemonPublicKeyB64: "abc+/=",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -388,6 +396,7 @@ describe("relay connection URI security mode", () => {
     const routeId = "rt-2nrmx77olntinarpfhkhs7win5pheswrd3tjcup6foc3uqkiz4dq";
     const offer = {
       v: 3 as const,
+      product: "concurrent" as const,
       serverId: "srv_test",
       daemonPublicKeyB64: "abc+/=",
       relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },

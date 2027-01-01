@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import net from "node:net";
 import os from "node:os";
@@ -16,7 +17,7 @@ import {
   getRealProviderConfig,
 } from "./real-provider-test-config.js";
 
-process.env.PASEO_SUPERVISED = "0";
+process.env.CONCURRENT_SUPERVISED = "0";
 
 let canRun = false;
 beforeAll(async () => {

@@ -52,10 +52,10 @@ export {
 } from "./relay-settings.js";
 export { getMainListenAddress } from "./listeners.js";
 
-const DEFAULT_APP_BASE_URL = "https://app.paseo.sh";
+const DEFAULT_APP_BASE_URL = "https://app.concurrent.invalid";
 const DEFAULT_TRUSTED_PROXIES = ["loopback"];
 
-/** Namespaced setting read: `CONCURRENT_*`, falling back to legacy `PASEO_*`. */
+/** Namespaced setting read: `CONCURRENT_*`, falling back to legacy `CONCURRENT_*`. */
 function cfg(env: NodeJS.ProcessEnv, suffix: string): string | undefined {
   return readProductEnv(env, suffix);
 }
@@ -358,14 +358,14 @@ function readRelayLaunchOverrides(
   const fromEnv = <T>(suffix: string, parse: (value: string | undefined) => T | undefined) => {
     const primary = productEnvKey(suffix);
     if (env[primary] !== undefined) return launchOverride(primary, parse(env[primary]));
-    const legacy = `PASEO_${suffix}`;
+    const legacy = `CONCURRENT_${suffix}`;
     return launchOverride(legacy, parse(env[legacy]));
   };
   const tlsOverride = (suffix: string): LaunchOverride<boolean> | undefined => {
     const primary = productEnvKey(suffix);
     if (env[primary] !== undefined)
       return launchOverride(primary, parseTlsEnv({ name: primary, value: env[primary] }));
-    const legacy = `PASEO_${suffix}`;
+    const legacy = `CONCURRENT_${suffix}`;
     return launchOverride(legacy, parseTlsEnv({ name: legacy, value: env[legacy] }));
   };
   return {
@@ -432,9 +432,6 @@ function collectDeprecatedConfigWarnings(
     "CONCURRENT_SERVICE_PROXY_ENABLED",
     "CONCURRENT_SERVICE_PROXY_LISTEN",
     "CONCURRENT_SERVICE_PROXY_PUBLIC_BASE_URL",
-    "PASEO_SERVICE_PROXY_ENABLED",
-    "PASEO_SERVICE_PROXY_LISTEN",
-    "PASEO_SERVICE_PROXY_PUBLIC_BASE_URL",
   ].filter((key) => env[key] !== undefined);
 
   if (hasPersistedServiceProxy) {
@@ -535,9 +532,9 @@ function resolveTrustedProxiesConfig(
   );
 }
 
-export type ListenOverrideSource = "--listen" | "CONCURRENT_LISTEN" | "PASEO_LISTEN";
+export type ListenOverrideSource = "--listen" | "CONCURRENT_LISTEN";
 
-// CONCURRENT_LISTEN (legacy PASEO_LISTEN) can be:
+// CONCURRENT_LISTEN can be:
 // - host:port (TCP), with optional comma-separated extra TCP listeners
 // - /path/to/socket (Unix socket)
 // - unix:///path/to/socket (Unix socket)
@@ -552,9 +549,6 @@ export function resolveListenConfig(
   }
   if (env[productEnvKey("LISTEN")] !== undefined) {
     return { listen: env[productEnvKey("LISTEN")]!, overrideSource: "CONCURRENT_LISTEN" };
-  }
-  if (env.PASEO_LISTEN !== undefined) {
-    return { listen: env.PASEO_LISTEN, overrideSource: "PASEO_LISTEN" };
   }
   return {
     listen: persisted.daemon?.listen ?? `127.0.0.1:${env.PORT ?? DEFAULT_DAEMON_PORT}`,
@@ -591,7 +585,9 @@ function resolveAuthConfig(
   persisted: ReturnType<typeof loadPersistedConfig>,
 ): PaseoDaemonConfig["auth"] {
   const passwordVar =
-    env[productEnvKey("PASSWORD")] !== undefined ? productEnvKey("PASSWORD") : "PASEO_PASSWORD";
+    env[productEnvKey("PASSWORD")] !== undefined
+      ? productEnvKey("PASSWORD")
+      : "CONCURRENT_PASSWORD";
   const envPassword = parsePasswordEnv(passwordVar, cfg(env, "PASSWORD"));
   if (envPassword) {
     const envSeed = createEnvironmentPasswordSeed(envPassword);

@@ -10,22 +10,23 @@ describe("resolvePaseoHome", () => {
     ["unset", {}],
     ["empty", { CONCURRENT_HOME: "" }],
     ["whitespace", { CONCURRENT_HOME: " \t\n " }],
-    ["legacy empty", { PASEO_HOME: "" }],
-    ["legacy whitespace", { PASEO_HOME: " \t\n " }],
+    ["paseo-only", { PASEO_HOME: "/tmp/paseo" }],
   ])("uses the default home when the home variables are %s", (_label, env) => {
     expect(resolvePaseoHome(env)).toBe(path.join(homedir(), ".concurrent"));
   });
 
-  test("prefers CONCURRENT_HOME over the legacy PASEO_HOME fallback", () => {
+  test("prefers CONCURRENT_HOME and ignores PASEO_HOME", () => {
     expect(resolvePaseoHome({ CONCURRENT_HOME: "/tmp/concurrent", PASEO_HOME: "/tmp/paseo" })).toBe(
       path.resolve("/tmp/concurrent"),
     );
-    expect(resolvePaseoHome({ PASEO_HOME: "/tmp/paseo" })).toBe(path.resolve("/tmp/paseo"));
+    expect(resolvePaseoHome({ CONCURRENT_HOME: "/tmp/concurrent" })).toBe(
+      path.resolve("/tmp/concurrent"),
+    );
   });
 
-  test("falls back to PASEO_HOME when CONCURRENT_HOME is empty", () => {
+  test("uses the default home when CONCURRENT_HOME is empty, even with PASEO_HOME set", () => {
     expect(resolvePaseoHome({ CONCURRENT_HOME: "", PASEO_HOME: "/tmp/paseo" })).toBe(
-      path.resolve("/tmp/paseo"),
+      path.join(homedir(), ".concurrent"),
     );
   });
 

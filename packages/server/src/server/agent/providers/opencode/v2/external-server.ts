@@ -1,5 +1,6 @@
-export const EXTERNAL_SERVER_URL_ENV = "PASEO_OPENCODE_SERVER_URL";
-export const EXTERNAL_SERVER_PASSWORD_ENV = "PASEO_OPENCODE_SERVER_PASSWORD";
+// Modified in 2026 for Concurrent (@chof64/concurrent)
+export const EXTERNAL_SERVER_URL_ENV = "CONCURRENT_OPENCODE_SERVER_URL";
+export const EXTERNAL_SERVER_PASSWORD_ENV = "CONCURRENT_OPENCODE_SERVER_PASSWORD";
 
 export interface ExternalOpenCodeServer {
   url: string;

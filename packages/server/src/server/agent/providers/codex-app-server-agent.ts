@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { codexUpdateEnv } from "./codex-update-home.js";
 import { readCodexModelPages } from "./codex-model-pages.js";
 import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
@@ -9295,7 +9296,7 @@ export class CodexAppServerAgentClient implements AgentClient {
       // Codex shell inheritance can filter the caller ID out of tool subprocesses.
       args.push(
         "-c",
-        `shell_environment_policy.set.PASEO_AGENT_ID=${JSON.stringify(options.agentId)}`,
+        `shell_environment_policy.set.CONCURRENT_AGENT_ID=${JSON.stringify(options.agentId)}`,
       );
     }
     if (options.goalsEnabled) {

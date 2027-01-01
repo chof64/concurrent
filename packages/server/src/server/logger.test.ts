@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -145,7 +146,7 @@ describe("loadConfig logger config", () => {
     );
 
     const config = loadConfig(paseoHome, {
-      env: { PASEO_LOG_FORMAT: "pretty" },
+      env: { CONCURRENT_LOG_FORMAT: "pretty" },
     });
 
     expect(config.log?.format).toBe("pretty");

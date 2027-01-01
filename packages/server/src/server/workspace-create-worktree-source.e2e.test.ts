@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -155,7 +156,7 @@ test.each([false, true])(
     const daemon = await createTestPaseoDaemon();
     const { repoDir } = createGitRepoWithBranch();
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           ...(withSetupService
@@ -179,7 +180,7 @@ test.each([false, true])(
       `
 const fs = require("node:fs");
 if (process.argv[2] === "serve") {
-  require("node:net").createServer().listen(Number(process.env.PASEO_WORKTREE_PORT), "127.0.0.1", () => {
+  require("node:net").createServer().listen(Number(process.env.CONCURRENT_WORKTREE_PORT), "127.0.0.1", () => {
     fs.writeFileSync("setup-pid.txt", String(process.pid));
     process.send?.("ready");
   });
@@ -192,8 +193,8 @@ if (process.argv[2] === "serve") {
 }
 `,
     );
-    execFileSync("git", ["add", "paseo.json", "setup.cjs"], { cwd: repoDir, stdio: "pipe" });
-    execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json"], {
+    execFileSync("git", ["add", "concurrent.json", "setup.cjs"], { cwd: repoDir, stdio: "pipe" });
+    execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json"], {
       cwd: repoDir,
       stdio: "pipe",
     });
@@ -717,7 +718,7 @@ test("setup details follow one workspace/source and restore after reconnect with
       ),
     );
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({ worktree: { setup: "node setup.cjs" } }),
     );
     writeFileSync(
@@ -740,7 +741,7 @@ const timer = setInterval(() => {
 `,
     );
     writeFileSync(path.join(repoDir, ".gitignore"), "*.txt\nwave-*\nemitted-*\n");
-    execFileSync("git", ["add", "paseo.json", "setup.cjs", ".gitignore"], { cwd: repoDir });
+    execFileSync("git", ["add", "concurrent.json", "setup.cjs", ".gitignore"], { cwd: repoDir });
     execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "setup fixture"], {
       cwd: repoDir,
       stdio: "pipe",

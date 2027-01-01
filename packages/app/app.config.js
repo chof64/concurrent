@@ -128,17 +128,17 @@ function resolveVariant(appVariant, isAndroidNightly) {
 
 module.exports = ({ config } = {}) => {
   const appVariant = process.env.APP_VARIANT ?? "production";
-  const isFdroidBuild = process.env.PASEO_FDROID_BUILD === "1";
-  const isWatchdogBuild = process.env.PASEO_WATCHDOG_BUILD === "1";
-  const isProfileBuild = process.env.PASEO_PROFILE_BUILD === "1";
-  const isIosNightly = process.env.PASEO_IOS_NIGHTLY === "1";
-  const isAndroidNightly = process.env.PASEO_ANDROID_NIGHTLY === "1";
+  const isFdroidBuild = process.env.CONCURRENT_FDROID_BUILD === "1";
+  const isWatchdogBuild = process.env.CONCURRENT_WATCHDOG_BUILD === "1";
+  const isProfileBuild = process.env.CONCURRENT_PROFILE_BUILD === "1";
+  const isIosNightly = process.env.CONCURRENT_IOS_NIGHTLY === "1";
+  const isAndroidNightly = process.env.CONCURRENT_ANDROID_NIGHTLY === "1";
   const isMobileNightly = isIosNightly || isAndroidNightly;
 
   const nightlyVersionInput = isMobileNightly
-    ? (readTrimmedEnv("PASEO_NIGHTLY_VERSION") ?? config?.version ?? pkg.version)
+    ? (readTrimmedEnv("CONCURRENT_NIGHTLY_VERSION") ?? config?.version ?? pkg.version)
     : (config?.version ?? pkg.version);
-  const nightlyCommit = readTrimmedEnv("PASEO_NIGHTLY_COMMIT");
+  const nightlyCommit = readTrimmedEnv("CONCURRENT_NIGHTLY_COMMIT");
 
   const buildProfile = resolveBuildProfile(isFdroidBuild);
   const variant = resolveVariant(appVariant, isAndroidNightly);
@@ -153,7 +153,7 @@ module.exports = ({ config } = {}) => {
     version: appConfigVersion.version,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: ["concurrent", "paseo"],
+    scheme: ["concurrent"],
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
@@ -261,8 +261,8 @@ module.exports = ({ config } = {}) => {
         ? { nightlyVersion: appConfigVersion.nightlyVersion }
         : {}),
       ...(nightlyCommit ? { nightlyCommit } : {}),
-      diagnosticRevision: process.env.PASEO_DIAGNOSTIC_REVISION,
-      diagnosticBuildTime: process.env.PASEO_DIAGNOSTIC_BUILD_TIME,
+      diagnosticRevision: process.env.CONCURRENT_DIAGNOSTIC_REVISION,
+      diagnosticBuildTime: process.env.CONCURRENT_DIAGNOSTIC_BUILD_TIME,
       router: {},
       eas: {
         projectId: "0e7f65ce-0367-46c8-a238-2b65963d235a",

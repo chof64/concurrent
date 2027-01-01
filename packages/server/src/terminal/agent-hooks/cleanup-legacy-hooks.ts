@@ -24,16 +24,16 @@ interface LegacyConfigTarget {
 }
 
 function buildShellCommandPatterns(provider: "claude" | "codex"): readonly RegExp[] {
-  const hookCommand = `"\\$\\{PASEO_HOOK_CLI:-paseo\\}" hooks ${provider} [A-Za-z0-9_./:-]+`;
+  const hookCommand = `"\\$\\{CONCURRENT_HOOK_CLI:-paseo\\}" hooks ${provider} [A-Za-z0-9_./:-]+`;
   return [
-    new RegExp(`^if \\[ -n "\\$PASEO_TERMINAL_ID" \\]; then ${hookCommand}; fi$`),
-    new RegExp(`^\\[ -n "\\$PASEO_TERMINAL_ID" \\] && ${hookCommand}$`),
+    new RegExp(`^if \\[ -n "\\$CONCURRENT_TERMINAL_ID" \\]; then ${hookCommand}; fi$`),
+    new RegExp(`^\\[ -n "\\$CONCURRENT_TERMINAL_ID" \\] && ${hookCommand}$`),
   ];
 }
 
 function buildWindowsCommandPatterns(provider: "claude" | "codex"): readonly RegExp[] {
   const hookArgs = `hooks ${provider} [A-Za-z0-9_./:-]+`;
-  const inner = `if defined PASEO_TERMINAL_ID \\(if defined PASEO_HOOK_CLI \\("%PASEO_HOOK_CLI%" ${hookArgs}\\) else \\(concurrent ${hookArgs}\\)\\)`;
+  const inner = `if defined CONCURRENT_TERMINAL_ID \\(if defined CONCURRENT_HOOK_CLI \\("%CONCURRENT_HOOK_CLI%" ${hookArgs}\\) else \\(concurrent ${hookArgs}\\)\\)`;
   return [new RegExp(`^${inner} else \\(exit /b 0\\)$`), new RegExp(`^${inner}$`)];
 }
 
@@ -75,7 +75,7 @@ const LEGACY_OPENCODE_PLUGIN_SOURCES = new Set([
     "}",
     "",
     "function runPaseoHook(event) {",
-    "  if (!process.env.PASEO_TERMINAL_ID) return;",
+    "  if (!process.env.CONCURRENT_TERMINAL_ID) return;",
     "  try {",
     '    const child = Bun.spawn(["paseo", "hooks", "opencode", event], {',
     '      stdin: "ignore",',
@@ -121,7 +121,7 @@ const LEGACY_OPENCODE_PLUGIN_SOURCES = new Set([
     "let pendingHook = Promise.resolve();",
     "",
     "function runPaseoHook(event) {",
-    "  if (!process.env.PASEO_TERMINAL_ID) return;",
+    "  if (!process.env.CONCURRENT_TERMINAL_ID) return;",
     "  pendingHook = pendingHook.then(async () => {",
     "    try {",
     '      const child = Bun.spawn(["paseo", "hooks", "opencode", event], {',

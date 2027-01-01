@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { basename } from "node:path";
@@ -96,7 +97,7 @@ async function verifyWorkspaceCallerContext() {
             : [entry.background ? "--background" : "--no-background"]),
           "--json",
         ],
-        { env: { PASEO_AGENT_ID: entry.caller } },
+        { env: { CONCURRENT_AGENT_ID: entry.caller } },
       );
       assert.strictEqual(result.exitCode, 0, result.stderr);
       assert.strictEqual(

@@ -6,6 +6,7 @@ import {
 } from "@getpaseo/protocol/frame-transport";
 import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
 import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { type WorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import {
   createAgentMessageDelivery,
@@ -47,7 +48,6 @@ import {
   parseHelloRejectedAction,
   type CreationSnapshot,
   type HelloRejectedAction,
-  type KnownHelloRejectedReason,
   type WSHelloRejectedMessage,
 } from "@getpaseo/protocol/messages";
 import {
@@ -842,7 +842,6 @@ const WS_CLOSE_SERVER_SHUTDOWN = 1001;
 // "Service restart", which the hosted relay also sends. The client's access still stands, so it
 // keeps its sign-in and reconnects.
 const WS_CLOSE_RELAY_LEFT = 1012;
-const WS_PROTOCOL_VERSION = 1;
 const WS_RUNTIME_METRICS_FLUSH_MS = 30_000;
 
 export class MissingDaemonVersionError extends Error {
@@ -860,61 +859,15 @@ export interface HelloRejectionSpec {
   readonly action?: HelloRejectedAction;
 }
 
-// COMPAT(evolvableHelloRejection): added in v0.20.0, remove after 2027-06-03 once client floor >= v0.20.0.
-// Only reasons defined in pre-device-auth clients may pass through as-is without
-// downgrading to "password_required" or "incompatible_protocol".
-const LEGACY_HELLO_REJECTED_REASON_SET = new Set<string>([
-  "password_required",
-  "incorrect_password",
-  "incompatible_protocol",
-]);
-
-function resolveEffectiveHelloRejectionReason(
-  hello: WSHelloMessage,
-  rejection: HelloRejectionSpec,
-): string {
-  if (hello.capabilities?.[CLIENT_CAPS.evolvableHelloRejection] === true) {
-    return rejection.reason;
-  }
-  const accepts = rejection.accepts ?? [];
-  if (LEGACY_HELLO_REJECTED_REASON_SET.has(rejection.reason)) {
-    return rejection.reason;
-  }
-  return accepts.includes("password") ? "password_required" : "incompatible_protocol";
-}
-
-export function formatHelloRejectedFrame(
-  hello: WSHelloMessage,
-  rejection: HelloRejectionSpec,
-): WSHelloRejectedMessage | null {
+export function formatHelloRejectedFrame(rejection: HelloRejectionSpec): WSHelloRejectedMessage {
   const accepts = rejection.accepts ? [...rejection.accepts] : [];
-  if (hello.capabilities?.[CLIENT_CAPS.evolvableHelloRejection] === true) {
-    const safeAction = parseHelloRejectedAction(rejection.action);
-    return {
-      type: "hello.rejected",
-      reason: rejection.reason,
-      accepts,
-      ...(rejection.message ? { message: rejection.message } : {}),
-      ...(safeAction ? { action: safeAction } : {}),
-    };
-  }
-  // Older clients discard unknown frames, then use the close code and reason.
-  // They never send hello.auth, so avoid sending an unknown envelope to them.
-  if (!hello.auth && hello.capabilities?.[CLIENT_CAPS.helloRejection] !== true) {
-    return null;
-  }
-  // COMPAT(evolvableHelloRejection): added in v0.20.0, remove after 2027-06-03 once client floor >= v0.20.0.
-  const acceptsPassword = accepts.includes("password");
-  const legacyReason = resolveEffectiveHelloRejectionReason(
-    hello,
-    rejection,
-  ) as KnownHelloRejectedReason;
-  const legacyAccepts =
-    legacyReason !== "incompatible_protocol" && acceptsPassword ? ["password"] : [];
+  const safeAction = parseHelloRejectedAction(rejection.action);
   return {
     type: "hello.rejected",
-    reason: legacyReason,
-    accepts: legacyAccepts,
+    reason: rejection.reason,
+    accepts,
+    ...(rejection.message ? { message: rejection.message } : {}),
+    ...(safeAction ? { action: safeAction } : {}),
   };
 }
 
@@ -2735,14 +2688,21 @@ export class VoiceAssistantWebSocketServer {
   }): Promise<void> {
     const { ws, message, pending } = params;
 
-    if (message.protocolVersion < 1) {
+    // Product gate: only Concurrent clients are admitted. Version-1 peers (all
+    // Paseo software and pre-independence Concurrent builds) are rejected.
+    if (
+      message.protocolVersion !== WS_PROTOCOL_VERSION ||
+      message.product !== CONCURRENT_PRODUCT_ID
+    ) {
       this.clearPendingConnection(ws);
       pending.connectionLogger.warn(
         {
           receivedProtocolVersion: message.protocolVersion,
+          receivedProduct: message.product,
           expectedProtocolVersion: WS_PROTOCOL_VERSION,
+          expectedProduct: CONCURRENT_PRODUCT_ID,
         },
-        "Rejected hello due to protocol version mismatch",
+        "Rejected hello due to protocol version or product mismatch",
       );
       await this.rejectHello(ws, message, { reason: "incompatible_protocol", accepts: [] });
       return;
@@ -3411,25 +3371,22 @@ export class VoiceAssistantWebSocketServer {
     hello: WSHelloMessage,
     rejection: HelloRejectionSpec,
   ): Promise<void> {
-    const frame = formatHelloRejectedFrame(hello, rejection);
-    if (frame) {
-      try {
-        await ws.send(JSON.stringify(frame));
-      } catch {
-        // The close reason remains the compatibility signal.
-      }
+    const frame = formatHelloRejectedFrame(rejection);
+    try {
+      await ws.send(JSON.stringify(frame));
+    } catch {
+      // The close reason remains the rejection signal.
     }
-    const effectiveReason = resolveEffectiveHelloRejectionReason(hello, rejection);
     this.emitAdmitAuditHook({
       outcome: "rejected",
       authMethod: rejection.authMethod ?? inferRejectedAuthMethod(hello),
-      reason: effectiveReason,
+      reason: rejection.reason,
       origin: this.socketOriginOf(ws),
     });
-    const closeReason = closeReasonForHelloRejection(effectiveReason);
+    const closeReason = closeReasonForHelloRejection(rejection.reason);
     try {
       ws.close(
-        effectiveReason === "incompatible_protocol"
+        rejection.reason === "incompatible_protocol"
           ? WS_CLOSE_INCOMPATIBLE_PROTOCOL
           : WS_CLOSE_DAEMON_AUTH_FAILED,
         closeReason,
@@ -3631,6 +3588,7 @@ export class VoiceAssistantWebSocketServer {
     return {
       status: "server_info",
       protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       serverId: this.serverId,
       hostname: getHostName(),
       version: this.daemonVersion,

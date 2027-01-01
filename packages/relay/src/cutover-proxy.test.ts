@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
@@ -71,7 +72,7 @@ describe("cutover proxy", () => {
       new Request("https://relay.paseo.sh/ws?serverId=srv_prod&role=server&v=2", {
         headers: { "x-relay-probe": "production" },
       }),
-      { PASEO_RELAY_UPSTREAM: originUrl } as RelayEnv,
+      { CONCURRENT_RELAY_UPSTREAM: originUrl } as RelayEnv,
     );
 
     expect(origin.received()).toEqual([

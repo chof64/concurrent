@@ -1,9 +1,8 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
-export const PASEO_LINK_SCHEME = "paseo:";
 export const CONCURRENT_LINK_SCHEME = "concurrent:";
 
-/** Schemes accepted as in-app internal links: Concurrent's own plus legacy Paseo links. */
-const INTERNAL_LINK_SCHEMES = new Set([CONCURRENT_LINK_SCHEME, PASEO_LINK_SCHEME]);
+/** Schemes accepted as in-app internal links: Concurrent's own only. */
+const INTERNAL_LINK_SCHEMES = new Set([CONCURRENT_LINK_SCHEME]);
 
 export const INTERNAL_SETTINGS_SECTION_SLUGS = [
   "general",
@@ -122,9 +121,9 @@ function isPlainInternalUrl(url: URL): boolean {
 }
 
 /**
- * Parses a navigable in-app `concurrent://` (or legacy `paseo://`) URL into a typed target.
+ * Parses a navigable in-app `concurrent://` URL into a typed target.
  *
- * Intentionally rejects Electron's bundle origin (`paseo://app/...`), host pairing
+ * Intentionally rejects Electron's bundle origin (`concurrent://app/...`), host pairing
  * links (`concurrent://pair#offer=...` / `#connect=`), query/hash parameters, and unknown
  * paths so untrusted or non-navigable internal links are never routed or bounced out.
  */

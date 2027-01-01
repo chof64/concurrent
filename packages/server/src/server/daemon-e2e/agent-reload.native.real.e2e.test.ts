@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -115,7 +116,7 @@ async function withNativeConversation(
 
 // Opt in: real requests using local Claude/Codex auth and the OpenRouter test setup.
 test
-  .runIf(process.env.PASEO_NATIVE_RELOAD_QA === "1")
+  .runIf(process.env.CONCURRENT_NATIVE_RELOAD_QA === "1")
   .each(["claude", "codex", "opencode"] as const)(
   "%s retains its session and conversation through repeated refresh RPCs",
   async (provider) => {

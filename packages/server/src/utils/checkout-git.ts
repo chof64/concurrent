@@ -1454,7 +1454,7 @@ export interface GitWorktreeEntry {
   isBare?: boolean;
 }
 
-/** Check whether a path is under Paseo's worktree root. */
+/** Check whether a path is under Concurrent's worktree root. */
 export function isPaseoWorktreePath(
   p: string,
   options?: { paseoHome?: string; worktreesRoot?: string },
@@ -1462,7 +1462,9 @@ export function isPaseoWorktreePath(
   if (options?.worktreesRoot || options?.paseoHome) {
     return isDescendantPath(p, resolvePaseoWorktreesBaseRoot(options));
   }
-  return /[/\\]\.paseo[/\\]worktrees[/\\]/.test(p);
+  // Without home context ownership cannot be determined; Paseo's legacy
+  // repo-local `.paseo/worktrees` layout is not recognized.
+  return false;
 }
 
 /** True when `child` is strictly inside `parent` (handles both `/` and `\`). */

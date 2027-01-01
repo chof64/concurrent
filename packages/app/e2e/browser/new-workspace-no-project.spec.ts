@@ -1,20 +1,14 @@
-import { randomUUID } from "node:crypto";
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
-import { addConnectedHostAndReload } from "../support/helpers/hosts";
-import {
-  type IsolatedHostDaemon,
-  startIsolatedHostDaemon,
-} from "../support/helpers/isolated-host-daemon";
-import { openNewWorkspaceComposer, selectNewWorkspaceHost } from "../support/helpers/new-workspace";
+import { type IsolatedHostDaemon } from "../support/helpers/isolated-host-daemon";
+import { openNewWorkspaceComposer } from "../support/helpers/new-workspace";
 import {
   chooseProjectOption,
   expectInNoProjectGroup,
   expectNewWorkspaceProject,
   expectNewWorkspaceWithNoProject,
-  expectNoProjectOptionAbsent,
   expectNoProjectPinnedFirst,
-  expectSendRefused,
   expectUserMessage,
   openProjectPicker,
   openWorkspaceFromSidebar,
@@ -28,7 +22,7 @@ import { buildNewWorkspaceRoute } from "../../src/utils/host-routes";
 
 // The first journey starts from a host with no project at all, so this spec gets a daemon of its
 // own that no other spec adds projects to.
-test.use({ e2eDaemonEnvironment: { PASEO_E2E_SUITE: "new-workspace-no-project" } });
+test.use({ e2eDaemonEnvironment: { CONCURRENT_E2E_SUITE: "new-workspace-no-project" } });
 
 test.describe("Starting a workspace with no project", () => {
   test.describe.configure({ timeout: 240_000 });
@@ -89,51 +83,5 @@ test.describe("Starting a workspace with no project", () => {
       const second = await sendNewWorkspacePrompt(page, "Draft release notes");
       await expectInNoProjectGroup(page, second);
     });
-  });
-
-  test("an older host offers no No project and asks to update", async ({ page }) => {
-    test.setTimeout(240_000);
-    // Published before hosts could start a workspace with no project.
-    const olderHost: IsolatedHostDaemon = await startIsolatedHostDaemon(
-      `srv_no_project_old_${randomUUID()}`,
-      { publishedVersion: "0.21.3" },
-    );
-    let olderProject: SeededWorkspace | null = null;
-    try {
-      await gotoAppShell(page);
-      await addConnectedHostAndReload(page, {
-        serverId: olderHost.serverId,
-        label: "Older host",
-        port: olderHost.port,
-        primaryLabel: "This host",
-        destination: buildNewWorkspaceRoute({ serverId: getServerId(), noProject: true }),
-      });
-      await expectNewWorkspaceWithNoProject(page);
-
-      await test.step("With nothing to choose on the older host, sending asks to update it", async () => {
-        await selectNewWorkspaceHost(page, "Older host");
-        await expectNewWorkspaceProject(page, "Choose project");
-        await expectSendRefused(
-          page,
-          "Sketch a parser",
-          "Update the host to start a workspace with no project.",
-        );
-      });
-
-      olderProject = await seedWorkspace({ repoPrefix: "no-project-old-", port: olderHost.port });
-      const seeded = olderProject;
-
-      await test.step("Switching from No project to the older host selects its project", async () => {
-        await selectNewWorkspaceHost(page, "This host");
-        await expectNewWorkspaceWithNoProject(page);
-        await selectNewWorkspaceHost(page, "Older host");
-        await expectNewWorkspaceProject(page, seeded.projectDisplayName);
-        const options = await openProjectPicker(page);
-        await expectNoProjectOptionAbsent(page, options);
-      });
-    } finally {
-      await olderProject?.cleanup();
-      await olderHost.close();
-    }
   });
 });

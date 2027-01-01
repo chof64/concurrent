@@ -35,9 +35,9 @@ describe("concurrent hooks (deprecated compat no-op)", () => {
       const result = await execFileAsync(process.execPath, [CLI_ENTRY, "hooks", "claude", "Stop"], {
         env: {
           ...process.env,
-          PASEO_TERMINAL_ID: "terminal-1",
-          PASEO_ACTIVITY_TOKEN: "token-1",
-          PASEO_TERMINAL_ACTIVITY_URL: url,
+          CONCURRENT_TERMINAL_ID: "terminal-1",
+          CONCURRENT_ACTIVITY_TOKEN: "token-1",
+          CONCURRENT_TERMINAL_ACTIVITY_URL: url,
         },
       });
       expect(result.stdout).toBe("");
@@ -51,9 +51,9 @@ describe("concurrent hooks (deprecated compat no-op)", () => {
       const result = await execFileAsync(process.execPath, [CLI_ENTRY, "hooks"], {
         env: {
           ...process.env,
-          PASEO_TERMINAL_ID: "terminal-1",
-          PASEO_ACTIVITY_TOKEN: "token-1",
-          PASEO_TERMINAL_ACTIVITY_URL: url,
+          CONCURRENT_TERMINAL_ID: "terminal-1",
+          CONCURRENT_ACTIVITY_TOKEN: "token-1",
+          CONCURRENT_TERMINAL_ACTIVITY_URL: url,
         },
       });
       expect(result.stdout).toBe("");

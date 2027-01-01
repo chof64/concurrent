@@ -10,20 +10,15 @@ import { dirname, join } from "node:path";
 
 import { seedConcurrentHome } from "./seed-dev-home.mjs";
 
-// COMPAT(paseoEnvFallback): CONCURRENT_* wins; PASEO_* is the legacy fallback.
-const sourceRoot =
-  process.env.CONCURRENT_SOURCE_CHECKOUT_PATH || process.env.PASEO_SOURCE_CHECKOUT_PATH;
-const targetRoot =
-  process.env.CONCURRENT_WORKTREE_PATH || process.env.PASEO_WORKTREE_PATH || process.cwd();
+const sourceRoot = process.env.CONCURRENT_SOURCE_CHECKOUT_PATH;
+const targetRoot = process.env.CONCURRENT_WORKTREE_PATH || process.cwd();
 
 if (!sourceRoot || sourceRoot === targetRoot) {
   process.exit(0);
 }
 
 seedConcurrentHome(
-  process.env.CONCURRENT_DEV_SEED_HOME ||
-    process.env.PASEO_DEV_SEED_HOME ||
-    join(sourceRoot, ".dev/concurrent-home"),
+  process.env.CONCURRENT_DEV_SEED_HOME || join(sourceRoot, ".dev/concurrent-home"),
   join(targetRoot, ".dev/concurrent-home"),
 );
 copyServerEnv();

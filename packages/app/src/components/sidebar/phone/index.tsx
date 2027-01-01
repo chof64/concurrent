@@ -1,9 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import {
-  PASEO_LOCKUP_HEIGHT,
-  PASEO_LOCKUP_STROKE_WIDTH,
+  CONCURRENT_LOCKUP_HEIGHT,
+  CONCURRENT_LOCKUP_STROKE_WIDTH,
   PaseoLockup,
 } from "@/components/icons/paseo-logo";
 import { useRetainedPanelActive } from "@/components/retained-panel";
@@ -177,7 +178,7 @@ const LOCKUP_HEIGHT = 22;
  * project-tile rail below.
  */
 const LOCKUP_INK_LEFT_OFFSET =
-  ((13.29 - PASEO_LOCKUP_STROKE_WIDTH / 2) * LOCKUP_HEIGHT) / PASEO_LOCKUP_HEIGHT;
+  ((13.29 - CONCURRENT_LOCKUP_STROKE_WIDTH / 2) * LOCKUP_HEIGHT) / CONCURRENT_LOCKUP_HEIGHT;
 
 /**
  * The top line (Paseo lockup on the 16pt left rail and, when not hosted in `VerticalBarSlot`, the

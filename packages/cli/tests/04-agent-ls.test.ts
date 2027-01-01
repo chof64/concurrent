@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * Phase 3: LS Command Tests
@@ -27,8 +28,8 @@ try {
     console.log("Test 10: global --host targets the requested daemon");
     const host = `localhost:${port}`;
     const result = await runLocalPaseo(["--host", host, "ls"], {
-      PASEO_HOST: "localhost:1",
-      PASEO_HOME: paseoHome,
+      CONCURRENT_HOST: "localhost:1",
+      CONCURRENT_HOME: paseoHome,
     });
     const output = result.stdout + result.stderr;
     assert.notStrictEqual(result.exitCode, 0, "should fail when the selected daemon is absent");
@@ -47,20 +48,20 @@ try {
       const address = server.address();
       assert(address && typeof address !== "string");
       const host = `127.0.0.1:${address.port}`;
-      const result = await runLocalPaseo(["--host", host, "ls"], { PASEO_HOME: paseoHome });
+      const result = await runLocalPaseo(["--host", host, "ls"], { CONCURRENT_HOME: paseoHome });
       assert.strictEqual(result.exitCode, 1);
       assert.match(result.stderr, /Unexpected server response: 400/);
       assert(result.stderr.includes(`If this endpoint uses TLS, use wss://${host}`));
 
       const portOnly = await runLocalPaseo(["--host", String(address.port), "ls"], {
-        PASEO_HOME: paseoHome,
+        CONCURRENT_HOME: paseoHome,
       });
       assert.strictEqual(portOnly.exitCode, 1);
       assert.match(portOnly.stderr, /Unexpected server response: 400/);
       assert(portOnly.stderr.includes(`If this endpoint uses TLS, use wss://${host}`));
 
       const explicit = await runLocalPaseo(["--host", `ws://${host}`, "ls"], {
-        PASEO_HOME: paseoHome,
+        CONCURRENT_HOME: paseoHome,
       });
       assert.strictEqual(explicit.exitCode, 1);
       assert.match(explicit.stderr, /Unexpected server response: 400/);

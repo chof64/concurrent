@@ -10,7 +10,7 @@ import { LocalSpeechWorkerRuntime } from "./worker-runtime.js";
 process.title = "Concurrent Voice";
 
 const logger = pino({
-  level: process.env.PASEO_LOG_LEVEL ?? "info",
+  level: process.env.CONCURRENT_LOG_LEVEL ?? "info",
 }).child({ module: "speech", component: "local-worker" });
 
 let ipcClosing = false;

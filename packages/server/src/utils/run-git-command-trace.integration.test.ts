@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { setProcessSpawnBackend } from "@getpaseo/plugin/internal/process-backend";
 import { ChildProcess } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -42,7 +43,7 @@ describe("git command trace", () => {
     const directory = await mkdtemp(path.join(tmpdir(), "paseo-git-trace-"));
     tempDirectories.push(directory);
     const tracePath = path.join(directory, "git.jsonl");
-    vi.stubEnv("PASEO_GIT_TRACE_FILE", tracePath);
+    vi.stubEnv("CONCURRENT_GIT_TRACE_FILE", tracePath);
 
     return {
       directory,

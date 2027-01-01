@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Modal } from "@/components/ui/modal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -76,7 +77,7 @@ function MermaidWebView({
       };
       const payload = serializeMermaidRuntimeRenderMessage(message);
       webViewRef.current.injectJavaScript(
-        `window.__PASEO_MERMAID_RUNTIME_RECEIVE__ && window.__PASEO_MERMAID_RUNTIME_RECEIVE__(${payload}); true;`,
+        `window.__CONCURRENT_MERMAID_RUNTIME_RECEIVE__ && window.__CONCURRENT_MERMAID_RUNTIME_RECEIVE__(${payload}); true;`,
       );
     },
     [interactive],

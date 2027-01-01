@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { AttachedAgentTool, PluginSessionsRuntime } from "../plugins/agent-tools.js";
 import { createIdleRuntimeCleanup } from "./idle-runtime-cleanup/index.js";
 import {
@@ -416,7 +417,7 @@ class EnvProbeAgentClient extends TestAgentClient {
     const script = `
       process.stdout.write(JSON.stringify({
         probe: process.env.CHUNK14_PROBE ?? null,
-        agentId: process.env.PASEO_AGENT_ID ?? null
+        agentId: process.env.CONCURRENT_AGENT_ID ?? null
       }));
     `;
     const child = spawn(process.execPath, ["-e", script], {
@@ -4462,8 +4463,8 @@ test("createAgent passes daemon launch env through the provider launch context",
   expect(client.lastLaunchContext).toEqual({
     agentId: snapshot.id,
     env: {
-      PASEO_AGENT_ID: snapshot.id,
-      PASEO_AGENT_CWD: workdir,
+      CONCURRENT_AGENT_ID: snapshot.id,
+      CONCURRENT_AGENT_CWD: workdir,
     },
   });
 });
@@ -4539,12 +4540,12 @@ test.each([
       });
       expect(client.lastLaunchContext).toEqual({
         agentId: agent.id,
-        env: { ...expectedEnv, PASEO_AGENT_ID: agent.id, PASEO_AGENT_CWD: workdir },
+        env: { ...expectedEnv, CONCURRENT_AGENT_ID: agent.id, CONCURRENT_AGENT_CWD: workdir },
       });
       await manager.reloadAgentSession(agent.id);
       expect(client.lastLaunchContext).toEqual({
         agentId: agent.id,
-        env: { ...expectedEnv, PASEO_AGENT_ID: agent.id, PASEO_AGENT_CWD: workdir },
+        env: { ...expectedEnv, CONCURRENT_AGENT_ID: agent.id, CONCURRENT_AGENT_CWD: workdir },
       });
       expect(toAgentPayload(resumed)).not.toHaveProperty("launchEnv");
       expect(toAgentPayload(resumed).persistence?.metadata).not.toHaveProperty("launchEnv");
@@ -4596,9 +4597,9 @@ test("createAgent and resume give the agent its workspace id", async () => {
     workspaceId: "ws-agent-home",
   });
   expect(client.createLaunchContext?.env).toEqual({
-    PASEO_AGENT_ID: snapshot.id,
-    PASEO_AGENT_CWD: workdir,
-    PASEO_WORKSPACE_ID: "ws-agent-home",
+    CONCURRENT_AGENT_ID: snapshot.id,
+    CONCURRENT_AGENT_CWD: workdir,
+    CONCURRENT_WORKSPACE_ID: "ws-agent-home",
   });
 
   // The stored record supplies the workspace when the caller doesn't.
@@ -4608,9 +4609,9 @@ test("createAgent and resume give the agent its workspace id", async () => {
     metadata: { provider: "codex", cwd: workdir },
   };
   const expectedEnv = {
-    PASEO_AGENT_ID: snapshot.id,
-    PASEO_AGENT_CWD: workdir,
-    PASEO_WORKSPACE_ID: "ws-agent-home",
+    CONCURRENT_AGENT_ID: snapshot.id,
+    CONCURRENT_AGENT_CWD: workdir,
+    CONCURRENT_WORKSPACE_ID: "ws-agent-home",
   };
 
   await manager.closeAgent(snapshot.id);
@@ -6878,8 +6879,8 @@ test("resumeAgentFromPersistence keeps metadata config, applies overrides, and p
   expect(client.lastResumeLaunchContext).toEqual({
     agentId: resumed.id,
     env: {
-      PASEO_AGENT_ID: resumed.id,
-      PASEO_AGENT_CWD: workdir,
+      CONCURRENT_AGENT_ID: resumed.id,
+      CONCURRENT_AGENT_CWD: workdir,
     },
   });
 });
@@ -7074,9 +7075,9 @@ test("importProviderSession imports the selected session without listing and pub
   expect(client.importLaunchContext).toEqual({
     agentId: imported.id,
     env: {
-      PASEO_AGENT_ID: imported.id,
-      PASEO_AGENT_CWD: workdir,
-      PASEO_WORKSPACE_ID: "ws-imported",
+      CONCURRENT_AGENT_ID: imported.id,
+      CONCURRENT_AGENT_CWD: workdir,
+      CONCURRENT_WORKSPACE_ID: "ws-imported",
     },
   });
   expect(imported.lifecycle).toBe("idle");
@@ -7303,8 +7304,8 @@ test("reloadAgentSession passes daemon launch env through the provider launch co
   expect(client.lastCreateLaunchContext).toEqual({
     agentId: snapshot.id,
     env: {
-      PASEO_AGENT_ID: snapshot.id,
-      PASEO_AGENT_CWD: workdir,
+      CONCURRENT_AGENT_ID: snapshot.id,
+      CONCURRENT_AGENT_CWD: workdir,
     },
   });
 
@@ -7315,8 +7316,8 @@ test("reloadAgentSession passes daemon launch env through the provider launch co
   expect(client.lastResumeLaunchContext).toEqual({
     agentId: snapshot.id,
     env: {
-      PASEO_AGENT_ID: snapshot.id,
-      PASEO_AGENT_CWD: workdir,
+      CONCURRENT_AGENT_ID: snapshot.id,
+      CONCURRENT_AGENT_CWD: workdir,
     },
   });
 });
@@ -15973,7 +15974,7 @@ test("listImportableSessions skips missing default CLIs without skipping disk-ba
   vi.stubEnv("PATH", emptyPath);
   vi.stubEnv("LOCALAPPDATA", emptyPath);
   vi.stubEnv("XDG_STATE_HOME", emptyPath);
-  vi.stubEnv("PASEO_OPENCODE_SERVER_URL", undefined);
+  vi.stubEnv("CONCURRENT_OPENCODE_SERVER_URL", undefined);
   const historyClient = new RecordingPersistedAgentsClient("claude");
   historyClient.isAvailable = async () => false;
   const opencode = new OpenCodeRuntimeClient(logger);
@@ -16007,7 +16008,7 @@ test.skipIf(process.platform === "win32").each([
   const interpreter = join(directory, "missing-interpreter");
   vi.stubEnv("PATH", directory);
   vi.stubEnv("XDG_STATE_HOME", directory);
-  vi.stubEnv("PASEO_OPENCODE_SERVER_URL", undefined);
+  vi.stubEnv("CONCURRENT_OPENCODE_SERVER_URL", undefined);
   const opencode = new OpenCodeRuntimeClient(logger);
   try {
     for (const command of ["codex", "copilot", "opencode"]) {

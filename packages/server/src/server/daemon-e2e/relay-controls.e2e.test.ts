@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import { WebSocket } from "ws";
 import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
@@ -389,7 +390,7 @@ describe("relay controls", () => {
       const relay = await startRelay();
       const endpoint = `127.0.0.1:${relay.port}`;
       const host = await startHost({
-        relayEnv: { PASEO_RELAY_ENABLED: "true", PASEO_RELAY_ENDPOINT: endpoint },
+        relayEnv: { CONCURRENT_RELAY_ENABLED: "true", CONCURRENT_RELAY_ENDPOINT: endpoint },
       });
       const direct = await connectDirectly(host);
 
@@ -398,9 +399,9 @@ describe("relay controls", () => {
         enabled: true,
         endpoint,
         lockedBy: "launch",
-        lockedBySource: "PASEO_RELAY_ENABLED",
+        lockedBySource: "CONCURRENT_RELAY_ENABLED",
         endpointLockedBy: "launch",
-        endpointLockedBySource: "PASEO_RELAY_ENDPOINT",
+        endpointLockedBySource: "CONCURRENT_RELAY_ENDPOINT",
       });
       expect(status).not.toHaveProperty("publicEndpointLockedBy");
 
@@ -408,13 +409,13 @@ describe("relay controls", () => {
         direct.setRelayConfig({ enabled: false, confirmed: true }),
       ).rejects.toMatchObject({
         code: "config_locked_by_launch",
-        message: expect.stringContaining("Relay is set by PASEO_RELAY_ENABLED"),
+        message: expect.stringContaining("Relay is set by CONCURRENT_RELAY_ENABLED"),
       });
       await expect(
         direct.setRelayConfig({ endpoint: null, confirmed: true }),
       ).rejects.toMatchObject({
         code: "config_locked_by_launch",
-        message: expect.stringContaining("The relay address is set by PASEO_RELAY_ENDPOINT"),
+        message: expect.stringContaining("The relay address is set by CONCURRENT_RELAY_ENDPOINT"),
       });
       await expectRelayState(direct, "connected");
 
@@ -432,7 +433,7 @@ describe("relay controls", () => {
       const relay = await startRelay();
       const host = await startHost({
         relayEndpoint: `127.0.0.1:${relay.port}`,
-        relayEnv: { PASEO_RELAY_ENABLED: "true", PASEO_RELAY_USE_TLS: "true" },
+        relayEnv: { CONCURRENT_RELAY_ENABLED: "true", CONCURRENT_RELAY_USE_TLS: "true" },
       });
       const direct = await connectDirectly(host);
 

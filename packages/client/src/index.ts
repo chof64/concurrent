@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export type { TerminalReplayEvent, TerminalStreamEvent } from "./terminal-stream-router.js";
 import type { AgentAddress } from "@getpaseo/protocol/addresses";
 import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
@@ -462,7 +463,7 @@ export interface PaseoWorkspaceHandle {
     create(options: PaseoWorkspaceAgentCreateOptions): Promise<PaseoAgentHandle>;
   };
   readonly terminals: PaseoWorkspaceTerminalActions;
-  /** Scripts and services from the workspace's `paseo.json`. */
+  /** Scripts and services from the workspace's `concurrent.json`. */
   readonly scripts: PaseoWorkspaceScriptsHandle;
   current(): PaseoWorkspace | null;
   refresh(options?: { requestId?: string }): Promise<PaseoWorkspace | null>;

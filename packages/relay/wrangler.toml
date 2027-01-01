@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 name = "paseo-relay"
 account_id = "10ed39a1dbf316e30abd0c409bed40d6"
 main = "src/cloudflare-adapter.ts"
@@ -9,7 +10,7 @@ routes = [{ pattern = "relay.paseo.sh", custom_domain = true }]
 enabled = true
 
 [vars]
-PASEO_RELAY_UPSTREAM = "https://paseo-relay-next.fly.dev"
+CONCURRENT_RELAY_UPSTREAM = "https://paseo-relay-next.fly.dev"
 
 [[durable_objects.bindings]]
 name = "RELAY"

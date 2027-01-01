@@ -10,7 +10,7 @@ import { readProductEnv } from "../server/product-env.js";
 const require = createRequire(import.meta.url);
 // The staged fork package first (an installed Concurrent), then the workspace spelling (dev).
 const CONCURRENT_CLI_BIN_ENTRY = "@chof64/concurrent-cli/bin/concurrent";
-const PASEO_CLI_BIN_ENTRY = "@getpaseo/cli/bin/paseo";
+const CONCURRENT_CLI_WORKSPACE_BIN_ENTRY = "@getpaseo/cli/bin/concurrent";
 
 export function resolveExternalProcessPath(filePath: string): string {
   return filePath.replace(/\.asar(?=[/\\]|$)/, ".asar.unpacked");
@@ -45,7 +45,7 @@ export function resolvePaseoCliExecutablePath(): string | null {
 }
 
 function resolvePaseoCliBinEntrypoint(): string | null {
-  for (const entry of [CONCURRENT_CLI_BIN_ENTRY, PASEO_CLI_BIN_ENTRY]) {
+  for (const entry of [CONCURRENT_CLI_BIN_ENTRY, CONCURRENT_CLI_WORKSPACE_BIN_ENTRY]) {
     try {
       return require.resolve(entry);
     } catch {
@@ -87,6 +87,6 @@ function resolvePaseoCliShim(binDir: string): string | null {
 
 function paseoCliShimNames(): string[] {
   return process.platform === "win32"
-    ? ["concurrent.cmd", "concurrent.exe", "concurrent", "paseo.cmd", "paseo.exe", "paseo"]
-    : ["concurrent", "paseo"];
+    ? ["concurrent.cmd", "concurrent.exe", "concurrent"]
+    : ["concurrent"];
 }

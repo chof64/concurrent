@@ -1,7 +1,6 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   CONCURRENT_LINK_SCHEME,
-  PASEO_LINK_SCHEME,
   parseInternalLink,
   type PaseoInternalLinkTarget,
 } from "./internal-link.js";
@@ -58,7 +57,6 @@ export function normalizePersistedExternalProtocol(raw: string): string | null {
     return null;
   }
   if (
-    trimmed === PASEO_LINK_SCHEME ||
     trimmed === CONCURRENT_LINK_SCHEME ||
     ALWAYS_ALLOWED_WEB_PROTOCOLS.has(trimmed) ||
     HARD_BLOCKED_EXTERNAL_PROTOCOLS.has(trimmed)
@@ -89,7 +87,7 @@ export function classifyLink(rawUrl: unknown): LinkClassification {
     return { kind: "block", protocol: null, reason: "invalid" };
   }
 
-  if (protocol === PASEO_LINK_SCHEME || protocol === CONCURRENT_LINK_SCHEME) {
+  if (protocol === CONCURRENT_LINK_SCHEME) {
     const target = parseInternalLink(rawUrl);
     if (target) {
       return { kind: "internal", url: parsed.href, target };

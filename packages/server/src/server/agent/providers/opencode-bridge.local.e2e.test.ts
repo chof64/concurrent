@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { OpenCodeRuntimeClient } from "./opencode/runtime-client.js";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
@@ -175,7 +176,7 @@ test("real OpenCode server shares one process while shell.env stays session-scop
       },
       {
         agentId: "real-agent-one",
-        env: { PASEO_AGENT_ID: "real-agent-one", PASEO_AGENT_CWD: firstCwd },
+        env: { CONCURRENT_AGENT_ID: "real-agent-one", CONCURRENT_AGENT_CWD: firstCwd },
         paseoTools: firstTools,
       },
       { persistSession: false },
@@ -184,7 +185,7 @@ test("real OpenCode server shares one process while shell.env stays session-scop
       { provider: "opencode", cwd: secondCwd },
       {
         agentId: "real-agent-two",
-        env: { PASEO_AGENT_ID: "real-agent-two", PASEO_AGENT_CWD: secondCwd },
+        env: { CONCURRENT_AGENT_ID: "real-agent-two", CONCURRENT_AGENT_CWD: secondCwd },
         paseoTools: secondTools,
       },
       { persistSession: false },
@@ -197,13 +198,13 @@ test("real OpenCode server shares one process while shell.env stays session-scop
         sessionID: requireSessionId(first),
         directory: firstCwd,
         agent: "build",
-        command: 'printf "%s|%s" "$PASEO_AGENT_ID" "$PASEO_AGENT_CWD"',
+        command: 'printf "%s|%s" "$CONCURRENT_AGENT_ID" "$CONCURRENT_AGENT_CWD"',
       }),
       sdk.session.shell({
         sessionID: requireSessionId(second),
         directory: secondCwd,
         agent: "build",
-        command: 'printf "%s|%s" "$PASEO_AGENT_ID" "$PASEO_AGENT_CWD"',
+        command: 'printf "%s|%s" "$CONCURRENT_AGENT_ID" "$CONCURRENT_AGENT_CWD"',
       }),
     ]);
 
@@ -224,14 +225,14 @@ test("real OpenCode server shares one process while shell.env stays session-scop
       },
       {
         agentId: "real-agent-one",
-        env: { PASEO_AGENT_ID: "real-agent-one", PASEO_AGENT_CWD: firstCwd },
+        env: { CONCURRENT_AGENT_ID: "real-agent-one", CONCURRENT_AGENT_CWD: firstCwd },
         paseoTools: firstTools,
       },
       { persistSession: false },
     );
     const agentResult = await first.run(
       [
-        "Use the bash tool to run: env | grep -E '^(PASEO_AGENT_ID|PASEO_AGENT_CWD)='",
+        "Use the bash tool to run: env | grep -E '^(CONCURRENT_AGENT_ID|CONCURRENT_AGENT_CWD)='",
         "Then report both values in your response:",
         "AGENT=real-agent-one",
         `CWD=${firstCwd}`,
@@ -377,7 +378,11 @@ test("v2 native tool bridge preserves caller identity", async () => {
         model: process.env.OPENCODE_TEST_MODEL ?? "openai/gpt-6-astra",
         featureValues: { auto_accept: true },
       },
-      { agentId: "paseo-v2-caller", paseoTools: catalog, env: { PASEO_TEST_SCOPE: "V2_ENV_OK" } },
+      {
+        agentId: "paseo-v2-caller",
+        paseoTools: catalog,
+        env: { CONCURRENT_TEST_SCOPE: "V2_ENV_OK" },
+      },
       { persistSession: false },
     );
     const result = await session.run(
@@ -385,7 +390,7 @@ test("v2 native tool bridge preserves caller identity", async () => {
     );
     expect(readAssistantText(result.timeline)).toContain("paseo-v2-caller");
     const environment = await session.run(
-      "Use the shell tool to run printf '%s' \"$PASEO_TEST_SCOPE\", then reply with its output.",
+      "Use the shell tool to run printf '%s' \"$CONCURRENT_TEST_SCOPE\", then reply with its output.",
     );
     expect(environment.finalText).toContain("V2_ENV_OK");
     expect(result.timeline).toEqual(

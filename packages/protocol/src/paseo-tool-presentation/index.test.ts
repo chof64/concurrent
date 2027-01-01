@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
 import {
@@ -6,7 +7,7 @@ import {
   getPaseoToolCreatedAgentModel,
   getPaseoToolTargetAgentId,
   MAX_SUMMARY_CHARS,
-  PASEO_TOOL_NAMES,
+  CONCURRENT_TOOL_NAMES,
 } from "./index.js";
 import { buildToolCallDisplayModel } from "../tool-call-display.js";
 
@@ -111,7 +112,7 @@ describe("Paseo tool display", () => {
   });
 
   it("catalogs tool names as lowercase leaf names", () => {
-    for (const name of PASEO_TOOL_NAMES) {
+    for (const name of CONCURRENT_TOOL_NAMES) {
       expect(name).toMatch(/^[a-z_]+$/);
     }
   });

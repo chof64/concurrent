@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readdir } from "node:fs/promises";
 import os from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -164,7 +165,7 @@ function recordConfigEntry(input: {
  * subprocess. They are identical across every call and worktree, so they do not represent
  * caller-specific or environment-specific `command line:` overrides.
  */
-const PASEO_INJECTED_COMMAND_LINE_CONFIG: ReadonlyMap<string, string> = new Map(
+const CONCURRENT_INJECTED_COMMAND_LINE_CONFIG: ReadonlyMap<string, string> = new Map(
   INJECTED_GIT_CONFIG_ENTRIES.map(([key, value]) => [normalizeGitConfigKey(key), value]),
 );
 
@@ -176,7 +177,7 @@ function isPaseoInjectedCommandLineEntry(input: {
   if (input.origin !== "command line:") {
     return false;
   }
-  const expected = PASEO_INJECTED_COMMAND_LINE_CONFIG.get(input.canonicalKey);
+  const expected = CONCURRENT_INJECTED_COMMAND_LINE_CONFIG.get(input.canonicalKey);
   return expected !== undefined && input.value === expected;
 }
 

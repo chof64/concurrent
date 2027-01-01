@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -18,7 +19,7 @@ const TSX = pathToFileURL(createRequire(import.meta.url).resolve("tsx")).href;
 function runCliVersion(paseoHome: string): string {
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    PASEO_HOME: paseoHome,
+    CONCURRENT_HOME: paseoHome,
     NODE_DEBUG_NATIVE: "COMPILE_CACHE",
   };
   delete env.NODE_COMPILE_CACHE;

@@ -272,7 +272,7 @@ describe("cancelling a start", () => {
     const { spawn } = require("node:child_process");
     const { renameSync, writeFileSync } = require("node:fs");
     const { join } = require("node:path");
-    const home = process.env.PASEO_HOME;
+    const home = process.env.CONCURRENT_HOME;
     const worker = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)"], { stdio: "ignore" });
     process.on("SIGTERM", () => {
       worker.once("exit", () => process.exit(0));
@@ -323,7 +323,7 @@ describe("cancelling a start", () => {
         const { execFileSync } = require("node:child_process");
         const { writeFileSync } = require("node:fs");
         const { join } = require("node:path");
-        const home = process.env.PASEO_HOME;
+        const home = process.env.CONCURRENT_HOME;
         process.on("exit", () => writeFileSync(join(home, "exited"), ""));
         process.on("SIGTERM", () => setTimeout(() => process.exit(0), 500));
         writeFileSync(join(home, "spawned.pid"), String(process.pid));
@@ -379,7 +379,7 @@ describe("waiting for a started daemon to become ready", () => {
   const bootingSupervisor = `
     const { renameSync, writeFileSync } = require("node:fs");
     const { join } = require("node:path");
-    const home = process.env.PASEO_HOME;
+    const home = process.env.CONCURRENT_HOME;
     writeFileSync(join(home, "spawned.pid"), String(process.pid));
     writeFileSync(join(home, "concurrent.pid.tmp"), JSON.stringify({
       pid: process.pid,

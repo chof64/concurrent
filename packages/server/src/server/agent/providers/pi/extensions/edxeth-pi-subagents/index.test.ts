@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import { fileURLToPath } from "node:url";
 import { createPiExtensionHost } from "../index.js";
@@ -287,7 +288,8 @@ describe("edxeth/pi-subagents adapter", () => {
         expect.objectContaining({
           item: expect.objectContaining({
             type: "assistant_message",
-            text: mode === "foreground" ? "PASEO_EDXETH_UPSTREAM_OK" : "PASEO_EDXETH_LEAN_OK",
+            text:
+              mode === "foreground" ? "CONCURRENT_EDXETH_UPSTREAM_OK" : "CONCURRENT_EDXETH_LEAN_OK",
           }),
         }),
       );

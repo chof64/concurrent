@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { latestOutputText, shellCommand } from "./server/inspect";
 
@@ -63,7 +64,7 @@ export default function contribute(server: PluginServerContext) {
       ...request,
       env: {
         ...request.env,
-        PASEO_HOOK_CREATE_EXAMPLE: "created",
+        CONCURRENT_HOOK_CREATE_EXAMPLE: "created",
       },
     };
   });
@@ -89,7 +90,7 @@ export default function contribute(server: PluginServerContext) {
       ...request,
       env: {
         ...request.env,
-        PASEO_HOOK_OPEN_EXAMPLE: "opened",
+        CONCURRENT_HOOK_OPEN_EXAMPLE: "opened",
       },
     };
   });

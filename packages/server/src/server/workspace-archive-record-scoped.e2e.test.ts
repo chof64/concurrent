@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import {
   chmodSync,
@@ -628,16 +629,16 @@ test.skipIf(process.platform === "win32")(
     const setupStartedPath = path.join(repoDir, "setup-started");
     const stopSetupPath = path.join(repoDir, "stop-setup");
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: [
-            `node -e "const fs=require('fs'),path=require('path');const source=process.env.PASEO_SOURCE_CHECKOUT_PATH;const worktree=process.env.PASEO_WORKTREE_PATH;const target=path.join(worktree,'node_modules/react-native-svg/lib/typescript');fs.writeFileSync(path.join(source,'setup-started'),'started');while(!fs.existsSync(path.join(source,'stop-setup'))){try{fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,'active'),String(Date.now()))}catch{}}"`,
+            `node -e "const fs=require('fs'),path=require('path');const source=process.env.CONCURRENT_SOURCE_CHECKOUT_PATH;const worktree=process.env.CONCURRENT_WORKTREE_PATH;const target=path.join(worktree,'node_modules/react-native-svg/lib/typescript');fs.writeFileSync(path.join(source,'setup-started'),'started');while(!fs.existsSync(path.join(source,'stop-setup'))){try{fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,'active'),String(Date.now()))}catch{}}"`,
           ],
         },
       }),
     );
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
     execFileSync(
       "git",
       ["-c", "commit.gpgsign=false", "commit", "-m", "add active worktree setup"],
@@ -684,8 +685,11 @@ async function createWorktreeWithTeardown(
   worktreeConfig: { teardown: string; teardownTimeoutMs?: number },
 ): Promise<{ workspaceId: string; worktreePath: string }> {
   const repoDir = createGitRepo();
-  writeFileSync(path.join(repoDir, "paseo.json"), JSON.stringify({ worktree: worktreeConfig }));
-  execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+  writeFileSync(
+    path.join(repoDir, "concurrent.json"),
+    JSON.stringify({ worktree: worktreeConfig }),
+  );
+  execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
   execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add teardown"], {
     cwd: repoDir,
     stdio: "pipe",
@@ -710,7 +714,7 @@ function isProcessRunning(pid: number): boolean {
 }
 
 test.skipIf(process.platform === "win32")(
-  "a paseo.json teardown that never exits is stopped and the archive answers",
+  "a concurrent.json teardown that never exits is stopped and the archive answers",
   async () => {
     const pidFile = path.join(makeTempDir("hanging-teardown-"), "sleep.pid");
     const { workspaceId, worktreePath } = await createWorktreeWithTeardown("hanging-teardown", {
@@ -739,7 +743,7 @@ test.skipIf(process.platform === "win32")(
 );
 
 test.skipIf(process.platform === "win32")(
-  "a paseo.json teardown that prints more than 1 MiB still removes the worktree",
+  "a concurrent.json teardown that prints more than 1 MiB still removes the worktree",
   async () => {
     const { workspaceId, worktreePath } = await createWorktreeWithTeardown("chatty-teardown", {
       teardown: `node -e "process.stdout.write('x'.repeat(2 * 1024 * 1024))"`,

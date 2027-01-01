@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolveDaemonLogPath } from "../src/server/daemon-config-layout.js";
 import type { loadPersistedConfig } from "../src/server/persisted-config.js";
 
@@ -11,8 +12,8 @@ export function resolveSupervisorLogFile(
 ) {
   const configuredFile = persistedConfig.log?.file;
   const configuredPath = configuredFile?.path;
-  const envRotateSize = env.PASEO_LOG_ROTATE_SIZE?.trim();
-  const envRotateMaxFiles = parseOptionalPositiveInteger(env.PASEO_LOG_ROTATE_COUNT);
+  const envRotateSize = env.CONCURRENT_LOG_ROTATE_SIZE?.trim();
+  const envRotateMaxFiles = parseOptionalPositiveInteger(env.CONCURRENT_LOG_ROTATE_COUNT);
 
   return {
     path: resolveDaemonLogPath(paseoHome, configuredPath),

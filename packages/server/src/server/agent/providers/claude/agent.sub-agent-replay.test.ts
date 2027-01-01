@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -1245,7 +1246,7 @@ describe("ClaudeAgentSession persisted subagent replay", () => {
       // Cross V8's whole-string limit only in the opt-in reproduction, keeping routine CI small.
       generate: (root: string) =>
         generateReplayCorpus(root, {
-          parentMiB: process.env.PASEO_TEST_LARGE_CLAUDE_REPLAY === "1" ? 550 : 2,
+          parentMiB: process.env.CONCURRENT_TEST_LARGE_CLAUDE_REPLAY === "1" ? 550 : 2,
           childrenMiB: 0,
           children: 0,
         }),

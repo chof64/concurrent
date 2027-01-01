@@ -72,10 +72,10 @@ function parseLockup(svg: string, source: string): ParsedLockup {
   };
 }
 
-const PASEO_MARK = parseMark(paseoMarkSvg, "marks/paseo-white.svg");
-const PASEO_HUB_MARK = parseMark(paseoHubMarkSvg, "marks/paseo-hub-white.svg");
-const PASEO_LOCKUP = parseLockup(paseoLockupSvg, "lockups/paseo-white.svg");
-const PASEO_HUB_LOCKUP = parseLockup(paseoHubLockupSvg, "lockups/paseo-hub-white.svg");
+const CONCURRENT_MARK = parseMark(paseoMarkSvg, "marks/paseo-white.svg");
+const CONCURRENT_HUB_MARK = parseMark(paseoHubMarkSvg, "marks/paseo-hub-white.svg");
+const CONCURRENT_LOCKUP = parseLockup(paseoLockupSvg, "lockups/paseo-white.svg");
+const CONCURRENT_HUB_LOCKUP = parseLockup(paseoHubLockupSvg, "lockups/paseo-hub-white.svg");
 const HUB_LOCKUP = parseLockup(hubLockupSvg, "lockups/hub-white.svg");
 
 function BrandMark({ asset, props }: { asset: ParsedMark; props: React.SVGProps<SVGSVGElement> }) {
@@ -195,24 +195,26 @@ function TextWordmarkLockup({
 
 /** Canonical butterfly mark (700x700 viewBox, stroked with currentColor). */
 export function PaseoMark(props: React.SVGProps<SVGSVGElement>) {
-  return <BrandMark asset={PASEO_MARK} props={props} />;
+  return <BrandMark asset={CONCURRENT_MARK} props={props} />;
 }
 
 /** Canonical Hub five-petal flower mark (700x700 viewBox, stroked with currentColor). */
 export function PaseoHubMark(props: React.SVGProps<SVGSVGElement>) {
-  return <BrandMark asset={PASEO_HUB_MARK} props={props} />;
+  return <BrandMark asset={CONCURRENT_HUB_MARK} props={props} />;
 }
 
 /** Concurrent brand lockup (mark + wordmark). */
 export function PaseoLockup(props: BrandLockupProps) {
-  return <TextWordmarkLockup asset={PASEO_LOCKUP} label="Concurrent" width={820} props={props} />;
+  return (
+    <TextWordmarkLockup asset={CONCURRENT_LOCKUP} label="Concurrent" width={820} props={props} />
+  );
 }
 
 /** Concurrent Hub brand lockup (flower mark + wordmark). */
 export function PaseoHubLockup(props: BrandLockupProps) {
   return (
     <TextWordmarkLockup
-      asset={PASEO_HUB_LOCKUP}
+      asset={CONCURRENT_HUB_LOCKUP}
       label="Concurrent Hub"
       width={1060}
       props={props}

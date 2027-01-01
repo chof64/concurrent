@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: Hosted Hub
 description: Use the managed Concurrent Hub service or self-host the same open-source software.
 nav: Hosted
@@ -8,7 +9,7 @@ category: Operations
 
 # Hosted Hub
 
-[Concurrent Hub](https://hub.paseo.sh) is the managed service. Create an account and your organization starts on the Free plan with one seat, a monthly agent-run allowance, no card required, and no expiry. Upgrade to Pro under **Settings → Billing** when you need unlimited runs, more seats, or team invitations.
+[Concurrent Hub](https://hub.concurrent.invalid) is the managed service. Create an account and your organization starts on the Free plan with one seat, a monthly agent-run allowance, no card required, and no expiry. Upgrade to Pro under **Settings → Billing** when you need unlimited runs, more seats, or team invitations.
 
 Both Free and Pro plans include managed GitHub, Linear, Slack, Discord, schedules, and inbound webhooks. See the [Hub page](/hub) for current pricing and plan limits.
 

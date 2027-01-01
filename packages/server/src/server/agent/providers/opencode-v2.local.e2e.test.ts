@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { V2Runtime } from "./opencode/v2/runtime.js";
 import type { V2Api } from "./opencode/v2/api.js";
 import { execCommand } from "../../../utils/spawn.js";
@@ -41,7 +42,7 @@ test("v2 shares a helper across agent identities and keeps the remaining session
       sessions.push(
         await client.createSession(
           { provider: "opencode", cwd: root },
-          { agentId, env: { PASEO_AGENT_ID: agentId, PASEO_AGENT_CWD: root } },
+          { agentId, env: { CONCURRENT_AGENT_ID: agentId, CONCURRENT_AGENT_CWD: root } },
           { persistSession: false },
         ),
       );
@@ -147,9 +148,9 @@ test("v2 handles live tool approvals and questions", async () => {
     session = active;
     const permissions = autoRespondToPermissions(active);
     const command = await active.run(
-      "Use the shell tool to run exactly: printf PASEO_APPROVED. Then report its output.",
+      "Use the shell tool to run exactly: printf CONCURRENT_APPROVED. Then report its output.",
     );
-    expect(command.finalText).toContain("PASEO_APPROVED");
+    expect(command.finalText).toContain("CONCURRENT_APPROVED");
     expect(permissions.kinds).toContain("tool");
     const question = await active.run(
       "Use the question tool to ask me to choose Red or Blue. Wait for my answer, then reply with exactly the color I selected.",

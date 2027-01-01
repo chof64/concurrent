@@ -1,3 +1,4 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 name: Bug report
 description: Something is broken or doesn't behave the way it should.
 title: "bug: "
@@ -100,7 +101,7 @@ body:
       description: |
         Paste relevant log output. Strongly preferred for crashes and daemon issues.
 
-        - **Daemon log:** `~/.paseo/daemon.log` (override with `$PASEO_HOME`)
+        - **Daemon log:** `~/.paseo/daemon.log` (override with `$CONCURRENT_HOME`)
         - **Electron log (macOS):** `~/Library/Logs/Paseo/main.log`
         - **Electron log (Windows):** `%APPDATA%\Paseo\logs\main.log`
         - **Electron log (Linux):** `~/.config/Paseo/logs/main.log`

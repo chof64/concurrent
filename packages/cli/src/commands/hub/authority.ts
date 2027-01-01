@@ -15,7 +15,7 @@ interface ResolveHubInput {
   credentials: HubCredentialStore;
 }
 
-export const DEFAULT_HUB_ORIGIN = "https://hub.paseo.sh";
+export const DEFAULT_HUB_ORIGIN = "https://hub.concurrent.invalid";
 
 export function resolveHubOrigin(input: ResolveHubInput): string {
   const configuredOrigin = input.options.origin ?? readProductEnv(input.env, "HUB_URL");

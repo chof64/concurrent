@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import type {
   ScriptStatusUpdateMessage,
@@ -43,7 +44,7 @@ export async function readPaseoConfigForProjection(
   }
   logger.warn(
     { configPath: result.configPath, workspaceDirectory, err: result.error },
-    "Failed to parse paseo.json; treating workspace as having no scripts",
+    "Failed to parse concurrent.json; treating workspace as having no scripts",
   );
   return null;
 }

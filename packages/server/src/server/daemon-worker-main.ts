@@ -16,12 +16,12 @@ process.title = "Concurrent Daemon";
 
 type SupervisorLifecycleMessage =
   | {
-      type: "paseo:shutdown";
+      type: "concurrent:shutdown";
       reason: string;
       keepTerminals: boolean;
     }
   | {
-      type: "paseo:ready";
+      type: "concurrent:ready";
       listen: string;
       serverId: string;
       ownerEndpoint?: string;
@@ -273,7 +273,7 @@ async function main() {
     if (intent.type === "shutdown") {
       logger.warn(fields, "Shutdown requested via websocket");
       const sent = sendSupervisorLifecycleMessage({
-        type: "paseo:shutdown",
+        type: "concurrent:shutdown",
         reason: intent.reason,
         keepTerminals: intent.keepTerminals,
       });
@@ -416,7 +416,7 @@ async function main() {
       });
     }
     sendSupervisorLifecycleMessage({
-      type: "paseo:ready",
+      type: "concurrent:ready",
       listen,
       serverId: daemon.getServerId(),
       ...(ownerEndpoint ? { ownerEndpoint } : {}),

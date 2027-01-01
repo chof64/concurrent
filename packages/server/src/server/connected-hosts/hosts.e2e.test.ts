@@ -2177,7 +2177,7 @@ test(
         "--json",
       ],
       {
-        env: { ...process.env, PASEO_AGENT_ID: parent.id },
+        env: { ...process.env, CONCURRENT_AGENT_ID: parent.id },
         timeout: 20000,
       },
     );

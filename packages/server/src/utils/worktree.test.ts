@@ -267,7 +267,7 @@ process.stderr.write(output);
 process.exitCode = 1;`,
     );
     writeFileSync(
-      join(repoDir, "paseo.json"),
+      join(repoDir, "concurrent.json"),
       JSON.stringify({ worktree: { setup: "node fail.cjs" } }),
     );
 
@@ -275,11 +275,11 @@ process.exitCode = 1;`,
       worktreePath: repoDir,
       branchName: "main",
       runtimeEnv: {
-        PASEO_SOURCE_CHECKOUT_PATH: repoDir,
-        PASEO_ROOT_PATH: repoDir,
-        PASEO_WORKTREE_PATH: repoDir,
-        PASEO_BRANCH_NAME: "main",
-        PASEO_WORKTREE_PORT: "12345",
+        CONCURRENT_SOURCE_CHECKOUT_PATH: repoDir,
+        CONCURRENT_ROOT_PATH: repoDir,
+        CONCURRENT_WORKTREE_PATH: repoDir,
+        CONCURRENT_BRANCH_NAME: "main",
+        CONCURRENT_WORKTREE_PORT: "12345",
       },
       onEvent: () => {},
     }).catch((thrown: unknown) => thrown);
@@ -297,7 +297,7 @@ process.exitCode = 1;`,
   it("keeps only the tail of each teardown output stream", async () => {
     const limit = 64 * 1024;
     writeFileSync(
-      join(repoDir, "paseo.json"),
+      join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           teardown: `node -e "process.stdout.write('x'.repeat(${2 * limit}) + 'out'); process.stderr.write('y'.repeat(${2 * limit}) + 'err')"`,
@@ -321,7 +321,7 @@ process.exitCode = 1;`,
 
   it("stops teardown at its deadline while a plugin hook is pending, without starting the command", async () => {
     writeFileSync(
-      join(repoDir, "paseo.json"),
+      join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           teardown: `node -e "require('fs').writeFileSync('ran.txt', 'ran')"`,
@@ -601,8 +601,8 @@ process.exitCode = 1;`,
       worktreeSlug: "ref-write-failure",
       paseoHome,
     });
-    mkdirSync(join(repoDir, ".git", "refs", "paseo"), { recursive: true });
-    writeFileSync(join(repoDir, ".git", "refs", "paseo", "kept-commits"), "blocked\n");
+    mkdirSync(join(repoDir, ".git", "refs", "concurrent"), { recursive: true });
+    writeFileSync(join(repoDir, ".git", "refs", "concurrent", "kept-commits"), "blocked\n");
 
     await expect(
       deletePaseoWorktree({ cwd: repoDir, worktreePath: created.worktreePath, paseoHome }),

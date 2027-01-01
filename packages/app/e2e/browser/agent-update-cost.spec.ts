@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { writeFile } from "node:fs/promises";
 import type { Browser, CDPSession, Page } from "@playwright/test";
 import { test, expect } from "../support/fixtures";
@@ -20,24 +21,24 @@ import { decodeWsTextFrame } from "../support/helpers/ws-frames";
  * main-thread task time, React commits and component renders over the window and divides by
  * the `agent_update` messages the page received.
  *
- *   PASEO_AGENT_UPDATE_PERF_E2E=1          run the spec
- *   PASEO_AGENT_UPDATE_WORKSPACES=20       background workspaces
- *   PASEO_AGENT_UPDATE_AGENTS=20           idle agents per background workspace
- *   PASEO_AGENT_UPDATE_RUNNING=10          agents running a turn during the load window
- *   PASEO_AGENT_UPDATE_WINDOW_MS=20000     length of the idle and load windows
- *   PASEO_AGENT_UPDATE_RUNS=3              load windows to sample
- *   PASEO_AGENT_UPDATE_OUT=<file>          write the samples as JSON
- *   PASEO_AGENT_UPDATE_CPU_PROFILE=<file>  write a CPU profile of the first load window
+ *   CONCURRENT_AGENT_UPDATE_PERF_E2E=1          run the spec
+ *   CONCURRENT_AGENT_UPDATE_WORKSPACES=20       background workspaces
+ *   CONCURRENT_AGENT_UPDATE_AGENTS=20           idle agents per background workspace
+ *   CONCURRENT_AGENT_UPDATE_RUNNING=10          agents running a turn during the load window
+ *   CONCURRENT_AGENT_UPDATE_WINDOW_MS=20000     length of the idle and load windows
+ *   CONCURRENT_AGENT_UPDATE_RUNS=3              load windows to sample
+ *   CONCURRENT_AGENT_UPDATE_OUT=<file>          write the samples as JSON
+ *   CONCURRENT_AGENT_UPDATE_CPU_PROFILE=<file>  write a CPU profile of the first load window
  */
 
-const RUN = process.env.PASEO_AGENT_UPDATE_PERF_E2E === "1";
-const WORKSPACES = Number(process.env.PASEO_AGENT_UPDATE_WORKSPACES ?? 20);
-const AGENTS_PER_WORKSPACE = Number(process.env.PASEO_AGENT_UPDATE_AGENTS ?? 20);
-const RUNNING = Number(process.env.PASEO_AGENT_UPDATE_RUNNING ?? 10);
-const WINDOW_MS = Number(process.env.PASEO_AGENT_UPDATE_WINDOW_MS ?? 20_000);
-const RUNS = Number(process.env.PASEO_AGENT_UPDATE_RUNS ?? 3);
-const OUT = process.env.PASEO_AGENT_UPDATE_OUT;
-const CPU_PROFILE = process.env.PASEO_AGENT_UPDATE_CPU_PROFILE;
+const RUN = process.env.CONCURRENT_AGENT_UPDATE_PERF_E2E === "1";
+const WORKSPACES = Number(process.env.CONCURRENT_AGENT_UPDATE_WORKSPACES ?? 20);
+const AGENTS_PER_WORKSPACE = Number(process.env.CONCURRENT_AGENT_UPDATE_AGENTS ?? 20);
+const RUNNING = Number(process.env.CONCURRENT_AGENT_UPDATE_RUNNING ?? 10);
+const WINDOW_MS = Number(process.env.CONCURRENT_AGENT_UPDATE_WINDOW_MS ?? 20_000);
+const RUNS = Number(process.env.CONCURRENT_AGENT_UPDATE_RUNS ?? 3);
+const OUT = process.env.CONCURRENT_AGENT_UPDATE_OUT;
+const CPU_PROFILE = process.env.CONCURRENT_AGENT_UPDATE_CPU_PROFILE;
 // Emits a usage update about every 1.5 s, like a working Claude agent.
 const RUNNING_MODEL = "ten-second-stream";
 

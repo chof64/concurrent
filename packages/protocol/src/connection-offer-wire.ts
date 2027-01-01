@@ -1,11 +1,41 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * Zero-Zod wire parser for relay-only pairing offers.
  *
- * `serverId` is a stable daemon identifier scoped to `PASEO_HOME`. On legacy
+ * `serverId` is a stable daemon identifier scoped to the daemon home. On legacy
  * v: 2 offers it is also the relay rendezvous slot; v: 3 offers carry a
  * separate rotatable `relay.routeId` (`rt-<52 base32lower>`).
+ *
+ * Every offer carries a `product` tag. The parser only accepts Concurrent
+ * offers, so a Paseo pairing link or QR code is refused before connecting.
  */
+import { CONCURRENT_PRODUCT_ID } from "./product.js";
+
 export const RELAY_ROUTE_ID_PATTERN = /^rt-[a-z2-7]{52}$/;
+
+/**
+ * A pairing offer stamped for another product (in practice, an untagged Paseo
+ * link). Typed so pairing UI can tell "wrong app" apart from a malformed link;
+ * the message renders as-is, so it names Paseo directly.
+ */
+export class ForeignProductOfferError extends Error {
+  constructor() {
+    super("This pairing link is for Paseo, not Concurrent.");
+    this.name = "ForeignProductOfferError";
+  }
+}
+
+/**
+ * Throws ForeignProductOfferError when a decoded payload has an offer shape
+ * (v2/v3) but is tagged for another product. Anything else is left for schema
+ * validation to report, so malformed links keep their existing errors.
+ */
+export function assertConcurrentOfferProduct(payload: unknown): void {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return;
+  const record = payload as Record<string, unknown>;
+  if (record.v !== 2 && record.v !== 3) return;
+  if (record.product !== CONCURRENT_PRODUCT_ID) throw new ForeignProductOfferError();
+}
 
 export function isReservedRelayRouteId(value: string): boolean {
   return /^rt-/i.test(value);
@@ -17,6 +47,7 @@ export function isRelayPreimageRouteId(value: string): boolean {
 
 export interface ConnectionOfferV2 {
   v: 2;
+  product: typeof CONCURRENT_PRODUCT_ID;
   serverId: string;
   daemonPublicKeyB64: string;
   relay: {
@@ -31,6 +62,7 @@ export interface ConnectionOfferV2 {
 
 export interface ConnectionOfferV3 {
   v: 3;
+  product: typeof CONCURRENT_PRODUCT_ID;
   serverId: string;
   daemonPublicKeyB64: string;
   relay: {
@@ -97,6 +129,7 @@ export function buildConnectionOffer(input: {
   if (input.routeId !== undefined) {
     return {
       v: 3,
+      product: CONCURRENT_PRODUCT_ID,
       serverId: input.serverId,
       daemonPublicKeyB64: input.daemonPublicKeyB64,
       relay: { ...relay, routeId: input.routeId },
@@ -106,6 +139,7 @@ export function buildConnectionOffer(input: {
   }
   return {
     v: 2,
+    product: CONCURRENT_PRODUCT_ID,
     serverId: input.serverId,
     daemonPublicKeyB64: input.daemonPublicKeyB64,
     relay,
@@ -136,20 +170,31 @@ function parseBaseConnectionOfferRelay(relay: unknown): {
   };
 }
 
-export function parseConnectionOffer(payload: unknown): ConnectionOffer {
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
-    throw new Error("Invalid connection offer payload");
-  }
-  const record = payload as Record<string, unknown>;
+function assertConnectionOfferIdentity(record: Record<string, unknown>): asserts record is Record<
+  string,
+  unknown
+> & {
+  serverId: string;
+  daemonPublicKeyB64: string;
+} {
   if (record.v !== 2 && record.v !== 3) {
     throw new Error("Unsupported connection offer version");
   }
+  assertConcurrentOfferProduct(record);
   if (typeof record.serverId !== "string" || record.serverId.length === 0) {
     throw new Error("Invalid connection offer serverId");
   }
   if (typeof record.daemonPublicKeyB64 !== "string" || record.daemonPublicKeyB64.length === 0) {
     throw new Error("Invalid connection offer daemonPublicKeyB64");
   }
+}
+
+export function parseConnectionOffer(payload: unknown): ConnectionOffer {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("Invalid connection offer payload");
+  }
+  const record = payload as Record<string, unknown>;
+  assertConnectionOfferIdentity(record);
   if (record.minimumSecurityMode !== undefined && record.minimumSecurityMode !== "protected") {
     throw new Error("Invalid connection offer minimumSecurityMode");
   }
@@ -187,7 +232,7 @@ export function encodeConnectionOffer(offer: ConnectionOffer): string {
 }
 
 /**
- * Parse a pairing-offer URL of the form `https://app.paseo.sh/#offer=<base64url>`.
+ * Parse a pairing-offer URL of the form `https://app.concurrent.invalid/#offer=<base64url>`.
  *
  * Returns `null` if the input has no `#offer=` fragment. Throws if the fragment
  * exists but the payload is malformed or fails validation.

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { CommandOptions } from "../../output/index.js";
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 import type { Command } from "commander";
@@ -60,8 +61,8 @@ export function addHubLoginCommand(parent: Command, dependencies: HubLoginDepend
     addHubResolutionHelp(
       parent
         .command("login")
-        .description("Log in to a Paseo Hub for CLI access")
-        .argument("[origin]", "Paseo Hub origin"),
+        .description("Log in to a Concurrent Hub for CLI access")
+        .argument("[origin]", "Concurrent Hub origin"),
     ),
   ).action(
     withOutput(async (...args) => {

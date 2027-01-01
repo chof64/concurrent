@@ -1,9 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
 import type { DaemonClient } from "../daemon-client.js";
 import { requireHostFeature } from "../host-features/index.js";
 import { toRequestOptions, type PaseoRequestOptions } from "../request-options/index.js";
 
-/** A script or service from the workspace's `paseo.json`, with its live state. */
+/** A script or service from the workspace's `concurrent.json`, with its live state. */
 export type PaseoWorkspaceScript = WorkspaceScriptPayload;
 
 export interface PaseoWorkspaceScriptsHandle {

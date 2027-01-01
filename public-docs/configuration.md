@@ -19,7 +19,7 @@ By default, Concurrent stores its home directory at `~/.concurrent`, and its mai
 ~/.concurrent/config.json
 ```
 
-Override the home directory with `CONCURRENT_HOME` or by passing `--home <dir>` to a CLI command. Add `"$schema": "https://paseo.sh/schemas/paseo.config.v1.json"` for editor autocompletion and validation, or browse every key in the [`config.json` schema](/docs/reference/configuration#configjson).
+Override the home directory with `CONCURRENT_HOME` or by passing `--home <dir>` to a CLI command. Add `"$schema": "https://raw.githubusercontent.com/chof64/concurrent/main/packages/website/public/schemas/concurrent.config.v1.json"` for editor autocompletion and validation, or browse every key in the [`config.json` schema](/docs/reference/configuration#configjson).
 
 ## Precedence
 
@@ -33,7 +33,7 @@ Configure the listen address, allowed hostnames, and built-in agent tools in `co
 
 ```json
 {
-  "$schema": "https://paseo.sh/schemas/paseo.config.v1.json",
+  "$schema": "https://raw.githubusercontent.com/chof64/concurrent/main/packages/website/public/schemas/concurrent.config.v1.json",
   "version": 1,
   "daemon": {
     "listen": "127.0.0.1:6777",
@@ -109,7 +109,7 @@ Concurrent creates managed worktrees under `$CONCURRENT_HOME/worktrees` by defau
 }
 ```
 
-Per-project worktree setup commands, teardown hooks, scripts, and services live in [`paseo.json`](/docs/worktrees#paseojson) at the repository root.
+Per-project worktree setup commands, teardown hooks, scripts, and services live in [`concurrent.json`](/docs/worktrees#paseojson) at the repository root.
 
 ### Password authentication and relay {#password-authentication}
 
@@ -183,11 +183,11 @@ Set host-wide style guidance in **Settings → Host → Workspaces** under **Met
 }
 ```
 
-Host instructions apply alongside Concurrent's default styles for titles, branch names, commit messages, and pull request drafts. When a project also defines style instructions in `paseo.json`, both apply and the project instructions take precedence on conflicts. Functional requirements (valid git branch names and JSON output format) always apply.
+Host instructions apply alongside Concurrent's default styles for titles, branch names, commit messages, and pull request drafts. When a project also defines style instructions in `concurrent.json`, both apply and the project instructions take precedence on conflicts. Functional requirements (valid git branch names and JSON output format) always apply.
 
 ### Per-project instructions
 
-Customize wording per repository by adding `metadataGeneration.<key>.instructions` to [`paseo.json`](/docs/reference/configuration#paseojson) at the repository root. Concurrent reads these instructions from the repository's working tree:
+Customize wording per repository by adding `metadataGeneration.<key>.instructions` to [`concurrent.json`](/docs/reference/configuration#paseojson) at the repository root. Concurrent reads these instructions from the repository's working tree:
 
 ```json
 {

@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { getDaemonHost, resolveDaemonPassword } from "../src/utils/client.js";
@@ -10,11 +11,13 @@ console.log("=== CLI IPC Target Helpers ===\n");
 {
   const target = selectDaemonTarget(
     { home: "/tmp/selected-home" },
-    { PASEO_HOST: "ignored:12345", PASEO_LISTEN: "ignored:23456" },
+    { CONCURRENT_HOST: "ignored:12345", CONCURRENT_LISTEN: "ignored:23456" },
   );
   assert.deepStrictEqual(target, { kind: "instance", home: "/tmp/selected-home" });
   assert.strictEqual(getDaemonHost({ target }), "home /tmp/selected-home");
-  assert.throws(() => selectDaemonTarget({}, { PASEO_HOME: "/tmp/a", PASEO_HOST: "unused:12345" }));
+  assert.throws(() =>
+    selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/a", CONCURRENT_HOST: "unused:12345" }),
+  );
 }
 
 {
@@ -25,9 +28,9 @@ console.log("=== CLI IPC Target Helpers ===\n");
 
 {
   console.log("Test 10: daemon password resolution prefers TCP URI query, falls back to env");
-  const previousEnv = process.env.PASEO_PASSWORD;
+  const previousEnv = process.env.CONCURRENT_PASSWORD;
   try {
-    delete process.env.PASEO_PASSWORD;
+    delete process.env.CONCURRENT_PASSWORD;
     assert.strictEqual(
       resolveDaemonPassword("tcp://example.com:6767?ssl=true&password=query-secret"),
       "query-secret",
@@ -35,7 +38,7 @@ console.log("=== CLI IPC Target Helpers ===\n");
     assert.strictEqual(resolveDaemonPassword("tcp://missing.example:6767"), undefined);
     assert.strictEqual(resolveDaemonPassword("example.com:6767"), undefined);
 
-    process.env.PASEO_PASSWORD = "env-secret";
+    process.env.CONCURRENT_PASSWORD = "env-secret";
     assert.strictEqual(
       resolveDaemonPassword("tcp://example.com:6767?ssl=true&password=query-secret"),
       "query-secret",
@@ -53,7 +56,7 @@ console.log("=== CLI IPC Target Helpers ===\n");
     );
     assert.strictEqual(resolveDaemonPassword("localhost:6767"), "env-secret");
 
-    process.env.PASEO_PASSWORD = "";
+    process.env.CONCURRENT_PASSWORD = "";
     assert.strictEqual(
       resolveDaemonPassword("localhost:6767"),
       undefined,
@@ -61,9 +64,9 @@ console.log("=== CLI IPC Target Helpers ===\n");
     );
   } finally {
     if (previousEnv === undefined) {
-      delete process.env.PASEO_PASSWORD;
+      delete process.env.CONCURRENT_PASSWORD;
     } else {
-      process.env.PASEO_PASSWORD = previousEnv;
+      process.env.CONCURRENT_PASSWORD = previousEnv;
     }
   }
   console.log("✓ daemon password resolution prefers TCP URI query, falls back to env\n");

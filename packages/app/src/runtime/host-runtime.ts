@@ -69,7 +69,11 @@ import {
 import { resolveAppVersion } from "@/utils/app-version";
 import { resolveAppClientIdentity } from "@/devices/client-info";
 import { getAppDeviceKeyStore, type AppDeviceKeyStore } from "@/devices/device-key-store";
-import { ConnectionOfferSchema, type ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+import {
+  assertConcurrentOfferProduct,
+  ConnectionOfferSchema,
+  type ConnectionOffer,
+} from "@getpaseo/protocol/connection-offer";
 import {
   HostConfirmations,
   type HostConfirmationRequest,
@@ -2308,7 +2312,7 @@ const DEFAULT_LOCALHOST_BOOTSTRAP_TIMEOUT_MS = 2500;
 const DEFAULT_PASSWORD_SUBMIT_TIMEOUT_MS = 10_000;
 export const HOST_E2E_STORAGE_KEY = "@paseo:e2e";
 const E2E_STORAGE_KEY = HOST_E2E_STORAGE_KEY;
-const INITIAL_DAEMON_CONNECTION_HINT_GLOBAL_KEY = "__PASEO_INITIAL_DAEMON_CONNECTION__";
+const INITIAL_DAEMON_CONNECTION_HINT_GLOBAL_KEY = "__CONCURRENT_INITIAL_DAEMON_CONNECTION__";
 
 export interface InitialDaemonConnectionHint {
   listen: string;
@@ -2367,6 +2371,7 @@ function readOfferConnectionUrl(input: string): { offer: ConnectionOffer; passwo
   const encoded = input.slice(idx + marker.length).trim();
   if (!encoded) throw new Error("Offer payload is empty");
   const payload = decodeOfferFragmentPayload(encoded);
+  assertConcurrentOfferProduct(payload);
   return { offer: ConnectionOfferSchema.parse(payload) };
 }
 

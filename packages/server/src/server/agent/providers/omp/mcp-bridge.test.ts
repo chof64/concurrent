@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { fileURLToPath } from "node:url";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -157,7 +158,7 @@ describe("OMP MCP host tools", () => {
         },
       },
       undefined,
-      { PASEO_AGENT_ID: "agent-123", OMP_MCP_PRECEDENCE: "launch" },
+      { CONCURRENT_AGENT_ID: "agent-123", OMP_MCP_PRECEDENCE: "launch" },
     );
     try {
       const runtime = omp.runtime();

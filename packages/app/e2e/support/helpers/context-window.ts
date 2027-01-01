@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { UsageReportEntry } from "@getpaseo/protocol/messages";
@@ -335,9 +336,9 @@ export async function scriptAgentUsage(page: Page): Promise<AgentUsageScript> {
   };
 }
 
-/** Set PASEO_QA_SCREENSHOT_DIR to keep a QA screenshot. */
+/** Set CONCURRENT_QA_SCREENSHOT_DIR to keep a QA screenshot. */
 export async function qaScreenshot(page: Page, name: string): Promise<void> {
-  const directory = process.env.PASEO_QA_SCREENSHOT_DIR;
+  const directory = process.env.CONCURRENT_QA_SCREENSHOT_DIR;
   if (!directory) return;
   // Let the sheet and hover card animations settle.
   await page.waitForTimeout(600);

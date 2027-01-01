@@ -27,8 +27,8 @@ Concurrent selectively cherry-picks bug fixes and core improvements from [`getpa
 To keep selective upstream merges low-friction:
 
 - User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
-- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, and `CONCURRENT_*` environment variables (with `PASEO_*` spellings kept as legacy fallbacks).
-- Internal workspace package names (`@getpaseo/*`), protocol internals, and repository project files (`paseo.json`, `.paseo/`) are kept aligned with upstream.
+- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, and `CONCURRENT_*` environment variables (with `CONCURRENT_*` spellings kept as legacy fallbacks).
+- Internal workspace package names (`@getpaseo/*`), protocol internals, and repository project files (`concurrent.json`, `.paseo/`) are kept aligned with upstream.
 
 ## CLI
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
 import {
@@ -913,7 +914,7 @@ test("speech config reads remain compatible with clients before features and fut
         tts: { provider: "openai", hasApiKey: false },
       },
     },
-    envOverrides: { "features.voiceMode.stt.provider": "PASEO_VOICE_STT_PROVIDER" },
+    envOverrides: { "features.voiceMode.stt.provider": "CONCURRENT_VOICE_STT_PROVIDER" },
   };
   expect(oldSchema.parse(read)).toEqual(read);
   expect(MutableDaemonConfigSchema.parse(oldRead)).toEqual(oldRead);

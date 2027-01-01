@@ -72,7 +72,9 @@ const ownPort = "127.0.0.1:0";
 async function fixture() {
   const root = await mkdtemp(path.join(tmpdir(), "paseo lifecycle "));
   const env = {
-    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_"))),
+    ...Object.fromEntries(
+      Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
+    ),
     HOME: root,
     USERPROFILE: root,
   };
@@ -170,12 +172,12 @@ describe.concurrent("daemon lifecycle", () => {
       await f.configure(b, `127.0.0.1:${portB}`);
       const launchA = await f.ok(["start", "--home", a, "--timeout", "30"]);
       const poisoned = {
-        PASEO_HOME: a,
-        PASEO_HOST: `127.0.0.1:${portA}`,
-        PASEO_LISTEN: `127.0.0.1:${portA}`,
+        CONCURRENT_HOME: a,
+        CONCURRENT_HOST: `127.0.0.1:${portA}`,
+        CONCURRENT_LISTEN: `127.0.0.1:${portA}`,
         PORT: String(portA),
-        PASEO_WEB_UI_ENABLED: "true",
-        PASEO_RELAY_ENABLED: "true",
+        CONCURRENT_WEB_UI_ENABLED: "true",
+        CONCURRENT_RELAY_ENABLED: "true",
       };
       const launchB = await f.ok(["daemon", "start", "--home", b, "--timeout", "30"], poisoned);
       expect(launchA.listen).toBe(`127.0.0.1:${portA}`);
@@ -256,10 +258,10 @@ describe.concurrent("daemon lifecycle", () => {
       await f.ok(["start", "--home", home, "--timeout", "30"]);
       const local = await f.liveStatus(home);
       const args = ["daemon", "status", "--host", local.listen];
-      const denied = await f.run(["--json", ...args], { PASEO_HOME: home });
+      const denied = await f.run(["--json", ...args], { CONCURRENT_HOME: home });
       expect(denied.code).toBe(1);
       expect(denied.stderr).toContain("AUTH_REQUIRED");
-      const authenticated = await f.ok(args, { PASEO_PASSWORD: "secret" });
+      const authenticated = await f.ok(args, { CONCURRENT_PASSWORD: "secret" });
       expect(authenticated.serverId).toBe(local.serverId);
       const restarted = await f.ok(["restart", "--home", home, "--timeout", "30"]);
       expect(restarted.previousWorkerPid).toBe(local.workerPid);
@@ -354,8 +356,8 @@ describe.concurrent("daemon lifecycle", () => {
           "--no-relay",
           "--no-web-ui",
         ],
-        // The legacy CLI translated --port into PASEO_LISTEN before spawning.
-        env: { ...f.env, PASEO_LISTEN: `127.0.0.1:${launchPort}` },
+        // The legacy CLI translated --port into CONCURRENT_LISTEN before spawning.
+        env: { ...f.env, CONCURRENT_LISTEN: `127.0.0.1:${launchPort}` },
         mode: "deployment",
         timeoutMs: 30_000,
         onAcquired: (lock) => f.adopt(home, lock),
@@ -363,7 +365,7 @@ describe.concurrent("daemon lifecycle", () => {
       const before = await f.liveStatus(home);
       expect(before.listen).toBe(`127.0.0.1:${launchPort}`);
       const restarted = await f.ok(["restart", "--home", home, "--timeout", "30"], {
-        PASEO_LISTEN: `127.0.0.1:${filePort}`,
+        CONCURRENT_LISTEN: `127.0.0.1:${filePort}`,
       });
       expect(restarted.supervisorPid).toBe(launch.instance.pid);
       expect(restarted.workerPid).not.toBe(before.workerPid);
@@ -385,7 +387,7 @@ describe.concurrent("daemon lifecycle", () => {
       `
 import { acquirePidLock, releasePidLock, updatePidLock } from ${JSON.stringify(pathToFileURL(path.join(serverDist, "server/server/pid-lock.js")).href)};
 import { runSupervisor } from ${JSON.stringify(pathToFileURL(path.join(serverDist, "scripts/supervisor.js")).href)};
-const home = process.env.PASEO_HOME;
+const home = process.env.CONCURRENT_HOME;
 const ownerPid = process.pid;
 await acquirePidLock(home, null, { ownerPid });
 runSupervisor({
@@ -426,7 +428,7 @@ runSupervisor({
       expect(await f.ok(["ls", "--home", home])).toEqual([]);
 
       const denied = await f.run(["--json", "daemon", "status", "--host", before.listen], {
-        PASEO_HOME: home,
+        CONCURRENT_HOME: home,
       });
       expect(denied.code).toBe(1);
       expect(denied.stderr).toContain("AUTH_REQUIRED");
@@ -458,7 +460,7 @@ runSupervisor({
         await f.configure(b, `127.0.0.1:${await port()}`);
         await writeFile(path.join(b, "server-id"), "saved-b");
         await f.ok(["start", "--home", a, "--timeout", "30"]);
-        await f.ok(["start", "--home", b, "--timeout", "30"], { PASEO_SERVER_ID: "live-b" });
+        await f.ok(["start", "--home", b, "--timeout", "30"], { CONCURRENT_SERVER_ID: "live-b" });
         const beforeA = await f.liveStatus(a);
         expect((await f.liveStatus(b)).serverId).toBe("live-b");
         await f.ok(["restart", "--home", b, "--timeout", "30"]);
@@ -558,7 +560,7 @@ runSupervisor({
         ["start", "--home", ""],
         ["daemon", "config", "set", "daemon.relay.enabled", "true", "--home", ""],
       ]) {
-        const refused = await f.run(["--json", ...args], { PASEO_HOME: home });
+        const refused = await f.run(["--json", ...args], { CONCURRENT_HOME: home });
         expect(refused.code).toBe(1);
         expect(refused.stderr).toContain("TARGET_INVALID");
         expect((await f.liveStatus(home)).workerPid).toBe(before.workerPid);
@@ -650,7 +652,7 @@ runSupervisor({
         [cli, "logs", agentId, "--follow", "--tail", "0", "--home", b],
         {
           cwd: f.root,
-          env: { ...f.env, PASEO_HOME: a, PASEO_HOST: launchA.listen },
+          env: { ...f.env, CONCURRENT_HOME: a, CONCURRENT_HOST: launchA.listen },
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
@@ -709,7 +711,7 @@ runSupervisor({
       await f.configure(home, fileEndpoint);
       deployment = spawn(process.execPath, [cli, "daemon", "run", "--home", home], {
         cwd: f.root,
-        env: { ...f.env, PASEO_LISTEN: deploymentEndpoint, PASEO_RELAY_ENABLED: "false" },
+        env: { ...f.env, CONCURRENT_LISTEN: deploymentEndpoint, CONCURRENT_RELAY_ENABLED: "false" },
         stdio: "ignore",
       });
       await pollUntil(
@@ -735,7 +737,9 @@ runSupervisor({
         home,
       ]);
       expect(changed.overrideControlledPaths).toContain("daemon.listen");
-      const restarted = await f.ok(["restart", "--home", home], { PASEO_LISTEN: fileEndpoint });
+      const restarted = await f.ok(["restart", "--home", home], {
+        CONCURRENT_LISTEN: fileEndpoint,
+      });
       expect(restarted.supervisorPid).toBe(before.pid);
       expect((await f.ok(["status", "--home", home])).listen).toBe(deploymentEndpoint);
       const exited = new Promise((resolve) => deployment!.once("exit", resolve));

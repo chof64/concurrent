@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,7 +21,7 @@ import {
   getRealProviderConfig,
 } from "./real-provider-test-config.js";
 
-process.env.PASEO_SUPERVISED = "0";
+process.env.CONCURRENT_SUPERVISED = "0";
 
 const PI_TEST_TIMEOUT_MS = 240_000;
 const PI_REAL_TEST_MODEL = getRealProviderConfig("pi").model;
@@ -165,9 +166,9 @@ test(
       writeFileSync(
         path.join(cwd, ".pi", "APPEND_SYSTEM.md"),
         [
-          "When the user says PASEO_SYSTEM_PROMPT_PROBE, reply with exactly two tokens:",
-          "PROJECT_PROMPT followed by the value of PASEO_PROMPT_TOKEN from later system instructions.",
-          "If no PASEO_PROMPT_TOKEN exists, use MISSING as the second token.",
+          "When the user says CONCURRENT_SYSTEM_PROMPT_PROBE, reply with exactly two tokens:",
+          "PROJECT_PROMPT followed by the value of CONCURRENT_PROMPT_TOKEN from later system instructions.",
+          "If no CONCURRENT_PROMPT_TOKEN exists, use MISSING as the second token.",
         ].join("\n"),
       );
 
@@ -178,10 +179,10 @@ test(
           provider: "pi",
           model: PI_REAL_TEST_MODEL,
           systemPrompt:
-            "PASEO_PROMPT_TOKEN is PASEO_PROMPT. Follow the project instruction for PASEO_SYSTEM_PROMPT_PROBE.",
+            "CONCURRENT_PROMPT_TOKEN is CONCURRENT_PROMPT. Follow the project instruction for CONCURRENT_SYSTEM_PROMPT_PROBE.",
         });
 
-        await client.sendMessage(agent.id, "PASEO_SYSTEM_PROMPT_PROBE");
+        await client.sendMessage(agent.id, "CONCURRENT_SYSTEM_PROMPT_PROBE");
         const finish = await client.waitForFinish(agent.id, PI_TEST_TIMEOUT_MS);
         expect(finish.status).toBe("idle");
 
@@ -191,7 +192,7 @@ test(
           .map((item) => item.text)
           .join("")
           .trim();
-        expect(response).toBe("PROJECT_PROMPT PASEO_PROMPT");
+        expect(response).toBe("PROJECT_PROMPT CONCURRENT_PROMPT");
       });
     } finally {
       rmSync(cwd, { recursive: true, force: true });
@@ -741,8 +742,8 @@ test(
     const cwd = tmpCwd("pi-resumed-entry-id-");
     const firstMessageId = "pi-resume-first";
     const secondMessageId = "pi-resume-second";
-    const firstPrompt = "PASEO_PI_ENTRY_ID_FIRST. Reply exactly: first-ok";
-    const secondPrompt = "PASEO_PI_ENTRY_ID_SECOND. Reply exactly: second-ok";
+    const firstPrompt = "CONCURRENT_PI_ENTRY_ID_FIRST. Reply exactly: first-ok";
+    const secondPrompt = "CONCURRENT_PI_ENTRY_ID_SECOND. Reply exactly: second-ok";
 
     try {
       await withConnectedPiDaemon(async ({ client, daemon }) => {

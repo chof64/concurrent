@@ -63,8 +63,8 @@ export function addHubConnectCommand(parent: Command, dependencies: HubConnectDe
     addHubResolutionHelp(
       parent
         .command("connect")
-        .description("Enroll this daemon with a Paseo Hub")
-        .argument("[origin]", "Paseo Hub origin")
+        .description("Enroll this daemon with a Concurrent Hub")
+        .argument("[origin]", "Concurrent Hub origin")
         .option("--api-key <secret>", "Organization API key")
         .option("--permission <permission...>", "Grant daemon permission during connection"),
     ),

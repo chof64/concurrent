@@ -87,7 +87,7 @@ describe("install steps", () => {
   it("downloads on a computer and gives a phone the address to open elsewhere", () => {
     const install = (canScan: boolean, onPhone: boolean) =>
       installSteps("desktop", { canScan, onPhone })[0].detail;
-    const address = { kind: "copy", text: "paseo.sh/download", copies: DOWNLOAD_URL };
+    const address = { kind: "copy", text: "github.com/chof64/concurrent", copies: DOWNLOAD_URL };
     expect(install(false, false)).toEqual({ kind: "download" });
     expect(install(true, true)).toEqual(address);
     expect(install(false, true)).toEqual(address);

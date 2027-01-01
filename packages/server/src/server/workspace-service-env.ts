@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export interface WorkspaceServicePeer {
   scriptName: string;
   port: number;
@@ -33,14 +34,14 @@ export function buildWorkspaceServiceEnv(
 
   const env: Record<string, string> = {
     HOST: resolveServiceBindHost(options.daemonListenHost),
-    PASEO_PORT: String(selfPeer.port),
-    PASEO_URL: buildLocalServiceUrl(selfPeer.port),
+    CONCURRENT_PORT: String(selfPeer.port),
+    CONCURRENT_URL: buildLocalServiceUrl(selfPeer.port),
   };
 
   for (const peer of options.peers) {
     const envName = normalizeServiceEnvName(peer.scriptName);
-    env[`PASEO_SERVICE_${envName}_PORT`] = String(peer.port);
-    env[`PASEO_SERVICE_${envName}_URL`] = buildLocalServiceUrl(peer.port);
+    env[`CONCURRENT_SERVICE_${envName}_PORT`] = String(peer.port);
+    env[`CONCURRENT_SERVICE_${envName}_URL`] = buildLocalServiceUrl(peer.port);
   }
 
   return env;

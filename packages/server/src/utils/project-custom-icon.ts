@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -35,7 +36,7 @@ export interface ProjectIconReadOptions {
   /**
    * Whether the caller has owner-level daemon-state access.
    * Defaults to false (fail-closed) so automatic icon discovery never
-   * shares non-secret `$PASEO_HOME` files with scoped sessions.
+   * shares non-secret `$CONCURRENT_HOME` files with scoped sessions.
    */
   canAccessDaemonState?: boolean;
 }

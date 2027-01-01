@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -50,9 +51,9 @@ describe("useRelayPairing", () => {
     await status.started;
     expect(result.current.offer.status).toBe("loading");
 
-    status.resolve(relayOff({ lockedBy: "launch", lockedBySource: "PASEO_RELAY_ENABLED" }));
+    status.resolve(relayOff({ lockedBy: "launch", lockedBySource: "CONCURRENT_RELAY_ENABLED" }));
     await waitFor(() => expect(result.current.offer.status).toBe("ready"));
-    expect(result.current.enableRelay.lock).toEqual({ source: "PASEO_RELAY_ENABLED" });
+    expect(result.current.enableRelay.lock).toEqual({ source: "CONCURRENT_RELAY_ENABLED" });
     // No render on the way there offered a button the host would refuse.
     const offeredEnabling = renders.some(
       (render) => render.offer.status === "ready" && render.canConfigureRelay,
@@ -64,7 +65,7 @@ describe("useRelayPairing", () => {
     let reachable = false;
     const host = await hostWithRelayOff("relay-lock-unread", async () => {
       if (!reachable) throw new Error("Status unavailable");
-      return relayOff({ lockedBy: "launch", lockedBySource: "PASEO_RELAY_ENABLED" });
+      return relayOff({ lockedBy: "launch", lockedBySource: "CONCURRENT_RELAY_ENABLED" });
     });
     const { result, renders } = host.render(() => useRelayPairing("relay-lock-unread"));
     await waitFor(() => expect(result.current.offer.status).toBe("error"), { timeout: 3_000 });
@@ -72,7 +73,7 @@ describe("useRelayPairing", () => {
     reachable = true;
     act(() => result.current.retry());
     await waitFor(() => expect(result.current.offer.status).toBe("ready"));
-    expect(result.current.enableRelay.lock).toEqual({ source: "PASEO_RELAY_ENABLED" });
+    expect(result.current.enableRelay.lock).toEqual({ source: "CONCURRENT_RELAY_ENABLED" });
     const offeredEnabling = renders.some(
       (render) => render.offer.status === "ready" && render.canConfigureRelay,
     );

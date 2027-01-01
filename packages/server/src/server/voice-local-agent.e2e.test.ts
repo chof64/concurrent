@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import path from "node:path";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -47,7 +48,7 @@ function makeSpeakToolHandler(
 
 const openaiApiKey = process.env.OPENAI_API_KEY ?? null;
 const shouldRun =
-  process.env.PASEO_VOICE_LOCAL_AGENT_E2E === "1" && Boolean(openaiApiKey) && !process.env.CI;
+  process.env.CONCURRENT_VOICE_LOCAL_AGENT_E2E === "1" && Boolean(openaiApiKey) && !process.env.CI;
 
 function waitForSignal<T>(
   timeoutMs: number,

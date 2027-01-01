@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { decorateOpenCodeV2Env, materializeOpenCodeV2Plugin } from "../bridge.js";
 import { resolvePaseoHome } from "../../../../paseo-home.js";
 import { OpenCode } from "@opencode/client";
@@ -142,11 +143,13 @@ export class V2Runtime {
   }
 
   private assertBridgePort(): void {
-    const port = this.options.settings?.env?.PASEO_OPENCODE_BRIDGE_PORT;
+    const port = this.options.settings?.env?.CONCURRENT_OPENCODE_BRIDGE_PORT;
     if (!port || !this.options.bridge) return;
     const actual = new URL(this.options.bridge.sharedV2Connection().baseUrl).port;
     if (Number(port) !== Number(actual))
-      throw new Error("PASEO_OPENCODE_BRIDGE_PORT changed; restart Paseo to apply the bridge port");
+      throw new Error(
+        "CONCURRENT_OPENCODE_BRIDGE_PORT changed; restart Paseo to apply the bridge port",
+      );
   }
 
   // Discovery skips a service that cannot honor the provider environment; an explicit one cannot be skipped.

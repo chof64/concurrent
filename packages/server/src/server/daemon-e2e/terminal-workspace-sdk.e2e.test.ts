@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -287,7 +288,7 @@ test("listing by workspace ID keeps terminals in a shared directory separate", a
 
 test("script status started and stopped by one client reaches every subscribed client", async () => {
   await writeFile(
-    path.join(cwd, "paseo.json"),
+    path.join(cwd, "concurrent.json"),
     JSON.stringify({
       scripts: {
         sleeper: {
@@ -449,7 +450,7 @@ test("host-wide terminal observation tracks every workspace, metadata and releas
 
 test("terminal collection reports workspace script ownership after runtime registration", async () => {
   await writeFile(
-    path.join(cwd, "paseo.json"),
+    path.join(cwd, "concurrent.json"),
     JSON.stringify({
       scripts: {
         sleeper: {
@@ -526,7 +527,7 @@ async function observeWorkspaceScriptNames(
   return scriptNames;
 }
 
-test("editing paseo.json refreshes every subscribed client for each workspace sharing a directory", async () => {
+test("editing concurrent.json refreshes every subscribed client for each workspace sharing a directory", async () => {
   const first = await createWorkspace("First workspace");
   const second = await createWorkspace("Second workspace");
   const originalRegistry = readStoredWorkspaces(daemon.paseoHome);
@@ -548,11 +549,11 @@ test("editing paseo.json refreshes every subscribed client for each workspace sh
         ]);
 
     await writeFile(
-      path.join(cwd, "paseo.json"),
+      path.join(cwd, "concurrent.json"),
       JSON.stringify({ scripts: { build: { command: "npm run build" } } }),
     );
     await expectScripts(["build"]);
-    await rm(path.join(cwd, "paseo.json"));
+    await rm(path.join(cwd, "concurrent.json"));
     await expectScripts([]);
     expect(readStoredWorkspaces(daemon.paseoHome)).toEqual(originalRegistry);
     expect((await client.listTerminals()).terminals).toEqual([]);

@@ -80,8 +80,8 @@ async function context(finalizationMs = 30000) {
   const destination = pino.destination({ dest: logPath, sync: true, append: true });
   const daemon = await startAuthTestDaemon(finalizationMs, pino({ level: "trace" }, destination));
   const home = await mkdtemp(join(tmpdir(), "paseo-auth-cli-"));
-  const env = { ...process.env, PASEO_HOME: home, TERM: "xterm-256color" };
-  delete env.PASEO_HOST;
+  const env = { ...process.env, CONCURRENT_HOME: home, TERM: "xterm-256color" };
+  delete env.CONCURRENT_HOST;
   delete env.FORCE_COLOR;
   delete env.NO_COLOR;
   const client = new DaemonClient({
@@ -103,7 +103,7 @@ async function context(finalizationMs = 30000) {
   const run = (values: string[], stdinValue = "", target = host, clientHome = home) =>
     new Promise<{ stdout: string; stderr: string; code: number | null }>((resolve, reject) => {
       const child = spawn(process.execPath, args(values, target), {
-        env: { ...env, PASEO_HOME: clientHome },
+        env: { ...env, CONCURRENT_HOME: clientHome },
         stdio: "pipe",
       });
       processes.add(child);

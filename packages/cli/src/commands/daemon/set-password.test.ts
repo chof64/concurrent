@@ -12,7 +12,6 @@ import { readPersistedConfig } from "@getpaseo/server/configuration";
 import { readDaemonInstance } from "@getpaseo/server/daemon-control";
 import { openOfflineAccess } from "@getpaseo/server/access-offline";
 import { isBearerTokenValidAsync } from "@getpaseo/server/auth";
-import { connectToDaemon } from "../../utils/client.js";
 import {
   persistDaemonPasswordHash,
   runSetPasswordCommand,
@@ -58,7 +57,8 @@ async function startFakeSetPasswordServer(home: string, ipc: boolean) {
               type: "status",
               payload: {
                 status: "server_info",
-                protocolVersion: 1,
+                protocolVersion: 2,
+                product: "concurrent",
                 serverId: "srv_cli_pw_test",
                 hostname: "test-host",
                 version: "0.21.0",
@@ -506,7 +506,7 @@ describe("daemon set-password command", () => {
     async (ipc) => {
       const home = await mkdtemp(path.join(tmpdir(), "paseo-cli-pw-fallback-"));
       homes.push(home);
-      const previousPassword = process.env.PASEO_PASSWORD;
+      const previousPassword = process.env.CONCURRENT_PASSWORD;
       const fakeServer = await startFakeSetPasswordServer(home, ipc);
       await writeFile(
         path.join(home, "concurrent.pid"),
@@ -521,7 +521,7 @@ describe("daemon set-password command", () => {
       );
 
       try {
-        process.env.PASEO_PASSWORD = "old-secret";
+        process.env.CONCURRENT_PASSWORD = "old-secret";
         const okRes = await runSetPasswordCommand(
           {
             home,
@@ -539,79 +539,10 @@ describe("daemon set-password command", () => {
           { password: "new-secret", ...(ipc ? {} : { currentPassword: "old-secret" }) },
         ]);
       } finally {
-        if (previousPassword === undefined) delete process.env.PASEO_PASSWORD;
-        else process.env.PASEO_PASSWORD = previousPassword;
+        if (previousPassword === undefined) delete process.env.CONCURRENT_PASSWORD;
+        else process.env.CONCURRENT_PASSWORD = previousPassword;
         await fakeServer.close();
       }
     },
   );
-
-  test("COMPAT(ownerIpc): authenticates against a pre-IPC daemon (no ownerEndpoint) using legacy local-credential", async () => {
-    const home = await mkdtemp(path.join(tmpdir(), "paseo-cli-pre-ipc-compat-"));
-    homes.push(home);
-    const previousPassword = process.env.PASEO_PASSWORD;
-    const previousHome = process.env.PASEO_HOME;
-    const legacyToken = randomBytes(32).toString("base64url");
-    const fakeServer = await startFakeSetPasswordServer(home, false);
-    await writeFile(
-      path.join(home, "concurrent.pid"),
-      JSON.stringify({
-        pid: process.pid,
-        startedAt: new Date().toISOString(),
-        hostname: hostname(),
-        uid: typeof process.getuid === "function" ? process.getuid() : 0,
-        listen: fakeServer.listen,
-      }),
-    );
-    await writeFile(path.join(home, "local-credential"), `${legacyToken}\n`, { mode: 0o600 });
-
-    try {
-      delete process.env.PASEO_PASSWORD;
-      process.env.PASEO_HOME = home;
-
-      // 1. Instance target (--home): used by daemon status, daemon restart, daemon stop --keep-terminals, Desktop version probe.
-      const instanceClient = await connectToDaemon({
-        target: { kind: "instance", home },
-        timeout: 2_000,
-      });
-      await instanceClient.close();
-
-      // 2. Matching endpoint target (--host <listen>): used by Desktop stopCapturedDaemon on upgrade.
-      const endpointClient = await connectToDaemon({
-        target: { kind: "endpoint", host: fakeServer.listen },
-        timeout: 2_000,
-      });
-      await endpointClient.close();
-
-      expect(fakeServer.seenHellos).toEqual([
-        { auth: { kind: "localCredential", token: legacyToken } },
-        { auth: { kind: "localCredential", token: legacyToken } },
-      ]);
-
-      // 3. Once concurrent.pid advertises ownerEndpoint, explicit --host must never send legacy local-credential.
-      await writeFile(
-        path.join(home, "concurrent.pid"),
-        JSON.stringify({
-          pid: process.pid,
-          startedAt: new Date().toISOString(),
-          hostname: hostname(),
-          uid: typeof process.getuid === "function" ? process.getuid() : 0,
-          listen: fakeServer.listen,
-          ownerEndpoint: "/tmp/ignored-owner.sock",
-        }),
-      );
-      const explicitTcpClient = await connectToDaemon({
-        target: { kind: "endpoint", host: fakeServer.listen },
-        timeout: 2_000,
-      });
-      await explicitTcpClient.close();
-      expect(fakeServer.seenHellos[2]).toEqual({ auth: undefined });
-    } finally {
-      if (previousPassword === undefined) delete process.env.PASEO_PASSWORD;
-      else process.env.PASEO_PASSWORD = previousPassword;
-      if (previousHome === undefined) delete process.env.PASEO_HOME;
-      else process.env.PASEO_HOME = previousHome;
-      await fakeServer.close();
-    }
-  });
 });

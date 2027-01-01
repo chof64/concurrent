@@ -98,7 +98,7 @@ describe("concurrent config file substrate", () => {
 
   it("rejects an oversized config before parsing its otherwise valid JSON", async () => {
     writeFileSync(
-      join(tempDir, "paseo.json"),
+      join(tempDir, "concurrent.json"),
       JSON.stringify({ extra: "x".repeat(2 * 1024 * 1024) }),
     );
     expect(await store.readForEdit(tempDir)).toEqual({
@@ -108,7 +108,7 @@ describe("concurrent config file substrate", () => {
   });
 
   it("rejects a sparse oversized file without allocating its contents", async () => {
-    const configPath = join(tempDir, "paseo.json");
+    const configPath = join(tempDir, "concurrent.json");
     await writeFile(configPath, "");
     await truncate(configPath, 1024 * 1024 * 1024);
     expect(await store.readForEdit(tempDir)).toEqual({
@@ -118,7 +118,7 @@ describe("concurrent config file substrate", () => {
   });
 
   it.skipIf(isPlatform("win32"))("rejects a FIFO without waiting for a writer", async () => {
-    await promisify(execFile)("mkfifo", [join(tempDir, "paseo.json")]);
+    await promisify(execFile)("mkfifo", [join(tempDir, "concurrent.json")]);
     const modulePath = fileURLToPath(new URL("./paseo-config-file.ts", import.meta.url));
     const script = `import { ProjectConfigStore } from ${JSON.stringify(modulePath)};
       const store = new ProjectConfigStore({ fileObserver: { async subscribe() { throw new Error("unused"); } } });
@@ -133,7 +133,10 @@ describe("concurrent config file substrate", () => {
   });
 
   it("excludes test-runner and loader activity from the config read budget", async () => {
-    await writeFile(join(tempDir, "paseo.json"), JSON.stringify({ worktree: { setup: "npm ci" } }));
+    await writeFile(
+      join(tempDir, "concurrent.json"),
+      JSON.stringify({ worktree: { setup: "npm ci" } }),
+    );
     const unrelatedWork = new Promise<void>((done) => {
       setImmediate(() => {
         const threadCpuUsage: (previous?: NodeJS.CpuUsage) => NodeJS.CpuUsage = Reflect.get(
@@ -168,7 +171,7 @@ describe("concurrent config file substrate", () => {
       ),
       worktree: { setup: "npm ci" },
     };
-    await writeFile(join(tempDir, "paseo.json"), JSON.stringify(config));
+    await writeFile(join(tempDir, "concurrent.json"), JSON.stringify(config));
     const { result, blockingMs, filesystemRequests, yields, workerMessages } =
       await measureConfigRead(tempDir);
     expect(result).toEqual({ ok: true, config, revision: await statPaseoConfigPath(tempDir) });
@@ -180,7 +183,7 @@ describe("concurrent config file substrate", () => {
 
   it("rejects a 32MiB config with main-thread work below 50ms", async () => {
     await writeFile(
-      join(tempDir, "paseo.json"),
+      join(tempDir, "concurrent.json"),
       JSON.stringify({ extra: "x".repeat(32 * 1024 * 1024) }),
     );
     const { result, blockingMs, filesystemRequests, workerMessages } =
@@ -209,7 +212,7 @@ describe("concurrent config file substrate", () => {
       '{"scripts":{"__proto__":{"command":"echo hi"},"constructor":{"command":"echo hi"}}}',
     ),
   ])("preserves edit and runtime schema behavior with grouped validation (%#)", async (config) => {
-    await writeFile(join(tempDir, "paseo.json"), JSON.stringify(config));
+    await writeFile(join(tempDir, "concurrent.json"), JSON.stringify(config));
     const expected = PaseoConfigRawSchema.safeParse(config);
     expect(await store.readForEdit(tempDir)).toEqual(
       expected.success
@@ -223,7 +226,7 @@ describe("concurrent config file substrate", () => {
   });
 
   it("refreshes snapshots after an external edit, repair, and removal", async () => {
-    const configPath = join(tempDir, "paseo.json");
+    const configPath = join(tempDir, "concurrent.json");
     writeConfigFile(configPath, JSON.stringify({ worktree: { setup: "old" } }));
     const original = await store.read(tempDir);
     expect(original).toEqual({ ok: true, config: { worktree: { setup: ["old"], teardown: [] } } });
@@ -266,14 +269,14 @@ describe("concurrent config file substrate", () => {
     });
   });
 
-  it("returns null config and revision when paseo.json is missing", async () => {
+  it("returns null config and revision when concurrent.json is missing", async () => {
     const result = await store.readForEdit(tempDir);
 
     expect(result).toEqual({ ok: true, config: null, revision: null });
   });
 
   it("returns invalid_project_config for invalid JSON", async () => {
-    writeFileSync(join(tempDir, "paseo.json"), "{ invalid json\n");
+    writeFileSync(join(tempDir, "concurrent.json"), "{ invalid json\n");
 
     const result = await store.readForEdit(tempDir);
 
@@ -284,7 +287,7 @@ describe("concurrent config file substrate", () => {
   });
 
   it("reads a config saved with a UTF-8 byte order mark", async () => {
-    writeFileSync(join(tempDir, "paseo.json"), '\uFEFF{"worktree":{"setup":"npm ci"}}\n');
+    writeFileSync(join(tempDir, "concurrent.json"), '\uFEFF{"worktree":{"setup":"npm ci"}}\n');
 
     expect(await store.readForEdit(tempDir)).toMatchObject({
       ok: true,
@@ -298,7 +301,7 @@ describe("concurrent config file substrate", () => {
 
   it("preserves raw lifecycle string and array forms with a revision token", async () => {
     writeFileSync(
-      join(tempDir, "paseo.json"),
+      join(tempDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: "npm install",
@@ -323,7 +326,7 @@ describe("concurrent config file substrate", () => {
 
   it("keeps runtime lifecycle commands normalized for execution", async () => {
     writeFileSync(
-      join(tempDir, "paseo.json"),
+      join(tempDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: "npm install",
@@ -356,7 +359,7 @@ describe("concurrent config file substrate", () => {
 
     for (const teardownTimeoutMs of [1, 300_000, 2_147_483_647]) {
       writeConfigFile(
-        join(tempDir, "paseo.json"),
+        join(tempDir, "concurrent.json"),
         JSON.stringify({ worktree: { teardownTimeoutMs } }),
       );
       expect(
@@ -369,7 +372,7 @@ describe("concurrent config file substrate", () => {
     "falls back to the default teardown time limit for %j and keeps the commands",
     async (teardownTimeoutMs) => {
       const config = { worktree: { teardown: "npm run clean", teardownTimeoutMs } };
-      writeFileSync(join(tempDir, "paseo.json"), JSON.stringify(config));
+      writeFileSync(join(tempDir, "concurrent.json"), JSON.stringify(config));
 
       expect(
         await getWorktreeTeardownTimeoutMs({ repoRoot: tempDir, projectConfigStore: store }),
@@ -386,7 +389,10 @@ describe("concurrent config file substrate", () => {
   );
 
   it("writes pretty JSON with a trailing newline when revision matches", async () => {
-    writeConfigFile(join(tempDir, "paseo.json"), JSON.stringify({ worktree: { setup: "old" } }));
+    writeConfigFile(
+      join(tempDir, "concurrent.json"),
+      JSON.stringify({ worktree: { setup: "old" } }),
+    );
     const expectedRevision = await statPaseoConfigPath(tempDir);
 
     const result = await store.write({
@@ -400,13 +406,13 @@ describe("concurrent config file substrate", () => {
       config: { worktree: { setup: "npm install" } },
       revision: await statPaseoConfigPath(tempDir),
     });
-    expect(readFileSync(join(tempDir, "paseo.json"), "utf8")).toBe(
+    expect(readFileSync(join(tempDir, "concurrent.json"), "utf8")).toBe(
       '{\n  "worktree": {\n    "setup": "npm install"\n  }\n}\n',
     );
   });
 
   it("rejects stale writes when the current revision changed before rename", async () => {
-    const path = join(tempDir, "paseo.json");
+    const path = join(tempDir, "concurrent.json");
     writeConfigFile(path, JSON.stringify({ worktree: { setup: "old" } }));
     const expectedRevision = await statPaseoConfigPath(tempDir);
     writeConfigFile(path, JSON.stringify({ worktree: { setup: "new" } }));
@@ -475,7 +481,7 @@ describe("concurrent config file substrate", () => {
     });
   });
 
-  it("creates paseo.json when the file is still missing and expected revision is null", async () => {
+  it("creates concurrent.json when the file is still missing and expected revision is null", async () => {
     mkdirSync(join(tempDir, "nested"));
 
     const result = await store.write({
@@ -547,7 +553,7 @@ class ControlledFileObserver implements ProjectConfigFileObserver {
       throw new Error(`No active watcher for ${normalizedCwd}`);
     }
     for (const listener of Array.from(set)) {
-      listener({ status: "missing", cwd: normalizedCwd, path: "paseo.json" });
+      listener({ status: "missing", cwd: normalizedCwd, path: "concurrent.json" });
     }
   }
 
@@ -606,11 +612,11 @@ describe("ProjectConfigStore observation and projection", () => {
     }
   });
 
-  it("performs 0 filesystem syscalls on repeated readForProjection for watched roots with and without paseo.json", async () => {
+  it("performs 0 filesystem syscalls on repeated readForProjection for watched roots with and without concurrent.json", async () => {
     const withConfig = makeRoot();
     const withoutConfig = makeRoot();
     writeFileSync(
-      join(withConfig, "paseo.json"),
+      join(withConfig, "concurrent.json"),
       JSON.stringify({ scripts: { dev: { command: "npm run dev" } } }),
     );
     const observer = new ControlledFileObserver();
@@ -647,10 +653,10 @@ describe("ProjectConfigStore observation and projection", () => {
     unsubWithout();
   });
 
-  it("does not fire a spurious connect-time onChange burst for already-cached unchanged paseo.json", async () => {
+  it("does not fire a spurious connect-time onChange burst for already-cached unchanged concurrent.json", async () => {
     const root = makeRoot();
     writeFileSync(
-      join(root, "paseo.json"),
+      join(root, "concurrent.json"),
       JSON.stringify({ scripts: { api: { type: "service", command: "npm run api" } } }),
     );
     const observer = new ControlledFileObserver();
@@ -679,7 +685,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("reloads and fires onChange on external create, edit, invalid JSON, repair, and delete on a watched root", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     const observer = new ControlledFileObserver();
     const store = makeStore(observer);
 
@@ -744,7 +750,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("detects deletion racing between initial readForProjection and observe() setup", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     writeFileSync(configPath, JSON.stringify({ scripts: { dev: { command: "npm run dev" } } }));
     const observer = new ControlledFileObserver();
     observer.deferSubscribes = true;
@@ -775,7 +781,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("detects deletion racing while an in-flight read is still running on a watched root", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     writeFileSync(configPath, JSON.stringify({ scripts: { dev: { command: "npm run dev" } } }));
     const observer = new ControlledFileObserver();
     const store = makeStore(observer);
@@ -807,7 +813,7 @@ describe("ProjectConfigStore observation and projection", () => {
   it("updates cache and notifies observers immediately on write() without duplicating on watcher echo", async () => {
     const root = makeRoot();
     writeFileSync(
-      join(root, "paseo.json"),
+      join(root, "concurrent.json"),
       JSON.stringify({ scripts: { api: { command: "npm run api" } } }),
     );
     const observer = new ControlledFileObserver();
@@ -851,7 +857,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("read() and readForEdit() still verify disk inside the watcher debounce window and notify observers", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     writeConfigFile(configPath, JSON.stringify({ scripts: { api: { command: "npm run api" } } }));
     const observer = new ControlledFileObserver();
     const store = makeStore(observer);
@@ -903,11 +909,11 @@ describe("ProjectConfigStore observation and projection", () => {
     const missingDir = join(makeRoot(), "does-not-exist");
 
     writeConfigFile(
-      join(unwatched, "paseo.json"),
+      join(unwatched, "concurrent.json"),
       JSON.stringify({ scripts: { api: { command: "npm run api" } } }),
     );
     writeConfigFile(
-      join(failedWatch, "paseo.json"),
+      join(failedWatch, "concurrent.json"),
       JSON.stringify({ scripts: { api: { command: "npm run api" } } }),
     );
 
@@ -932,11 +938,11 @@ describe("ProjectConfigStore observation and projection", () => {
 
     // Editing both unwatched and watch-failed roots is picked up without pinning stale data.
     writeConfigFile(
-      join(unwatched, "paseo.json"),
+      join(unwatched, "concurrent.json"),
       JSON.stringify({ scripts: { web: { command: "npm run web" } } }),
     );
     writeConfigFile(
-      join(failedWatch, "paseo.json"),
+      join(failedWatch, "concurrent.json"),
       JSON.stringify({ scripts: { web: { command: "npm run web" } } }),
     );
 
@@ -978,7 +984,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("isolates two ProjectConfigStore instances completely and supports independent dispose()", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     writeConfigFile(configPath, JSON.stringify({ scripts: { api: { command: "npm run api" } } }));
 
     const observerA = new ControlledFileObserver();
@@ -1053,7 +1059,7 @@ describe("ProjectConfigStore observation and projection", () => {
       expect(await store.readForProjection(root)).toEqual({ ok: true, config: null });
       await vi.waitFor(() => expect(watchError).toMatchObject({ code: "ENOENT" }));
       mkdirSync(root);
-      const path = join(root, "paseo.json");
+      const path = join(root, "concurrent.json");
       writeFileSync(path, JSON.stringify({ scripts: { dev: { command: "first" } } }));
       await vi.waitFor(() => expect(changes).toBeGreaterThan(0), { timeout: 4000 });
       const beforeEdit = changes;
@@ -1068,7 +1074,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("works end-to-end with a real FileObserver on create, edit, and delete", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     const fileObserver = new FileObserver();
     const store = makeStore(fileObserver);
 
@@ -1115,7 +1121,7 @@ describe("ProjectConfigStore observation and projection", () => {
     "falls back to disk checks after a failed watch reload and recovers when readable again",
     async () => {
       const root = makeRoot();
-      const configPath = join(root, "paseo.json");
+      const configPath = join(root, "concurrent.json");
       writeConfigFile(configPath, JSON.stringify({ scripts: { api: { command: "npm run api" } } }));
       const observer = new ControlledFileObserver();
       const store = makeStore(observer);
@@ -1163,14 +1169,14 @@ describe("ProjectConfigStore observation and projection", () => {
 
   // POSIX-only: creates symlinks without Windows privileges.
   it.skipIf(isPlatform("win32"))(
-    "retains disk checks when paseo.json is a symlink so retargeting or replacing it is never stale",
+    "retains disk checks when concurrent.json is a symlink so retargeting or replacing it is never stale",
     async () => {
       const root = makeRoot();
       const configsDir = join(root, "configs");
       mkdirSync(configsDir);
       const devPath = join(configsDir, "dev.json");
       const prodPath = join(configsDir, "prod.json");
-      const linkPath = join(root, "paseo.json");
+      const linkPath = join(root, "concurrent.json");
       writeFileSync(devPath, JSON.stringify({ scripts: { dev: { command: "npm run dev" } } }));
       writeFileSync(prodPath, JSON.stringify({ scripts: { prod: { command: "npm run prod" } } }));
       symlinkSync(devPath, linkPath);
@@ -1179,7 +1185,7 @@ describe("ProjectConfigStore observation and projection", () => {
       const store = makeStore(fileObserver);
       const unsub = store.observe({ repoRoot: root, onChange: () => undefined });
       try {
-        // Wait for initial watch verification to settle; symlinked paseo.json stays disk-checked.
+        // Wait for initial watch verification to settle; symlinked concurrent.json stays disk-checked.
         await store.read(root);
         expect(await store.readForProjection(root)).toEqual({
           ok: true,
@@ -1220,7 +1226,7 @@ describe("ProjectConfigStore observation and projection", () => {
       const moved = join(parent, "repo-old");
       mkdirSync(root);
       writeConfigFile(
-        join(root, "paseo.json"),
+        join(root, "concurrent.json"),
         JSON.stringify({ scripts: { oldScript: { command: "npm run old" } } }),
       );
 
@@ -1243,7 +1249,7 @@ describe("ProjectConfigStore observation and projection", () => {
         await rename(root, moved);
         mkdirSync(root);
         writeConfigFile(
-          join(root, "paseo.json"),
+          join(root, "concurrent.json"),
           JSON.stringify({ scripts: { newScript: { command: "npm run new" } } }),
         );
 
@@ -1260,7 +1266,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
         const afterReplace = notifications;
         writeConfigFile(
-          join(root, "paseo.json"),
+          join(root, "concurrent.json"),
           JSON.stringify({ scripts: { followUp: { command: "npm run followup" } } }),
         );
         await vi.waitFor(
@@ -1282,7 +1288,7 @@ describe("ProjectConfigStore observation and projection", () => {
 
   it("notifies passive onChanged listeners without installing filesystem watches", async () => {
     const root = makeRoot();
-    const configPath = join(root, "paseo.json");
+    const configPath = join(root, "concurrent.json");
     writeConfigFile(configPath, JSON.stringify({ scripts: { api: { command: "npm run api" } } }));
     const observer = new ControlledFileObserver();
     const store = makeStore(observer);

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { setImmediate } from "node:timers/promises";
 import { readFileStamp } from "../../../../utils/file-stamp.js";
 import {
@@ -206,7 +207,7 @@ import { terminateWithTreeKill } from "../../../../utils/tree-kill.js";
 import { execCommand } from "../../../../utils/spawn.js";
 import { composeAgentSystemPrompt } from "../../system-prompt.js";
 import { createPaseoMcpServer } from "../../mcp-server.js";
-import { PASEO_MCP_SERVER_NAME } from "../../runtime-mcp-config.js";
+import { CONCURRENT_MCP_SERVER_NAME } from "../../runtime-mcp-config.js";
 import type { PaseoToolCatalog } from "../../tools/types.js";
 
 const fsPromises = promises;
@@ -4888,14 +4889,14 @@ class ClaudeAgentSession implements AgentSession {
     }
 
     let paseoMcpServer: McpServer | null = null;
-    if (this.paseoTools && !(PASEO_MCP_SERVER_NAME in configuredExternal)) {
+    if (this.paseoTools && !(CONCURRENT_MCP_SERVER_NAME in configuredExternal)) {
       paseoMcpServer = await createPaseoMcpServer(this.paseoTools, {
-        name: PASEO_MCP_SERVER_NAME,
+        name: CONCURRENT_MCP_SERVER_NAME,
         version: "2.0.0",
       });
-      resolvedMcpServers[PASEO_MCP_SERVER_NAME] = {
+      resolvedMcpServers[CONCURRENT_MCP_SERVER_NAME] = {
         type: "sdk",
-        name: PASEO_MCP_SERVER_NAME,
+        name: CONCURRENT_MCP_SERVER_NAME,
         // Paseo builds MCP servers with `@modelcontextprotocol/server` v2 while
         // the Claude SDK types `instance` against `@modelcontextprotocol/sdk` v1.
         // Both satisfy the JSON-RPC Transport connect/close contract used by the SDK.
@@ -6463,7 +6464,7 @@ class ClaudeAgentSession implements AgentSession {
   private mcpServerNames(): string[] {
     const names = new Set(Object.keys(this.config.mcpServers ?? {}));
     if (this.paseoTools) {
-      names.add(PASEO_MCP_SERVER_NAME);
+      names.add(CONCURRENT_MCP_SERVER_NAME);
     }
     return Array.from(names);
   }

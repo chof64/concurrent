@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync } from "node:fs";
 import { readdir, mkdir, mkdtemp, writeFile, readFile, rm } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -76,7 +77,7 @@ interface PiTurn {
 
 function piPrompt(input: PiTurn): string {
   return [
-    `PASEO_PI_REWIND_PROMPT_${input.promptToken}.`,
+    `CONCURRENT_PI_REWIND_PROMPT_${input.promptToken}.`,
     "Remember this marker for the conversation.",
     ...(input.filler ? [`Ignore this filler: ${input.filler}`] : []),
     `Reply exactly: ${input.doneToken}`,

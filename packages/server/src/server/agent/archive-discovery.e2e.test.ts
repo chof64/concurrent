@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -16,7 +17,7 @@ import { CodexAppServerAgentClient } from "./providers/codex-app-server-agent.js
 import { ClaudeAgentClient } from "./providers/claude/agent.js";
 
 // Opt in to the same workflow with the installed providers instead of test clients.
-const real = process.env.PASEO_ARCHIVE_REAL === "1";
+const real = process.env.CONCURRENT_ARCHIVE_REAL === "1";
 const StatusSchema = z.object({ snapshot: AgentSnapshotPayloadSchema });
 const ListSchema = z.object({ agents: z.array(AgentDiscoveryItemSchema) });
 

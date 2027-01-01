@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -13,7 +14,7 @@ try {
     const path = join(ctx.workDir, String(i));
     await mkdir(path);
     await writeFile(
-      join(path, "paseo.json"),
+      join(path, "concurrent.json"),
       JSON.stringify({ scripts: { check: { command: "echo ok" } } }),
     );
     await sdk.workspaces.create({ source: { kind: "directory", path } });

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -44,6 +45,7 @@ function heldReply() {
 function pairingUrlOn(relayEndpoint: string): string {
   const offer = encodeConnectionOffer({
     v: 2,
+    product: "concurrent",
     serverId: "invite-form",
     daemonPublicKeyB64: "aaaa",
     relay: { endpoint: relayEndpoint },

@@ -5,12 +5,12 @@ set -euo pipefail
 IMAGE_HOME="/home/concurrent"
 
 : "${HOME:=$IMAGE_HOME}"
-# Legacy PASEO_* spellings stay as fallbacks so existing compose files keep working.
-: "${CONCURRENT_HOME:=${PASEO_HOME:-${HOME}/.concurrent}}"
-: "${CONCURRENT_LISTEN:=${PASEO_LISTEN:-0.0.0.0:6777}}"
-: "${CONCURRENT_WEB_UI_ENABLED:=${PASEO_WEB_UI_ENABLED:-true}}"
-: "${CONCURRENT_LOG_LEVEL:=${PASEO_LOG_LEVEL:-info}}"
-: "${CONCURRENT_LOG_FORMAT:=${PASEO_LOG_FORMAT:-json}}"
+# Legacy CONCURRENT_* spellings stay as fallbacks so existing compose files keep working.
+: "${CONCURRENT_HOME:=${CONCURRENT_HOME:-${HOME}/.concurrent}}"
+: "${CONCURRENT_LISTEN:=${CONCURRENT_LISTEN:-0.0.0.0:6777}}"
+: "${CONCURRENT_WEB_UI_ENABLED:=${CONCURRENT_WEB_UI_ENABLED:-true}}"
+: "${CONCURRENT_LOG_LEVEL:=${CONCURRENT_LOG_LEVEL:-info}}"
+: "${CONCURRENT_LOG_FORMAT:=${CONCURRENT_LOG_FORMAT:-json}}"
 : "${CLAUDE_CONFIG_DIR:=${HOME}/.claude}"
 : "${CODEX_HOME:=${HOME}/.codex}"
 : "${XDG_CONFIG_HOME:=${HOME}/.config}"
@@ -59,7 +59,7 @@ if [[ "$#" -gt 0 ]]; then
   exec "$@"
 fi
 
-if [[ -z "${CONCURRENT_PASSWORD:-${PASEO_PASSWORD:-}}" ]]; then
+if [[ -z "${CONCURRENT_PASSWORD:-${CONCURRENT_PASSWORD:-}}" ]]; then
   {
     echo "[concurrent] WARNING: CONCURRENT_PASSWORD is not set."
     echo "[concurrent] The daemon accepts unauthenticated control connections from any client that can reach it."

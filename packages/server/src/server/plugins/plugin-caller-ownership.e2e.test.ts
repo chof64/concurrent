@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -153,8 +154,8 @@ export default function contribute(server) {
       ...request,
       env: {
         ...request.env,
-        PASEO_CALLER_ID: ctx.account.id,
-        PASEO_CALLER_DEPT: String(ctx.account.metadata?.dept ?? ""),
+        CONCURRENT_CALLER_ID: ctx.account.id,
+        CONCURRENT_CALLER_DEPT: String(ctx.account.metadata?.dept ?? ""),
       },
       wrap: wrapFor(ctx.account),
     };
@@ -178,7 +179,7 @@ export default function contribute(server) {
     record("terminal.create.before", { name: request.name }, ctx);
     return {
       ...request,
-      env: { ...request.env, PASEO_CALLER_ID: ctx.account.id },
+      env: { ...request.env, CONCURRENT_CALLER_ID: ctx.account.id },
       wrap: wrapFor(ctx.account),
     };
   });
@@ -295,8 +296,8 @@ export default function contribute(server) {
       prompt: "Alice turn 1",
     });
     expect(launches[0]?.context?.env).toMatchObject({
-      PASEO_CALLER_ID: aliceId,
-      PASEO_CALLER_DEPT: "platform",
+      CONCURRENT_CALLER_ID: aliceId,
+      CONCURRENT_CALLER_DEPT: "platform",
     });
     expect(launches[0]?.context?.wrap?.at(-1)).toBe(aliceId);
 

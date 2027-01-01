@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { promisify } from "util";
 import { constants as fsConstants, type Dirent, realpath } from "fs";
 import { copyFile, mkdir, readdir, readFile, rm, rmdir, stat } from "fs/promises";
@@ -89,11 +90,11 @@ export interface CreatedWorktree extends WorktreeConfig {
 
 export interface WorktreeRuntimeEnv {
   [key: string]: string;
-  PASEO_SOURCE_CHECKOUT_PATH: string;
-  PASEO_ROOT_PATH: string;
-  PASEO_WORKTREE_PATH: string;
-  PASEO_BRANCH_NAME: string;
-  PASEO_WORKTREE_PORT: string;
+  CONCURRENT_SOURCE_CHECKOUT_PATH: string;
+  CONCURRENT_ROOT_PATH: string;
+  CONCURRENT_WORKTREE_PATH: string;
+  CONCURRENT_BRANCH_NAME: string;
+  CONCURRENT_WORKTREE_PORT: string;
 }
 
 export interface WorktreeSetupCommandResult {
@@ -214,7 +215,7 @@ export async function prepareLifecycleCommand(
   }
 }
 
-/** The shell invocation for a `paseo.json` command, started behind a plugin's wrap when set. */
+/** The shell invocation for a `concurrent.json` command, started behind a plugin's wrap when set. */
 function lifecycleCommandInvocation(
   command: string,
   wrap: PreparedWorktreeLifecycleCommand["wrap"],
@@ -240,7 +241,7 @@ export class WorktreeSetupError extends Error {
 
 export type WorktreeTeardownCommandResult = WorktreeSetupCommandResult;
 
-// paseo.json can change this with worktree.teardownTimeoutMs. Archive waits for teardown before it
+// concurrent.json can change this with worktree.teardownTimeoutMs. Archive waits for teardown before it
 // answers, and the app stops waiting for an archive answer after 60 seconds
 // (DEFAULT_SESSION_RPC_TIMEOUT_MS in the client). A teardown that runs to this limit, or to a longer
 // one, answers after the app has reported the archive as failed.
@@ -381,7 +382,7 @@ export type WorktreeProjectConfigReader = Pick<ProjectConfigStore, "read">;
 
 export function paseoConfigParseError(failure: { configPath: string; error: unknown }): Error {
   const detail = failure.error instanceof Error ? failure.error.message : String(failure.error);
-  return new Error(`Failed to parse paseo.json at ${failure.configPath}: ${detail}`, {
+  return new Error(`Failed to parse concurrent.json at ${failure.configPath}: ${detail}`, {
     cause: failure.error,
   });
 }
@@ -762,7 +763,7 @@ export async function runWorktreeSetupCommands(options: {
   onEvent?: (event: WorktreeSetupCommandProgressEvent) => void;
   prepareCommand?: PrepareWorktreeLifecycleCommand;
 }): Promise<WorktreeSetupCommandResult[]> {
-  // Read paseo.json from the worktree (it will have the same content as the source repo)
+  // Read concurrent.json from the worktree (it will have the same content as the source repo)
   const setupCommands = await getWorktreeSetupCommands({
     repoRoot: options.worktreePath,
     projectConfigStore: options.projectConfigStore,
@@ -859,12 +860,12 @@ export async function resolveWorktreeRuntimeEnv(options: {
     // Source checkout path is the original git repo root (shared across worktrees), not the
     // worktree itself. This allows setup scripts to copy local files (e.g. .env) from the
     // source checkout.
-    PASEO_SOURCE_CHECKOUT_PATH: repoRootPath,
+    CONCURRENT_SOURCE_CHECKOUT_PATH: repoRootPath,
     // Backward-compatible alias.
-    PASEO_ROOT_PATH: repoRootPath,
-    PASEO_WORKTREE_PATH: options.worktreePath,
-    PASEO_BRANCH_NAME: branchName,
-    PASEO_WORKTREE_PORT: String(worktreePort),
+    CONCURRENT_ROOT_PATH: repoRootPath,
+    CONCURRENT_WORKTREE_PATH: options.worktreePath,
+    CONCURRENT_BRANCH_NAME: branchName,
+    CONCURRENT_WORKTREE_PORT: String(worktreePort),
   };
 }
 
@@ -898,12 +899,12 @@ export async function runWorktreeTeardownCommands(options: {
     // Source checkout path is the original git repo root (shared across worktrees), not the
     // worktree itself. This allows lifecycle scripts to copy or clean resources using paths
     // from the source checkout.
-    PASEO_SOURCE_CHECKOUT_PATH: repoRootPath,
+    CONCURRENT_SOURCE_CHECKOUT_PATH: repoRootPath,
     // Backward-compatible alias.
-    PASEO_ROOT_PATH: repoRootPath,
-    PASEO_WORKTREE_PATH: options.worktreePath,
-    PASEO_BRANCH_NAME: branchName,
-    ...(worktreePort !== null ? { PASEO_WORKTREE_PORT: String(worktreePort) } : {}),
+    CONCURRENT_ROOT_PATH: repoRootPath,
+    CONCURRENT_WORKTREE_PATH: options.worktreePath,
+    CONCURRENT_BRANCH_NAME: branchName,
+    ...(worktreePort !== null ? { CONCURRENT_WORKTREE_PORT: String(worktreePort) } : {}),
   };
 
   // One deadline covers every command. Reaching it counts as failure and keeps the worktree.
@@ -954,8 +955,8 @@ export async function seedPaseoConfigFile(options: {
   sourceCwd: string;
   targetCwd: string;
 }): Promise<void> {
-  const sourceConfigPath = join(options.sourceCwd, "paseo.json");
-  const targetConfigPath = join(options.targetCwd, "paseo.json");
+  const sourceConfigPath = join(options.sourceCwd, "concurrent.json");
+  const targetConfigPath = join(options.targetCwd, "concurrent.json");
   await copyFile(sourceConfigPath, targetConfigPath, fsConstants.COPYFILE_EXCL).catch((error) => {
     const code = (error as NodeJS.ErrnoException).code;
     if (code !== "EEXIST" && code !== "ENOENT") throw error;
@@ -1219,7 +1220,7 @@ export async function isPaseoOwnedWorktreeCwd(
 
   // Worktrees placed at plugin-chosen paths outside `<worktrees-root>/<hash>/<slug>` are
   // proven by the marker createWorktree writes unconditionally: a
-  // paseo/worktree.json in the worktree's git admin dir, with the path
+  // concurrent/worktree.json in the worktree's git admin dir, with the path
   // still registered in the repo's `git worktree list`. The marker alone
   // is not proof — it lives in a git admin dir a user can copy into a
   // hand-made directory that git does not know about.
@@ -1675,7 +1676,7 @@ async function deletePaseoWorktreeAtRepositoryRoot({
     worktreesRoot: worktreesBaseRoot,
   });
   // Deletion is gated on the ownership proof set (legacy shape, the
-  // paseo/worktree.json marker verified against `git worktree list`, or a
+  // concurrent/worktree.json marker verified against `git worktree list`, or a
   // caller-asserted registry record), not on living under the per-project
   // hashed root: plugin-placed worktrees live anywhere.
   let resolvedWorktree: string;
@@ -2049,7 +2050,7 @@ async function prepareAndTryPluginWorktreeRemove(options: {
     : null;
   const commit = await readWorktreeHead(resolvedWorktree);
   if (commit) {
-    await runGitCommand(["update-ref", `refs/paseo/kept-commits/${commit}`, commit], {
+    await runGitCommand(["update-ref", `refs/concurrent/kept-commits/${commit}`, commit], {
       cwd: resolvedWorktree,
     });
   }
@@ -2521,7 +2522,7 @@ async function assertNonOverlappingWorktreePath(input: {
 
 /**
  * Verify and adopt a worktree created or restored by a worktree manager plugin.
- * Paseo validates Git worktree postconditions and writes `paseo/worktree.json`
+ * Concurrent validates Git worktree postconditions and writes `concurrent/worktree.json`
  * so diffs, PR/MR lookup hints, listing, ownership, and removal continue to work.
  */
 async function adoptPluginWorktree(
@@ -2622,7 +2623,7 @@ async function adoptPluginWorktree(
 }
 
 /**
- * Fetch the remote change-request head once into `refs/paseo/change-requests/<n>` so both the
+ * Fetch the remote change-request head once into `refs/concurrent/change-requests/<n>` so both the
  * worktree manager (via `request.headSha`) and adoption verification agree on one commit.
  */
 async function fetchChangeRequestHead(
@@ -2631,7 +2632,7 @@ async function fetchChangeRequestHead(
 ): Promise<{ sha: string; remote: string }> {
   const changeRequestNumber =
     source.kind === "checkout-github-pr" ? source.githubPrNumber : source.changeRequestNumber;
-  const destination = `refs/paseo/change-requests/${changeRequestNumber}`;
+  const destination = `refs/concurrent/change-requests/${changeRequestNumber}`;
   const remote = await fetchFirstAvailableRef({
     cwd,
     destination,

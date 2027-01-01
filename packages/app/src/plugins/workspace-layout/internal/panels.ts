@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 /** Between a plugin's `panelId` and params and the targets the workspace holds. */
 import type {
   PluginPanelLocation,
@@ -20,7 +21,7 @@ import { normalizeWorkspaceTabTarget } from "@/workspace-tabs/identity";
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";
 import { pluginRegistry } from "../../registry";
 
-const PASEO_NAMESPACE = "paseo";
+const CONCURRENT_NAMESPACE = "paseo";
 
 export interface ResolvedPanel extends PanelOpenRequest {
   /** Always qualified. */
@@ -39,7 +40,7 @@ export function resolvePanel(
   const namespace = panelId.slice(0, separator);
   const params = input.params ?? {};
   const request =
-    namespace === PASEO_NAMESPACE
+    namespace === CONCURRENT_NAMESPACE
       ? resolvePaseoPanel(panelId, params)
       : resolvePluginPanel(
           { serverId: caller.serverId, pluginId: namespace, panelId: panelId.slice(separator + 1) },

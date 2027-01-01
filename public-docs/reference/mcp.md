@@ -1,4 +1,5 @@
 ---
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 title: MCP tools
 description: Complete reference for all 71 built-in Concurrent MCP tools, scopes, parameters, defaults, and browser error codes.
 nav: MCP tools
@@ -359,7 +360,7 @@ Approves or denies a pending permission request. Agent callers can respond only 
 :::entry[`list_workspace_scripts` — List configured workspace scripts {#list_workspace_scripts}]
 **Scope**: `both` · **Group**: `orchestration` · **Permission**: `workspace.read`
 
-Lists scripts and services declared in a workspace's `paseo.json`, including lifecycle, supervised terminal ID, service port, active tunnel, and health.
+Lists scripts and services declared in a workspace's `concurrent.json`, including lifecycle, supervised terminal ID, service port, active tunnel, and health.
 
 | Parameter     | Type     | Required | Description                         |
 | ------------- | -------- | -------- | ----------------------------------- |
@@ -370,12 +371,12 @@ Lists scripts and services declared in a workspace's `paseo.json`, including lif
 :::entry[`start_workspace_script` — Start a workspace script {#start_workspace_script}]
 **Scope**: `both` · **Group**: `orchestration` · **Permission**: `workspace.write`
 
-Starts a configured `paseo.json` script through Concurrent's managed launcher.
+Starts a configured `concurrent.json` script through Concurrent's managed launcher.
 
-| Parameter     | Type     | Required | Description                               |
-| ------------- | -------- | -------- | ----------------------------------------- |
-| `workspaceId` | `string` | Yes      | Workspace ID containing the script.       |
-| `scriptName`  | `string` | Yes      | Configured script name from `paseo.json`. |
+| Parameter     | Type     | Required | Description                                    |
+| ------------- | -------- | -------- | ---------------------------------------------- |
+| `workspaceId` | `string` | Yes      | Workspace ID containing the script.            |
+| `scriptName`  | `string` | Yes      | Configured script name from `concurrent.json`. |
 
 :::
 
@@ -384,10 +385,10 @@ Starts a configured `paseo.json` script through Concurrent's managed launcher.
 
 Stops a running workspace script through its supervised terminal.
 
-| Parameter     | Type     | Required | Description                               |
-| ------------- | -------- | -------- | ----------------------------------------- |
-| `workspaceId` | `string` | Yes      | Workspace ID containing the script.       |
-| `scriptName`  | `string` | Yes      | Configured script name from `paseo.json`. |
+| Parameter     | Type     | Required | Description                                    |
+| ------------- | -------- | -------- | ---------------------------------------------- |
+| `workspaceId` | `string` | Yes      | Workspace ID containing the script.            |
+| `scriptName`  | `string` | Yes      | Configured script name from `concurrent.json`. |
 
 :::
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
@@ -26,7 +27,7 @@ export function spawnAttach(input: {
     process.execPath,
     ["--conditions=source", "--import", "tsx", entry, "--host", input.host, ...input.args],
     {
-      env: { ...process.env, NODE_NO_WARNINGS: "1", PASEO_HOME: input.paseoHome },
+      env: { ...process.env, NODE_NO_WARNINGS: "1", CONCURRENT_HOME: input.paseoHome },
       stdio: ["pipe", "pipe", "pipe"],
     },
   );

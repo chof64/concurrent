@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,7 @@ import {
 } from "./daemon-threadpool.js";
 import { createTempDir } from "../test-utils/temp-dir.js";
 
-const MARKER = "PASEO_INTERNAL_DEFAULT_UV_THREADPOOL_SIZE";
+const MARKER = "CONCURRENT_INTERNAL_DEFAULT_UV_THREADPOOL_SIZE";
 const require = createRequire(import.meta.url);
 function workerEnvFor(
   env: NodeJS.ProcessEnv,

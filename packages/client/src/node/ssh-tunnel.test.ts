@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile, spawnSync } from "node:child_process";
 import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createConnection } from "node:net";
@@ -69,10 +70,17 @@ async function fakeSshEnv(): Promise<{ env: NodeJS.ProcessEnv; spawnedEnvFile: s
   cleanupDirs.push(dir);
   const spawnedEnvFile = join(dir, "spawned-env");
   const script = join(dir, "ssh");
-  await writeFile(script, `#!/bin/sh\nprintf '%s' "$PASEO_SSH_ENV_MARKER" > "${spawnedEnvFile}"\n`);
+  await writeFile(
+    script,
+    `#!/bin/sh\nprintf '%s' "$CONCURRENT_SSH_ENV_MARKER" > "${spawnedEnvFile}"\n`,
+  );
   await chmod(script, 0o755);
   return {
-    env: { ...process.env, PATH: `${dir}:${process.env.PATH ?? ""}`, PASEO_SSH_ENV_MARKER: "kept" },
+    env: {
+      ...process.env,
+      PATH: `${dir}:${process.env.PATH ?? ""}`,
+      CONCURRENT_SSH_ENV_MARKER: "kept",
+    },
     spawnedEnvFile,
   };
 }

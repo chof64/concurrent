@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export function createElectronSpawnOptions({ env, colorEnv, expoDevUrl, devBuildLabel }) {
   return {
     // Electron must stay in the runner's process group. Paseo workspace scripts
@@ -8,7 +9,7 @@ export function createElectronSpawnOptions({ env, colorEnv, expoDevUrl, devBuild
       ...env,
       ...colorEnv,
       EXPO_DEV_URL: expoDevUrl,
-      ...(devBuildLabel ? { EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL: devBuildLabel } : {}),
+      ...(devBuildLabel ? { EXPO_PUBLIC_CONCURRENT_DEV_BUILD_LABEL: devBuildLabel } : {}),
     },
   };
 }

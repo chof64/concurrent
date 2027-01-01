@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { execFileSync } from "node:child_process";
 import { EventEmitter } from "node:events";
@@ -1512,8 +1513,8 @@ export class HubRelationshipHarness {
       },
       agentStoragePath: path.join(this.paseoHome, "agents"),
       relayEnabled: false,
-      relayEndpoint: "relay.paseo.sh:443",
-      appBaseUrl: "https://app.paseo.sh",
+      relayEndpoint: "relay.concurrent.invalid:443",
+      appBaseUrl: "https://app.concurrent.invalid",
     };
   }
 

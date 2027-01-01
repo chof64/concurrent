@@ -1,9 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { getRelativePathInsideRoot, normalizePathForIdentity } from "../utils/path.js";
 
 /**
- * Where the daemon saves conversation attachments under `$PASEO_HOME`, and how it names them.
+ * Where the daemon saves conversation attachments under `$CONCURRENT_HOME`, and how it names them.
  * A scoped session reads an attachment only when its path matches one of these layouts, so the
  * names are built and recognized here together.
  */

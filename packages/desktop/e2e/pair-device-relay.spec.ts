@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { test } from "../../app/e2e/support/fixtures";
 import {
   startIsolatedHostDaemon,
@@ -108,7 +109,7 @@ test.describe("local device relay pairing", () => {
   }) => {
     await prepareLocalPairingHost(page, relayOverrideDaemon);
     await openConnectAnotherDevice(page);
-    await expectRelayLockedOffInPairOrInvite(page, "PASEO_RELAY_ENABLED");
+    await expectRelayLockedOffInPairOrInvite(page, "CONCURRENT_RELAY_ENABLED");
   });
 
   test("keeps relay actionable after a failed save, and turns on a relay it cannot reach", async ({

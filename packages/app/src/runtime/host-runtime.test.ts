@@ -19,7 +19,11 @@ import {
   type DaemonHelloRejection,
 } from "@getpaseo/client/internal/daemon-client";
 import type { HostDirectory } from "@getpaseo/protocol/hosts";
-import { encodeConnectionOffer, type ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+import {
+  encodeConnectionOffer,
+  ForeignProductOfferError,
+  type ConnectionOffer,
+} from "@getpaseo/protocol/connection-offer";
 import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
 import {
@@ -303,7 +307,7 @@ class FakeDaemonClient {
 
 afterEach(() => {
   vi.useRealTimers();
-  delete (globalThis as Record<string, unknown>).__PASEO_INITIAL_DAEMON_CONNECTION__;
+  delete (globalThis as Record<string, unknown>).__CONCURRENT_INITIAL_DAEMON_CONNECTION__;
   delete (globalThis as { window?: unknown }).window;
 });
 
@@ -479,6 +483,7 @@ function makeHost(input?: Partial<HostProfile>): HostProfile {
 function makeOffer(input?: Partial<ConnectionOffer>): ConnectionOffer {
   return {
     v: 2,
+    product: "concurrent",
     serverId: input?.serverId ?? "srv_offer",
     daemonPublicKeyB64: input?.daemonPublicKeyB64 ?? "pk_test_offer",
     relay: {
@@ -6779,7 +6784,7 @@ describe("readInitialDaemonConnectionHint", () => {
   });
 
   it("parses a valid listen-only hint", () => {
-    (globalThis as Record<string, unknown>).__PASEO_INITIAL_DAEMON_CONNECTION__ = {
+    (globalThis as Record<string, unknown>).__CONCURRENT_INITIAL_DAEMON_CONNECTION__ = {
       listen: "localhost:6767",
     };
     expect(readInitialDaemonConnectionHint({ isWebRuntime: true })).toEqual({
@@ -6789,7 +6794,7 @@ describe("readInitialDaemonConnectionHint", () => {
   });
 
   it("preserves useTls when explicitly true", () => {
-    (globalThis as Record<string, unknown>).__PASEO_INITIAL_DAEMON_CONNECTION__ = {
+    (globalThis as Record<string, unknown>).__CONCURRENT_INITIAL_DAEMON_CONNECTION__ = {
       listen: "paseo.example.com:443",
       useTls: true,
     };
@@ -6800,10 +6805,11 @@ describe("readInitialDaemonConnectionHint", () => {
   });
 
   it("ignores invalid shapes", () => {
-    (globalThis as Record<string, unknown>).__PASEO_INITIAL_DAEMON_CONNECTION__ = "localhost:6767";
+    (globalThis as Record<string, unknown>).__CONCURRENT_INITIAL_DAEMON_CONNECTION__ =
+      "localhost:6767";
     expect(readInitialDaemonConnectionHint({ isWebRuntime: true })).toBeNull();
 
-    (globalThis as Record<string, unknown>).__PASEO_INITIAL_DAEMON_CONNECTION__ = {
+    (globalThis as Record<string, unknown>).__CONCURRENT_INITIAL_DAEMON_CONNECTION__ = {
       useTls: true,
     };
     expect(readInitialDaemonConnectionHint({ isWebRuntime: true })).toBeNull();
@@ -7775,6 +7781,24 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
       store.syncHosts([]);
     });
 
+    it("reports another product's scanned link as foreign, not malformed", async () => {
+      const store = createFailingStore(failure);
+      const encoded = Buffer.from(
+        JSON.stringify({
+          v: 2,
+          serverId: "srv_foreign",
+          daemonPublicKeyB64: "pubkey",
+          relay: { endpoint: "relay.example:443" },
+        }),
+        "utf8",
+      ).toString("base64url");
+
+      await expect(
+        store.beginLinkPairing().submitExternal(`https://app.example/#offer=${encoded}`),
+      ).resolves.toEqual({ status: "failed", error: expect.any(ForeignProductOfferError) });
+      store.syncHosts([]);
+    });
+
     it("does not confirm again when a scanned link is retried with a password", async () => {
       const store = createPairingStore({ password: "correct-password" });
       const requests = answerHostConfirmations(store, true);
@@ -7945,7 +7969,7 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
         daemonPublicKeyB64: key,
         relay: { endpoint: "127.0.0.1:59998", useTls: false },
       });
-      return `paseo://pair#offer=${encodeConnectionOffer(offer)}`;
+      return `concurrent://pair#offer=${encodeConnectionOffer(offer)}`;
     };
 
     const initialImport = store.beginLinkPairing().submitExternal(offerUrl("old-daemon-key"));

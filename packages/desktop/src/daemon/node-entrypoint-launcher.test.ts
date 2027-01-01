@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   createNodeEntrypointInvocation,
@@ -36,7 +37,7 @@ describe("node-entrypoint-launcher", () => {
         env: {
           PATH: "/usr/bin",
           ELECTRON_RUN_AS_NODE: "1",
-          PASEO_NODE_ENV: "production",
+          CONCURRENT_NODE_ENV: "production",
         },
       });
     });
@@ -50,7 +51,7 @@ describe("node-entrypoint-launcher", () => {
           entrypoint: CLI_ENTRYPOINT,
           argvMode: "node-script",
           args: ["ls"],
-          baseEnv: { PATH: "/usr/bin", PASEO_NODE_ENV: "production" },
+          baseEnv: { PATH: "/usr/bin", CONCURRENT_NODE_ENV: "production" },
         }),
       ).toEqual({
         command: "/opt/homebrew/bin/electron",
@@ -58,7 +59,7 @@ describe("node-entrypoint-launcher", () => {
         env: {
           PATH: "/usr/bin",
           ELECTRON_RUN_AS_NODE: "1",
-          PASEO_NODE_ENV: "development",
+          CONCURRENT_NODE_ENV: "development",
         },
       });
     });
@@ -79,7 +80,7 @@ describe("node-entrypoint-launcher", () => {
         PATH: "/usr/bin",
         ELECTRON_RUN_AS_NODE: "1",
         NODE_ENV: "development",
-        PASEO_NODE_ENV: "production",
+        CONCURRENT_NODE_ENV: "production",
       });
     });
 
@@ -107,7 +108,7 @@ describe("node-entrypoint-launcher", () => {
         env: {
           PATH: "/usr/bin",
           ELECTRON_RUN_AS_NODE: "1",
-          PASEO_NODE_ENV: "production",
+          CONCURRENT_NODE_ENV: "production",
         },
       });
     });

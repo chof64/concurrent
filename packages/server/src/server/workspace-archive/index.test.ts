@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -637,12 +638,12 @@ describe("WorkspaceArchive safety engine", () => {
   test("surfaces WorktreeTeardownError in directoryLeftBehind (#8599)", async () => {
     const { repoDir, paseoHome } = createGitRepo();
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: { teardown: ["node -e \"console.error('boom'); process.exit(1)\""] },
       }),
     );
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
     execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add failing teardown"], {
       cwd: repoDir,
       stdio: "pipe",

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { once } from "node:events";
@@ -24,7 +25,7 @@ function agentCommand(
     action,
     agentId,
   ];
-  const env = { ...process.env, PASEO_HOME: daemon.paseoHome };
+  const env = { ...process.env, CONCURRENT_HOME: daemon.paseoHome };
   return { cliArgs, env };
 }
 
@@ -274,7 +275,7 @@ test.each([
           ...flags,
         ],
         {
-          env: { ...process.env, PASEO_HOME: daemon.paseoHome },
+          env: { ...process.env, CONCURRENT_HOME: daemon.paseoHome },
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
@@ -358,7 +359,7 @@ test.each([
           ...flags,
         ],
         {
-          env: { ...process.env, PASEO_HOME: daemon.paseoHome },
+          env: { ...process.env, CONCURRENT_HOME: daemon.paseoHome },
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
@@ -429,7 +430,7 @@ test.skipIf(process.platform === "win32")(
           "--json",
         ],
         {
-          env: { ...process.env, PASEO_HOME: daemon.paseoHome },
+          env: { ...process.env, CONCURRENT_HOME: daemon.paseoHome },
           stdio: ["ignore", "pipe", "pipe"],
         },
       );

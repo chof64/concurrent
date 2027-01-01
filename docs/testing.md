@@ -20,7 +20,7 @@ The smoke harness is an external observer of the production launch path. Do not 
 Linux CI runs on Ubuntu 24.04 twice: once with AppArmor user namespace restrictions enabled, once with user namespaces available. It tests `.deb`, AppImage (`--appimage-extract-and-run`), extracted tar, and RPM (`rpm --install --nodeps`, verifying payload and postinstall). Never `chmod 4755 chrome-sandbox` in the harness; run installers as root and launches as an ordinary user so restricted-host regressions stay visible.
 
 ```bash
-PASEO_DESKTOP_SMOKE=1 PASEO_DESKTOP_SMOKE_ARTIFACT_DIR=/tmp/concurrent-desktop-smoke \
+CONCURRENT_DESKTOP_SMOKE=1 CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR=/tmp/concurrent-desktop-smoke \
   npm run build:desktop -- --publish never --linux --x64 --dir
 ```
 
@@ -36,7 +36,7 @@ On Linux, install `xvfb`, `xauth`, and `xdotool` (required for `Ctrl+W` delivery
 npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
 ```
 
-Set `PASEO_DESKTOP_BROWSER_PROFILES_ONLY=1` to run only the per-tab profile journey, and `PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR` to keep artifacts.
+Set `CONCURRENT_DESKTOP_BROWSER_PROFILES_ONLY=1` to run only the per-tab profile journey, and `CONCURRENT_DESKTOP_BROWSER_E2E_ARTIFACT_DIR` to keep artifacts.
 
 ## File naming
 

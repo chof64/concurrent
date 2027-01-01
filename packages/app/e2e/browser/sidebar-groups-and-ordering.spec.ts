@@ -1,8 +1,7 @@
-import { randomUUID } from "node:crypto";
 import { readdirSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { buildHostWorkspaceRoute } from "../../src/utils/host-routes";
-import { expect, isolatedHostTest, metroTest, test } from "../support/fixtures";
+import { expect, isolatedHostTest, test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
 import { createMockIdleAgent } from "../support/helpers/archive-tab";
 import { seedArchivedAgents } from "../support/helpers/archived-agents";
@@ -14,8 +13,6 @@ import {
   openCommandCenterWithShortcut,
 } from "../support/helpers/command-center";
 import { createTerminalFromCommandCenter } from "../support/helpers/command-center-workspace-actions";
-import { buildSeededHost } from "../support/helpers/daemon-registry";
-import { startIsolatedHostDaemon } from "../support/helpers/isolated-host-daemon";
 import { clickNewTerminal, gotoWorkspace } from "../support/helpers/launcher";
 import { seedMockAgentWorkspace, type MockAgentWorkspace } from "../support/helpers/mock-agent";
 import {
@@ -1658,107 +1655,6 @@ async function runNoProjectJourney(page: Page): Promise<void> {
   );
 }
 
-async function runOldDaemonCompatibilityJourney(page: Page): Promise<void> {
-  const cleanups: Array<() => Promise<unknown>> = [];
-  await withCleanups(
-    async () => {
-      const daemon = await startIsolatedHostDaemon(`srv_sidebar_old_${randomUUID()}`, {
-        publishedVersion: "0.8.0",
-      });
-      cleanups.push(() => daemon.close());
-
-      const project = await seedWorkspace({
-        repoPrefix: "sidebar-old-host-",
-        port: daemon.port,
-      });
-      cleanups.unshift(() => project.cleanup());
-
-      const second = await project.client.createWorkspace({
-        source: { kind: "directory", path: project.repoPath, projectId: project.projectId },
-        title: "Second old workspace",
-      });
-      const archived = await project.client.createWorkspace({
-        source: { kind: "directory", path: project.repoPath, projectId: project.projectId },
-        title: "Archived on an old host",
-      });
-      expect(second.workspace).toBeTruthy();
-      expect(archived.workspace).toBeTruthy();
-      await archiveInOrder(project.client, [archived.workspace!.id]);
-
-      const host = buildSeededHost({
-        serverId: daemon.serverId,
-        endpoint: `127.0.0.1:${daemon.port}`,
-        nowIso: new Date().toISOString(),
-      });
-      await page.addInitScript((seededHost) => {
-        localStorage.setItem("@paseo:e2e", "1");
-        localStorage.setItem("@paseo:daemon-registry", JSON.stringify([seededHost]));
-        localStorage.setItem(
-          "sidebar-view",
-          JSON.stringify({
-            version: 8,
-            state: { groupMode: "project", workspaceSort: "lastPrompt" },
-          }),
-        );
-      }, host);
-      await page.goto(buildHostWorkspaceRoute(daemon.serverId, project.workspaceId));
-
-      await test.step("keeps workspace navigation and leaves Archived empty without a sidebar archived group", async () => {
-        const primaryRow = page.getByTestId(
-          workspaceRowTestId(project.workspaceId, daemon.serverId),
-        );
-        await expect(primaryRow).toBeVisible({ timeout: 60_000 });
-        await primaryRow.click();
-        await expect(primaryRow).toHaveAttribute("aria-selected", "true");
-        await expect(page.getByTestId("sidebar-archived-group")).toHaveCount(0);
-
-        const panel = await openArchivedTabFromSidebarFooter(page);
-        await expectCommandCenterTab(panel, "Archived");
-        await expect(panel.getByTestId("command-center-empty")).toHaveText(
-          "No archived workspaces",
-          { timeout: 30_000 },
-        );
-        await page.keyboard.press("Escape");
-        await expect(panel).not.toBeVisible();
-
-        const secondRow = page.getByTestId(
-          workspaceRowTestId(second.workspace!.id, daemon.serverId),
-        );
-        await expect(secondRow).toBeVisible();
-        await secondRow.click();
-        await expect(page).toHaveURL(new RegExp(second.workspace!.id));
-      });
-
-      await test.step("gates sorting behind host update in Project mode and omits Sort in Status mode", async () => {
-        await page.getByLabel("Display preferences", { exact: true }).click();
-        await page.getByRole("menuitem", { name: /^Sort/ }).click();
-        await expect(
-          page.getByRole("menuitem", { name: "Update hosts to sort workspaces" }),
-        ).toBeVisible();
-        await expect(
-          page.getByRole("menuitem", { name: "Update hosts to sort workspaces" }),
-        ).toBeDisabled();
-        await expect(page.getByRole("menuitem", { name: "Created", exact: true })).toHaveCount(0);
-        await expect(page.getByRole("menuitem", { name: "Last prompt", exact: true })).toHaveCount(
-          0,
-        );
-        await page.getByRole("menuitem", { name: "Manual", exact: true }).click();
-        await page.getByLabel("Display preferences", { exact: true }).click();
-        await expect(page.getByRole("menuitem", { name: /^Sort/ })).toContainText("Manual");
-        await page.keyboard.press("Escape");
-
-        await selectSidebarStatusGrouping(page);
-        await page.getByLabel("Display preferences", { exact: true }).click();
-        await expect(
-          page.getByRole("menuitem", { name: "Update hosts to sort workspaces" }),
-        ).toHaveCount(0);
-        await expect(page.getByRole("menuitem", { name: /^Sort/ })).toHaveCount(0);
-      });
-    },
-    () => cleanups,
-  );
-}
-
 test.describe("Sidebar ordering, drag-reorder, and compact group overflow", () => {
   test.describe.configure({ timeout: 180_000 });
 
@@ -1852,13 +1748,5 @@ isolatedHostTest(
   async ({ page }) => {
     isolatedHostTest.setTimeout(180_000);
     await runNoProjectJourney(page);
-  },
-);
-
-metroTest(
-  "published old daemon keeps workspace navigation, gates sorting, and leaves Archived empty",
-  async ({ page }) => {
-    metroTest.setTimeout(180_000);
-    await runOldDaemonCompatibilityJourney(page);
   },
 );

@@ -1,9 +1,13 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import { RELAY_ROUTE_ID_PATTERN } from "./connection-offer-wire.js";
+import { CONCURRENT_PRODUCT_ID } from "./product.js";
 export {
+  assertConcurrentOfferProduct,
   buildConnectionOffer,
   decodeOfferFragmentPayload,
   encodeConnectionOffer,
+  ForeignProductOfferError,
   isRelayPreimageRouteId,
   isReservedRelayRouteId,
   parseConnectionOffer,
@@ -17,11 +21,12 @@ export {
 /**
  * Relay-only pairing offer (v2).
  *
- * `serverId` is a stable daemon identifier scoped to `PASEO_HOME`, and is also
+ * `serverId` is a stable daemon identifier scoped to the daemon home, and is also
  * used as the relay session identifier.
  */
 export const ConnectionOfferV2Schema = z.object({
   v: z.literal(2),
+  product: z.literal(CONCURRENT_PRODUCT_ID),
   serverId: z.string().min(1),
   daemonPublicKeyB64: z.string().min(1),
   relay: z.object({
@@ -39,6 +44,7 @@ export const ConnectionOfferV2Schema = z.object({
  */
 export const ConnectionOfferV3Schema = z.object({
   v: z.literal(3),
+  product: z.literal(CONCURRENT_PRODUCT_ID),
   serverId: z.string().min(1),
   daemonPublicKeyB64: z.string().min(1),
   relay: z.object({

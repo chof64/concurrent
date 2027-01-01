@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
@@ -52,7 +53,7 @@ function fetchDaemonWebUi(options: {
 
 function readInjectedConnectionHint(html: string): InitialDaemonConnectionHint {
   const match = html.match(
-    /window\.__PASEO_INITIAL_DAEMON_CONNECTION__=(?<json>\{[^<]+})<\/script>/,
+    /window\.__CONCURRENT_INITIAL_DAEMON_CONNECTION__=(?<json>\{[^<]+})<\/script>/,
   );
   if (!match?.groups?.json) {
     throw new Error("Missing initial daemon connection hint");

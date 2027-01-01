@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Stages the demo hosts the README screenshots come from.
 //
 //   npx tsx assets/readme-screenshots/demo/stage.mts
@@ -70,9 +71,9 @@ async function preparePaseo(root: string): Promise<string> {
   execFileSync("git", ["clone", "-q", "--shared", process.env.DEMO_SOURCE ?? repoRoot, repo]);
   git(repo, "checkout", "-q", "-B", "main", `${HOMEPAGE_COMMIT}^`);
   // Worktree setup (npm ci, builds) is dropped so new worktrees open instantly.
-  const config = JSON.parse(await readFile(path.join(repo, "paseo.json"), "utf8"));
+  const config = JSON.parse(await readFile(path.join(repo, "concurrent.json"), "utf8"));
   delete config.worktree;
-  await writeFile(path.join(repo, "paseo.json"), `${JSON.stringify(config, null, 2)}\n`);
+  await writeFile(path.join(repo, "concurrent.json"), `${JSON.stringify(config, null, 2)}\n`);
   git(repo, "commit", "-qam", "chore: skip worktree setup in demo");
   pretendRemote(repo, "getpaseo/paseo");
   return repo;

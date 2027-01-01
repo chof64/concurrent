@@ -9,7 +9,7 @@ category: Server
 
 # Self-hosted web UI
 
-The Concurrent daemon can serve the browser web app from the same address it uses for the API. You do not need the hosted app at [app.paseo.sh](https://app.paseo.sh). Point a browser at your daemon to get the full UI connected to your agents on infrastructure you control.
+The Concurrent daemon can serve the browser web app from the same address it uses for the API. You do not need the hosted app at [app.concurrent.invalid](https://app.concurrent.invalid). Point a browser at your daemon to get the full UI connected to your agents on infrastructure you control.
 
 The web app ships inside the daemon package, so the served UI always matches your daemon version with no separate build or version skew to manage.
 

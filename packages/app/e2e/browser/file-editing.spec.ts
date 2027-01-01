@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "../support/fixtures";
@@ -57,15 +58,15 @@ async function recordFileCallouts(page: Page): Promise<void> {
     };
     const observer = new MutationObserver(record);
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    Object.assign(globalThis, { __PASEO_RECORDED_FILE_CALLOUTS__: callouts });
+    Object.assign(globalThis, { __CONCURRENT_RECORDED_FILE_CALLOUTS__: callouts });
   });
 }
 
 function recordedFileCallouts(page: Page): Promise<string[]> {
   return page.evaluate(
     () =>
-      (globalThis as typeof globalThis & { __PASEO_RECORDED_FILE_CALLOUTS__?: string[] })
-        .__PASEO_RECORDED_FILE_CALLOUTS__ ?? [],
+      (globalThis as typeof globalThis & { __CONCURRENT_RECORDED_FILE_CALLOUTS__?: string[] })
+        .__CONCURRENT_RECORDED_FILE_CALLOUTS__ ?? [],
   );
 }
 
@@ -114,8 +115,8 @@ async function recordPreSaveReplay(
     const observer = new MutationObserver(sample);
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     Object.assign(globalThis, {
-      __PASEO_REPLAY_STATE__: state,
-      __PASEO_REPLAY_OBSERVER__: observer,
+      __CONCURRENT_REPLAY_STATE__: state,
+      __CONCURRENT_REPLAY_OBSERVER__: observer,
     });
   }, input);
 }
@@ -126,20 +127,20 @@ async function expectNoPreSaveReplay(page: Page, finalText: string): Promise<voi
       page.evaluate(() => {
         const state = (
           globalThis as typeof globalThis & {
-            __PASEO_REPLAY_STATE__?: { replays: string[]; sawFinalText: boolean };
+            __CONCURRENT_REPLAY_STATE__?: { replays: string[]; sawFinalText: boolean };
           }
-        ).__PASEO_REPLAY_STATE__;
+        ).__CONCURRENT_REPLAY_STATE__;
         return state?.sawFinalText ?? false;
       }),
     )
     .toBe(true);
   const result = await page.evaluate(() => {
     const globals = globalThis as typeof globalThis & {
-      __PASEO_REPLAY_STATE__?: { replays: string[]; sawFinalText: boolean };
-      __PASEO_REPLAY_OBSERVER__?: MutationObserver;
+      __CONCURRENT_REPLAY_STATE__?: { replays: string[]; sawFinalText: boolean };
+      __CONCURRENT_REPLAY_OBSERVER__?: MutationObserver;
     };
-    globals.__PASEO_REPLAY_OBSERVER__?.disconnect();
-    return globals.__PASEO_REPLAY_STATE__ ?? null;
+    globals.__CONCURRENT_REPLAY_OBSERVER__?.disconnect();
+    return globals.__CONCURRENT_REPLAY_STATE__ ?? null;
   });
   expect(result, "pre-save replay recorder state should exist").not.toBeNull();
   expect(result!.sawFinalText, `recorder should observe "${finalText}"`).toBe(true);

@@ -23,6 +23,7 @@ import {
   createWorkspaceRuntimeStore,
 } from "./workspace-runtime-store/index.js";
 import type { PluginRegistries } from "@getpaseo/protocol/plugin-registry";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import {
   authenticateAndResolve,
   runAccessAdmission,
@@ -570,7 +571,7 @@ function createInitialMutableDaemonConfig(config: ResolvedDaemonSettings): Mutab
     cors: { allowedOrigins: config.corsAllowedOrigins },
     trustedProxies: config.trustedProxies ?? ["loopback"],
     git: config.git ?? resolveGitProcessPolicy({ env: process.env }),
-    app: { baseUrl: config.appBaseUrl ?? "https://app.paseo.sh" },
+    app: { baseUrl: config.appBaseUrl ?? "https://app.concurrent.invalid" },
     ...(config.providerCatalogRefreshTimeoutMs !== undefined
       ? { catalogRefreshTimeoutMs: config.providerCatalogRefreshTimeoutMs }
       : {}),
@@ -867,12 +868,12 @@ async function assemblePaseoDaemon({
   const workspaceSetupRuntime = new WorkspaceSetupRuntime();
   const workspaceArchiveOperations = new WorkspaceArchiveOperations();
   let configuredHostnames = config.hostnames ?? config.allowedHosts;
-  let appBaseUrl = config.appBaseUrl ?? "https://app.paseo.sh";
+  let appBaseUrl = config.appBaseUrl ?? "https://app.concurrent.invalid";
   daemonConfigStore.onFieldChange("hostnames", (value) => {
     configuredHostnames = value as HostnamesConfig | undefined;
   });
   daemonConfigStore.onFieldChange("app.baseUrl", (value) => {
-    appBaseUrl = typeof value === "string" ? value : "https://app.paseo.sh";
+    appBaseUrl = typeof value === "string" ? value : "https://app.concurrent.invalid";
   });
   let wsServer: VoiceAssistantWebSocketServer | null = null;
   let scriptHealthMonitor!: ScriptHealthMonitor;
@@ -930,8 +931,8 @@ async function assemblePaseoDaemon({
 
   // CORS - allow same-origin + configured origins
   const fixedAllowedOrigins = [
-    // Packaged desktop renderers use the custom paseo:// protocol scheme.
-    "paseo://app",
+    // Packaged desktop renderers use the custom concurrent:// protocol scheme.
+    "concurrent://app",
     // For TCP, add localhost variants
     ...(listenTarget.type === "tcp"
       ? [
@@ -1706,7 +1707,8 @@ async function assemblePaseoDaemon({
               type: "hello",
               clientId: `hub:${options.daemonId}`,
               clientType: "hub",
-              protocolVersion: 1,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
             }
           : undefined,
       );

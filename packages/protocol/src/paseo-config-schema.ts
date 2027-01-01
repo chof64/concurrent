@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 const TCP_PORT_RANGE_PATTERN = /^(\d{1,5})-(\d{1,5})$/;
@@ -47,7 +48,7 @@ export const PaseoWorktreeConfigRawSchema = z
     setup: PaseoLifecycleCommandRawSchema.optional(),
     teardown: PaseoLifecycleCommandRawSchema.optional(),
     // Checked by WorktreeConfigSchema, where an invalid value falls back to the default, so it
-    // never stops paseo.json from being edited or sent to the app.
+    // never stops concurrent.json from being edited or sent to the app.
     teardownTimeoutMs: z.unknown().optional(),
     terminals: z.unknown().optional(),
     servicePorts: PaseoServicePortAllocationSchema.optional(),
@@ -69,7 +70,7 @@ export const PaseoMetadataGenerationSchema = z
     pullRequest: PaseoMetadataGenerationEntrySchema.optional(),
   })
   // COMPAT(projectMetadataAgentTitle): `agentTitle` project metadata prompts were removed
-  // in v0.1.96; keep legacy paseo.json parseable until 2026-12-16.
+  // in v0.1.96; keep legacy concurrent.json parseable until 2026-12-16.
   .passthrough()
   .catch({});
 

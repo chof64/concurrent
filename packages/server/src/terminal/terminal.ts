@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import * as pty from "node-pty";
 import { createTerminalId } from "@getpaseo/protocol/terminal-id";
 import {
@@ -388,7 +389,7 @@ export function buildTerminalEnvironment(
   const originalZdotdir = envWithPaseoCli.ZDOTDIR ?? "";
   return {
     ...envWithPaseoCli,
-    PASEO_ZSH_ZDOTDIR: originalZdotdir,
+    CONCURRENT_ZSH_ZDOTDIR: originalZdotdir,
     ZDOTDIR: prepareZshShellIntegrationRuntimeDir(input.zshShellIntegrationDir),
   };
 }
@@ -689,8 +690,8 @@ export async function createTerminal(
     shell: spawnCommand,
     env: {
       ...env,
-      PASEO_TERMINAL_ID: id,
-      PASEO_WORKSPACE_ID: workspaceId,
+      CONCURRENT_TERMINAL_ID: id,
+      CONCURRENT_WORKSPACE_ID: workspaceId,
     },
     ...(defaultColors ? { defaultColors } : {}),
     ...resolveTerminalEnvironmentSource({ baseEnv, paseoCliPath }),

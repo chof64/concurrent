@@ -32,7 +32,7 @@ function parsePort(value, name) {
 }
 
 function devEnv(env, suffix) {
-  return env[`CONCURRENT_${suffix}`] ?? env[`PASEO_${suffix}`];
+  return env[`CONCURRENT_${suffix}`];
 }
 
 export function resolveDevRuntime(env = process.env) {

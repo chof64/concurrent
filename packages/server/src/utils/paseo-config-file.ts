@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { constants, type Stats } from "node:fs";
 import { lstat, open, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -23,9 +24,9 @@ export {
   type ProjectConfigRpcError,
 } from "@getpaseo/protocol/paseo-config-schema";
 
-export const PASEO_CONFIG_FILE_NAME = "paseo.json";
+export const CONCURRENT_CONFIG_FILE_NAME = "concurrent.json";
 // Configuration is deliberately small. Bound both IO and main-thread JSON/schema work.
-export const MAX_PASEO_CONFIG_BYTES = 256 * 1024;
+export const MAX_CONCURRENT_CONFIG_BYTES = 256 * 1024;
 
 export type ReadPaseoConfigForEditResult =
   | { ok: true; config: PaseoConfigRaw | null; revision: PaseoConfigRevision | null }
@@ -64,7 +65,7 @@ export interface ObserveProjectConfigOptions {
 }
 
 export function resolvePaseoConfigPath(repoRoot: string): string {
-  return join(repoRoot, PASEO_CONFIG_FILE_NAME);
+  return join(repoRoot, CONCURRENT_CONFIG_FILE_NAME);
 }
 
 function revision(stats: Stats): PaseoConfigRevision {
@@ -106,11 +107,13 @@ export async function statPaseoConfigPath(repoRoot: string): Promise<PaseoConfig
 }
 
 function isAdmissible(stats: Stats): boolean {
-  return stats.isFile() && stats.size <= MAX_PASEO_CONFIG_BYTES;
+  return stats.isFile() && stats.size <= MAX_CONCURRENT_CONFIG_BYTES;
 }
 
 function createAdmissionError(): Error {
-  return new Error(`paseo.json must be a regular file of at most ${MAX_PASEO_CONFIG_BYTES} bytes`);
+  return new Error(
+    `concurrent.json must be a regular file of at most ${MAX_CONCURRENT_CONFIG_BYTES} bytes`,
+  );
 }
 
 function admit(stats: Stats): void {
@@ -210,7 +213,7 @@ const MAX_WATCH_RELOAD_RETRIES = 2;
 const UNAVAILABLE = Symbol("project config unavailable");
 
 /**
- * Daemon-scoped owner of `paseo.json` admission, cached snapshots, ref-counted file observation,
+ * Daemon-scoped owner of `concurrent.json` admission, cached snapshots, ref-counted file observation,
  * and serialized read/modify/write ordering for every consumer.
  */
 export class ProjectConfigStore {
@@ -234,7 +237,7 @@ export class ProjectConfigStore {
   }
 
   /**
-   * Ref-counted watch for `paseo.json` at `repoRoot`. Attaches the file watch before initial
+   * Ref-counted watch for `concurrent.json` at `repoRoot`. Attaches the file watch before initial
    * verification so external creates, edits, and deletes cannot race; fires `onChange` only when
    * the parsed snapshot actually changes.
    */
@@ -273,7 +276,7 @@ export class ProjectConfigStore {
   }
 
   /**
-   * Passive daemon-wide listener notified whenever any observed or edited `paseo.json`
+   * Passive daemon-wide listener notified whenever any observed or edited `concurrent.json`
    * snapshot changes, without installing additional filesystem watches.
    */
   onChanged(listener: (repoRoot: string) => void): () => void {
@@ -372,7 +375,7 @@ export class ProjectConfigStore {
     let subscription: { initial: FileVersion; unsubscribe: () => void };
     try {
       subscription = await this.fileObserver.subscribe(
-        { cwd: root, path: PASEO_CONFIG_FILE_NAME },
+        { cwd: root, path: CONCURRENT_CONFIG_FILE_NAME },
         () => {
           if (entry.released || this.disposed || this.watches.get(root) !== entry) return;
           this.triggerWatchReload({ root, entry });
@@ -383,7 +386,7 @@ export class ProjectConfigStore {
         entry.status = "failed";
         const missing = (error as NodeJS.ErrnoException)?.code === "ENOENT";
         if (!missing || !entry.retry) {
-          this.logger?.warn({ err: error, cwd: root }, "Failed to observe paseo.json");
+          this.logger?.warn({ err: error, cwd: root }, "Failed to observe concurrent.json");
         }
         if (missing) {
           entry.retry = setTimeout(() => {
@@ -465,7 +468,7 @@ export class ProjectConfigStore {
         if (error instanceof RetryableConfigReadError && attempt < MAX_WATCH_RELOAD_RETRIES) {
           continue;
         }
-        this.logger?.warn({ err: error, cwd: root }, "Failed to reload watched paseo.json");
+        this.logger?.warn({ err: error, cwd: root }, "Failed to reload watched concurrent.json");
         this.demoteWatchAfterFailedReload({ root, entry, notifyExisting: true });
         return;
       }
@@ -497,7 +500,7 @@ export class ProjectConfigStore {
     }
     if (snapshot.isSymlink) {
       // FileObserver resolves symlinks to their target directory, so replacing or retargeting
-      // paseo.json in the workspace root is not observed; retain bounded disk checks instead.
+      // concurrent.json in the workspace root is not observed; retain bounded disk checks instead.
       entry.status = "failed";
       return;
     }
@@ -515,7 +518,7 @@ export class ProjectConfigStore {
         try {
           listener();
         } catch (error) {
-          this.logger?.warn({ err: error, cwd: root }, "paseo.json observer callback failed");
+          this.logger?.warn({ err: error, cwd: root }, "concurrent.json observer callback failed");
         }
       }
     }
@@ -524,7 +527,7 @@ export class ProjectConfigStore {
       try {
         listener(root);
       } catch (error) {
-        this.logger?.warn({ err: error, cwd: root }, "paseo.json change listener failed");
+        this.logger?.warn({ err: error, cwd: root }, "concurrent.json change listener failed");
       }
     }
   }
@@ -627,7 +630,7 @@ export class ProjectConfigStore {
       handle = await open(configPath, constants.O_RDONLY | constants.O_NONBLOCK);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-        throw new RetryableConfigReadError("paseo.json was removed while reading; retry");
+        throw new RetryableConfigReadError("concurrent.json was removed while reading; retry");
       }
       throw error;
     }
@@ -636,28 +639,30 @@ export class ProjectConfigStore {
       if (!isAdmissible(openedStats)) {
         if (fingerprint({ stats: openedStats, isSymlink }) !== expectedKey) {
           throw new RetryableConfigReadError(
-            "paseo.json was replaced while reading; retry the operation",
+            "concurrent.json was replaced while reading; retry the operation",
           );
         }
         return { ok: false, error: createAdmissionError() };
       }
-      const bytes = Buffer.alloc(MAX_PASEO_CONFIG_BYTES + 1);
+      const bytes = Buffer.alloc(MAX_CONCURRENT_CONFIG_BYTES + 1);
       let length = 0;
       while (length < bytes.length) {
         const { bytesRead } = await handle.read(bytes, length, bytes.length - length, null);
         if (bytesRead === 0) break;
         length += bytesRead;
       }
-      if (length > MAX_PASEO_CONFIG_BYTES) {
-        throw new RetryableConfigReadError("paseo.json exceeds byte limit");
+      if (length > MAX_CONCURRENT_CONFIG_BYTES) {
+        throw new RetryableConfigReadError("concurrent.json exceeds byte limit");
       }
       // Never publish bytes under a revision that did not describe the opened file.
       if (fingerprint({ stats: await handle.stat() }) !== fingerprint({ stats: openedStats })) {
-        throw new RetryableConfigReadError("paseo.json changed while reading; retry the operation");
+        throw new RetryableConfigReadError(
+          "concurrent.json changed while reading; retry the operation",
+        );
       }
       if (fingerprint({ stats: openedStats, isSymlink }) !== expectedKey) {
         throw new RetryableConfigReadError(
-          "paseo.json was replaced while reading; retry the operation",
+          "concurrent.json was replaced while reading; retry the operation",
         );
       }
       try {
@@ -738,12 +743,12 @@ export class ProjectConfigStore {
         const { edit: parsed, runtime } = await validateConfig(input.config);
         if (!parsed.success) return { ok: false, error: { code: "invalid_project_config" } };
         const content = `${JSON.stringify(parsed.data, null, 2)}\n`;
-        if (Buffer.byteLength(content) > MAX_PASEO_CONFIG_BYTES) {
+        if (Buffer.byteLength(content) > MAX_CONCURRENT_CONFIG_BYTES) {
           return { ok: false, error: { code: "invalid_project_config" } };
         }
         const tempPath = join(
           root,
-          `.${PASEO_CONFIG_FILE_NAME}.${process.pid}.${randomUUID()}.tmp`,
+          `.${CONCURRENT_CONFIG_FILE_NAME}.${process.pid}.${randomUUID()}.tmp`,
         );
         try {
           await writeFile(tempPath, content, { flag: "wx" });

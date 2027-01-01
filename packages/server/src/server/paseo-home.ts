@@ -15,7 +15,7 @@ function expandHomeDir(input: string): string {
 
 export function resolvePaseoHome(env: NodeJS.ProcessEnv = process.env): string {
   // A blank value counts as unset: path.resolve("") is the working directory.
-  // CONCURRENT_HOME wins; PASEO_HOME is a legacy fallback; the default home is
+  // CONCURRENT_HOME wins; CONCURRENT_HOME is a legacy fallback; the default home is
   // ~/.concurrent so a Concurrent daemon never shares state with a Paseo daemon.
   const configured = readProductEnv(env, "HOME");
   const home = configured?.trim() ? configured : `~/${DEFAULT_HOME_DIRNAME}`;

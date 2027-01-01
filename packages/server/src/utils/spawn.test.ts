@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import * as fs from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,9 +14,9 @@ const keys = [
   "CUSTOM",
   "ELECTRON_NO_ATTACH_CONSOLE",
   "ELECTRON_RUN_AS_NODE",
-  "PASEO_DESKTOP_MANAGED",
-  "PASEO_NODE_ENV",
-  "PASEO_SUPERVISED",
+  "CONCURRENT_DESKTOP_MANAGED",
+  "CONCURRENT_NODE_ENV",
+  "CONCURRENT_SUPERVISED",
 ];
 const values = Object.fromEntries(keys.map((key) => [key, process.env[key] ?? null]));
 console.log(JSON.stringify(values));
@@ -78,14 +79,14 @@ describe("execCommand", () => {
         ELECTRON_RUN_AS_NODE: "0",
         CUSTOM: "from-base",
         PATH: process.env.PATH,
-        PASEO_NODE_ENV: "production",
-        PASEO_SUPERVISED: "1",
+        CONCURRENT_NODE_ENV: "production",
+        CONCURRENT_SUPERVISED: "1",
       },
       env: {
         CUSTOM: "from-env",
         ELECTRON_NO_ATTACH_CONSOLE: "1",
-        PASEO_DESKTOP_MANAGED: "1",
-        PASEO_NODE_ENV: "test",
+        CONCURRENT_DESKTOP_MANAGED: "1",
+        CONCURRENT_NODE_ENV: "test",
       },
       envOverlay: {
         CUSTOM: "from-overlay",
@@ -97,20 +98,20 @@ describe("execCommand", () => {
       CUSTOM: "from-overlay",
       ELECTRON_NO_ATTACH_CONSOLE: null,
       ELECTRON_RUN_AS_NODE: null,
-      PASEO_DESKTOP_MANAGED: null,
-      PASEO_NODE_ENV: null,
-      PASEO_SUPERVISED: null,
+      CONCURRENT_DESKTOP_MANAGED: null,
+      CONCURRENT_NODE_ENV: null,
+      CONCURRENT_SUPERVISED: null,
     });
   });
 
   test("does not inherit process.env when env replacement is supplied", async () => {
-    process.env.PASEO_TEST_SHOULD_NOT_LEAK = "leaked";
+    process.env.CONCURRENT_TEST_SHOULD_NOT_LEAK = "leaked";
     try {
       const result = await execCommand(
         process.execPath,
         [
           "-e",
-          "console.log(JSON.stringify({ leaked: process.env.PASEO_TEST_SHOULD_NOT_LEAK ?? null }))",
+          "console.log(JSON.stringify({ leaked: process.env.CONCURRENT_TEST_SHOULD_NOT_LEAK ?? null }))",
         ],
         {
           env: {
@@ -121,7 +122,7 @@ describe("execCommand", () => {
 
       expect(JSON.parse(result.stdout.trim())).toEqual({ leaked: null });
     } finally {
-      delete process.env.PASEO_TEST_SHOULD_NOT_LEAK;
+      delete process.env.CONCURRENT_TEST_SHOULD_NOT_LEAK;
     }
   });
 
@@ -130,11 +131,11 @@ describe("execCommand", () => {
       baseEnv: {
         ELECTRON_RUN_AS_NODE: "0",
         PATH: process.env.PATH,
-        PASEO_NODE_ENV: "production",
+        CONCURRENT_NODE_ENV: "production",
       },
       envOverlay: {
         CUSTOM: "spawn-overlay",
-        PASEO_SUPERVISED: "1",
+        CONCURRENT_SUPERVISED: "1",
       },
     });
 
@@ -154,9 +155,9 @@ describe("execCommand", () => {
       CUSTOM: "spawn-overlay",
       ELECTRON_NO_ATTACH_CONSOLE: null,
       ELECTRON_RUN_AS_NODE: null,
-      PASEO_DESKTOP_MANAGED: null,
-      PASEO_NODE_ENV: null,
-      PASEO_SUPERVISED: null,
+      CONCURRENT_DESKTOP_MANAGED: null,
+      CONCURRENT_NODE_ENV: null,
+      CONCURRENT_SUPERVISED: null,
     });
   });
 
@@ -166,11 +167,11 @@ describe("execCommand", () => {
       baseEnv: {
         ELECTRON_RUN_AS_NODE: "1",
         PATH: process.env.PATH,
-        PASEO_NODE_ENV: "production",
+        CONCURRENT_NODE_ENV: "production",
       },
       envOverlay: {
         CUSTOM: "internal",
-        PASEO_SUPERVISED: "1",
+        CONCURRENT_SUPERVISED: "1",
       },
     });
 
@@ -178,9 +179,9 @@ describe("execCommand", () => {
       CUSTOM: "internal",
       ELECTRON_NO_ATTACH_CONSOLE: null,
       ELECTRON_RUN_AS_NODE: "1",
-      PASEO_DESKTOP_MANAGED: null,
-      PASEO_NODE_ENV: "production",
-      PASEO_SUPERVISED: "1",
+      CONCURRENT_DESKTOP_MANAGED: null,
+      CONCURRENT_NODE_ENV: "production",
+      CONCURRENT_SUPERVISED: "1",
     });
   });
 
@@ -212,9 +213,9 @@ describe("execCommand", () => {
       CUSTOM: "from-helper",
       ELECTRON_NO_ATTACH_CONSOLE: null,
       ELECTRON_RUN_AS_NODE: "1",
-      PASEO_DESKTOP_MANAGED: null,
-      PASEO_NODE_ENV: null,
-      PASEO_SUPERVISED: null,
+      CONCURRENT_DESKTOP_MANAGED: null,
+      CONCURRENT_NODE_ENV: null,
+      CONCURRENT_SUPERVISED: null,
     });
   });
 

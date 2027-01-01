@@ -667,17 +667,17 @@ child.on("exit", (code) => process.exit(code ?? 1));
   const wrapPrefix = process.platform === "win32" ? [commandScript] : [process.execPath, launcher];
   // Node one-liners read the environment the same way under bash, PowerShell, and cmd.exe.
   const setupCommand = `node -e "require('fs').writeFileSync('setup.txt', 'setup:' + process.env.HOOK_MARK + ':' + process.env.WRAPPED)"`;
-  const teardownCommand = `node -e "require('fs').writeFileSync(require('path').join(process.env.PASEO_SOURCE_CHECKOUT_PATH, '..', 'teardown.txt'), 'teardown:' + process.env.HOOK_MARK + ':' + process.env.WRAPPED)"`;
+  const teardownCommand = `node -e "require('fs').writeFileSync(require('path').join(process.env.CONCURRENT_SOURCE_CHECKOUT_PATH, '..', 'teardown.txt'), 'teardown:' + process.env.HOOK_MARK + ':' + process.env.WRAPPED)"`;
   const scriptCommand = `node -e "console.log('script:' + process.env.HOOK_MARK + ':' + process.env.WRAPPED)"`;
   execFileSync("git", ["init", "-b", "main", repository], { stdio: "pipe" });
   await writeFile(
-    path.join(repository, "paseo.json"),
+    path.join(repository, "concurrent.json"),
     JSON.stringify({
       worktree: { setup: setupCommand, teardown: teardownCommand },
       scripts: { greet: { command: scriptCommand } },
     }),
   );
-  execFileSync("git", ["add", "paseo.json"], { cwd: repository, stdio: "pipe" });
+  execFileSync("git", ["add", "concurrent.json"], { cwd: repository, stdio: "pipe" });
   execFileSync(
     "git",
     [
@@ -854,7 +854,7 @@ export default function contribute(server) {
   }
 }, 120_000);
 
-test.each(["paseo.json", "daemon config"])(
+test.each(["concurrent.json", "daemon config"])(
   "a port script from %s runs behind the command.run.before wrap, and a refusal stops the service",
   async (source) => {
     const root = await realpath(await mkdtemp(path.join(tmpdir(), "paseo-port-script-hook-")));
@@ -873,12 +873,12 @@ test.each(["paseo.json", "daemon config"])(
         : `#!/bin/sh\nif [ "$1" = web ]; then echo ${ports.web}; else echo ${ports.api}; fi\n`,
     );
     await chmod(portScript, 0o755);
-    const serviceCommand = `node -e "console.log('port:' + process.env.PASEO_PORT); setInterval(() => {}, 1000)"`;
+    const serviceCommand = `node -e "console.log('port:' + process.env.CONCURRENT_PORT); setInterval(() => {}, 1000)"`;
     const servicePorts = { portScript };
     await writeFile(
-      path.join(repository, "paseo.json"),
+      path.join(repository, "concurrent.json"),
       JSON.stringify({
-        ...(source === "paseo.json" ? { worktree: { servicePorts } } : {}),
+        ...(source === "concurrent.json" ? { worktree: { servicePorts } } : {}),
         scripts: {
           web: { type: "service", command: serviceCommand },
           api: { type: "service", command: serviceCommand },
@@ -936,10 +936,10 @@ export default function contribute(server) {
         purpose: "port",
         command: portScript,
         env: {
-          PASEO_SCRIPTNAME: scriptName,
-          PASEO_WORKSPACE_ID: workspaceId,
-          PASEO_BRANCH_NAME: "",
-          PASEO_WORKTREE_PATH: repository,
+          CONCURRENT_SCRIPTNAME: scriptName,
+          CONCURRENT_WORKSPACE_ID: workspaceId,
+          CONCURRENT_BRANCH_NAME: "",
+          CONCURRENT_WORKTREE_PATH: repository,
         },
       });
       const launch = (scriptName: string) => ({

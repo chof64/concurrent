@@ -14,9 +14,9 @@ Claude, Codex and OpenCode reject unknown keys. Keys and examples are in the [SD
 
 Concurrent uses an explicitly configured server first, then a healthy registered local v2 service, then its own helper. It never stops a reused service.
 
-Set `PASEO_OPENCODE_SERVER_URL` (absolute `http` or `https`) in the provider `env`. Add `PASEO_OPENCODE_SERVER_PASSWORD` if the server has authentication. A configured URL wins even when unreachable.
+Set `CONCURRENT_OPENCODE_SERVER_URL` (absolute `http` or `https`) in the provider `env`. Add `CONCURRENT_OPENCODE_SERVER_PASSWORD` if the server has authentication. A configured URL wins even when unreachable.
 
-A configured server needs the Concurrent bridge installed by hand. Start a session, then copy the directory named in the setup error into the server's global `plugins` directory. For a server on another machine, set `PASEO_OPENCODE_BRIDGE_PORT`, and set `PASEO_OPENCODE_BRIDGE_URL` to an address that reaches that port.
+A configured server needs the Concurrent bridge installed by hand. Start a session, then copy the directory named in the setup error into the server's global `plugins` directory. For a server on another machine, set `CONCURRENT_OPENCODE_BRIDGE_PORT`, and set `CONCURRENT_OPENCODE_BRIDGE_URL` to an address that reaches that port.
 
 Agent MCP servers on a reused server need OpenCode 2.0.29 or newer.
 

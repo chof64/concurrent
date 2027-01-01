@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { test, expect, beforeEach, afterEach } from "vitest";
 import { writeFileSync, existsSync, readFileSync, realpathSync, mkdirSync, symlinkSync } from "fs";
 import { execFileSync } from "node:child_process";
@@ -326,14 +327,14 @@ test("returns isGit false for non-git directory", async () => {
   await ctx.client.deleteAgent(agent.id);
 }, 60000); // 1 minute timeout
 
-test("runs paseo.json setup asynchronously and reports workspace status", async () => {
+test("runs concurrent.json setup asynchronously and reports workspace status", async () => {
   const repo = await createGitFixture();
   const repoRoot = repo.dir;
   const setupCommand =
-    'while [ ! -f "$PASEO_WORKTREE_PATH/allow-setup" ]; do sleep 0.05; done; echo "done" > "$PASEO_WORKTREE_PATH/setup-done.txt"';
+    'while [ ! -f "$CONCURRENT_WORKTREE_PATH/allow-setup" ]; do sleep 0.05; done; echo "done" > "$CONCURRENT_WORKTREE_PATH/setup-done.txt"';
   await commitFiles(repo, {
     "file.txt": "hello\n",
-    "paseo.json": JSON.stringify({ worktree: { setup: [setupCommand] } }),
+    "concurrent.json": JSON.stringify({ worktree: { setup: [setupCommand] } }),
   });
 
   const agent = await withTimeout({
@@ -369,10 +370,10 @@ test("bootstraps configured worktree terminals after setup succeeds", async () =
     const repo = await createGitFixture();
     const repoRoot = repo.dir;
     const setupCommand =
-      'while [ ! -f "$PASEO_WORKTREE_PATH/allow-setup" ]; do sleep 0.05; done; echo "done" > "$PASEO_WORKTREE_PATH/setup-done.txt"; echo "$PASEO_WORKTREE_PORT" > "$PASEO_WORKTREE_PATH/setup-port.txt"';
+      'while [ ! -f "$CONCURRENT_WORKTREE_PATH/allow-setup" ]; do sleep 0.05; done; echo "done" > "$CONCURRENT_WORKTREE_PATH/setup-done.txt"; echo "$CONCURRENT_WORKTREE_PORT" > "$CONCURRENT_WORKTREE_PATH/setup-port.txt"';
     await commitFiles(repo, {
       "file.txt": "hello\n",
-      "paseo.json": JSON.stringify({
+      "concurrent.json": JSON.stringify({
         worktree: {
           setup: [setupCommand],
           terminals: [
@@ -448,7 +449,7 @@ test("bootstraps configured worktree terminals after setup succeeds", async () =
     }
     ctx.client.sendTerminalInput(manualTerminalId, {
       type: "input",
-      data: 'echo "$PASEO_WORKTREE_PORT" > "$PASEO_WORKTREE_PATH/manual-terminal-port.txt"\r',
+      data: 'echo "$CONCURRENT_WORKTREE_PORT" > "$CONCURRENT_WORKTREE_PATH/manual-terminal-port.txt"\r',
     });
     await waitForPathExists({
       targetPath: path.join(agent.cwd, "manual-terminal-port.txt"),
@@ -469,10 +470,10 @@ test("reports workspace setup failures without deleting the created worktree", a
   const repo = await createGitFixture();
   const repoRoot = repo.dir;
   const setupCommand =
-    'echo "started" > "$PASEO_WORKTREE_PATH/setup-start.txt"; sleep 0.1; echo "boom" 1>&2; exit 7';
+    'echo "started" > "$CONCURRENT_WORKTREE_PATH/setup-start.txt"; sleep 0.1; echo "boom" 1>&2; exit 7';
   await commitFiles(repo, {
     "file.txt": "hello\n",
-    "paseo.json": JSON.stringify({
+    "concurrent.json": JSON.stringify({
       worktree: {
         setup: [setupCommand],
         terminals: [
@@ -545,7 +546,7 @@ test("archiving a worktree shuts down terminals and removes its final workspace 
   const teardownMarkerPath = path.join(repoRoot, "teardown-marker.txt");
   await commitFiles(repo, {
     "file.txt": "hello\n",
-    "paseo.json": JSON.stringify({
+    "concurrent.json": JSON.stringify({
       worktree: {
         terminals: [
           {
@@ -553,7 +554,7 @@ test("archiving a worktree shuts down terminals and removes its final workspace 
             command: 'echo "dev-server" > dev-terminal.txt; tail -f /dev/null',
           },
         ],
-        teardown: [`echo "$PASEO_WORKTREE_PATH" > "${teardownMarkerPath}"`],
+        teardown: [`echo "$CONCURRENT_WORKTREE_PATH" > "${teardownMarkerPath}"`],
       },
     }),
   });

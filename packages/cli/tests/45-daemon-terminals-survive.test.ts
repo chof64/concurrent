@@ -32,10 +32,10 @@ await mkdir(workDir, { recursive: true });
 // --host reconnects to the same address after restart. Keep it private to this test.
 const endpoint = `unix://${join(paseoHome, "daemon.sock")}`;
 const env = {
-  PASEO_HOME: paseoHome,
-  PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
-  PASEO_DICTATION_ENABLED: "0",
-  PASEO_VOICE_MODE_ENABLED: "0",
+  CONCURRENT_HOME: paseoHome,
+  CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+  CONCURRENT_DICTATION_ENABLED: "0",
+  CONCURRENT_VOICE_MODE_ENABLED: "0",
   // The daemon inherits this; terminals then run a plain POSIX shell with no startup files.
   SHELL: "/bin/sh",
 };

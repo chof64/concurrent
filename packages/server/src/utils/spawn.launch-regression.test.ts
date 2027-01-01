@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -24,8 +25,8 @@ if (process.argv.includes("--version")) {
   console.log("fake-cli 1.0.0");
   process.exit(0);
 }
-const expected = JSON.parse(process.env.PASEO_EXPECTED_ARGV_JSON);
-const sliceFrom = process.env.PASEO_ARGV_SLICE_FROM ? Number(process.env.PASEO_ARGV_SLICE_FROM) : 2;
+const expected = JSON.parse(process.env.CONCURRENT_EXPECTED_ARGV_JSON);
+const sliceFrom = process.env.CONCURRENT_ARGV_SLICE_FROM ? Number(process.env.CONCURRENT_ARGV_SLICE_FROM) : 2;
 const actual = process.argv.slice(sliceFrom);
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
   console.error("ARGV_MISMATCH");
@@ -58,7 +59,7 @@ if (process.argv.includes("--version")) {
   process.exit(0);
 }
 
-const expected = JSON.parse(process.env.PASEO_EXPECTED_ARGV_JSON);
+const expected = JSON.parse(process.env.CONCURRENT_EXPECTED_ARGV_JSON);
 const actual = process.argv.slice(2);
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
   console.error("ARGV_MISMATCH");
@@ -136,7 +137,7 @@ async function runFixture(params: {
       // Terminal color settings must not add Node warnings to the argv fixture's stderr.
       NO_COLOR: undefined,
       FORCE_COLOR: undefined,
-      PASEO_EXPECTED_ARGV_JSON: JSON.stringify(params.expectedArgs ?? ["--config", JSON_ARG]),
+      CONCURRENT_EXPECTED_ARGV_JSON: JSON.stringify(params.expectedArgs ?? ["--config", JSON_ARG]),
     },
     stdio: ["ignore", "pipe", "pipe"],
     ...(params.shell === undefined ? {} : { shell: params.shell }),
@@ -224,8 +225,8 @@ async function findAndLaunch(fixture: LaunchFixture): Promise<{
         ...process.env,
         NO_COLOR: undefined,
         FORCE_COLOR: undefined,
-        PASEO_EXPECTED_ARGV_JSON: fixture.expectedArgvJson,
-        PASEO_ARGV_SLICE_FROM: String(fixture.sliceFrom),
+        CONCURRENT_EXPECTED_ARGV_JSON: fixture.expectedArgvJson,
+        CONCURRENT_ARGV_SLICE_FROM: String(fixture.sliceFrom),
       },
       stdio: ["ignore", "pipe", "pipe"],
     });

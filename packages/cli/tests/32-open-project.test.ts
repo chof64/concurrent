@@ -1,4 +1,5 @@
 #!/usr/bin/env npx zx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp } from "node:fs/promises";
@@ -55,8 +56,8 @@ process.stderr.write = ((chunk: string | Uint8Array) => {
 
 const previousExitCode = process.exitCode;
 process.exitCode = undefined;
-const previousDesktopCli = process.env.PASEO_DESKTOP_CLI;
-process.env.PASEO_DESKTOP_CLI = "1";
+const previousDesktopCli = process.env.CONCURRENT_DESKTOP_CLI;
+process.env.CONCURRENT_DESKTOP_CLI = "1";
 
 await openDesktopWithProject(existingProject);
 
@@ -64,7 +65,7 @@ process.stderr.write = originalWrite;
 assert.equal(process.exitCode, 1);
 assert.match(stderrChunks.join(""), /desktop CLI passthrough mode/);
 process.exitCode = previousExitCode;
-process.env.PASEO_DESKTOP_CLI = previousDesktopCli;
+process.env.CONCURRENT_DESKTOP_CLI = previousDesktopCli;
 console.log("  ✅ desktop CLI passthrough mode is rejected");
 
 console.log("\n✅ Phase 32: Open Project CLI Tests PASSED");

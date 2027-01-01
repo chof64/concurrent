@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -132,21 +133,21 @@ describe("STTManager", () => {
     expect(fakeStt.lastLanguage).toBe("en");
   });
 
-  it("uses PASEO_VOICE_LANGUAGE over PASEO_DICTATION_LANGUAGE", async () => {
+  it("uses CONCURRENT_VOICE_LANGUAGE over CONCURRENT_DICTATION_LANGUAGE", async () => {
     const fakeStt = await transcribeWithResolvedVoiceLanguage({
       env: {
-        PASEO_VOICE_LANGUAGE: "pt",
-        PASEO_DICTATION_LANGUAGE: "es",
+        CONCURRENT_VOICE_LANGUAGE: "pt",
+        CONCURRENT_DICTATION_LANGUAGE: "es",
       } as NodeJS.ProcessEnv,
     });
 
     expect(fakeStt.lastLanguage).toBe("pt");
   });
 
-  it("uses PASEO_DICTATION_LANGUAGE when PASEO_VOICE_LANGUAGE is unset", async () => {
+  it("uses CONCURRENT_DICTATION_LANGUAGE when CONCURRENT_VOICE_LANGUAGE is unset", async () => {
     const fakeStt = await transcribeWithResolvedVoiceLanguage({
       env: {
-        PASEO_DICTATION_LANGUAGE: "pt",
+        CONCURRENT_DICTATION_LANGUAGE: "pt",
       } as NodeJS.ProcessEnv,
     });
 
@@ -156,8 +157,8 @@ describe("STTManager", () => {
   it("treats empty voice language env vars as unset", async () => {
     const fakeStt = await transcribeWithResolvedVoiceLanguage({
       env: {
-        PASEO_VOICE_LANGUAGE: "",
-        PASEO_DICTATION_LANGUAGE: "  ",
+        CONCURRENT_VOICE_LANGUAGE: "",
+        CONCURRENT_DICTATION_LANGUAGE: "  ",
       } as NodeJS.ProcessEnv,
     });
 
@@ -183,7 +184,7 @@ describe("STTManager", () => {
   it("uses env voice language over settings voice STT language", async () => {
     const fakeStt = await transcribeWithResolvedVoiceLanguage({
       env: {
-        PASEO_VOICE_LANGUAGE: "pt",
+        CONCURRENT_VOICE_LANGUAGE: "pt",
       } as NodeJS.ProcessEnv,
       persisted: {
         features: {
@@ -244,8 +245,8 @@ describe("STTManager", () => {
   });
 
   it("uses streaming segmentation for batch transcription and concatenates segment finals", async () => {
-    const original = process.env.PASEO_STT_BATCH_COMMIT_EVERY_SECONDS;
-    process.env.PASEO_STT_BATCH_COMMIT_EVERY_SECONDS = "1";
+    const original = process.env.CONCURRENT_STT_BATCH_COMMIT_EVERY_SECONDS;
+    process.env.CONCURRENT_STT_BATCH_COMMIT_EVERY_SECONDS = "1";
 
     try {
       const manager = new STTManager(
@@ -262,9 +263,9 @@ describe("STTManager", () => {
       expect(result.byteLength).toBe(threeSecondsPcm.length);
     } finally {
       if (original === undefined) {
-        delete process.env.PASEO_STT_BATCH_COMMIT_EVERY_SECONDS;
+        delete process.env.CONCURRENT_STT_BATCH_COMMIT_EVERY_SECONDS;
       } else {
-        process.env.PASEO_STT_BATCH_COMMIT_EVERY_SECONDS = original;
+        process.env.CONCURRENT_STT_BATCH_COMMIT_EVERY_SECONDS = original;
       }
     }
   });

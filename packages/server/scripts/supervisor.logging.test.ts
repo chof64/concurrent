@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -48,7 +49,7 @@ async function runSupervisorFixture(options: {
   }
   await writeFile(
     workerPath,
-    `process.send?.({ type: "paseo:ready", listen: "fixture", serverId: "srv_fixture" });\n${options.workerSource}`,
+    `process.send?.({ type: "concurrent:ready", listen: "fixture", serverId: "srv_fixture" });\n${options.workerSource}`,
   );
   await writeFile(
     runnerPath,
@@ -163,8 +164,8 @@ describe("supervisor durable logging", () => {
         },
       },
       {
-        PASEO_LOG_ROTATE_SIZE: "200m",
-        PASEO_LOG_ROTATE_COUNT: "12",
+        CONCURRENT_LOG_ROTATE_SIZE: "200m",
+        CONCURRENT_LOG_ROTATE_COUNT: "12",
       },
     );
 
@@ -180,8 +181,8 @@ describe("supervisor durable logging", () => {
       paseoHome,
       {},
       {
-        PASEO_LOG_ROTATE_SIZE: "50m",
-        PASEO_LOG_ROTATE_COUNT: "8",
+        CONCURRENT_LOG_ROTATE_SIZE: "50m",
+        CONCURRENT_LOG_ROTATE_COUNT: "8",
       },
     );
 
@@ -225,7 +226,7 @@ describe("supervisor durable logging", () => {
         process.stderr.write("first stderr line\\n");
         setTimeout(() => {
           process.stdout.write("later stdout line\\n");
-          process.send?.({ type: "paseo:shutdown", reason: "closed_output_probe" });
+          process.send?.({ type: "concurrent:shutdown", reason: "closed_output_probe" });
         }, 500);
         setInterval(() => {}, 1000);
       `,
@@ -258,7 +259,7 @@ describe("supervisor durable logging", () => {
         process.on("message", (message) => {
           if (message?.type === "paseo:graceful-shutdown") process.exit(0);
         });
-        process.send?.({ type: "paseo:shutdown", reason: "client_shutdown_rpc" });
+        process.send?.({ type: "concurrent:shutdown", reason: "client_shutdown_rpc" });
         setInterval(() => {}, 1000);
       `,
     });
@@ -293,7 +294,7 @@ describe("supervisor durable logging", () => {
           descendant.kill("SIGTERM");
         });
 
-        process.send?.({ type: "paseo:shutdown", reason: "descendant_cleanup_probe" });
+        process.send?.({ type: "concurrent:shutdown", reason: "descendant_cleanup_probe" });
         setInterval(() => {}, 1000);
       `,
     });
@@ -326,11 +327,11 @@ describe("supervisor durable logging", () => {
         if (!existsSync(marker)) {
           writeFileSync(marker, "started");
           setTimeout(() => {
-            process.send?.({ type: "paseo:shutdown", reason: "silent_worker_test_complete" });
+            process.send?.({ type: "concurrent:shutdown", reason: "silent_worker_test_complete" });
           }, 16_000);
           setInterval(() => {}, 1_000);
         } else {
-          process.send?.({ type: "paseo:shutdown", reason: "unexpected_silent_worker_restart" });
+          process.send?.({ type: "concurrent:shutdown", reason: "unexpected_silent_worker_restart" });
           setInterval(() => {}, 1_000);
         }
       `,
@@ -347,7 +348,7 @@ describe("supervisor durable logging", () => {
     const result = await runSupervisorFixture({
       timeoutMs: 15_000,
       workerSource: `
-          process.send?.({ type: "paseo:shutdown", reason: "stalled_worker_shutdown" });
+          process.send?.({ type: "concurrent:shutdown", reason: "stalled_worker_shutdown" });
           setInterval(() => {}, 1_000);
         `,
     });
@@ -384,7 +385,7 @@ describe("supervisor durable logging", () => {
             process.send?.({ type: "paseo:restart", reason: "stdio_descendant" });
             setInterval(() => {}, 1000);
           } else {
-            process.send?.({ type: "paseo:shutdown", reason: "stdio_restart_complete" });
+            process.send?.({ type: "concurrent:shutdown", reason: "stdio_restart_complete" });
             setInterval(() => {}, 1000);
           }
         `,
@@ -430,7 +431,7 @@ describe("supervisor durable logging", () => {
           const line = '{"level":30,"msg":"' + "x".repeat(1000) + '"}\\n';
           for (let i = 0; i < 200; i += 1) process.stdout.write(line);
           setTimeout(() => {
-            process.send?.({ type: "paseo:shutdown", reason: "log_write_failure_probe" });
+            process.send?.({ type: "concurrent:shutdown", reason: "log_write_failure_probe" });
           }, 1000);
           setInterval(() => {}, 1000);
         `,
@@ -456,7 +457,7 @@ describe("supervisor durable logging", () => {
           rmdirSync(process.argv[1].replace(/worker\\.mjs$/, "daemon.log"));
           process.stdout.write("line after daemon.log is writable\\n");
           setTimeout(() => {
-            process.send?.({ type: "paseo:shutdown", reason: "log_recovery_probe" });
+            process.send?.({ type: "concurrent:shutdown", reason: "log_recovery_probe" });
           }, 200);
         }, 500);
         setInterval(() => {}, 1000);
@@ -487,7 +488,7 @@ describe("supervisor durable logging", () => {
                 process.exit(0);
               }
             });
-            process.send?.({ type: "paseo:ready", listen: "fixture", serverId: "srv_sigint" });
+            process.send?.({ type: "concurrent:ready", listen: "fixture", serverId: "srv_sigint" });
             process.stdout.write("worker_ready\\n");
             setInterval(() => {}, 1_000);
           `,

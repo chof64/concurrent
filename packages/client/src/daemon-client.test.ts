@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, expectTypeOf, test, vi, onTestFinished } from "vitest";
@@ -138,6 +139,8 @@ function createMockTransport() {
             type: "status",
             payload: {
               status: "server_info",
+              protocolVersion: 2,
+              product: "concurrent",
               serverId: options?.serverId ?? `srv_test_${serverInfoOrdinal++}`,
               hostname: null,
               version: null,
@@ -695,6 +698,8 @@ class FakeDaemon {
           type: "status",
           payload: {
             status: "server_info",
+            protocolVersion: 2,
+            product: "concurrent",
             serverId: "srv_heartbeat_test",
             hostname: null,
             version: null,
@@ -727,6 +732,8 @@ class FakeDaemon {
           type: "status",
           payload: {
             status: "server_info",
+            protocolVersion: 2,
+            product: "concurrent",
             serverId: "srv_heartbeat_test",
             features: { binaryChunkingV1: true },
             hostname: null,
@@ -977,7 +984,7 @@ test("passes password as HTTP bearer header and WebSocket subprotocol", async ()
   expect(transportFactory).toHaveBeenCalledWith({
     url: "ws://test",
     headers: { Authorization: "Bearer shared-secret" },
-    protocols: ["paseo.bearer.shared-secret"],
+    protocols: ["concurrent.bearer.shared-secret"],
   });
 });
 
@@ -1283,6 +1290,54 @@ test("synthesizes helloRejection from legacy incompatible protocol close frame a
   expect(attempts).toBe(1);
 });
 
+test.each([
+  { name: "a Paseo daemon", serverInfo: { protocolVersion: 1, product: "paseo" } },
+  { name: "a daemon without a product tag", serverInfo: { protocolVersion: 1 } },
+  { name: "a daemon without a protocol version", serverInfo: { product: "concurrent" } },
+])("refuses to connect to $name", async ({ serverInfo }) => {
+  const mock = createMockTransport();
+  const client = new DaemonClient({
+    url: "ws://test",
+    clientId: "clsk_foreign_daemon",
+    reconnect: { enabled: false },
+    transportFactory: () => mock.transport,
+  });
+  clients.push(client);
+
+  const connectPromise = client.connect();
+  mock.triggerOpen({ skipServerInfo: true });
+  mock.triggerMessage(
+    wrapSessionMessage({
+      type: "status",
+      payload: { status: "server_info", serverId: "srv_foreign", ...serverInfo },
+    }),
+  );
+
+  await expect(connectPromise).rejects.toThrow(
+    "Incompatible daemon: this host is not running a compatible Concurrent daemon",
+  );
+});
+
+test("sends protocol version 2 with the Concurrent product tag in hello", async () => {
+  const mock = createMockTransport();
+  const client = new DaemonClient({
+    url: "ws://test",
+    clientId: "clsk_handshake_test",
+    reconnect: { enabled: false },
+    transportFactory: () => mock.transport,
+  });
+  clients.push(client);
+
+  const connected = client.connect();
+  mock.triggerOpen({ preserveSent: true });
+  await connected;
+  expect(JSON.parse(assertStr(mock.sent[0]))).toMatchObject({
+    type: "hello",
+    protocolVersion: 2,
+    product: "concurrent",
+  });
+});
+
 test("sends a password containing spaces in hello without an invalid WebSocket subprotocol", async () => {
   const mock = createMockTransport();
   const transportFactory = vi.fn(() => mock.transport);
@@ -1357,7 +1412,8 @@ test("advertises client capabilities in hello", async () => {
     type: "hello",
     clientId: "clsk_unit_test",
     clientType: "cli",
-    protocolVersion: 1,
+    protocolVersion: 2,
+    product: "concurrent",
     capabilities: {
       agent_active_turn_behaviors: true,
       all_providers: true,
@@ -5740,6 +5796,8 @@ test("WebSocket transport throws DAEMON_CONNECTION_LOST when closing or draining
       type: "status",
       payload: {
         status: "server_info",
+        protocolVersion: 2,
+        product: "concurrent",
         serverId: "srv_ws_close_test",
         hostname: null,
         version: null,
@@ -11700,6 +11758,8 @@ function serverInfoFrame(features: Record<string, boolean>): string {
     type: "status",
     payload: {
       status: "server_info",
+      protocolVersion: 2,
+      product: "concurrent",
       serverId: "srv_test",
       hostname: null,
       version: null,

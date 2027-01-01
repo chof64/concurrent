@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -10,24 +11,24 @@ import { setTimeout } from "node:timers/promises";
 // relaunches the app unfolded. Either way the shell redraws its prompt on attach.
 //
 // Preconditions: the app shows terminal TERMINAL_ID, idle at an empty shell prompt, against the
-// daemon at PASEO_HOST.
+// daemon at CONCURRENT_HOST.
 //
-//   PLATFORM=android TERMINAL_ID=511fd9f0 PASEO_HOST=localhost:6870 \
+//   PLATFORM=android TERMINAL_ID=511fd9f0 CONCURRENT_HOST=localhost:6870 \
 //     node e2e/mobile/terminal-rendering/reattach.mjs
 //
 // The client used to be sized after the replay arrived, so the shell's redraw landed on the
 // wrong rows in most trials. TRIALS sets how many reattaches to check.
 const platform = process.env.PLATFORM ?? "android";
-const appId = process.env.PASEO_TERMINAL_RENDERING_APP_ID ?? "sh.paseo.debug";
-const appUrl = process.env.PASEO_TERMINAL_RENDERING_APP_URL;
+const appId = process.env.CONCURRENT_TERMINAL_RENDERING_APP_ID ?? "sh.paseo.debug";
+const appUrl = process.env.CONCURRENT_TERMINAL_RENDERING_APP_URL;
 const terminalId = process.env.TERMINAL_ID;
-const host = process.env.PASEO_HOST;
+const host = process.env.CONCURRENT_HOST;
 const trials = Number(process.env.TRIALS ?? 5);
 const resize = process.env.RESIZE ?? "keyboard";
-const label = process.env.PASEO_TERMINAL_RENDERING_LABEL ?? "reattach";
+const label = process.env.CONCURRENT_TERMINAL_RENDERING_LABEL ?? "reattach";
 const session = process.env.AGENT_DEVICE_SESSION ?? `terminal-rendering-${platform}`;
 const artifacts = resolve(
-  process.env.PASEO_TERMINAL_RENDERING_ARTIFACTS ??
+  process.env.CONCURRENT_TERMINAL_RENDERING_ARTIFACTS ??
     resolve(homedir(), ".paseo/artifacts/terminal-rendering", platform),
   label,
 );
@@ -37,7 +38,7 @@ const env = {
     process.env.AGENT_DEVICE_STATE_DIR ??
     resolve(homedir(), ".paseo/artifacts/terminal-rendering/device-state"),
 };
-if (!terminalId || !host) throw new Error("Set TERMINAL_ID and PASEO_HOST");
+if (!terminalId || !host) throw new Error("Set TERMINAL_ID and CONCURRENT_HOST");
 mkdirSync(artifacts, { recursive: true });
 
 function ad(...args) {

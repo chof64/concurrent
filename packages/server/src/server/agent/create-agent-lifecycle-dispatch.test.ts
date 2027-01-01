@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -62,11 +63,11 @@ async function createUntrustedWorktreeFixture(slug: string, markerName: string) 
   });
   execFileSync("git", ["config", "user.name", "Paseo Test"], { cwd: repoDir, stdio: "pipe" });
   writeFileSync(
-    path.join(repoDir, "paseo.json"),
+    path.join(repoDir, "concurrent.json"),
     JSON.stringify({
       worktree: {
         teardown: [
-          `node -e "require('fs').writeFileSync(process.env.PASEO_SOURCE_CHECKOUT_PATH + '/${markerName}', 'ran')"`,
+          `node -e "require('fs').writeFileSync(process.env.CONCURRENT_SOURCE_CHECKOUT_PATH + '/${markerName}', 'ran')"`,
         ],
       },
     }),

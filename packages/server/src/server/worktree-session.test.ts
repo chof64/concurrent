@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -479,7 +480,7 @@ describe("create-agent worktree setup boundary", () => {
     const setupMarker = path.join(tempDir, "setup-ran");
     const emitted: SessionOutboundMessage[] = [];
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: [`node -e "require('fs').writeFileSync('${setupMarker}', 'ran')"`],
@@ -529,7 +530,7 @@ describe("create-agent worktree setup boundary", () => {
     const setupMarker = "setup-ran";
     const teardownMarker = "teardown-ran";
     const writeMarker = (name: string) =>
-      `node -e "require('fs').writeFileSync(require('path').join(process.env.PASEO_SOURCE_CHECKOUT_PATH, '${name}'), 'ran')"`;
+      `node -e "require('fs').writeFileSync(require('path').join(process.env.CONCURRENT_SOURCE_CHECKOUT_PATH, '${name}'), 'ran')"`;
     const { tempDir, repoDir } = createGitRepo({
       paseoConfig: {
         worktree: { setup: [writeMarker(setupMarker)], teardown: [writeMarker(teardownMarker)] },
@@ -645,15 +646,15 @@ describe("create-agent worktree setup boundary", () => {
     const setupMarker = path.join(tempDir, "setup-ran.txt");
     const setupScript = `node -e "require('fs').appendFileSync('${setupMarker.replace(/\\/g, "\\\\")}', process.cwd() + '\\n')"`;
     writeFileSync(
-      path.join(repoDir, "paseo.json"),
+      path.join(repoDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: [setupScript],
         },
       }),
     );
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
-    execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add paseo.json"], {
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
+    execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "add concurrent.json"], {
       cwd: repoDir,
       stdio: "pipe",
     });
@@ -825,7 +826,10 @@ function createGitRepo(options?: { paseoConfig?: Record<string, unknown> }) {
   execFileSync("git", ["config", "user.name", "Test"], { cwd: repoDir, stdio: "pipe" });
   writeFileSync(path.join(repoDir, "README.md"), "hello\n");
   if (options?.paseoConfig) {
-    writeFileSync(path.join(repoDir, "paseo.json"), JSON.stringify(options.paseoConfig, null, 2));
+    writeFileSync(
+      path.join(repoDir, "concurrent.json"),
+      JSON.stringify(options.paseoConfig, null, 2),
+    );
   }
   execFileSync("git", ["add", "."], { cwd: repoDir, stdio: "pipe" });
   execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "initial"], {
@@ -897,7 +901,7 @@ describe("runWorktreeSetupInBackground", () => {
       stdio: "pipe",
     });
     writeFileSync(
-      path.join(workspaceCwd, "paseo.json"),
+      path.join(workspaceCwd, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: [command],
@@ -1079,8 +1083,8 @@ describe("runWorktreeSetupInBackground", () => {
   test("keeps the workspace available and emits a failed snapshot when setup cannot start", async () => {
     const { tempDir, repoDir } = createGitRepo();
 
-    writeFileSync(path.join(repoDir, "paseo.json"), "{ invalid json\n");
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+    writeFileSync(path.join(repoDir, "concurrent.json"), "{ invalid json\n");
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
     execFileSync("git", ["-c", "commit.gpgsign=false", "commit", "-m", "broken config"], {
       cwd: repoDir,
       stdio: "pipe",
@@ -1144,7 +1148,7 @@ describe("runWorktreeSetupInBackground", () => {
       error: expect.stringMatching(/Failed to parse paseo\.json at .*paseo\.json/),
     });
     expect(existsSync(worktreePath)).toBe(true);
-    expect(existsSync(path.join(worktreePath, "paseo.json"))).toBe(true);
+    expect(existsSync(path.join(worktreePath, "concurrent.json"))).toBe(true);
     expect(emitWorkspaceUpdateForWorkspaceId).toHaveBeenCalledWith(workspaceId);
   });
 
@@ -1622,7 +1626,7 @@ describe("runWorktreeSetupInBackground", () => {
     execFileSync("git", ["init", "-b", "fork-branch"], { cwd: tempDir, stdio: "ignore" });
     const setupMarker = path.join(tempDir, "setup-ran");
     writeFileSync(
-      path.join(tempDir, "paseo.json"),
+      path.join(tempDir, "concurrent.json"),
       JSON.stringify({
         worktree: {
           setup: [`node -e "require('fs').writeFileSync('setup-ran', 'ran')"`],

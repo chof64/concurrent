@@ -168,8 +168,7 @@ export function buildSshArgs(target: SshTransportTarget): string[] {
 
 export { buildSshSpawnEnv, resolveSshFailureDetail };
 
-// COMPAT(paseoOwnerPipe): Paseo-era daemons publish `paseo-owner-*` pipes.
-const WINDOWS_OWNER_PIPE_PREFIXES = ["\\\\.\\pipe\\concurrent-owner-", "\\\\.\\pipe\\paseo-owner-"];
+const WINDOWS_OWNER_PIPE_PREFIXES = ["\\\\.\\pipe\\concurrent-owner-"];
 
 function isWindowsOwnerPipe(path: string): boolean {
   return WINDOWS_OWNER_PIPE_PREFIXES.some((prefix) => path.startsWith(prefix));

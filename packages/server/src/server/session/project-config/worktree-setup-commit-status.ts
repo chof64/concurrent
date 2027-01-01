@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import {
   PaseoConfigRawSchema,
@@ -60,7 +61,7 @@ async function readCommittedSetupFromGit(
   revision: string,
 ): Promise<readonly string[]> {
   try {
-    const { stdout } = await runGitCommand(["show", `${revision}:./paseo.json`], {
+    const { stdout } = await runGitCommand(["show", `${revision}:./concurrent.json`], {
       cwd: repoRoot,
       envOverlay: GIT_SHOW_ENV,
     });
@@ -114,7 +115,7 @@ async function resolveCommittedWorktreeSetup(repoRoot: string): Promise<readonly
 }
 
 /**
- * Compares the normalized `worktree.setup` commands in `currentConfig` against `HEAD:./paseo.json`.
+ * Compares the normalized `worktree.setup` commands in `currentConfig` against `HEAD:./concurrent.json`.
  */
 export async function hasUncommittedWorktreeSetupChanges(input: {
   repoRoot: string;

@@ -171,7 +171,7 @@ exports.default = async function afterPack(context) {
 
   let smokeTarget = null;
 
-  if (platform === "darwin" && process.env.PASEO_MAC_ADHOC_SIGN === "1") {
+  if (platform === "darwin" && process.env.CONCURRENT_MAC_ADHOC_SIGN === "1") {
     const appPath = path.join(context.appOutDir, `${EXECUTABLE_NAME}.app`);
     adhocSignMacApp(appPath);
     smokeTarget = appPath;
@@ -199,7 +199,7 @@ exports.default = async function afterPack(context) {
 exports.adhocSignMacApp = adhocSignMacApp;
 
 async function smokeUnpackedAppIfRequested(appOutDir) {
-  if (process.env.PASEO_DESKTOP_SMOKE !== "1") {
+  if (process.env.CONCURRENT_DESKTOP_SMOKE !== "1") {
     return;
   }
 

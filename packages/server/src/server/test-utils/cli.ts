@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { TestPaseoDaemon } from "./paseo-daemon.js";
@@ -33,10 +34,10 @@ export function runPaseoCli({ daemon, args, agentId, cwd }: CliOptions): Promise
         cwd,
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([key]) => !key.startsWith("PASEO_")),
+            Object.entries(process.env).filter(([key]) => !key.startsWith("CONCURRENT_")),
           ),
-          PASEO_AGENT_ID: agentId,
-          PASEO_HOME: daemon.paseoHome,
+          CONCURRENT_AGENT_ID: agentId,
+          CONCURRENT_HOME: daemon.paseoHome,
         },
         stdio: ["ignore", "pipe", "pipe"],
         timeout: 20_000,

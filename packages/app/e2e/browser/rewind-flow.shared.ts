@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -17,7 +18,8 @@ import {
   type RewindFlowProvider,
 } from "../support/helpers/rewind-flow";
 
-const FILE_PROMPT = "Use the Write tool to create ./qa.txt with the exact content: PASEO_QA_TOKEN";
+const FILE_PROMPT =
+  "Use the Write tool to create ./qa.txt with the exact content: CONCURRENT_QA_TOKEN";
 
 interface RewindFlowCase {
   provider: RewindFlowProvider;
@@ -61,7 +63,7 @@ export function defineRewindFlowSpec(input: RewindFlowCase): void {
         ]);
 
         await sendMessage(handle, FILE_PROMPT);
-        await assertFileContains(path.join(cwd, "qa.txt"), "PASEO_QA_TOKEN");
+        await assertFileContains(path.join(cwd, "qa.txt"), "CONCURRENT_QA_TOKEN");
         await assertChatTranscript(handle, [
           { role: "user", text: "hello" },
           { role: "assistant", text: /.+/ },

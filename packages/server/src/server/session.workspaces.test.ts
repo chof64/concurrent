@@ -5278,7 +5278,7 @@ test("project.remove.request keeps the project when disposal leaves a directory 
   mkdirSync(leftBehindPath, { recursive: true });
   execFileSync("git", ["init", "-b", "main"], { cwd: leftBehindPath, stdio: "pipe" });
   writeFileSync(
-    path.join(leftBehindPath, "paseo.json"),
+    path.join(leftBehindPath, "concurrent.json"),
     JSON.stringify({
       worktree: { teardown: ["node -e \"console.error('td-stuck'); process.exit(1)\""] },
     }),
@@ -12873,11 +12873,11 @@ test("fetch_workspaces_request pre-filters without building unrelated descriptor
   mkdirSync(targetDir, { recursive: true });
   mkdirSync(unrelatedDir, { recursive: true });
   writeFileSync(
-    path.join(targetDir, "paseo.json"),
+    path.join(targetDir, "concurrent.json"),
     JSON.stringify({ scripts: { dev: { command: "echo ok" } } }),
   );
-  // Make unrelated workspace's paseo.json invalid JSON so any read would log a parse failure.
-  writeFileSync(path.join(unrelatedDir, "paseo.json"), "{ invalid json");
+  // Make unrelated workspace's concurrent.json invalid JSON so any read would log a parse failure.
+  writeFileSync(path.join(unrelatedDir, "concurrent.json"), "{ invalid json");
 
   const workspaceRuntimeStore = createWorkspaceRuntimeStore();
   workspaceRuntimeStore.set(
@@ -13174,9 +13174,9 @@ test("fetch_workspaces_request ranks, counts totalCount, and slices before hydra
   mkdirSync(dirA, { recursive: true });
   mkdirSync(dirB, { recursive: true });
   mkdirSync(dirC, { recursive: true });
-  // Make dirB and dirC fail if their paseo.json were ever read during page-1 hydration.
-  writeFileSync(path.join(dirB, "paseo.json"), "{ invalid json");
-  writeFileSync(path.join(dirC, "paseo.json"), "{ invalid json");
+  // Make dirB and dirC fail if their concurrent.json were ever read during page-1 hydration.
+  writeFileSync(path.join(dirB, "concurrent.json"), "{ invalid json");
+  writeFileSync(path.join(dirC, "concurrent.json"), "{ invalid json");
 
   const project = createPersistedProjectRecord({
     projectId: "prj_slice",
@@ -13634,7 +13634,7 @@ function setupProjectlessSessionHarness() {
   };
 }
 
-test("managed_directory creation allocates $PASEO_HOME/workspaces/<id>, launches initial agent with empty cwd, and filters legacy clients", async () => {
+test("managed_directory creation allocates $CONCURRENT_HOME/workspaces/<id>, launches initial agent with empty cwd, and filters legacy clients", async () => {
   const {
     tempHome,
     projects,

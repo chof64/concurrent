@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -61,7 +62,7 @@ async function startApprovalTurn(): Promise<{
     { persistSession: false },
   );
   const { turnId } = await session.startTurn(
-    scriptedCall("shell", { command: "printf PASEO_PROBE", description: "Probe" }),
+    scriptedCall("shell", { command: "printf CONCURRENT_PROBE", description: "Probe" }),
   );
   await expect.poll(() => session.getPendingPermissions().length, { timeout: 30_000 }).toBe(1);
   return { session, turnId, requestId: session.getPendingPermissions()[0].id };

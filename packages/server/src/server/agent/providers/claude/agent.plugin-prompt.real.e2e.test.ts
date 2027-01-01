@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "vitest";
@@ -6,7 +7,7 @@ import { withTimeout } from "../../../../utils/promise-timeout.js";
 import type { AgentStreamEvent } from "../../agent-sdk-types.js";
 import { ClaudeAgentClient } from "./agent.js";
 
-const claudeBinary = process.env.PASEO_E2E_CLAUDE_PLUGIN_BIN;
+const claudeBinary = process.env.CONCURRENT_E2E_CLAUDE_PLUGIN_BIN;
 
 test.skipIf(!claudeBinary)("streams the prompt of a Claude plugin's idle turn", async () => {
   const artifacts = path.resolve("../../.artifacts");

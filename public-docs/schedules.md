@@ -90,7 +90,7 @@ concurrent heartbeat update <id> --cron "*/10 * * * *"
 concurrent heartbeat delete <id>
 ```
 
-Heartbeat CLI commands require `PASEO_AGENT_ID`, which Concurrent sets automatically inside agent sessions, and require a raw `--cron` expression.
+Heartbeat CLI commands require `CONCURRENT_AGENT_ID`, which Concurrent sets automatically inside agent sessions, and require a raw `--cron` expression.
 
 When targeting a remote daemon, prefix commands with `concurrent --host <target> schedule ...` and pass `--cwd` explicitly so the daemon does not assume your local working directory exists remotely.
 

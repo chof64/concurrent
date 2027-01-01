@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import {
   getRelativePathInsideRoot,
@@ -10,7 +11,7 @@ import { expandUserPath, resolvePathFromBase } from "./path-utils.js";
 export const DAEMON_STATE_ACCESS_MESSAGE = "Access to Paseo daemon state is not allowed";
 
 /**
- * Directories under `$PASEO_HOME` that hold user content clients read back:
+ * Directories under `$CONCURRENT_HOME` that hold user content clients read back:
  * pasted uploads, provider image outputs, desktop composer attachments,
  * agent-written plans that users open from chat links, and Paseo-managed
  * projectless workspace directories.
@@ -25,13 +26,13 @@ const USER_CONTENT_DIRECTORIES = [
 ];
 
 /**
- * Top-level secret directories under `$PASEO_HOME` refused for every client,
+ * Top-level secret directories under `$CONCURRENT_HOME` refused for every client,
  * including owners (e.g. terminal-worker holds per-worker secrets and sockets).
  */
 const SECRET_TOP_LEVEL_DIRECTORIES = new Set(["terminal-worker"]);
 
 /**
- * Top-level secret files under `$PASEO_HOME` refused for every client,
+ * Top-level secret files under `$CONCURRENT_HOME` refused for every client,
  * including owners. Stripping one optional leading dot and matching `<prefix>`
  * or `<prefix>.` covers atomic temporary files (`.daemon-keypair.json.<pid>.<id>`,
  * `local-credential.<id>.tmp`) and quarantine copies (`hub-relationship.invalid-*.json`).
@@ -70,7 +71,7 @@ export interface DaemonStateGuardOptions {
 }
 
 /**
- * Protects daemon state and secrets under `$PASEO_HOME` from client file
+ * Protects daemon state and secrets under `$CONCURRENT_HOME` from client file
  * operations.
  *
  * - Secret files and directories (credentials, keys, host links, terminal
@@ -80,7 +81,7 @@ export interface DaemonStateGuardOptions {
  *   refused for scoped principals, except for the managed worktrees root and
  *   user-content directories.
  * - Paths are compared after `..` and symlinks resolve, so a link from a
- *   workspace into `$PASEO_HOME` follows the same rule.
+ *   workspace into `$CONCURRENT_HOME` follows the same rule.
  */
 export class DaemonStateGuard {
   private readonly paseoHome: string;

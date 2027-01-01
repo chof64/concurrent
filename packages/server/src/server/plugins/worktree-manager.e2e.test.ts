@@ -110,7 +110,7 @@ if (command === "switch") {
 
 if (command === "remove") {
   const target = path.resolve(args.at(-1));
-  const keptRefs = execFileSync("git", ["for-each-ref", "--format=%(refname)", "refs/paseo/kept-commits"], {
+  const keptRefs = execFileSync("git", ["for-each-ref", "--format=%(refname)", "refs/concurrent/kept-commits"], {
     cwd,
     encoding: "utf8",
     stdio: "pipe",
@@ -269,7 +269,7 @@ export default function contribute(server) {
     expect(git(retriedAfterPath, ["branch", "--show-current"])).toBe("team/fail-after");
     expect(await readFile(path.join(retriedAfterPath, ".wt-hook-ran"), "utf8")).toBe("pre-start");
 
-    // Archive delegates removal to `wt remove` (run from repoRoot) AFTER Paseo writes refs/paseo/kept-commits/*.
+    // Archive delegates removal to `wt remove` (run from repoRoot) AFTER Concurrent writes refs/concurrent/kept-commits/*.
     const retained = await client.archiveWorkspace(workspaceId);
     expect(retained).toMatchObject({
       error: null,
@@ -1249,14 +1249,14 @@ while (!existsSync(${JSON.stringify(releaseTeardownMarker)})) {
 `,
   );
   await writeFile(
-    path.join(repository, "paseo.json"),
+    path.join(repository, "concurrent.json"),
     JSON.stringify({
       worktree: {
         teardown: [`node "${teardownScript}"`],
       },
     }),
   );
-  git(repository, ["add", "paseo.json"]);
+  git(repository, ["add", "concurrent.json"]);
   git(repository, ["commit", "-m", "add teardown hook"]);
 
   const daemon = await createTestPaseoDaemon();

@@ -94,7 +94,7 @@ import { areEquivalentPaths } from "../../utils/path.js";
 import { createTerminalManager, type TerminalManager } from "../../terminal/terminal-manager.js";
 import { startWorkerTerminalManager } from "../../terminal/worker-terminal-manager.js";
 import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
-import { PASEO_TOOL_NAMES } from "@getpaseo/protocol/paseo-tool-presentation/index";
+import { CONCURRENT_TOOL_NAMES } from "@getpaseo/protocol/paseo-tool-presentation/index";
 import { MutableDaemonConfigSchema, type AgentProfile } from "@getpaseo/protocol/messages";
 import type { DaemonConfigStore } from "../daemon-config-store.js";
 import type { BrowserToolsBroker, BrowserToolsExecuteInput } from "../browser-tools/broker.js";
@@ -1246,7 +1246,7 @@ describe("Paseo tool timeline presentation", () => {
 
     try {
       const { tools } = await client.listTools();
-      const cataloged = new Set<string>(PASEO_TOOL_NAMES);
+      const cataloged = new Set<string>(CONCURRENT_TOOL_NAMES);
       // speak renders as a voice message, not a tool call row.
       const uncataloged = tools
         .map((tool) => tool.name)
@@ -3001,16 +3001,16 @@ describe("create_agent MCP tool", () => {
         stdio: "pipe",
       });
       await writeFile(
-        join(repoDir, "paseo.json"),
+        join(repoDir, "concurrent.json"),
         JSON.stringify({
           worktree: {
             teardown: [
-              `node -e "require('fs').writeFileSync(process.env.PASEO_SOURCE_CHECKOUT_PATH + '/${markerName}', 'ran')"`,
+              `node -e "require('fs').writeFileSync(process.env.CONCURRENT_SOURCE_CHECKOUT_PATH + '/${markerName}', 'ran')"`,
             ],
           },
         }),
       );
-      execFileSync("git", ["add", "paseo.json"], { cwd: repoDir, stdio: "pipe" });
+      execFileSync("git", ["add", "concurrent.json"], { cwd: repoDir, stdio: "pipe" });
       execFileSync("git", ["commit", "-m", "init"], { cwd: repoDir, stdio: "pipe" });
       execFileSync("git", ["branch", "-M", "main"], { cwd: repoDir, stdio: "pipe" });
 

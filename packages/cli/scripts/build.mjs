@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Bundles @getpaseo/cli into thin ESM entrypoints plus lazy code-split command chunks.
 // Keeps @getpaseo/server's thin subpaths (daemon-files, compile-cache) bundled for cheap startup
 // while leaving @getpaseo/server and its heavy subpaths external so daemon spawning and heavy commands
@@ -58,7 +59,7 @@ export async function buildCli(options = {}) {
     ...(options.conditions ? { conditions: options.conditions } : {}),
     chunkNames: "chunks/[name]-[hash]",
     define: {
-      __PASEO_CLI_VERSION__: JSON.stringify(pkg.version),
+      __CONCURRENT_CLI_VERSION__: JSON.stringify(pkg.version),
     },
     external: [
       // Optional native addons probed by `ws` at runtime.

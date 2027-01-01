@@ -9,8 +9,7 @@
     "directory": "packages/cli"
   },
   "bin": {
-    "concurrent": "bin/concurrent",
-    "paseo": "bin/paseo"
+    "concurrent": "bin/concurrent"
   },
   "files": [
     "bin",

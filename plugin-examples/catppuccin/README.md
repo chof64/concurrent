@@ -1,3 +1,5 @@
+<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+
 # Catppuccin plugin example
 
 This example adds **Catppuccin Mocha** to Settings → Appearance. Paseo ships Catppuccin as a
@@ -6,7 +8,7 @@ syntax-highlight theme; this contributes it as an app theme.
 A theme is client data, so the whole plugin is one `addTheme` call in `index.client.ts` and has no
 server entry or subprocess.
 
-Register it in `$PASEO_HOME/config.json`:
+Register it in `$CONCURRENT_HOME/config.json`:
 
 ```json
 {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { expect, type Page } from "@playwright/test";
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import type { LocalElixirRelay } from "./local-elixir-relay";
@@ -50,7 +51,10 @@ export async function connectDaemonWebAppOnlyThroughRelay(
     const html = await response.text();
     await route.fulfill({
       response,
-      body: html.replace(/<script>window\.__PASEO_INITIAL_DAEMON_CONNECTION__=.*?<\/script>/, ""),
+      body: html.replace(
+        /<script>window\.__CONCURRENT_INITIAL_DAEMON_CONNECTION__=.*?<\/script>/,
+        "",
+      ),
     });
   });
   await page.addInitScript(

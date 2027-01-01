@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { View } from "react-native";
@@ -1393,12 +1394,12 @@ describe("AgentStreamView history row renders", () => {
         answers: { observeAccessAccounts },
       }),
     });
-    globalThis.__PASEO_RENDER_PROFILE_ENABLED__ = true;
-    globalThis.__PASEO_RENDER_PROFILE_REASONS__ = {};
+    globalThis.__CONCURRENT_RENDER_PROFILE_ENABLED__ = true;
+    globalThis.__CONCURRENT_RENDER_PROFILE_REASONS__ = {};
     // Runs after the stream is unmounted.
     return () => {
-      globalThis.__PASEO_RENDER_PROFILE_ENABLED__ = false;
-      globalThis.__PASEO_RENDER_PROFILE_REASONS__ = {};
+      globalThis.__CONCURRENT_RENDER_PROFILE_ENABLED__ = false;
+      globalThis.__CONCURRENT_RENDER_PROFILE_REASONS__ = {};
       hostRuntime.dispose();
       useSessionStore.getState().clearSession(HOST);
     };
@@ -1406,7 +1407,9 @@ describe("AgentStreamView history row renders", () => {
 
   /** How many times a prompt's row has rendered. */
   function promptRowRenders(): number {
-    return globalThis.__PASEO_RENDER_PROFILE_REASONS__?.["StreamRow:user_message"]?.render ?? 0;
+    return (
+      globalThis.__CONCURRENT_RENDER_PROFILE_REASONS__?.["StreamRow:user_message"]?.render ?? 0
+    );
   }
 
   function thread(history: StreamItem[], head: StreamItem[]): AgentStreamViewProps {

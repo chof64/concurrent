@@ -39,7 +39,7 @@ Use `agents.providers.<id>.paseoTools` when different provider configurations sh
 
 ```json
 {
-  "$schema": "https://paseo.sh/schemas/paseo.config.v1.json",
+  "$schema": "https://raw.githubusercontent.com/chof64/concurrent/main/packages/website/public/schemas/concurrent.config.v1.json",
   "version": 1,
   "daemon": {
     "tools": {
@@ -135,9 +135,9 @@ For Claude Code with a Bearer token:
 claude mcp add --transport http paseo http://127.0.0.1:6777/mcp --header 'Authorization: Bearer <token>'
 ```
 
-For Codex, store the token in an environment variable so it stays out of `config.toml` (also add `PASEO_MCP_TOKEN` to your shell profile):
+For Codex, store the token in an environment variable so it stays out of `config.toml` (also add `CONCURRENT_MCP_TOKEN` to your shell profile):
 
 ```bash
-export PASEO_MCP_TOKEN='<token>'
-codex mcp add paseo --url http://127.0.0.1:6777/mcp --bearer-token-env-var PASEO_MCP_TOKEN
+export CONCURRENT_MCP_TOKEN='<token>'
+codex mcp add paseo --url http://127.0.0.1:6777/mcp --bearer-token-env-var CONCURRENT_MCP_TOKEN
 ```

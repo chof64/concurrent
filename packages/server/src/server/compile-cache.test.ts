@@ -22,7 +22,7 @@ function enableInNewProcess(paseoHome: string, modulePath = MODULE_PATH) {
     import { execFileSync } from "node:child_process";
     import { getCompileCacheDir } from "node:module";
     const { enableCompileCache } = await import(${JSON.stringify(pathToFileURL(modulePath).href)});
-    enableCompileCache({ PASEO_HOME: ${JSON.stringify(paseoHome)} });
+    enableCompileCache({ CONCURRENT_HOME: ${JSON.stringify(paseoHome)} });
     const childSees = execFileSync(process.execPath, ["-p", "process.env.NODE_COMPILE_CACHE ?? ''"], {
       encoding: "utf8",
     }).trim();
@@ -91,7 +91,7 @@ test("leaves the cache off on Windows and schedules no write", async () => {
     flushCompileCache: () => {},
   };
 
-  enableCompileCache({ PASEO_HOME: home }, runtime, { platform: "win32" });
+  enableCompileCache({ CONCURRENT_HOME: home }, runtime, { platform: "win32" });
   flushCompileCacheAfterReady(runtime, { platform: "win32" });
 
   expect(enabled).toBe(false);
@@ -112,7 +112,7 @@ test("starts on a Node without a compile cache", async () => {
   await mkdir(path.join(home, "cache"));
   vi.useFakeTimers();
 
-  enableCompileCache({ PASEO_HOME: home }, {});
+  enableCompileCache({ CONCURRENT_HOME: home }, {});
   flushCompileCacheAfterReady({});
 
   expect(() => vi.runAllTimers()).not.toThrow();

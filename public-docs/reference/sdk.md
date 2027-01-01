@@ -388,7 +388,7 @@ Workspace handles expose:
 | `subscribe(handler)`                     | Unsubscribe function                    | Local listener filtering workspace-directory updates to this ID.                                       |
 | `clearAttention(options?)`               | `Promise<void>`                         | Clears the attention state of the workspace's agents.                                                  |
 | `markUnread(options?)`                   | `Promise<void>`                         | Marks the most recently updated read agent unread. Rejects when there is none.                         |
-| `scripts`                                | `PaseoWorkspaceScriptsHandle`           | Scripts and services from `paseo.json`. See [Workspace scripts](#workspace-scripts).                   |
+| `scripts`                                | `PaseoWorkspaceScriptsHandle`           | Scripts and services from `concurrent.json`. See [Workspace scripts](#workspace-scripts).              |
 | `inspectRecovery(options?)`              | `Promise<PaseoWorkspaceRecoveryState>`  | Says whether an archived workspace can be restored.                                                    |
 | `restore(options?)`                      | `Promise<void>`                         | Restores an archived workspace. Waits without a deadline unless `timeoutMs` is set.                    |
 

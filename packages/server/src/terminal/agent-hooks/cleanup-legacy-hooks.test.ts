@@ -20,7 +20,7 @@ const LEGACY_OPENCODE_V1 = [
   "}",
   "",
   "function runPaseoHook(event) {",
-  "  if (!process.env.PASEO_TERMINAL_ID) return;",
+  "  if (!process.env.CONCURRENT_TERMINAL_ID) return;",
   "  try {",
   '    const child = Bun.spawn(["paseo", "hooks", "opencode", event], {',
   '      stdin: "ignore",',
@@ -67,7 +67,7 @@ const LEGACY_OPENCODE_V2 = [
   "let pendingHook = Promise.resolve();",
   "",
   "function runPaseoHook(event) {",
-  "  if (!process.env.PASEO_TERMINAL_ID) return;",
+  "  if (!process.env.CONCURRENT_TERMINAL_ID) return;",
   "  pendingHook = pendingHook.then(async () => {",
   "    try {",
   '      const child = Bun.spawn(["paseo", "hooks", "opencode", event], {',
@@ -131,7 +131,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks claude UserPromptSubmit; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks claude UserPromptSubmit; fi',
                 timeout: 10,
               },
             ],
@@ -144,7 +144,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  '[ -n "$PASEO_TERMINAL_ID" ] && "${PASEO_HOOK_CLI:-paseo}" hooks claude Stop',
+                  '[ -n "$CONCURRENT_TERMINAL_ID" ] && "${CONCURRENT_HOOK_CLI:-paseo}" hooks claude Stop',
                 timeout: 10,
               },
             ],
@@ -169,9 +169,9 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks codex Stop; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks codex Stop; fi',
                 commandWindows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
+                  'if defined CONCURRENT_TERMINAL_ID (if defined CONCURRENT_HOOK_CLI ("%CONCURRENT_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
                 timeout: 10,
               },
             ],
@@ -188,7 +188,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command_windows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex PermissionRequest) else (concurrent hooks codex PermissionRequest))',
+                  'if defined CONCURRENT_TERMINAL_ID (if defined CONCURRENT_HOOK_CLI ("%CONCURRENT_HOOK_CLI%" hooks codex PermissionRequest) else (concurrent hooks codex PermissionRequest))',
               },
             ],
           },
@@ -243,7 +243,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  'echo before && if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks claude Stop; fi',
+                  'echo before && if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks claude Stop; fi',
               },
             ],
           },
@@ -260,7 +260,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks codex Stop; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks codex Stop; fi',
                 commandWindows: "notify-me.exe",
               },
             ],
@@ -272,7 +272,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
                 type: "command",
                 command: "echo custom-posix",
                 commandWindows:
-                  'if defined PASEO_TERMINAL_ID (if defined PASEO_HOOK_CLI ("%PASEO_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
+                  'if defined CONCURRENT_TERMINAL_ID (if defined CONCURRENT_HOOK_CLI ("%CONCURRENT_HOOK_CLI%" hooks codex Stop) else (concurrent hooks codex Stop)) else (exit /b 0)',
               },
             ],
           },
@@ -304,7 +304,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
               {
                 type: "command",
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks claude Stop; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks claude Stop; fi',
               },
             ],
           },
@@ -362,7 +362,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
             hooks: [
               {
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks claude Stop; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks claude Stop; fi',
               },
             ],
           },
@@ -378,7 +378,7 @@ describe("cleanupLegacyTerminalAgentHooks", () => {
             hooks: [
               {
                 command:
-                  'if [ -n "$PASEO_TERMINAL_ID" ]; then "${PASEO_HOOK_CLI:-paseo}" hooks codex Stop; fi',
+                  'if [ -n "$CONCURRENT_TERMINAL_ID" ]; then "${CONCURRENT_HOOK_CLI:-paseo}" hooks codex Stop; fi',
               },
             ],
           },

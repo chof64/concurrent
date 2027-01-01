@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { startLocalRelayBridge } from "../../../../server/src/server/test-utils/local-relay";
 import { onAppUnderTest } from "./host-confirmation";
 import {
@@ -14,7 +15,7 @@ export async function startRelayHost(serverId: string, options: { password?: str
   let relay = await startLocalRelayBridge();
   const port = relay.port;
   const daemon = await startIsolatedHostDaemon(serverId, {
-    environment: options.password ? { PASEO_PASSWORD: options.password } : undefined,
+    environment: options.password ? { CONCURRENT_PASSWORD: options.password } : undefined,
     mutableRelay: { enabled: true, endpoint: `127.0.0.1:${port}` },
   }).catch(async (error: unknown) => {
     await relay.close();

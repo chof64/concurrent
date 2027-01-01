@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { access, mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -110,7 +111,7 @@ async function saveAttachments(): Promise<{ uploadedImage: string; generatedImag
     mimeType: "image/png",
     bytes: PNG,
   });
-  vi.stubEnv("PASEO_HOME", daemon.paseoHome);
+  vi.stubEnv("CONCURRENT_HOME", daemon.paseoHome);
   const generated = await materializeProviderImage({
     data: PNG.toString("base64"),
     mimeType: "image/png",

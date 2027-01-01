@@ -44,7 +44,7 @@ describe("Hub commands", () => {
       },
     });
     connect?.outputHelp();
-    assert.match(help, /active stored login.*https:\/\/hub\.paseo\.sh/u);
+    assert.match(help, /active stored login.*https:\/\/hub\.concurrent\.invalid/u);
   });
 
   it("login stores the durable credential and marks its normalized origin active", async () => {
@@ -90,11 +90,11 @@ describe("Hub commands", () => {
     );
 
     assert.deepEqual(events, [
-      "progress:Logging in to https://hub.paseo.sh",
-      "authorize:https://hub.paseo.sh",
+      "progress:Logging in to https://hub.concurrent.invalid",
+      "authorize:https://hub.concurrent.invalid",
       "progress:Logged in",
     ]);
-    assert.equal(result.data.origin, "https://hub.paseo.sh");
+    assert.equal(result.data.origin, "https://hub.concurrent.invalid");
   });
 
   it("interactive login continues through the injected daemon and Hub guidance coordinator", async () => {
@@ -317,7 +317,7 @@ describe("Hub commands", () => {
   it("connect without authority reports the hosted destination and contacts nothing", async () => {
     const progress: string[] = [];
     const credentials = new MemoryCredentials();
-    const daemon = new FakeDaemonConnection(new FakeDaemon("https://hub.paseo.sh"));
+    const daemon = new FakeDaemonConnection(new FakeDaemon("https://hub.concurrent.invalid"));
     let hubRequests = 0;
 
     await assert.rejects(
@@ -340,11 +340,11 @@ describe("Hub commands", () => {
       {
         code: "HUB_API_KEY_REQUIRED",
         message:
-          "No stored Hub login matches https://hub.paseo.sh. Run `concurrent hub login https://hub.paseo.sh`, pass --api-key <secret>, or set CONCURRENT_HUB_API_KEY.",
+          "No stored Hub login matches https://hub.concurrent.invalid. Run `concurrent hub login https://hub.concurrent.invalid`, pass --api-key <secret>, or set CONCURRENT_HUB_API_KEY.",
       },
     );
 
-    assert.deepEqual(progress, ["Connecting this daemon to https://hub.paseo.sh"]);
+    assert.deepEqual(progress, ["Connecting this daemon to https://hub.concurrent.invalid"]);
     assert.equal(hubRequests, 0);
     assert.equal(daemon.connectionCount, 0);
   });
@@ -358,7 +358,7 @@ describe("Hub commands", () => {
     const result = await runHubProjects(
       { hub: "https://explicit.test", apiKey: "explicit-secret", json: true },
       {
-        env: { PASEO_HUB_URL: "https://env.test", PASEO_HUB_API_KEY: "env-secret" },
+        env: { CONCURRENT_HUB_URL: "https://env.test", CONCURRENT_HUB_API_KEY: "env-secret" },
         credentials,
         hub: {
           listProjects: async (origin, credential) => {

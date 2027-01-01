@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -623,12 +624,12 @@ async function startRestartDaemon(input: {
     cwd: serverDir,
     env: withDisabledE2ESpeechEnv({
       ...createIsolatedTestDaemonEnv(process.env, daemonHome),
-      PASEO_HOME: input.paseoHome,
-      PASEO_SERVER_ID: RESTART_SERVER_ID,
-      PASEO_LISTEN: `127.0.0.1:${port}`,
-      PASEO_CORS_ORIGINS: input.origin,
-      PASEO_RELAY_ENABLED: "0",
-      PASEO_NODE_ENV: "development",
+      CONCURRENT_HOME: input.paseoHome,
+      CONCURRENT_SERVER_ID: RESTART_SERVER_ID,
+      CONCURRENT_LISTEN: `127.0.0.1:${port}`,
+      CONCURRENT_CORS_ORIGINS: input.origin,
+      CONCURRENT_RELAY_ENABLED: "0",
+      CONCURRENT_NODE_ENV: "development",
       NODE_ENV: "development",
     }),
     stdio: ["ignore", "ignore", "pipe"],

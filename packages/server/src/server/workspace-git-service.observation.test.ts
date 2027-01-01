@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createWorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -314,7 +315,7 @@ describe("WorkspaceGitService metadata watch scoping", () => {
         ["refs/heads/feat-a", "111"],
         ["refs/heads/feat-b", "222"],
         ["refs/remotes/origin/main", "333"],
-        ["refs/paseo/kept-commits/k1", "444"],
+        ["refs/concurrent/kept-commits/k1", "444"],
       ]);
 
     const getCheckoutSnapshotFacts = vi.fn(async (cwd: string) => ({
@@ -421,7 +422,7 @@ describe("WorkspaceGitService metadata watch scoping", () => {
       "refs/heads/feat-a\u0000111",
       "refs/heads/feat-b\u0000222",
       "refs/remotes/origin/main\u0000333",
-      "refs/paseo/kept-commits/k1\u0000444",
+      "refs/concurrent/kept-commits/k1\u0000444",
     ].join("\n");
     const { watcher, service, getCheckoutSnapshotFacts, getCheckoutRefDerivedState, runGitFetch } =
       setupTwoWorktreeRepo({
@@ -435,7 +436,7 @@ describe("WorkspaceGitService metadata watch scoping", () => {
     getCheckoutSnapshotFacts.mockClear();
     getCheckoutRefDerivedState.mockClear();
 
-    // Remove only refs/paseo/kept-commits/k1 (active branch and remote refs unchanged).
+    // Remove only refs/concurrent/kept-commits/k1 (active branch and remote refs unchanged).
     forEachRefStdout = [
       "refs/heads/feat-a\u0000111",
       "refs/heads/feat-b\u0000222",

@@ -1,5 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { TerminalCell } from "@getpaseo/protocol/messages";
-import { PASEO_TERMINAL_STYLE_FLAGS } from "../../../modules/paseo-terminal/contract";
+import { CONCURRENT_TERMINAL_STYLE_FLAGS } from "../../../modules/paseo-terminal/contract";
 import type { TerminalTheme } from "../../components/terminal-emulator-contract";
 import { resolveTerminalThemeColors } from "../terminal-colors";
 
@@ -79,11 +80,11 @@ function resolveColor(input: {
 
 function cellFlags(cell: TerminalCell): number {
   let flags = 0;
-  if (cell.bold) flags |= PASEO_TERMINAL_STYLE_FLAGS.bold;
-  if (cell.italic) flags |= PASEO_TERMINAL_STYLE_FLAGS.italic;
-  if (cell.underline) flags |= PASEO_TERMINAL_STYLE_FLAGS.underline;
-  if (cell.strikethrough) flags |= PASEO_TERMINAL_STYLE_FLAGS.strikethrough;
-  if (cell.dim) flags |= PASEO_TERMINAL_STYLE_FLAGS.dim;
+  if (cell.bold) flags |= CONCURRENT_TERMINAL_STYLE_FLAGS.bold;
+  if (cell.italic) flags |= CONCURRENT_TERMINAL_STYLE_FLAGS.italic;
+  if (cell.underline) flags |= CONCURRENT_TERMINAL_STYLE_FLAGS.underline;
+  if (cell.strikethrough) flags |= CONCURRENT_TERMINAL_STYLE_FLAGS.strikethrough;
+  if (cell.dim) flags |= CONCURRENT_TERMINAL_STYLE_FLAGS.dim;
   return flags;
 }
 

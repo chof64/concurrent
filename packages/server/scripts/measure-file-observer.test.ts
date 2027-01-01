@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -31,18 +32,18 @@ test.skipIf(process.platform !== "linux").each(["healthy", "directory-churn"])(
           env: {
             ...process.env,
             TMPDIR: temporaryRoot,
-            PASEO_WATCH_BENCH_MODE: mode,
-            PASEO_WATCH_BENCH_ROOTS: "1",
-            PASEO_WATCH_BENCH_DIRS: "10",
-            PASEO_WATCH_BENCH_PREEXISTING_FILES: "40000",
-            PASEO_WATCH_BENCH_IGNORED_FILES: "1",
-            PASEO_WATCH_BENCH_EDITS: "1",
-            PASEO_WATCH_BENCH_SUSTAINED_EDITS: "1",
-            PASEO_WATCH_BENCH_SUSTAINED_INTERVAL_MS: "1",
-            PASEO_WATCH_BENCH_CHURN_DIRECTORIES: "10",
-            PASEO_WATCH_BENCH_CHURN_FILES_PER_DIRECTORY: "4000",
-            PASEO_WATCH_BENCH_CHURN_ROUNDS: "1",
-            PASEO_WATCH_BENCH_CHURN_DIRECTORIES_PER_ROUND: "2",
+            CONCURRENT_WATCH_BENCH_MODE: mode,
+            CONCURRENT_WATCH_BENCH_ROOTS: "1",
+            CONCURRENT_WATCH_BENCH_DIRS: "10",
+            CONCURRENT_WATCH_BENCH_PREEXISTING_FILES: "40000",
+            CONCURRENT_WATCH_BENCH_IGNORED_FILES: "1",
+            CONCURRENT_WATCH_BENCH_EDITS: "1",
+            CONCURRENT_WATCH_BENCH_SUSTAINED_EDITS: "1",
+            CONCURRENT_WATCH_BENCH_SUSTAINED_INTERVAL_MS: "1",
+            CONCURRENT_WATCH_BENCH_CHURN_DIRECTORIES: "10",
+            CONCURRENT_WATCH_BENCH_CHURN_FILES_PER_DIRECTORY: "4000",
+            CONCURRENT_WATCH_BENCH_CHURN_ROUNDS: "1",
+            CONCURRENT_WATCH_BENCH_CHURN_DIRECTORIES_PER_ROUND: "2",
           },
         },
       );

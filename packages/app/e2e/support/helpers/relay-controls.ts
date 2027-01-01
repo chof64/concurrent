@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createHostClient } from "@getpaseo/client/node";
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import { expect, type Page } from "@playwright/test";
@@ -146,7 +147,7 @@ export async function expectPairingLinkUses(
 
 /** A phone that opened the host's pairing link, connected through its relay. */
 export async function connectPhoneOverRelay(daemon: IsolatedHostDaemon, name: string) {
-  const link = new URL(await pairingLinkFor(daemon), "https://app.paseo.sh");
+  const link = new URL(await pairingLinkFor(daemon), "https://app.concurrent.invalid");
   const phone = createHostClient(link.href, {
     clientId: `cid_e2e_relay_${name}`,
     clientType: "mobile",

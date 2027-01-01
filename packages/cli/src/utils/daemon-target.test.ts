@@ -10,7 +10,7 @@ import {
   shouldAttachCliDeviceKeyStore,
 } from "./client.js";
 test("explicit selectors win over both environment selectors", () => {
-  const env = { PASEO_HOME: "/tmp/a", PASEO_HOST: "unused:12345" };
+  const env = { CONCURRENT_HOME: "/tmp/a", CONCURRENT_HOST: "unused:12345" };
   expect(selectDaemonTarget({ home: "/tmp/b" }, env)).toEqual({ kind: "instance", home: "/tmp/b" });
   expect(selectDaemonTarget({ host: "chosen:23456" }, env)).toEqual({
     kind: "endpoint",
@@ -29,47 +29,35 @@ test("slow relay connections get the full handshake budget, including status pro
   expect(defaultConnectTimeout(direct, 1_500)).toBe(1_500);
 });
 
-test("endpoint connections resolve local credentials from PASEO_HOME", () => {
+test("endpoint connections resolve local credentials from CONCURRENT_HOME", () => {
   expect(
     resolveClientPaseoHome(
       { kind: "endpoint", host: "localhost:6767" },
-      { PASEO_HOME: "/tmp/custom-home" },
+      { CONCURRENT_HOME: "/tmp/custom-home" },
     ),
   ).toBe("/tmp/custom-home");
 });
 
-test("CONCURRENT_* selectors win over legacy PASEO_* selectors", () => {
-  expect(
-    selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/c-home", PASEO_HOME: "/tmp/p-home" }),
-  ).toEqual({ kind: "instance", home: "/tmp/c-home" });
-  expect(
-    selectDaemonTarget({}, { CONCURRENT_HOST: "chosen:23456", PASEO_HOST: "unused:12345" }),
-  ).toEqual({ kind: "endpoint", host: "chosen:23456" });
+test("ignores Paseo PASEO_* selectors", () => {
+  expect(selectDaemonTarget({}, { PASEO_HOME: "/tmp/p-home" })).toEqual(selectDaemonTarget({}, {}));
+  expect(selectDaemonTarget({}, { PASEO_HOST: "unused:12345" })).toEqual(
+    selectDaemonTarget({}, {}),
+  );
 });
 
 test("ambiguous environment selectors name the variables actually set", () => {
   expect(() =>
     selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/a", CONCURRENT_HOST: "unused:12345" }),
   ).toThrow("CONCURRENT_HOME and CONCURRENT_HOST are both set");
-  expect(() =>
-    selectDaemonTarget({}, { PASEO_HOME: "/tmp/a", PASEO_HOST: "unused:12345" }),
-  ).toThrow("PASEO_HOME and PASEO_HOST are both set");
-  expect(() =>
-    selectDaemonTarget(
-      {},
-      {
-        CONCURRENT_HOME: "/tmp/a",
-        PASEO_HOME: "/tmp/b",
-        CONCURRENT_HOST: "chosen:23456",
-        PASEO_HOST: "unused:12345",
-      },
-    ),
-  ).toThrow("CONCURRENT_HOME/PASEO_HOME and CONCURRENT_HOST/PASEO_HOST are both set");
+  // A Paseo PASEO_HOST does not make a CONCURRENT_HOME ambiguous.
+  expect(selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/a", PASEO_HOST: "unused:12345" })).toEqual(
+    { kind: "instance", home: "/tmp/a" },
+  );
 });
 
 test("local operations ignore routing environment but reject an explicit endpoint", () => {
   expect(
-    selectDaemonTarget({}, { PASEO_HOME: "/tmp/b", PASEO_HOST: "unused:12345" }, true),
+    selectDaemonTarget({}, { CONCURRENT_HOME: "/tmp/b", CONCURRENT_HOST: "unused:12345" }, true),
   ).toEqual({ kind: "instance", home: "/tmp/b" });
   expect(() => selectDaemonTarget({ host: "chosen:23456" }, {}, true)).toThrow();
 });
@@ -102,6 +90,7 @@ test("endpoint descriptions redact pairing material and credentials", () => {
 test("a pairing offer without a URL prefix still redacts its key", () => {
   const offer = {
     v: 2,
+    product: "concurrent",
     serverId: "srv_example",
     daemonPublicKeyB64: "example-secret",
     relay: { endpoint: "localhost:6767", useTls: false },

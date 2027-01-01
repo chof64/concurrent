@@ -1,7 +1,8 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Browser compatibility tests run a real daemon in a separate Node runtime.
 //
 // argv: <daemonVersion> [port] [paseoHomeRoot]
-// env: PASEO_PLUGIN_REGISTRY, read as the real daemon reads it.
+// env: CONCURRENT_PLUGIN_REGISTRY, read as the real daemon reads it.
 // A fixed port and a caller-owned home let a test stop this daemon and start a
 // replacement under the same endpoint and serverId.
 import path from "node:path";
@@ -25,7 +26,7 @@ const daemon = await createTestPaseoDaemon({
       }
     : {}),
   pluginsEnabled: true,
-  pluginRegistryUrl: process.env.PASEO_PLUGIN_REGISTRY,
+  pluginRegistryUrl: process.env.CONCURRENT_PLUGIN_REGISTRY,
   mcpEnabled: false,
   corsAllowedOrigins: ["*"],
 });

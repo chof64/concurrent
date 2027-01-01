@@ -103,7 +103,7 @@ Concurrent validates the references without opening local assets or fetching URL
 
 Unknown top-level fields are ignored. Known fields still validate, and unknown keys inside
 `requirements` are rejected so a misspelled constraint cannot silently skip a compatibility check.
-Manifests using `name`, `icon`, or `media` require Paseo 0.11.0 or later; older daemons reject
+Manifests using `name`, `icon`, or `media` require Concurrent 0.11.0 or later; older daemons reject
 these fields during installation.
 
 ### Requirements
@@ -348,7 +348,9 @@ Use `ExternalLink` to open documentation outside Concurrent:
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 
 export function DocumentationLink() {
-  return <ExternalLink href="https://paseo.sh/docs">Open documentation</ExternalLink>;
+  return (
+    <ExternalLink href="https://github.com/chof64/concurrent">Open documentation</ExternalLink>
+  );
 }
 ```
 
@@ -359,7 +361,7 @@ The component has accessible link semantics and uses the same opener as
 import { openExternalUrl } from "@getpaseo/plugin/client";
 
 export async function openDocumentation() {
-  await openExternalUrl("https://paseo.sh/docs");
+  await openExternalUrl("https://github.com/chof64/concurrent");
 }
 ```
 
@@ -371,17 +373,17 @@ Call the function directly from a user interaction so the browser permits a new 
 | Browser web   | New tab with `noopener,noreferrer`; browser handles custom schemes | `undefined`                                      |
 | iOS / Android | OS URL handler for HTTP(S); consent sheet for custom app schemes   | `undefined`                                      |
 
-Navigable `paseo://` links (such as `paseo://h/<serverId>/agent/<agentId>`) navigate inside Concurrent on every platform instead of bouncing out to the OS.
+Navigable `concurrent://` links (such as `concurrent://h/<serverId>/agent/<agentId>`) navigate inside Concurrent on every platform instead of bouncing out to the OS.
 
 #### ExternalLink props
 
-| Prop                            | Required | Behavior / default                                                         |
-| ------------------------------- | -------- | -------------------------------------------------------------------------- |
-| `href: string`                  | Yes      | Destination URL (HTTP(S), custom app scheme, or navigable `paseo://` link) |
-| `children: ReactNode`           | Yes      | Link text or inline React Native content                                   |
-| `accessibilityLabel: string`    | No       | Overrides the accessible name derived from the content                     |
-| `testID: string`                | No       | Test identifier; unset by default                                          |
-| `onError(error: unknown): void` | No       | Receives opening errors; defaults to logging them                          |
+| Prop                            | Required | Behavior / default                                                              |
+| ------------------------------- | -------- | ------------------------------------------------------------------------------- |
+| `href: string`                  | Yes      | Destination URL (HTTP(S), custom app scheme, or navigable `concurrent://` link) |
+| `children: ReactNode`           | Yes      | Link text or inline React Native content                                        |
+| `accessibilityLabel: string`    | No       | Overrides the accessible name derived from the content                          |
+| `testID: string`                | No       | Test identifier; unset by default                                               |
+| `onError(error: unknown): void` | No       | Receives opening errors; defaults to logging them                               |
 
 #### Open a workspace browser
 
@@ -395,7 +397,7 @@ import { Pressable, Text } from "react-native";
 
 export function DocumentationPanel({ navigation, workspaceId, theme }: PluginWorkspacePanelProps) {
   const openBrowser = navigation?.openBrowser;
-  const url = "https://paseo.sh/docs";
+  const url = "https://github.com/chof64/concurrent";
 
   if (!openBrowser) {
     return <ExternalLink href={url}>Open documentation</ExternalLink>;
@@ -932,12 +934,12 @@ export default function contribute(server: PluginServerContext) {
   example, a fork change request), skip repository-defined hooks. Concurrent verifies that `path` is a
   safe, newly created Git worktree of the same repository on a named branch, then records the
   checked-out `HEAD` branch (managers may normalize or uniquely name the branch, and should create a
-  new branch for `branch-off`), writes comparison-base metadata, and seeds `paseo.json`. Concurrent uses the
+  new branch for `branch-off`), writes comparison-base metadata, and seeds `concurrent.json`. Concurrent uses the
   returned path to roll back a failed adoption or later creation step. If the callback throws or
   its signal aborts before it returns, the manager is responsible for cleaning up any worktree it
   created. First-agent branch auto-rename is skipped for manager-created worktrees.
 - **Remove** is optional and runs on workspace archive and creation rollback, after Concurrent runs
-  `paseo.json` teardown and saves `refs/paseo/kept-commits/<sha>` for restore. Return
+  `concurrent.json` teardown and saves `refs/concurrent/kept-commits/<sha>` for restore. Return
   `{ type: "removed" }` after removing the directory, or `undefined` to fall back to Git. When
   `untrusted` is `true` (for example, a fork change request) or `repoRoot` is `null`, skip
   repository-defined hooks and run against `repoRoot` when available. Concurrent routes removal to the
@@ -1773,7 +1775,7 @@ Concurrent waits for this hook before it starts a terminal in a workspace:
 
 - **New terminal** and terminal profiles in the app, and terminals created through the CLI, SDK, and plugins
 - terminals agents open with Concurrent tools
-- the terminals `paseo.json` scripts, services, and worktree terminals run in
+- the terminals `concurrent.json` scripts, services, and worktree terminals run in
 
 Receives `{ request }`; return a replacement request or `undefined`. Only `env` and `wrap` may change. Throwing refuses the terminal, and whoever asked for it gets `Plugin <id> terminal.create.before failed: …`.
 
@@ -1784,22 +1786,22 @@ server.addHook("terminal.create.before", async ({ request }) => {
 });
 ```
 
-| Request field     | Meaning                                                                                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workspaceId`     | Read-only; the terminal's workspace                                                                                                                                                |
-| `cwd`             | Read-only; where the terminal starts                                                                                                                                               |
-| `source`          | Read-only. `agent`: an agent's Concurrent tool. `script`: a `paseo.json` script or service. `worktree`: a `paseo.json` worktree terminal. `client`: the app, CLI, SDK, or a plugin |
-| `name`            | Read-only; the tab name, or null                                                                                                                                                   |
-| `input`           | Read-only. For `script` and `worktree`, the command Concurrent types into the shell once it starts; otherwise null                                                                 |
-| `command`, `args` | Read-only; the program and its arguments. `command` is null for the default shell                                                                                                  |
-| `env`             | Variables Concurrent adds to the terminal's environment                                                                                                                            |
-| `wrap`            | Optional [launch wrap](#launch-wraps). Concurrent starts `[...wrap, command, ...args]`; with no `command`, it puts the default shell after the wrap                                |
+| Request field     | Meaning                                                                                                                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `workspaceId`     | Read-only; the terminal's workspace                                                                                                                                                          |
+| `cwd`             | Read-only; where the terminal starts                                                                                                                                                         |
+| `source`          | Read-only. `agent`: an agent's Concurrent tool. `script`: a `concurrent.json` script or service. `worktree`: a `concurrent.json` worktree terminal. `client`: the app, CLI, SDK, or a plugin |
+| `name`            | Read-only; the tab name, or null                                                                                                                                                             |
+| `input`           | Read-only. For `script` and `worktree`, the command Concurrent types into the shell once it starts; otherwise null                                                                           |
+| `command`, `args` | Read-only; the program and its arguments. `command` is null for the default shell                                                                                                            |
+| `env`             | Variables Concurrent adds to the terminal's environment                                                                                                                                      |
+| `wrap`            | Optional [launch wrap](#launch-wraps). Concurrent starts `[...wrap, command, ...args]`; with no `command`, it puts the default shell after the wrap                                          |
 
-Scripts, services, and worktree terminals start the default shell and then type their command into it, so a wrap on the shell also covers what they run. A wrapped shell starts without Concurrent's shell integration, so a wrapped `paseo.json` script does not report when its command finishes. A terminal that survives a daemon restart is adopted, not created again, and doesn't run the hook again. A plugin that creates a terminal from inside this hook runs the hook for that terminal too.
+Scripts, services, and worktree terminals start the default shell and then type their command into it, so a wrap on the shell also covers what they run. A wrapped shell starts without Concurrent's shell integration, so a wrapped `concurrent.json` script does not report when its command finishes. A terminal that survives a daemon restart is adopted, not created again, and doesn't run the hook again. A plugin that creates a terminal from inside this hook runs the hook for that terminal too.
 
 ### command.run.before {#commandrunbefore}
 
-Concurrent waits for this hook before each `paseo.json` worktree `setup` and `teardown` command, and before each run of the `servicePorts.portScript` from `paseo.json` or the daemon config. Receives `{ request }`; return a replacement request or `undefined`. Only `env` and `wrap` may change. Throwing refuses the command: setup stops and reports the plugin's error, teardown stops and keeps the worktree directory, as a failing command does, and the service does not start.
+Concurrent waits for this hook before each `concurrent.json` worktree `setup` and `teardown` command, and before each run of the `servicePorts.portScript` from `concurrent.json` or the daemon config. Receives `{ request }`; return a replacement request or `undefined`. Only `env` and `wrap` may change. Throwing refuses the command: setup stops and reports the plugin's error, teardown stops and keeps the worktree directory, as a failing command does, and the service does not start.
 
 ```ts
 const profiles: Record<string, string> = { setup: "setup", teardown: "teardown", port: "port" };
@@ -1815,14 +1817,14 @@ Later Concurrent releases can add `purpose` values. Wrap or refuse one your plug
 
 **`port` is unreleased.** Paseo 0.22.3 and earlier run the port script on the host without this hook. Before you publish a plugin that relies on wrapping it, set [`requirements.paseo`](#requirements) to the release that adds `port`.
 
-| Request field | Meaning                                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `workspaceId` | Read-only; the workspace, or null when a worktree is archived by path and no workspace record remains                                                                                                                    |
-| `cwd`         | Read-only; where the command runs                                                                                                                                                                                        |
-| `purpose`     | Read-only; `setup`, `teardown`, or `port`. `port` is the `servicePorts.portScript` run                                                                                                                                   |
-| `command`     | Read-only; the command as configured. Concurrent runs setup and teardown with `bash -c` on macOS and Linux, and with PowerShell or `cmd.exe` on Windows, and `portScript` without a shell                                |
-| `env`         | Variables Concurrent adds to the daemon's environment: `PASEO_SOURCE_CHECKOUT_PATH`, `PASEO_WORKTREE_PATH`, `PASEO_BRANCH_NAME`, and the rest, or the [port script's variables](/docs/worktrees#dynamic-port-allocation) |
-| `wrap`        | Optional [launch wrap](#launch-wraps). Concurrent starts the shell behind it: `[...wrap, "bash", "-c", command]` on macOS and Linux. A port script starts as `[...wrap, command, ...args]`                               |
+| Request field | Meaning                                                                                                                                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `workspaceId` | Read-only; the workspace, or null when a worktree is archived by path and no workspace record remains                                                                                                                                   |
+| `cwd`         | Read-only; where the command runs                                                                                                                                                                                                       |
+| `purpose`     | Read-only; `setup`, `teardown`, or `port`. `port` is the `servicePorts.portScript` run                                                                                                                                                  |
+| `command`     | Read-only; the command as configured. Concurrent runs setup and teardown with `bash -c` on macOS and Linux, and with PowerShell or `cmd.exe` on Windows, and `portScript` without a shell                                               |
+| `env`         | Variables Concurrent adds to the daemon's environment: `CONCURRENT_SOURCE_CHECKOUT_PATH`, `CONCURRENT_WORKTREE_PATH`, `CONCURRENT_BRANCH_NAME`, and the rest, or the [port script's variables](/docs/worktrees#dynamic-port-allocation) |
+| `wrap`        | Optional [launch wrap](#launch-wraps). Concurrent starts the shell behind it: `[...wrap, "bash", "-c", command]` on macOS and Linux. A port script starts as `[...wrap, command, ...args]`                                              |
 
 Setup starts after the workspace is registered and `workspace.create.after` is emitted, and runs alongside the first agent. When setup runs again, such as from **Run setup** on a worktree whose setup was blocked, each command runs the hook again. Teardown runs when the last workspace on a worktree is archived, before Concurrent removes the directory. When a service starts, the port script runs once for each service of the workspace that has no port yet, and again for a stopped service that starts again, before the service's terminal and its `terminal.create.before`.
 
@@ -2414,7 +2416,7 @@ Creation request
   → resolve defaults and validate provider configuration
   → derive launch configuration with Concurrent runtime tools and daemon prompt
   → agent.open.before hooks (same ordering; env and plugin-local tools and MCP servers)
-  → set PASEO_AGENT_ID, PASEO_AGENT_CWD, and PASEO_WORKSPACE_ID when the agent has a workspace
+  → set CONCURRENT_AGENT_ID, CONCURRENT_AGENT_CWD, and CONCURRENT_WORKSPACE_ID when the agent has a workspace
   → open provider session and save agent configuration
 ```
 
@@ -4380,7 +4382,7 @@ with no scripts or same-origin access. Native uses a WebView with JavaScript, st
 navigation disabled. Where the platform cannot show the document inline, such as a PDF on Android,
 `DocumentFrame` shows a message naming the file type instead, so render it on every platform.
 
-Inline PDF rendering needs a daemon from Paseo 0.13.0 or later; older daemons report PDFs as
+Inline PDF rendering needs a Concurrent daemon from 0.13.0 or later; older daemons report PDFs as
 `application/octet-stream`.
 
 ### Version requirement and examples
@@ -5883,7 +5885,7 @@ Concurrent resolves an identifier in this order:
 5. Resolve a remaining npm package name with its optional selector through the host's registry.
    Reject anything else.
 
-The default registry is `https://plugins.paseo.sh`. Browse [published plugins](https://paseo.sh/plugins)
+The default registry is `https://plugins.concurrent.invalid`. Browse [published plugins](https://github.com/chof64/concurrent
 and install with `concurrent plugin add owner/slug`. Registry records own the revision and plugin path.
 Use `git:owner/repository` for explicit GitHub shorthand or a full Git URL.
 Set `CONCURRENT_PLUGIN_REGISTRY` to use a self-hosted default URL, including a path prefix.

@@ -1,6 +1,7 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 # NOTE: Render through the workspace-create shell scripts before running when
-# using ${PASEO_MAESTRO_APP_ID}. Maestro does not substitute environment vars.
-appId: ${PASEO_MAESTRO_APP_ID}
+# using ${CONCURRENT_MAESTRO_APP_ID}. Maestro does not substitute environment vars.
+appId: ${CONCURRENT_MAESTRO_APP_ID}
 ---
 # Select a real provider/model on the New Workspace screen. Do not skip this
 # in redirect tests: without a selected model, Create only shows validation and

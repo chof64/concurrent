@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useLocalQuery } from "@/data/query";
 import {
   getDesktopHost,
@@ -8,8 +9,8 @@ import {
 import { IDENTITY_COLOR_NAMES } from "@/styles/identity-colors";
 
 export const DEFAULT_BROWSER_PROFILE_SLUG = "default";
-export const PASEO_BROWSER_DEFAULT_PARTITION = "persist:paseo-browser";
-export const PASEO_BROWSER_NAMED_PROFILE_PREFIX = "paseo-profile-";
+export const CONCURRENT_BROWSER_DEFAULT_PARTITION = "persist:paseo-browser";
+export const CONCURRENT_BROWSER_NAMED_PROFILE_PREFIX = "paseo-profile-";
 export const BROWSER_PROFILES_QUERY_KEY = ["browser-profiles"] as const;
 
 export const BROWSER_PROFILE_COLORS = IDENTITY_COLOR_NAMES;
@@ -22,9 +23,9 @@ export function isNamedBrowserProfileSlug(slug: string): boolean {
 
 export function getBrowserProfilePartition(slug: string): string {
   if (slug === DEFAULT_BROWSER_PROFILE_SLUG || !isNamedBrowserProfileSlug(slug)) {
-    return PASEO_BROWSER_DEFAULT_PARTITION;
+    return CONCURRENT_BROWSER_DEFAULT_PARTITION;
   }
-  return `persist:${PASEO_BROWSER_NAMED_PROFILE_PREFIX}${slug}`;
+  return `persist:${CONCURRENT_BROWSER_NAMED_PROFILE_PREFIX}${slug}`;
 }
 
 export function pickNextBrowserProfileColor(

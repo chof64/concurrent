@@ -118,9 +118,9 @@ function printNextSteps(pairingUrl: string | null, paseoHome: string, richUi: bo
     pairingUrl
       ? "1. Open Concurrent and scan the QR code above, or paste the pairing link."
       : "1. Open Concurrent and connect to your daemon.",
-    "2. Web app: https://app.paseo.sh",
-    "3. Desktop app: https://github.com/getpaseo/paseo/releases/latest",
-    "4. Docs: https://paseo.sh/docs",
+    "2. Web app: https://app.concurrent.invalid",
+    "3. Desktop app: https://github.com/chof64/concurrent/releases/latest",
+    "4. Docs: https://github.com/chof64/concurrent",
     `5. Example: concurrent run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
   ];
   const quickReferenceLines = [

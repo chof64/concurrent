@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -29,7 +30,7 @@ function makeGitRepo(config?: PaseoConfigRaw): string {
 }
 
 function writeConfig(repoRoot: string, config: PaseoConfigRaw): void {
-  writeFileSync(join(repoRoot, "paseo.json"), `${JSON.stringify(config, null, 2)}\n`);
+  writeFileSync(join(repoRoot, "concurrent.json"), `${JSON.stringify(config, null, 2)}\n`);
 }
 
 describe("worktree setup commit status", () => {
@@ -45,8 +46,8 @@ describe("worktree setup commit status", () => {
 
   test("reads a committed config saved with a UTF-8 byte order mark", async () => {
     const repoRoot = makeGitRepo();
-    writeFileSync(join(repoRoot, "paseo.json"), '\uFEFF{"worktree":{"setup":"npm ci"}}\n');
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoRoot });
+    writeFileSync(join(repoRoot, "concurrent.json"), '\uFEFF{"worktree":{"setup":"npm ci"}}\n');
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoRoot });
     execFileSync("git", ["commit", "-m", "config"], { cwd: repoRoot });
 
     await expect(
@@ -65,7 +66,7 @@ describe("worktree setup commit status", () => {
       true,
     );
 
-    execFileSync("git", ["add", "paseo.json"], { cwd: repoRoot });
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repoRoot });
     await expect(hasUncommittedWorktreeSetupChanges({ repoRoot, currentConfig })).resolves.toBe(
       true,
     );
@@ -96,12 +97,12 @@ describe("worktree setup commit status", () => {
     );
   });
 
-  test("resolves paseo.json relative to a nested project root", async () => {
+  test("resolves concurrent.json relative to a nested project root", async () => {
     const repoRoot = makeGitRepo();
     const projectRoot = join(repoRoot, "packages", "app");
     mkdirSync(projectRoot, { recursive: true });
     writeConfig(projectRoot, { worktree: { setup: "npm ci" } });
-    execFileSync("git", ["add", "packages/app/paseo.json"], { cwd: repoRoot });
+    execFileSync("git", ["add", "packages/app/concurrent.json"], { cwd: repoRoot });
     execFileSync("git", ["commit", "-m", "add nested config"], { cwd: repoRoot });
     const currentConfig = { worktree: { setup: "npm install" } };
     writeConfig(projectRoot, currentConfig);
@@ -155,7 +156,7 @@ describe("worktree setup commit status", () => {
 
     // Move HEAD with a committed update: cache must invalidate immediately.
     writeConfig(repo, { worktree: { setup: "echo v2" } });
-    execFileSync("git", ["add", "paseo.json"], { cwd: repo });
+    execFileSync("git", ["add", "concurrent.json"], { cwd: repo });
     execFileSync("git", ["commit", "-m", "update setup"], { cwd: repo });
 
     startGitCommandMetrics();
@@ -176,7 +177,7 @@ describe("worktree setup commit status", () => {
 
     mkdirSync(join(repo, "apps/web"), { recursive: true });
     writeConfig(join(repo, "apps/web"), { worktree: { setup: "npm run build" } });
-    execFileSync("git", ["add", "apps/web/paseo.json"], { cwd: repo });
+    execFileSync("git", ["add", "apps/web/concurrent.json"], { cwd: repo });
     execFileSync("git", ["commit", "-m", "nested config"], { cwd: repo });
     execFileSync("git", ["worktree", "add", "-b", "wt-branch", wt], { cwd: repo });
 
@@ -223,10 +224,10 @@ describe("worktree setup commit status", () => {
     const repo = makeGitRepo();
     mkdirSync(join(repo, "apps/web"), { recursive: true });
     writeFileSync(
-      join(repo, "apps/web/paseo.json"),
+      join(repo, "apps/web/concurrent.json"),
       JSON.stringify({ worktree: { setup: "npm run build" } }),
     );
-    execFileSync("git", ["add", "apps/web/paseo.json"], { cwd: repo });
+    execFileSync("git", ["add", "apps/web/concurrent.json"], { cwd: repo });
     execFileSync("git", ["commit", "-m", "nested config"], { cwd: repo });
 
     const shortcutParent = mkdtempSync(join(tmpdir(), "paseo-wt-setup-shortcut-"));

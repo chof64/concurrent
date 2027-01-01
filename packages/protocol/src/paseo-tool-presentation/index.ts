@@ -1,7 +1,8 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { McpToolIdentity, ToolCallDetail } from "../agent-types.js";
 import { parseProviderModel, type ProviderModelReference } from "../provider-model.js";
 import { getPaseoToolLeafName, isPaseoToolName } from "../tool-name-normalization.js";
-import { getPaseoToolEntry, PASEO_TOOL_CATALOG, type PaseoToolName } from "./catalog.js";
+import { getPaseoToolEntry, CONCURRENT_TOOL_CATALOG, type PaseoToolName } from "./catalog.js";
 import { toSummaryText } from "./summary-text.js";
 
 export { legacyAgentNotificationToolCall } from "./agent-message.js";
@@ -26,7 +27,9 @@ export interface PaseoToolDisplay {
   summary?: string;
 }
 
-export const PASEO_TOOL_NAMES = Object.keys(PASEO_TOOL_CATALOG) as readonly PaseoToolName[];
+export const CONCURRENT_TOOL_NAMES = Object.keys(
+  CONCURRENT_TOOL_CATALOG,
+) as readonly PaseoToolName[];
 
 /** Returns null for tools outside the Paseo namespace. */
 export function buildPaseoToolDisplay(input: PaseoToolDisplayInput): PaseoToolDisplay | null {

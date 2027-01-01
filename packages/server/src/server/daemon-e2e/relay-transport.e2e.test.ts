@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
 import { createHostClient } from "@getpaseo/client/node";
 import { hashSync } from "bcryptjs";
@@ -337,9 +338,9 @@ async function waitForCapturedLog(
   let relayPort: number;
   let localRelay: { child: ChildProcess; closed: Promise<void> } | null = null;
   let relayStdoutLines: string[] = [];
-  // PASEO_RELAY_E2E_PORT points at an already-running relay (for example the
+  // CONCURRENT_RELAY_E2E_PORT points at an already-running relay (for example the
   // Elixir relay) so the same daemon/client exchanges run against both.
-  const externalRelayPort = Number(process.env.PASEO_RELAY_E2E_PORT ?? "");
+  const externalRelayPort = Number(process.env.CONCURRENT_RELAY_E2E_PORT ?? "");
   const usesExternalRelay = Number.isInteger(externalRelayPort) && externalRelayPort > 0;
 
   const startRelay = async (options: { useLocalRelay?: boolean; port?: number } = {}) => {
@@ -362,7 +363,7 @@ async function waitForCapturedLog(
       "--show-interactive-dev-session=false",
     ];
     if (options.useLocalRelay !== false) {
-      relayArgs.push("--var", "PASEO_RELAY_UPSTREAM:");
+      relayArgs.push("--var", "CONCURRENT_RELAY_UPSTREAM:");
     }
     const relayProcess = spawn(
       process.execPath,
@@ -828,7 +829,7 @@ async function waitForCapturedLog(
   }, 120000);
 
   test("daemon connects to relay and client ping/pong works through relay when protected security is opted out", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     await startRelay();
@@ -980,7 +981,7 @@ async function waitForCapturedLog(
   }, 90000);
 
   test("updated client negotiates protected endpoint security through the relay", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     await startRelay();
@@ -1055,7 +1056,7 @@ async function waitForCapturedLog(
   }, 90000);
 
   test("daemon defaults to requiring protected security: rejects a legacy relay client and admits an updated one", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     await startRelay();
@@ -1161,7 +1162,7 @@ async function waitForCapturedLog(
   test.skipIf(usesExternalRelay)(
     "daemon closes a relay client that sends an unsupported handshake key",
     async () => {
-      process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+      process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
       const { logger, lines } = createCapturingLogger();
       await startRelay({ useLocalRelay: true });
@@ -1280,7 +1281,7 @@ async function waitForCapturedLog(
   );
 
   test("daemon keeps relay socket open while idle (no handshake timeout loop)", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     await startRelay();
@@ -1428,7 +1429,7 @@ async function waitForCapturedLog(
   }, 90000);
 
   test("daemon accepts a relay client that pipelines app hello after E2EE hello", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     await startRelay();
@@ -1570,7 +1571,7 @@ async function waitForCapturedLog(
   }, 90000);
 
   test("reads a workspace file over the E2EE relay session byte-for-byte", async () => {
-    process.env.PASEO_PRIMARY_LAN_IP = "192.168.1.12";
+    process.env.CONCURRENT_PRIMARY_LAN_IP = "192.168.1.12";
 
     const { logger, lines } = createCapturingLogger();
     let daemon: Awaited<ReturnType<typeof createTestPaseoDaemon>> | null = null;

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -9,7 +10,7 @@ import {
 describe("desktop dev process ownership", () => {
   test("makes the signal-handling runner the workspace terminal process", () => {
     const paseoConfig = JSON.parse(
-      readFileSync(new URL("../../../paseo.json", import.meta.url), "utf8"),
+      readFileSync(new URL("../../../concurrent.json", import.meta.url), "utf8"),
     );
     const devScript = readFileSync(new URL("./dev.sh", import.meta.url), "utf8");
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -24,7 +25,7 @@ function createHomeFixture(): string {
 }
 
 describe("DaemonStateGuard", () => {
-  test("allows files inside $PASEO_HOME/workspaces for scoped principals", () => {
+  test("allows files inside $CONCURRENT_HOME/workspaces for scoped principals", () => {
     const home = createHomeFixture();
     const guard = new DaemonStateGuard({
       paseoHome: home,
@@ -41,7 +42,7 @@ describe("DaemonStateGuard", () => {
     );
   });
 
-  test("blocks .. traversal and symlinks escaping $PASEO_HOME/workspaces for scoped principals", () => {
+  test("blocks .. traversal and symlinks escaping $CONCURRENT_HOME/workspaces for scoped principals", () => {
     const home = createHomeFixture();
     const guard = new DaemonStateGuard({
       paseoHome: home,

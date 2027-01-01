@@ -62,23 +62,24 @@ describe("internal links", () => {
       expect(buildInternalLink(entry.target)).toBe(entry.link);
       expect(buildInternalLinkRoute(entry.target)).toBe(entry.route);
       expect(parseInternalLink(entry.link)).toEqual(entry.target);
-      expect(parseInternalLink(entry.link.replace("concurrent://", "paseo://"))).toEqual(
-        entry.target,
-      );
+      expect(
+        parseInternalLink(entry.link.replace("concurrent://", "paseo://")),
+        "Paseo links are not internal links",
+      ).toBeNull();
       expect(isPaseoInternalLinkTarget(entry.target)).toBe(true);
     }
   });
 
   it("normalizes uppercase scheme, host, trailing slashes, and settings section casing", () => {
-    expect(parseInternalLink("PASEO://SETTINGS/GENERAL/")).toEqual({
+    expect(parseInternalLink("CONCURRENT://SETTINGS/GENERAL/")).toEqual({
       kind: "route",
       route: "/settings/general",
     });
-    expect(parseInternalLink("PASEO://SESSIONS/")).toEqual({
+    expect(parseInternalLink("CONCURRENT://SESSIONS/")).toEqual({
       kind: "route",
       route: "/sessions",
     });
-    expect(parseInternalLink("PASEO://H/srv-1/agent/a-1")).toEqual({
+    expect(parseInternalLink("CONCURRENT://H/srv-1/agent/a-1")).toEqual({
       kind: "agent",
       serverId: "srv-1",
       agentId: "a-1",
@@ -87,27 +88,27 @@ describe("internal links", () => {
 
   it("rejects Electron bundle origin, pairing links, query/hash mutations, and unknown routes", () => {
     const rejected = [
-      "paseo://app/",
-      "paseo://app/h/srv/agent/a1",
-      "paseo://app/settings",
-      "paseo://pair#offer=abc",
-      "paseo://pair#connect=abc",
-      "paseo://pair",
-      "paseo://h/srv/agent/a1?message=hello",
-      "paseo://h/srv/agent/a1#frag",
-      "paseo://h/srv/agent/a1/extra",
-      "paseo://h/srv/workspace/ws1?open=terminal:t1",
-      "paseo://h/srv/unknown/id",
-      "paseo://h/srv",
-      "paseo://settings/unknown-section",
-      "paseo://settings/general/extra",
-      "paseo://new?dir=/tmp",
-      "paseo://sessions/extra",
-      "paseo://unknown",
-      "paseo://user@settings",
-      "paseo://settings:8080",
+      "concurrent://app/",
+      "concurrent://app/h/srv/agent/a1",
+      "concurrent://app/settings",
+      "concurrent://pair#offer=abc",
+      "concurrent://pair#connect=abc",
+      "concurrent://pair",
+      "concurrent://h/srv/agent/a1?message=hello",
+      "concurrent://h/srv/agent/a1#frag",
+      "concurrent://h/srv/agent/a1/extra",
+      "concurrent://h/srv/workspace/ws1?open=terminal:t1",
+      "concurrent://h/srv/unknown/id",
+      "concurrent://h/srv",
+      "concurrent://settings/unknown-section",
+      "concurrent://settings/general/extra",
+      "concurrent://new?dir=/tmp",
+      "concurrent://sessions/extra",
+      "concurrent://unknown",
+      "concurrent://user@settings",
+      "concurrent://settings:8080",
       "https://h/srv/agent/a1",
-      "paseo://h/%E0%A4%A/agent/a1",
+      "concurrent://h/%E0%A4%A/agent/a1",
       "not-a-url",
     ];
 

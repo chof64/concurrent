@@ -1,6 +1,7 @@
+# Modified in 2026 for Concurrent (@chof64/concurrent)
 # NOTE: Render through the workspace-create shell scripts before running when
-# using ${PASEO_MAESTRO_*}. Maestro does not substitute environment vars.
-appId: ${PASEO_MAESTRO_APP_ID}
+# using ${CONCURRENT_MAESTRO_*}. Maestro does not substitute environment vars.
+appId: ${CONCURRENT_MAESTRO_APP_ID}
 ---
 # Connect to the local daemon only when the app is on the welcome screen.
 
@@ -28,11 +29,11 @@ appId: ${PASEO_MAESTRO_APP_ID}
       - tapOn:
           id: "direct-host-input"
       - eraseText
-      - inputText: ${PASEO_MAESTRO_DIRECT_ENDPOINT}
+      - inputText: ${CONCURRENT_MAESTRO_DIRECT_ENDPOINT}
 
       - assertVisible:
           id: "direct-host-input"
-          text: ${PASEO_MAESTRO_DIRECT_ENDPOINT}
+          text: ${CONCURRENT_MAESTRO_DIRECT_ENDPOINT}
 
       - tapOn:
           id: "direct-host-submit"

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { resolveSyntaxColors } from "@getpaseo/highlight/themes";
@@ -86,7 +87,7 @@ const FILE_DIFF_CONTENT = [
 ].join("\n");
 
 async function saveScreenshot(page: Page, name: string): Promise<void> {
-  const dir = process.env.PASEO_QA_SCREENSHOT_DIR;
+  const dir = process.env.CONCURRENT_QA_SCREENSHOT_DIR;
   if (!dir) return;
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: path.join(dir, name), fullPage: true });

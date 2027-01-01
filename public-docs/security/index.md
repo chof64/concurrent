@@ -34,7 +34,7 @@ This guard applies to client file API requests. Coding agents and terminals exec
 
 ### External change requests and HTML previews
 
-- **Cross-repository change requests**: When Concurrent checks out a pull request or merge request from a different repository, it skips `paseo.json` setup commands, automatic terminals, named scripts, and teardown until you explicitly run setup for that workspace.
+- **Cross-repository change requests**: When Concurrent checks out a pull request or merge request from a different repository, it skips `concurrent.json` setup commands, automatic terminals, named scripts, and teardown until you explicitly run setup for that workspace.
 - **Sandboxed HTML previews**: Rendering an `.html` file in the file pane loads it with an opaque origin and a strict Content Security Policy that blocks network requests, cookies, storage sharing, popups, and top-level navigation. Because browsers cannot block a sandboxed document from navigating itself, inspect untrusted HTML files in **Source** view, which executes nothing.
 
 ## DNS rebinding protection

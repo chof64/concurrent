@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 const versionPattern = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
 // Matches NIGHTLY_VERSION_SOURCE in scripts/release-version-utils.mjs.
 const nightlyVersionPattern = /^(\d+)\.(\d+)\.(\d+)-nightly\.(\d{8})\.([1-9]\d*)$/;
@@ -93,7 +94,9 @@ function getNightlyNativeBuildNumber(version) {
  */
 function getAppConfigVersion(version, { iosNightly = false, androidNightly = false } = {}) {
   if (iosNightly && androidNightly) {
-    throw new Error("PASEO_IOS_NIGHTLY and PASEO_ANDROID_NIGHTLY are mutually exclusive.");
+    throw new Error(
+      "CONCURRENT_IOS_NIGHTLY and CONCURRENT_ANDROID_NIGHTLY are mutually exclusive.",
+    );
   }
 
   if (iosNightly) {

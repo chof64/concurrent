@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { SessionMessageInfo } from "@opencode/client";
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -474,8 +475,8 @@ describe("OpenCodeBridge", () => {
     const release = bridge.bindSession({
       sessionId: "ses_one",
       env: {
-        PASEO_AGENT_ID: "agent-one",
-        PASEO_AGENT_CWD: "/workspace/one",
+        CONCURRENT_AGENT_ID: "agent-one",
+        CONCURRENT_AGENT_CWD: "/workspace/one",
         CUSTOM_VALUE: "one",
       },
       tools: catalog,
@@ -496,8 +497,8 @@ describe("OpenCodeBridge", () => {
       });
       expect(await context.json()).toEqual({
         env: {
-          PASEO_AGENT_ID: "agent-one",
-          PASEO_AGENT_CWD: "/workspace/one",
+          CONCURRENT_AGENT_ID: "agent-one",
+          CONCURRENT_AGENT_CWD: "/workspace/one",
           CUSTOM_VALUE: "one",
         },
       });

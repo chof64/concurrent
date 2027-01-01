@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 /**
  * E2E Test: Permissions Workflow
@@ -44,7 +45,7 @@ async function setup(): Promise<void> {
   try {
     ctx = await createE2ETestContext({ timeout: 45000 });
     console.log(`Test daemon started on port ${ctx.port}`);
-    console.log(`PASEO_HOME: ${ctx.paseoHome}`);
+    console.log(`CONCURRENT_HOME: ${ctx.paseoHome}`);
     console.log(`Work directory: ${ctx.workDir}`);
   } catch (err) {
     console.error("Failed to start test daemon:", err);

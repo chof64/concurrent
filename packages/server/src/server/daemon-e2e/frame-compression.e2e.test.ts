@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
@@ -530,7 +531,7 @@ describe("FrameTransport deflate-raw E2E", () => {
           "--live-reload=false",
           "--show-interactive-dev-session=false",
           "--var",
-          "PASEO_RELAY_UPSTREAM:",
+          "CONCURRENT_RELAY_UPSTREAM:",
         ],
         {
           cwd: relayDir,

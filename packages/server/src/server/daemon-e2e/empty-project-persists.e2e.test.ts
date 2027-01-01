@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, expect, test } from "vitest";
@@ -27,8 +28,8 @@ afterEach(async () => {
 });
 
 test("project.add creates a project without creating a workspace", async () => {
-  const previousSupervised = process.env.PASEO_SUPERVISED;
-  process.env.PASEO_SUPERVISED = "0";
+  const previousSupervised = process.env.CONCURRENT_SUPERVISED;
+  process.env.CONCURRENT_SUPERVISED = "0";
   try {
     const repoFixture = await createGitFixture();
     const repoRoot = repoFixture.dir;
@@ -63,13 +64,13 @@ test("project.add creates a project without creating a workspace", async () => {
       }),
     ]);
   } finally {
-    restoreEnv("PASEO_SUPERVISED", previousSupervised);
+    restoreEnv("CONCURRENT_SUPERVISED", previousSupervised);
   }
 }, 30_000);
 
 test("archiving the last workspace leaves the project parent with no workspaces", async () => {
-  const previousSupervised = process.env.PASEO_SUPERVISED;
-  process.env.PASEO_SUPERVISED = "0";
+  const previousSupervised = process.env.CONCURRENT_SUPERVISED;
+  process.env.CONCURRENT_SUPERVISED = "0";
   try {
     const repoFixture = await createGitFixture();
     const repoRoot = repoFixture.dir;
@@ -113,6 +114,6 @@ test("archiving the last workspace leaves the project parent with no workspaces"
       persistedProjects.find((project) => project.projectId === projectId)?.archivedAt,
     ).toBeNull();
   } finally {
-    restoreEnv("PASEO_SUPERVISED", previousSupervised);
+    restoreEnv("CONCURRENT_SUPERVISED", previousSupervised);
   }
 }, 30_000);

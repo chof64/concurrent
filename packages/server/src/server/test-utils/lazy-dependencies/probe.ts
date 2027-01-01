@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Boots a daemon in a fresh process, then makes the first use of each deferred dependency twice at
 // once. Prints which of those packages were loaded after boot and after each use.
 //
@@ -106,7 +107,7 @@ await firstUse("openai speech", async () => {
 });
 
 await firstUse("pairing QR", async () => {
-  const qr = await renderPairingQr("https://app.paseo.sh/#offer=test");
+  const qr = await renderPairingQr("https://app.concurrent.invalid/#offer=test");
   return qr.split("\n").length > 10;
 });
 

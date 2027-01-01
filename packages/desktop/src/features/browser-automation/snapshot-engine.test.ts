@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { BrowserSnapshotEngine, type SnapshotPage } from "./snapshot-engine.js";
 
@@ -38,9 +39,9 @@ class SnapshotFixture implements SnapshotPage {
   }
 
   public async executeJavaScript(code: string): Promise<unknown> {
-    if (code.includes("__PASEO_ARIA_SNAPSHOT__")) {
+    if (code.includes("__CONCURRENT_ARIA_SNAPSHOT__")) {
       return JSON.stringify({
-        marker: "__PASEO_ARIA_SNAPSHOT__",
+        marker: "__CONCURRENT_ARIA_SNAPSHOT__",
         root: {
           kind: "role",
           role: "document",

@@ -30,7 +30,7 @@ Use `concurrent daemon start` (or the shorthand `concurrent start`) on workstati
 concurrent daemon start
 ```
 
-Background mode strips inherited `CONCURRENT_*` daemon setting overrides (and their legacy `PASEO_*` spellings) from the launch environment so `config.json` stays the single source of truth. Update [daemon configuration](/docs/configuration) with `concurrent daemon config set` or by editing `$CONCURRENT_HOME/config.json`.
+Background mode strips inherited `CONCURRENT_*` daemon setting overrides (and their legacy `CONCURRENT_*` spellings) from the launch environment so `config.json` stays the single source of truth. Update [daemon configuration](/docs/configuration) with `concurrent daemon config set` or by editing `$CONCURRENT_HOME/config.json`.
 
 ### Foreground deployment mode
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   replayTerminal,
   type TerminalReplaySink,
@@ -58,8 +59,8 @@ export type TerminalWorkspaceContributionChangedListener = (
 ) => void;
 
 /**
- * Who asked for a terminal: an agent's Paseo tool, a `paseo.json` script or service, or a
- * `paseo.json` worktree terminal; anything else is a client. `input` is the command Paseo types
+ * Who asked for a terminal: an agent's Paseo tool, a `concurrent.json` script or service, or a
+ * `concurrent.json` worktree terminal; anything else is a client. `input` is the command Paseo types
  * into the shell once it starts.
  */
 export interface TerminalOrigin {

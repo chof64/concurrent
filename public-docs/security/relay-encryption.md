@@ -34,12 +34,12 @@ On first run, the daemon generates its persistent X25519 static keypair and writ
 Pairing distributes the daemon's static public key out of band via a QR code or pairing link:
 
 ```text
-https://app.paseo.sh/#offer=<base64url>
+https://app.concurrent.invalid/#offer=<base64url>
 ```
 
-The base64url payload is a `ConnectionOfferV2` object containing `serverId`, `daemonPublicKeyB64`, `relay`, and `minimumSecurityMode`.
+The base64url payload is a `ConnectionOfferV2` object containing `product`, `serverId`, `daemonPublicKeyB64`, `relay`, and `minimumSecurityMode`. The app only opens offers whose `product` is `"concurrent".
 
-Browsers never include URL fragments (`#...`) in HTTP requests. When you open a pairing link, the static page at `app.paseo.sh` loads in your browser and client-side code reads `#offer=...` locally. Neither `app.paseo.sh` nor the relay server ever receives the daemon's public key from the link.
+Browsers never include URL fragments (`#...`) in HTTP requests. When you open a pairing link, the static page at `app.concurrent.invalid` loads in your browser and client-side code reads `#offer=...` locally. Neither `app.concurrent.invalid` nor the relay server ever receives the daemon's public key from the link.
 
 Each saved host in the app pins one daemon public key. If you open a pairing link for an existing host carrying a different key, the app displays a **Host identity changed** warning showing both the saved `sha256:<hex>` fingerprint and the new fingerprint. Replacing the identity clears the saved password for that host so a password saved for one daemon is never sent to another.
 

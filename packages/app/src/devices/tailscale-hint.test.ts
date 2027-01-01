@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import type { TailscaleStatus } from "@getpaseo/protocol/messages";
 import { i18n } from "@/i18n/i18next";
@@ -29,12 +30,12 @@ describe("the Tailscale row's hint", () => {
     expect(hint({ ...off, state: "on", address: "100.101.102.103:6767", lockedBy: "main" })).toBe(
       "Always on. This host already listens on Tailscale.",
     );
-    expect(hint({ ...off, lockedBy: "launch", lockedBySource: "PASEO_LISTEN" })).toBe(
-      "Set by PASEO_LISTEN",
+    expect(hint({ ...off, lockedBy: "launch", lockedBySource: "CONCURRENT_LISTEN" })).toBe(
+      "Set by CONCURRENT_LISTEN",
     );
     expect(hint({ ...off, lockedBy: "launch", lockedBySource: "--listen" })).toBe(
       "Set by --listen",
     );
-    expect(hint({ ...off, lockedBy: "launch" })).toBe("Set by PASEO_LISTEN or --listen");
+    expect(hint({ ...off, lockedBy: "launch" })).toBe("Set by CONCURRENT_LISTEN or --listen");
   });
 });

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import { daemonLaunchEnvironment } from "./config-environment.js";
 
@@ -15,7 +16,7 @@ describe("daemonLaunchEnvironment", () => {
       LD_LIBRARY_PATH: `${appDir}/usr/lib:/opt/lib`,
       XDG_DATA_DIRS: `${appDir}/usr/share:/usr/local/share`,
       GSETTINGS_SCHEMA_DIR: `${appDir}/usr/share/glib-2.0/schemas`,
-      PASEO_LOG_LEVEL: "debug",
+      CONCURRENT_LOG_LEVEL: "debug",
     };
 
     for (const mode of ["managed", "deployment"] as const) {
@@ -36,13 +37,13 @@ describe("daemonLaunchEnvironment", () => {
       expect(result.LD_LIBRARY_PATH).toBe("/opt/lib");
       expect(result.XDG_DATA_DIRS).toBe("/usr/local/share");
       expect("GSETTINGS_SCHEMA_DIR" in result).toBe(false);
-      expect(result.PASEO_HOME).toBe("/home/user/.paseo");
+      expect(result.CONCURRENT_HOME).toBe("/home/user/.paseo");
       if (mode === "managed") {
-        expect(result.PASEO_DESKTOP_MANAGED).toBe("1");
-        expect(result.PASEO_LOG_LEVEL).toBeUndefined();
+        expect(result.CONCURRENT_DESKTOP_MANAGED).toBe("1");
+        expect(result.CONCURRENT_LOG_LEVEL).toBeUndefined();
       } else {
-        expect(result.PASEO_DESKTOP_MANAGED).toBeUndefined();
-        expect(result.PASEO_LOG_LEVEL).toBe("debug");
+        expect(result.CONCURRENT_DESKTOP_MANAGED).toBeUndefined();
+        expect(result.CONCURRENT_LOG_LEVEL).toBe("debug");
       }
     }
   });
@@ -52,7 +53,7 @@ describe("daemonLaunchEnvironment", () => {
     (identity) => {
       const inputEnv = {
         CHROME_DESKTOP: identity,
-        PASEO_DESKTOP_SANDBOX_REASON: "user namespaces available",
+        CONCURRENT_DESKTOP_SANDBOX_REASON: "user namespaces available",
         PATH: "/usr/bin",
       };
       const result = daemonLaunchEnvironment({
@@ -64,9 +65,9 @@ describe("daemonLaunchEnvironment", () => {
       });
 
       expect(result.CHROME_DESKTOP).toBeUndefined();
-      expect(result.PASEO_DESKTOP_SANDBOX_REASON).toBeUndefined();
+      expect(result.CONCURRENT_DESKTOP_SANDBOX_REASON).toBeUndefined();
       expect(result.PATH).toBe("/usr/bin");
-      expect(result.PASEO_DESKTOP_MANAGED).toBe("1");
+      expect(result.CONCURRENT_DESKTOP_MANAGED).toBe("1");
       expect(inputEnv.CHROME_DESKTOP).toBe(identity);
     },
   );

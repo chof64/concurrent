@@ -2,11 +2,11 @@
 import { isDeepStrictEqual } from "node:util";
 import type { ToolPolicy, ToolRef } from "@getpaseo/protocol/agent-types";
 
-import { PASEO_MCP_SERVER_NAME } from "./agent/runtime-mcp-config.js";
+import { CONCURRENT_MCP_SERVER_NAME } from "./agent/runtime-mcp-config.js";
 
 // The speak tool as providers ask about it: over MCP, as a native tool, and as OpenCode names it.
 const VOICE_SPEAK_TOOLS: ToolRef[] = [
-  { kind: "mcp", server: PASEO_MCP_SERVER_NAME, tool: "speak" },
+  { kind: "mcp", server: CONCURRENT_MCP_SERVER_NAME, tool: "speak" },
   { kind: "tool", name: "speak" },
   { kind: "tool", name: "paseo_speak" },
 ];

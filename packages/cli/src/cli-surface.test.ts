@@ -463,8 +463,8 @@ describe("canonical CLI surface", () => {
   it("does not dispatch actions after a leading -- and rejects excess flags after daemon --", async () => {
     const defaultHome = mkdtempSync(join(tmpdir(), "paseo-cli-default-home-"));
     const selectedHome = mkdtempSync(join(tmpdir(), "paseo-cli-selected-home-"));
-    const originalPaseoHome = process.env.PASEO_HOME;
-    process.env.PASEO_HOME = defaultHome;
+    const originalPaseoHome = process.env.CONCURRENT_HOME;
+    process.env.CONCURRENT_HOME = defaultHome;
 
     try {
       for (const argv of [
@@ -523,9 +523,9 @@ describe("canonical CLI surface", () => {
       }
     } finally {
       if (originalPaseoHome === undefined) {
-        delete process.env.PASEO_HOME;
+        delete process.env.CONCURRENT_HOME;
       } else {
-        process.env.PASEO_HOME = originalPaseoHome;
+        process.env.CONCURRENT_HOME = originalPaseoHome;
       }
       rmSync(defaultHome, { recursive: true, force: true });
       rmSync(selectedHome, { recursive: true, force: true });

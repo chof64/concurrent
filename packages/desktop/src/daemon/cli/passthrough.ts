@@ -1,8 +1,9 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { pathToFileURL } from "node:url";
 import { getDesktopLaunchArgs } from "../../desktop-launch-args.js";
 import { resolvePassthroughCliEntrypoint } from "./entrypoints.js";
 
-const DESKTOP_CLI_ENV = "PASEO_DESKTOP_CLI";
+const DESKTOP_CLI_ENV = "CONCURRENT_DESKTOP_CLI";
 
 export type PassthroughCliRunner = (argv: string[]) => Promise<number>;
 

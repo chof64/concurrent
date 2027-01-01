@@ -19,12 +19,12 @@ interface SupervisorLogFileOptions {
 
 type WorkerLifecycleMessage =
   | {
-      type: "paseo:shutdown";
+      type: "concurrent:shutdown";
       reason?: string;
       keepTerminals: boolean;
     }
   | {
-      type: "paseo:ready";
+      type: "concurrent:ready";
       listen: string;
       serverId: string;
       ownerEndpoint?: string;
@@ -95,14 +95,14 @@ function nonEmptyString(value: unknown): string | undefined {
 
 function parseReadyLifecycleMessage(
   msg: Record<string, unknown>,
-): Extract<WorkerLifecycleMessage, { type: "paseo:ready" }> | null {
+): Extract<WorkerLifecycleMessage, { type: "concurrent:ready" }> | null {
   const listen = nonEmptyString(msg.listen);
   const serverId = nonEmptyString(msg.serverId);
   if (!listen || !serverId) return null;
   if (msg.ownerEndpoint !== undefined && !nonEmptyString(msg.ownerEndpoint)) return null;
   const ownerEndpoint = nonEmptyString(msg.ownerEndpoint);
   return {
-    type: "paseo:ready",
+    type: "concurrent:ready",
     listen,
     serverId,
     ...(ownerEndpoint ? { ownerEndpoint } : {}),
@@ -115,13 +115,13 @@ function parseLifecycleMessage(msg: unknown): WorkerLifecycleMessage | null {
   }
   const record = msg as Record<string, unknown>;
   const type = record.type;
-  if (type === "paseo:ready") {
+  if (type === "concurrent:ready") {
     return parseReadyLifecycleMessage(record);
   }
   const reason = nonEmptyString(record.reason);
-  if (type === "paseo:shutdown") {
+  if (type === "concurrent:shutdown") {
     return {
-      type: "paseo:shutdown",
+      type: "concurrent:shutdown",
       ...(reason ? { reason } : {}),
       keepTerminals: record.keepTerminals === true,
     };
@@ -411,7 +411,7 @@ export function runSupervisor(options: SupervisorOptions): SupervisorController 
         return;
       }
 
-      if (lifecycleMessage.type === "paseo:ready") {
+      if (lifecycleMessage.type === "concurrent:ready") {
         reachedReady = true;
         writeLifecycleLog("Worker ready", { listen: lifecycleMessage.listen });
         publication = publication
@@ -433,7 +433,7 @@ export function runSupervisor(options: SupervisorOptions): SupervisorController 
         return;
       }
 
-      if (lifecycleMessage.type === "paseo:shutdown") {
+      if (lifecycleMessage.type === "concurrent:shutdown") {
         const reason = lifecycleMessage.reason ?? "worker_requested_shutdown";
         writeLifecycleLog("Worker requested shutdown", {
           reason,

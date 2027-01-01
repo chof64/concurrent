@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import { withOutput, type OutputSchema, type SingleResult } from "../../output/index.js";
 import { render } from "../../output/render.js";
@@ -80,7 +81,7 @@ export function addHubProjectsCommand(
       parent
         .command("projects")
         .description("List projects for the authenticated Hub organization")
-        .option("--hub <origin>", "Paseo Hub origin")
+        .option("--hub <origin>", "Concurrent Hub origin")
         .option("--api-key <secret>", "Organization API key"),
     ),
   ).action(

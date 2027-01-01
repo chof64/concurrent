@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,20 +23,20 @@ import { fixtureOutput } from "./fixture.mjs";
 //   PLATFORM=android ANDROID_SERIAL=emulator-5554 node e2e/mobile/terminal-rendering/render.mjs
 //   PLATFORM=ios IOS_DEVICE="iPhone 17" node e2e/mobile/terminal-rendering/render.mjs
 const platform = process.env.PLATFORM ?? "android";
-const appId = process.env.PASEO_TERMINAL_RENDERING_APP_ID ?? "sh.paseo.debug";
-const label = process.env.PASEO_TERMINAL_RENDERING_LABEL ?? "run";
+const appId = process.env.CONCURRENT_TERMINAL_RENDERING_APP_ID ?? "sh.paseo.debug";
+const label = process.env.CONCURRENT_TERMINAL_RENDERING_LABEL ?? "run";
 const session = process.env.AGENT_DEVICE_SESSION ?? `terminal-rendering-${platform}`;
 const artifacts = resolve(
-  process.env.PASEO_TERMINAL_RENDERING_ARTIFACTS ??
+  process.env.CONCURRENT_TERMINAL_RENDERING_ARTIFACTS ??
     resolve(homedir(), ".paseo/artifacts/terminal-rendering", platform),
   label,
 );
-const fixtureDir = process.env.PASEO_TERMINAL_RENDERING_FIXTURE_DIR ?? tmpdir();
+const fixtureDir = process.env.CONCURRENT_TERMINAL_RENDERING_FIXTURE_DIR ?? tmpdir();
 // iOS simulators screenshot at one pixel per point unless asked; glyph identity needs the
 // device's real density. Android screenshots are always in device pixels.
 const screenshotArgs =
   platform === "ios"
-    ? ["--pixel-density", process.env.PASEO_TERMINAL_RENDERING_PIXEL_DENSITY ?? "3"]
+    ? ["--pixel-density", process.env.CONCURRENT_TERMINAL_RENDERING_PIXEL_DENSITY ?? "3"]
     : [];
 const env = {
   ...process.env,

@@ -40,7 +40,7 @@ Alias: `concurrent agent run <prompt>`. Creates an agent with an initial task an
 | `--wait-timeout <duration>`         | Maximum wait time (for example `30s`, `5m`, `1h`). Default: no limit.                                                       |
 | `--output-schema <schema>`          | Return only JSON matching a schema file path or inline JSON schema object. Cannot be combined with `--no-wait`.             |
 
-**Workspace placement order**: `--new-workspace` (cannot be combined with `--workspace`), then `--workspace <id>`, then the calling agent's workspace when `PASEO_AGENT_ID` is set (making the new agent its subagent), then `PASEO_WORKSPACE_ID`, and finally a new local workspace for `--cwd`.
+**Workspace placement order**: `--new-workspace` (cannot be combined with `--workspace`), then `--workspace <id>`, then the calling agent's workspace when `CONCURRENT_AGENT_ID` is set (making the new agent its subagent), then `CONCURRENT_WORKSPACE_ID`, and finally a new local workspace for `--cwd`.
 
 ```bash
 concurrent run --provider codex/gpt-5.4 "fix the flaky test"
@@ -83,7 +83,7 @@ Alias: `concurrent agent send <id> [prompt]`. Sends a follow-up prompt to an exi
 
 **`--behavior` defaults**:
 
-- When `PASEO_AGENT_ID` is set (agent sender): defaults to `steer`, which joins the running turn or falls back to `queue` if the provider cannot steer. Pass `queue` to wait for turn end, or `interrupt` to stop and replace the turn.
+- When `CONCURRENT_AGENT_ID` is set (agent sender): defaults to `steer`, which joins the running turn or falls back to `queue` if the provider cannot steer. Pass `queue` to wait for turn end, or `interrupt` to stop and replace the turn.
 - From a human shell: defaults to `interrupt`. Pass `steer` to join the running turn (falls back to `interrupt` if the provider cannot steer), or `queue` to wait for turn end.
 
 ```bash
@@ -306,7 +306,7 @@ concurrent clone getpaseo/paseo --dir ~/dev --protocol ssh
 :::
 
 :::entry[`concurrent script <ls|start|stop>` — Manage workspace scripts {#paseo-script}]
-Lists, starts, and stops scripts and services configured in a workspace's `paseo.json`.
+Lists, starts, and stops scripts and services configured in a workspace's `concurrent.json`.
 
 | Subcommand                       | Description                                                                                                                      |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -398,7 +398,7 @@ concurrent schedule update sched_123 --every 10m --no-max-runs
 :::
 
 :::entry[`concurrent heartbeat <create|update|delete>` — Manage agent heartbeats {#paseo-heartbeat}]
-Creates, updates, or deletes recurring cron prompts sent back into the calling agent's own conversation. Requires `PASEO_AGENT_ID` (must run inside a Concurrent agent). Heartbeats require a raw five-field `--cron` expression and do not support `--every`.
+Creates, updates, or deletes recurring cron prompts sent back into the calling agent's own conversation. Requires `CONCURRENT_AGENT_ID` (must run inside a Concurrent agent). Heartbeats require a raw five-field `--cron` expression and do not support `--every`.
 
 | Subcommand                             | Flags and behavior                                                                                             |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -646,7 +646,7 @@ Authenticates with Concurrent Hub, enrolls daemons, manages daemon permissions, 
 | `concurrent hub run [trigger] [prompt]`            | Dispatch a `manual.run` trigger. `-i, --input <name=value>` (repeatable), `--prompt-file <path>`, `--actor <name>` (default `paseo-cli`), `--delivery-key <key>` (idempotent retry key), `-p, --project <slug>`, `--hub <origin>`, `--api-key <secret>`. |
 | `concurrent hub logout`                            | Remove the stored Hub CLI login. `--disconnect-daemon` also disconnects a daemon on the same Hub; `--force` removes daemon authority without notifying the Hub.                                                                                          |
 
-**Destination and credential precedence**: origin resolves from `[origin]` / `--hub`, then `CONCURRENT_HUB_URL`, then the active stored login, then `https://hub.paseo.sh`. Credentials resolve from `--api-key`, then `CONCURRENT_HUB_API_KEY`, then a stored login matching the exact origin.
+**Destination and credential precedence**: origin resolves from `[origin]` / `--hub`, then `CONCURRENT_HUB_URL`, then the active stored login, then `https://hub.concurrent.invalid`. Credentials resolve from `--api-key`, then `CONCURRENT_HUB_API_KEY`, then a stored login matching the exact origin.
 
 ```bash
 concurrent hub login

@@ -27,8 +27,8 @@ afterEach(async () => {
 });
 
 test("openProject preserves a worktree's exact-root project without rehoming it", async () => {
-  const previousSupervised = process.env.PASEO_SUPERVISED;
-  process.env.PASEO_SUPERVISED = "0";
+  const previousSupervised = process.env.CONCURRENT_SUPERVISED;
+  process.env.CONCURRENT_SUPERVISED = "0";
   try {
     const repoFixture = await createGitFixture();
     const repoRoot = repoFixture.dir;
@@ -108,7 +108,7 @@ test("openProject preserves a worktree's exact-root project without rehoming it"
       persistedWorkspaces.find((workspace) => workspace.workspaceId === worktreeRoot)?.projectId,
     ).toBe(worktreeRoot);
   } finally {
-    process.env.PASEO_SUPERVISED = previousSupervised;
+    process.env.CONCURRENT_SUPERVISED = previousSupervised;
   }
 }, 30_000);
 

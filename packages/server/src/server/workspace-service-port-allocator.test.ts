@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   chmodSync,
   existsSync,
@@ -139,10 +140,10 @@ describe("allocateWorkspaceServicePort", () => {
       {
         command: scriptPath,
         env: {
-          PASEO_SCRIPTNAME: "web",
-          PASEO_WORKSPACE_ID: "wks_wrapped_port_script",
-          PASEO_BRANCH_NAME: "feature/wrapped",
-          PASEO_WORKTREE_PATH: tempDir,
+          CONCURRENT_SCRIPTNAME: "web",
+          CONCURRENT_WORKSPACE_ID: "wks_wrapped_port_script",
+          CONCURRENT_BRANCH_NAME: "feature/wrapped",
+          CONCURRENT_WORKTREE_PATH: tempDir,
         },
       },
     ]);
@@ -191,8 +192,8 @@ describe("allocateWorkspaceServicePort", () => {
   function createContextPortScript(tempDir: string, port: number): string {
     const contents =
       process.platform === "win32"
-        ? `@echo off\r\n<nul set /p "=%CD%" > cwd\r\n<nul set /p "=%~1|%~2|%~3|%~4" > argv\r\n<nul set /p "=%PASEO_SCRIPTNAME%|%PASEO_WORKSPACE_ID%|%PASEO_BRANCH_NAME%|%PASEO_WORKTREE_PATH%" > env\r\necho ${port}\r\n`
-        : `#!/bin/sh\nprintf '%s' "$PWD" > cwd\nprintf '%s|%s|%s|%s' "$1" "$2" "$3" "$4" > argv\nprintf '%s|%s|%s|%s' "$PASEO_SCRIPTNAME" "$PASEO_WORKSPACE_ID" "$PASEO_BRANCH_NAME" "$PASEO_WORKTREE_PATH" > env\nprintf '${port}\\n'\n`;
+        ? `@echo off\r\n<nul set /p "=%CD%" > cwd\r\n<nul set /p "=%~1|%~2|%~3|%~4" > argv\r\n<nul set /p "=%CONCURRENT_SCRIPTNAME%|%CONCURRENT_WORKSPACE_ID%|%CONCURRENT_BRANCH_NAME%|%CONCURRENT_WORKTREE_PATH%" > env\r\necho ${port}\r\n`
+        : `#!/bin/sh\nprintf '%s' "$PWD" > cwd\nprintf '%s|%s|%s|%s' "$1" "$2" "$3" "$4" > argv\nprintf '%s|%s|%s|%s' "$CONCURRENT_SCRIPTNAME" "$CONCURRENT_WORKSPACE_ID" "$CONCURRENT_BRANCH_NAME" "$CONCURRENT_WORKTREE_PATH" > env\nprintf '${port}\\n'\n`;
     return writePortScript(tempDir, contents);
   }
 

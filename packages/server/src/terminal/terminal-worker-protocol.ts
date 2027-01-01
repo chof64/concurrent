@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { TerminalExitInfo, ServerMessage, ClientMessage } from "./terminal.js";
 import type { TerminalReplayEvent, TerminalReplayOptions } from "./terminal-replay.js";
 import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
@@ -51,7 +52,7 @@ export const TERMINAL_WORKER_PROTOCOL_VERSION = 10;
 
 // Test-only: the protocol version a worker reports, so tests can stand up older and newer
 // workers from one build.
-export const TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV = "PASEO_TERMINAL_WORKER_PROTOCOL_OVERRIDE";
+export const TERMINAL_WORKER_PROTOCOL_OVERRIDE_ENV = "CONCURRENT_TERMINAL_WORKER_PROTOCOL_OVERRIDE";
 
 /** How a daemon at `current` treats a worker reporting `reported`. */
 export type TerminalWorkerProtocolFit = "current" | "previous" | "obsolete" | "newer";

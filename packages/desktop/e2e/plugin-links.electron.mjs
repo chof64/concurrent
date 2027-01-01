@@ -9,7 +9,7 @@ const VSCODE_SDK_OPEN_URL = "vscode://vscode-remote/ssh-remote+qa-box/home/user/
 const CURSOR_CANCELLED_URL = "cursor://file/tmp/cancelled.ts";
 const BLOCKED_FILE_URL = "file:///etc/passwd";
 const BLOCKED_MSDT_URL = "ms-msdt:/id%20PCWDiagnostic";
-const BLOCKED_PASEO_PAIR_URL = "paseo://pair#offer=evil-token";
+const BLOCKED_CONCURRENT_PAIR_URL = "paseo://pair#offer=evil-token";
 const INTERNAL_SETTINGS_URL = "paseo://settings/general";
 const INTERNAL_OPEN_PROJECT_URL = "paseo://open-project";
 const INTERNAL_SCHEDULES_URL = "paseo://schedules";
@@ -45,8 +45,8 @@ function Links({ navigation }) {
     <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(INTERNAL_SETTINGS_URL)})}><Text>Open internal settings via openExternalUrl</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(INTERNAL_OPEN_PROJECT_URL)}, "_blank"); }}><Text>Open internal home via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.location.href = ${JSON.stringify(INTERNAL_SCHEDULES_URL)}; }}><Text>Open internal schedules via location</Text></Pressable>
-    <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(BLOCKED_PASEO_PAIR_URL)})}><Text>Open blocked paseo pair via openExternalUrl</Text></Pressable>
-    <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_PASEO_PAIR_URL)}, "_blank"); }}><Text>Open blocked paseo pair via window.open</Text></Pressable>
+    <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)})}><Text>Open blocked paseo pair via openExternalUrl</Text></Pressable>
+    <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)}, "_blank"); }}><Text>Open blocked paseo pair via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.location.href = ${JSON.stringify(BLOCKED_FILE_URL)}; }}><Text>Open blocked file via location</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_FILE_URL)}, "_blank"); }}><Text>Open blocked file via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_MSDT_URL)}, "_blank"); }}><Text>Open blocked ms-msdt via window.open</Text></Pressable>

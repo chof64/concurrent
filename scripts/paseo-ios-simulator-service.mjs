@@ -10,10 +10,10 @@ const appDir = join(rootDir, "packages/app");
 const appProductName = "ConcurrentDebug";
 const appScheme = "concurrent";
 const preferredSimulatorType = process.env.CONCURRENT_IOS_DEVICE_TYPE || "iPhone 16 Pro";
-// PASEO_PORT / PASEO_WORKTREE_PATH / PASEO_BRANCH_NAME are daemon service-hook protocol.
-const paseoPort = requiredEnv("PASEO_PORT");
-const worktreePath = process.env.PASEO_WORKTREE_PATH || rootDir;
-const worktreeName = process.env.PASEO_BRANCH_NAME || basename(worktreePath);
+// CONCURRENT_PORT / CONCURRENT_WORKTREE_PATH / CONCURRENT_BRANCH_NAME are daemon service-hook protocol.
+const paseoPort = requiredEnv("CONCURRENT_PORT");
+const worktreePath = process.env.CONCURRENT_WORKTREE_PATH || rootDir;
+const worktreeName = process.env.CONCURRENT_BRANCH_NAME || basename(worktreePath);
 const worktreeHash = createHash("sha1").update(worktreePath).digest("hex").slice(0, 8);
 const simulatorName =
   process.env.CONCURRENT_IOS_SIMULATOR_NAME || `Concurrent ${worktreeName} ${worktreeHash}`;
@@ -55,7 +55,7 @@ async function main() {
 
   metro = startMetro();
   await waitForUrl(`http://127.0.0.1:${paseoPort}/.sim`);
-  console.log(`iOS preview: ${process.env.PASEO_URL || `http://127.0.0.1:${paseoPort}`}/.sim`);
+  console.log(`iOS preview: ${process.env.CONCURRENT_URL || `http://127.0.0.1:${paseoPort}`}/.sim`);
 
   console.log("Building app dependencies...");
   try {
@@ -121,8 +121,8 @@ function startMetro() {
     cwd: appDir,
     env: {
       ...env,
-      PASEO_SERVE_SIM_PREVIEW: "1",
-      PASEO_SERVE_SIM_DEVICE_UDID: simulatorUdid,
+      CONCURRENT_SERVE_SIM_PREVIEW: "1",
+      CONCURRENT_SERVE_SIM_DEVICE_UDID: simulatorUdid,
       BROWSER: "none",
     },
     stdio: "inherit",

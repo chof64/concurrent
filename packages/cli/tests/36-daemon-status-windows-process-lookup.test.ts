@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { runLocalPaseo } from "./helpers/local-cli.ts";
@@ -17,10 +18,10 @@ console.log("=== Windows Daemon Status Process Lookup ===\n");
 const paseoHome = await mkdtemp(join(tmpdir(), "paseo-windows-status-home-"));
 const port = await getAvailablePort();
 const env = {
-  PASEO_HOME: paseoHome,
-  PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
-  PASEO_DICTATION_ENABLED: "0",
-  PASEO_VOICE_MODE_ENABLED: "0",
+  CONCURRENT_HOME: paseoHome,
+  CONCURRENT_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+  CONCURRENT_DICTATION_ENABLED: "0",
+  CONCURRENT_VOICE_MODE_ENABLED: "0",
 };
 
 try {

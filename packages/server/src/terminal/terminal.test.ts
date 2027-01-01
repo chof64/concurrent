@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   createXtermReceiver,
   replayCursorPresentation,
@@ -1313,7 +1314,7 @@ describe("killAndWait", () => {
 // the prompt instead of executing part of it, which is the failure the
 // escaping exists to prevent (the CVE-2024-27980 class).
 describe.runIf(isPlatform("win32"))(".cmd shim argv round-trip on Windows", () => {
-  const argvMarker = "__PASEO_ARGV__";
+  const argvMarker = "__CONCURRENT_ARGV__";
 
   function writeArgvEchoShim(): { dir: string; cmdPath: string } {
     const dir = createManagedTempDir("paseo-cmd-shim-");

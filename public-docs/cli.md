@@ -47,7 +47,7 @@ The `--host` option and `CONCURRENT_HOST` accept any standard Concurrent daemon 
 | `ws://` or `wss://`         | `wss://paseo.example.com/ws`                 |
 | Unix socket or Windows pipe | `/run/paseo/daemon.sock` or `\\.\pipe\paseo` |
 | `ssh://`                    | `ssh://deploy@build-box?daemonPort=6777`     |
-| Relay pairing offer URL     | `https://app.paseo.sh/#offer=...`            |
+| Relay pairing offer URL     | `https://app.concurrent.invalid/#offer=...`  |
 
 Relay pairing connections allow up to 90 seconds for the initial handshake. If the target daemon requires authentication under its [access and permissions](/docs/server/access-and-permissions) configuration, set `CONCURRENT_PASSWORD` in your environment or add `?password=...` to an `ssh://` URI. Local commands targeting `--home` connect over the user-private owner IPC socket and do not require `CONCURRENT_PASSWORD`.
 
@@ -55,10 +55,10 @@ Relay pairing connections allow up to 90 seconds for the initial handshake. If t
 
 When you run `concurrent run`, the CLI picks the target workspace in this order:
 
-1. `--new-workspace local|worktree` creates a separate local or worktree-backed workspace for the run, overriding `PASEO_AGENT_ID` and `PASEO_WORKSPACE_ID` (cannot be combined with `--workspace`).
+1. `--new-workspace local|worktree` creates a separate local or worktree-backed workspace for the run, overriding `CONCURRENT_AGENT_ID` and `CONCURRENT_WORKSPACE_ID` (cannot be combined with `--workspace`).
 2. `--workspace <id>` selects an existing workspace explicitly.
-3. `PASEO_AGENT_ID`, validated against the target daemon: when an agent running inside Concurrent invokes `concurrent run` against its own daemon without `--new-workspace` or `--workspace`, the new agent starts as its subagent in the caller's workspace. Passing `--workspace <id>` or `--new-workspace` places that subagent in the requested workspace while keeping its parent link. If the command targets a different daemon via `--host` or `--home`, `PASEO_AGENT_ID` does not match on that daemon and is ignored.
-4. `PASEO_WORKSPACE_ID`, set inside workspace terminals and agent sessions to the current workspace ID.
+3. `CONCURRENT_AGENT_ID`, validated against the target daemon: when an agent running inside Concurrent invokes `concurrent run` against its own daemon without `--new-workspace` or `--workspace`, the new agent starts as its subagent in the caller's workspace. Passing `--workspace <id>` or `--new-workspace` places that subagent in the requested workspace while keeping its parent link. If the command targets a different daemon via `--host` or `--home`, `CONCURRENT_AGENT_ID` does not match on that daemon and is ignored.
+4. `CONCURRENT_WORKSPACE_ID`, set inside workspace terminals and agent sessions to the current workspace ID.
 5. Otherwise, `concurrent run` creates a new local workspace for `--cwd` (or the current directory).
 
 Workspace-scoped commands such as `concurrent script` and `concurrent terminal` accept `--workspace <id>` to disambiguate directories that hold multiple workspaces. `concurrent workspace setup`, `rename`, and `archive` take the workspace ID as a positional argument.

@@ -68,7 +68,7 @@ export async function installCli(): Promise<InstallStatus> {
 }
 
 /**
- * Removes the CLI only when the file at the target is the one this app installs, so a `paseo` the
+ * Removes the CLI only when the file at the target is the one this app installs, so a `concurrent` the
  * user put there some other way survives. The shell rc PATH line stays: it is harmless and other
  * tools in ~/.local/bin rely on it.
  */

@@ -29,7 +29,7 @@ export interface LoginShellEnv {
   /** Begins the read and returns at once. There is nothing to read on Windows. */
   start(): void;
   /**
-   * The environment to read `PATH`, `PASEO_HOME` and other user variables from, once the read has
+   * The environment to read `PATH`, `CONCURRENT_HOME` and other user variables from, once the read has
    * finished. It is the inherited environment when the read failed or was never started, and
    * rejects when the read was cancelled.
    */
@@ -517,9 +517,9 @@ async function resolveShellEnv({
   const { command, attempts } = shellEnvCommand({ shell, mark });
 
   const shellEnv = { ...deps.env };
-  delete shellEnv.PASEO_NODE_ENV;
-  delete shellEnv.PASEO_DESKTOP_MANAGED;
-  delete shellEnv.PASEO_SUPERVISED;
+  delete shellEnv.CONCURRENT_NODE_ENV;
+  delete shellEnv.CONCURRENT_DESKTOP_MANAGED;
+  delete shellEnv.CONCURRENT_SUPERVISED;
   stripLinuxDesktopRuntimeEnv(shellEnv, { platform: deps.platform });
 
   deps.logger.info("[login-shell-env] start", {

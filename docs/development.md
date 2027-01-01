@@ -25,7 +25,7 @@ In Concurrent-managed worktrees, use the injected service environment rather tha
 - Leave `webContents.setBackgroundThrottling(false)` off. The macOS compositor watchdog (`packages/desktop/src/window/compositor-watchdog/index.ts`) restarts the GPU process on stalls without pinning ProMotion displays at 120 Hz.
 - On Wayland/ChromeOS, `showWindowWhenReady` (`packages/desktop/src/window/show-when-ready.ts`) works around `ready-to-show` never firing on hidden windows.
 
-## Worktree scripts and `paseo.json`
+## Worktree scripts and `concurrent.json`
 
 Lifecycle commands (`worktree.setup`, `worktree.teardown`) run in `bash` on macOS/Linux and PowerShell `-NoProfile` on Windows. Use `node ./scripts/<name>.mjs` instead of POSIX syntax or `.sh` scripts.
 
@@ -59,7 +59,7 @@ Use range-qualified overrides (`{ "semver@^5": "5.7.2" }`) inside a parent overr
 
 ## iOS simulator preview service
 
-- Open `${PASEO_URL}/.sim`, not `serve-sim`'s raw port (`:3100`, view-only).
+- Open `${CONCURRENT_URL}/.sim`, not `serve-sim`'s raw port (`:3100`, view-only).
 - Simulator.app is hidden every 250 ms by design.
 - If `xcrun simctl` reports `unable to find utility "simctl"`, run `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
 

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { test, expect, beforeAll, afterAll } from "vitest";
 import { Readable } from "node:stream";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -88,7 +89,7 @@ function makeActivityErrorHandler(reject: (error: Error) => void) {
 }
 
 const openaiApiKey = process.env.OPENAI_API_KEY ?? null;
-const shouldRun = process.env.PASEO_VOICE_ROUNDTRIP_E2E === "1" && Boolean(openaiApiKey);
+const shouldRun = process.env.CONCURRENT_VOICE_ROUNDTRIP_E2E === "1" && Boolean(openaiApiKey);
 const speechTest = shouldRun ? test : test.skip;
 
 type VoiceRoundtripProvider = string;

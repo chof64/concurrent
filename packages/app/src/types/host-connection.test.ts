@@ -552,6 +552,7 @@ describe("relay endpoint security pin", () => {
   it("comes from a pairing offer that requires protected security", () => {
     const offer: Parameters<typeof relayConnectionFromOffer>[0] = {
       v: 2,
+      product: "concurrent",
       serverId: "srv",
       daemonPublicKeyB64: "pk_a",
       relay: { endpoint: "relay.example.com:443", useTls: true },
@@ -935,6 +936,7 @@ describe("relay routeId support", () => {
   it("maps v: 3 offers with routeId while keeping connection id keyed by endpoint and TLS", () => {
     const conn = relayConnectionFromOffer({
       v: 3,
+      product: "concurrent",
       serverId: "srv_host",
       daemonPublicKeyB64: "pk_a",
       relay: { endpoint: "relay.example.com:443", useTls: true, routeId: routeA },

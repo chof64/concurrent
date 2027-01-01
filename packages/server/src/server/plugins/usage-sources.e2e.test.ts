@@ -1709,8 +1709,8 @@ test("documented custom provider configurations discover identical usage account
       },
       opencode: {
         env: {
-          PASEO_OPENCODE_SERVER_URL: "http://127.0.0.1:4096",
-          PASEO_OPENCODE_SERVER_PASSWORD: "secret",
+          CONCURRENT_OPENCODE_SERVER_URL: "http://127.0.0.1:4096",
+          CONCURRENT_OPENCODE_SERVER_PASSWORD: "secret",
         },
       },
     },

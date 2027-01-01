@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import {
   existsSync,
   mkdtempSync,
@@ -14,21 +15,21 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 let materializeProviderImage: typeof import("./provider-image-output.js").materializeProviderImage;
 
 describe.skipIf(process.platform === "win32")("materializeProviderImage", () => {
-  const originalPaseoHome = process.env.PASEO_HOME;
+  const originalPaseoHome = process.env.CONCURRENT_HOME;
   let testHome: string | null = null;
 
   beforeEach(async () => {
     testHome = mkdtempSync(path.join(os.tmpdir(), "paseo-provider-images-posix-"));
-    process.env.PASEO_HOME = testHome;
+    process.env.CONCURRENT_HOME = testHome;
     vi.resetModules();
     ({ materializeProviderImage } = await import("./provider-image-output.js"));
   });
 
   afterEach(() => {
     if (originalPaseoHome === undefined) {
-      delete process.env.PASEO_HOME;
+      delete process.env.CONCURRENT_HOME;
     } else {
-      process.env.PASEO_HOME = originalPaseoHome;
+      process.env.CONCURRENT_HOME = originalPaseoHome;
     }
     if (testHome) {
       rmSync(testHome, { recursive: true, force: true });

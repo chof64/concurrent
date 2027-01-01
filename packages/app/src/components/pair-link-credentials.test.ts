@@ -1,10 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { encodeConnectionOffer } from "@getpaseo/protocol/connection-offer";
 import { describe, expect, it } from "vitest";
 import { PairingTargetTracker } from "./pair-link-credentials";
 
 function offerLink(host: { serverId: string; daemonPublicKeyB64: string; invite?: string }) {
   const relay = { endpoint: "relay.example:443" };
-  return `https://app.paseo.sh/#offer=${encodeConnectionOffer({ v: 2, relay, ...host })}`;
+  return `https://app.paseo.sh/#offer=${encodeConnectionOffer({ v: 2, product: "concurrent", relay, ...host })}`;
 }
 
 describe("pairing target password", () => {

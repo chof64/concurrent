@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { createServer, type Server } from "node:http";
 
@@ -22,7 +23,7 @@ import {
   type PaseoToolResult,
 } from "../../tools/types.js";
 import {
-  PI_PASEO_TOOL_NAMESPACE,
+  PI_CONCURRENT_TOOL_NAMESPACE,
   serializePiPaseoTools,
   startPiPaseoToolBridge,
   type PiPaseoToolBridge,
@@ -175,7 +176,7 @@ describe("PiPaseoToolBridge", () => {
 
     expect(bridge!.extensionConfig.baseUrl).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
     expect(bridge!.extensionConfig.token).toMatch(/^[0-9a-f]{64}$/);
-    expect(bridge!.extensionConfig.namespace).toEqual(PI_PASEO_TOOL_NAMESPACE);
+    expect(bridge!.extensionConfig.namespace).toEqual(PI_CONCURRENT_TOOL_NAMESPACE);
 
     const missingAuth = await fetch(`${bridge!.extensionConfig.baseUrl}/tools/list_agents`, {
       method: "POST",
@@ -384,7 +385,7 @@ describe("renderPiPaseoToolsExtensionBridge", () => {
     expect(ext.registeredTools[0]).toMatchObject({
       name: "list_agents",
       exposure: "deferred",
-      namespace: PI_PASEO_TOOL_NAMESPACE,
+      namespace: PI_CONCURRENT_TOOL_NAMESPACE,
       outputSchema: {},
     });
 
@@ -521,7 +522,7 @@ describe("renderPiPaseoToolsExtensionBridge", () => {
     const ext = await loadPiExtensionBridge({
       baseUrl: `http://127.0.0.1:${address.port}`,
       token: "test-token",
-      namespace: { ...PI_PASEO_TOOL_NAMESPACE },
+      namespace: { ...PI_CONCURRENT_TOOL_NAMESPACE },
       tools: [
         {
           name: "list_agents",

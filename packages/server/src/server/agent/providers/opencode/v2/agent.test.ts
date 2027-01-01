@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { once } from "node:events";
 import { createServer } from "node:http";
 import type { FormInfo, ModelInfo, SessionInfo, SessionMessageInfo } from "@opencode/client";
@@ -845,10 +846,10 @@ describe("OpenCode v2 session lifecycle", () => {
           runtime: harness.runtime,
           settings: {
             env: {
-              PASEO_ENV_TEST: "configured",
-              PASEO_AGENT_ID: "configured",
+              CONCURRENT_ENV_TEST: "configured",
+              CONCURRENT_AGENT_ID: "configured",
               ELECTRON_RUN_AS_NODE: "1",
-              PASEO_SUPERVISED: "1",
+              CONCURRENT_SUPERVISED: "1",
               CLAUDECODE: "1",
             },
           },
@@ -856,19 +857,19 @@ describe("OpenCode v2 session lifecycle", () => {
     );
     const config = { provider: "opencode" as const, cwd: "/tmp/project" };
     const launches = ["first", "second"].map((id) => ({
-      env: { PASEO_AGENT_ID: id, PASEO_AGENT_CWD: config.cwd },
+      env: { CONCURRENT_AGENT_ID: id, CONCURRENT_AGENT_CWD: config.cwd },
     }));
     const assertEnvironment = (index: number) => {
       const env = environments.get([first, second][index].info.id);
       expect(env?.PATH).toBe(process.env.PATH);
-      expect(env).toMatchObject({ ...launches[index].env, PASEO_ENV_TEST: "configured" });
+      expect(env).toMatchObject({ ...launches[index].env, CONCURRENT_ENV_TEST: "configured" });
       expect(env?.USER).toBe(process.env.USER);
       for (const key of [
         "ELECTRON_RUN_AS_NODE",
-        "PASEO_SUPERVISED",
+        "CONCURRENT_SUPERVISED",
         "CLAUDECODE",
         "ESBUILD_BINARY_PATH",
-        "PASEO_NODE_ENV",
+        "CONCURRENT_NODE_ENV",
       ]) {
         expect(env).not.toHaveProperty(key);
       }
@@ -975,7 +976,7 @@ describe("OpenCode v2 session lifecycle", () => {
         const client = new OpenCodeV2AgentClient({ logger, runtime: harness.runtime });
         const session = await client.createSession(
           { provider: "opencode", cwd: "/tmp/project" },
-          launchEnvironment === "with" ? { env: { PASEO_AGENT_ID: "parent" } } : undefined,
+          launchEnvironment === "with" ? { env: { CONCURRENT_AGENT_ID: "parent" } } : undefined,
         );
         const store = new ProviderSubagentStore(new AgentTimeline());
         session.subscribe((event) => {
@@ -1015,9 +1016,9 @@ describe("OpenCode v2 session lifecycle", () => {
             await expect
               .poll(() => harness.environments)
               .toMatchObject([
-                { sessionID: harness.info.id, variables: { PASEO_AGENT_ID: "parent" } },
-                { sessionID: sibling.id, variables: { PASEO_AGENT_ID: "parent" } },
-                { sessionID: grandchild.id, variables: { PASEO_AGENT_ID: "parent" } },
+                { sessionID: harness.info.id, variables: { CONCURRENT_AGENT_ID: "parent" } },
+                { sessionID: sibling.id, variables: { CONCURRENT_AGENT_ID: "parent" } },
+                { sessionID: grandchild.id, variables: { CONCURRENT_AGENT_ID: "parent" } },
               ]);
           }
           await expect(session.run("continue after reconnect")).resolves.toMatchObject({
@@ -1406,12 +1407,12 @@ describe("OpenCode v2 session lifecycle", () => {
     const client = new OpenCodeV2AgentClient({ logger: createTestLogger(), runtime });
     const session = await client.createSession(
       { provider: "opencode", cwd: "/tmp/project" },
-      { agentId: "agent", env: { HUB_SECRET: "secret", PASEO_AGENT_ID: "agent" } },
+      { agentId: "agent", env: { HUB_SECRET: "secret", CONCURRENT_AGENT_ID: "agent" } },
     );
     try {
       expect(acquisitions).toBe(1);
       expect(harness.environments).toMatchObject([
-        { sessionID: "session", variables: { HUB_SECRET: "secret", PASEO_AGENT_ID: "agent" } },
+        { sessionID: "session", variables: { HUB_SECRET: "secret", CONCURRENT_AGENT_ID: "agent" } },
       ]);
     } finally {
       await session.close();

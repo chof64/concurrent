@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { afterAll, afterEach, describe, expect, test } from "vitest";
 import {
   createAdmissionHosts,
@@ -55,7 +56,7 @@ const UNCHANGED = {
 };
 
 describe("access control on a host with a password", () => {
-  test.each(["config.json", "PASEO_PASSWORD", "none"] as const)(
+  test.each(["config.json", "CONCURRENT_PASSWORD", "none"] as const)(
     "starting with a password from %s writes nothing",
     async (password) => {
       expect(await accessAfterForEach(password)).toEqual(UNCHANGED);

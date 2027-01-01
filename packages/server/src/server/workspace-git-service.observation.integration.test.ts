@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import { createIsolatedGitEnv } from "../utils/git-test-env.js";
 import { flushGitCommandTrace } from "../utils/git-command-trace.js";
@@ -587,8 +588,8 @@ test("Git refresh, command tracing and 10,000 ignored alias events do no synchro
     import { WorkspaceGitServiceImpl } from './packages/server/src/server/workspace-git-service.ts';
     import { runGitCommand } from './packages/server/src/utils/run-git-command.ts';
     import { writePaseoWorktreeMetadata } from './packages/server/src/utils/worktree-metadata.ts';
-    const root = process.env.PASEO_TEST_ROOT;
-    if (!root) throw new Error('PASEO_TEST_ROOT is required');
+    const root = process.env.CONCURRENT_TEST_ROOT;
+    if (!root) throw new Error('CONCURRENT_TEST_ROOT is required');
     const home = join(root, 'home');
     const repo = join(root, 'repo');
     const worktree = join(home, 'worktrees', 'project', 'topic');
@@ -696,7 +697,7 @@ test("Git refresh, command tracing and 10,000 ignored alias events do no synchro
       ],
       {
         cwd: repositoryRoot,
-        env: { ...process.env, GIT_IO_TRACE: tracing ? "1" : "", PASEO_TEST_ROOT: root },
+        env: { ...process.env, GIT_IO_TRACE: tracing ? "1" : "", CONCURRENT_TEST_ROOT: root },
         timeout: 30_000,
         maxBuffer: 4 * 1024 * 1024,
       },
@@ -808,8 +809,8 @@ test.skipIf(process.platform !== "linux")(
     }
     const trace = path.join(root, "git.jsonl");
     writeFileSync(trace, "");
-    const previousTrace = process.env.PASEO_GIT_TRACE_FILE;
-    process.env.PASEO_GIT_TRACE_FILE = trace;
+    const previousTrace = process.env.CONCURRENT_GIT_TRACE_FILE;
+    process.env.CONCURRENT_GIT_TRACE_FILE = trace;
     let degraded = false;
     let suspended = false;
     const logger = pino(
@@ -882,8 +883,8 @@ test.skipIf(process.platform !== "linux")(
       await service.dispose();
       // The diagnostic sink outlives Git commands and owns writes into this fixture.
       await flushGitCommandTrace();
-      if (previousTrace === undefined) delete process.env.PASEO_GIT_TRACE_FILE;
-      else process.env.PASEO_GIT_TRACE_FILE = previousTrace;
+      if (previousTrace === undefined) delete process.env.CONCURRENT_GIT_TRACE_FILE;
+      else process.env.CONCURRENT_GIT_TRACE_FILE = previousTrace;
     }
   },
   60_000,
@@ -2231,7 +2232,7 @@ async function runObservationMeasurement() {
   const aliasedTemp = path.join(root, "alias");
   const savedReport = path.join(root, "saved.json");
   writeFileSync(savedReport, "saved");
-  vi.stubEnv("PASEO_GIT_OBSERVATION_REPORT", savedReport);
+  vi.stubEnv("CONCURRENT_GIT_OBSERVATION_REPORT", savedReport);
   const gitConfig = path.join(root, "gitconfig");
   writeFileSync(
     gitConfig,
@@ -2248,7 +2249,7 @@ async function runObservationMeasurement() {
       ...createIsolatedGitEnv(),
       // A device path disables checkout topology caching.
       GIT_CONFIG_GLOBAL: "",
-      PASEO_GIT_OBSERVATION_REPORT: "",
+      CONCURRENT_GIT_OBSERVATION_REPORT: "",
       TMPDIR: aliasedTemp,
       TMP: aliasedTemp,
       TEMP: aliasedTemp,

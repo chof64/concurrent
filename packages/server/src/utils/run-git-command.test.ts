@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -226,7 +227,7 @@ function enqueueSpawnBehaviors(...behaviors: FakeSpawnBehavior[]): void {
 
 async function loadRunGitCommand(concurrency: number) {
   vi.resetModules();
-  vi.stubEnv("PASEO_GIT_CONCURRENCY", String(concurrency));
+  vi.stubEnv("CONCURRENT_GIT_CONCURRENCY", String(concurrency));
   return import("./run-git-command.js");
 }
 

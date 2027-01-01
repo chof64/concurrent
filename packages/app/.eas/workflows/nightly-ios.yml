@@ -81,8 +81,8 @@ jobs:
       platform: ios
       profile: nightly-ios
     env:
-      PASEO_NIGHTLY_VERSION: ${{ inputs.nightly_version }}
-      PASEO_NIGHTLY_COMMIT: ${{ inputs.nightly_commit }}
+      CONCURRENT_NIGHTLY_VERSION: ${{ inputs.nightly_version }}
+      CONCURRENT_NIGHTLY_COMMIT: ${{ inputs.nightly_commit }}
 
   distribute_ios:
     name: Distribute iOS Nightly to TestFlight

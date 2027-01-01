@@ -32,8 +32,7 @@ function generateServerId(): string {
  * Stable daemon identifier scoped to a given daemon home.
  *
  * - Persisted to `<home>/server-id`
- * - Can be overridden via `CONCURRENT_SERVER_ID` (useful for tests; legacy `PASEO_SERVER_ID`
- *   still works as a fallback)
+ * - Can be overridden via `CONCURRENT_SERVER_ID` (useful for tests)
  */
 export function getOrCreateServerId(
   paseoHome: string,
@@ -43,7 +42,6 @@ export function getOrCreateServerId(
   const log = getLogger(options?.logger);
   const serverIdPath = getServerIdPath(paseoHome);
 
-  // COMPAT(paseoEnvFallback): readProductEnv prefers CONCURRENT_SERVER_ID over PASEO_SERVER_ID.
   const rawOverride = readProductEnv(env, "SERVER_ID");
   const envOverride =
     typeof rawOverride === "string" && rawOverride.trim().length > 0 ? rawOverride.trim() : null;

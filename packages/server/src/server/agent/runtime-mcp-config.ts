@@ -1,10 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { AgentSessionConfig, McpServerConfig } from "./agent-sdk-types.js";
 
-export const PASEO_MCP_SERVER_NAME = "paseo";
-const PASEO_MCP_PATHNAMES = new Set(["/_internal/mcp/agents", "/mcp/agents"]);
+export const CONCURRENT_MCP_SERVER_NAME = "paseo";
+const CONCURRENT_MCP_PATHNAMES = new Set(["/_internal/mcp/agents", "/mcp/agents"]);
 
 export function hasInternalPaseoMcpServer(config: AgentSessionConfig): boolean {
-  const paseoServer = config.mcpServers?.[PASEO_MCP_SERVER_NAME];
+  const paseoServer = config.mcpServers?.[CONCURRENT_MCP_SERVER_NAME];
   return paseoServer !== undefined && isInternalPaseoMcpServer(paseoServer);
 }
 
@@ -14,13 +15,13 @@ export function stripInternalPaseoMcpServer(config: AgentSessionConfig): AgentSe
     return config;
   }
 
-  const paseoServer = mcpServers[PASEO_MCP_SERVER_NAME];
+  const paseoServer = mcpServers[CONCURRENT_MCP_SERVER_NAME];
   if (!paseoServer || !isInternalPaseoMcpServer(paseoServer)) {
     return config;
   }
 
   const nextMcpServers = { ...mcpServers };
-  delete nextMcpServers[PASEO_MCP_SERVER_NAME];
+  delete nextMcpServers[CONCURRENT_MCP_SERVER_NAME];
 
   const next = { ...config };
   if (Object.keys(nextMcpServers).length > 0) {
@@ -41,14 +42,14 @@ export function withRuntimePaseoMcpServer(params: {
   mcpAuthToken: string | null;
 }): AgentSessionConfig {
   const storedConfig = stripInternalPaseoMcpServer(params.config);
-  if (!params.mcpBaseUrl || storedConfig.mcpServers?.[PASEO_MCP_SERVER_NAME]) {
+  if (!params.mcpBaseUrl || storedConfig.mcpServers?.[CONCURRENT_MCP_SERVER_NAME]) {
     return storedConfig;
   }
 
   return {
     ...storedConfig,
     mcpServers: {
-      [PASEO_MCP_SERVER_NAME]: {
+      [CONCURRENT_MCP_SERVER_NAME]: {
         type: "http",
         url: params.mcpBaseUrl,
         ...(params.mcpAuthToken
@@ -66,7 +67,7 @@ function isInternalPaseoMcpServer(config: McpServerConfig): boolean {
   }
 
   try {
-    return PASEO_MCP_PATHNAMES.has(new URL(config.url).pathname);
+    return CONCURRENT_MCP_PATHNAMES.has(new URL(config.url).pathname);
   } catch {
     return false;
   }

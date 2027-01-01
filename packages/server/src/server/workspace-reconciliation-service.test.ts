@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile, execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -2284,7 +2285,7 @@ describe("WorkspaceReconciliationService", () => {
     expect(workspaces.get("wks_2222222222222222")?.archivedAt).toEqual(expect.any(String));
   });
 
-  test("runOnce archives missing unowned workspaces when the workspaces directory itself was removed while PASEO_HOME still exists", async () => {
+  test("runOnce archives missing unowned workspaces when the workspaces directory itself was removed while CONCURRENT_HOME still exists", async () => {
     const paseoHome = realpathSync(mkdtempSync(path.join(tmpdir(), "reconcile-no-workspaces-")));
     tempDirs.push(paseoHome);
     const missingDir = path.join(paseoHome, "workspaces", "wks_3333333333333333");

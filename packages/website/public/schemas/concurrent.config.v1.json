@@ -1011,5 +1011,5 @@
     }
   },
   "additionalProperties": false,
-  "title": "PaseoConfigV1"
+  "title": "ConcurrentConfigV1"
 }
