@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import net from "node:net";
 import { execCommand } from "../utils/spawn.js";
 import { applyLaunchWrap } from "../utils/launch-wrap.js";
@@ -65,10 +66,10 @@ async function allocatePortFromScript(options: {
     command: {
       command: options.command,
       env: {
-        PASEO_SCRIPTNAME: options.scriptName,
-        PASEO_WORKSPACE_ID: options.workspaceId,
-        PASEO_BRANCH_NAME: options.branchName ?? "",
-        PASEO_WORKTREE_PATH: options.cwd,
+        CONCURRENT_SCRIPTNAME: options.scriptName,
+        CONCURRENT_WORKSPACE_ID: options.workspaceId,
+        CONCURRENT_BRANCH_NAME: options.branchName ?? "",
+        CONCURRENT_WORKTREE_PATH: options.cwd,
       },
     },
     fail: (message) => new Error(`Service port script '${options.command}' refused: ${message}`),

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { BuiltinPluginLoader } from "../plugins/builtin/index.js";
 import path from "node:path";
 import { access, mkdir, writeFile } from "node:fs/promises";
@@ -222,7 +223,7 @@ function resolveRelayLaunch(
   listen: string,
   env: NodeJS.ProcessEnv,
 ): Partial<PaseoDaemonConfig> {
-  const launched = loadConfig(paseoHome, { env: { ...env, PASEO_LISTEN: listen } });
+  const launched = loadConfig(paseoHome, { env: { ...env, CONCURRENT_LISTEN: listen } });
   return {
     relayEnabled: launched.relayEnabled,
     relayEndpoint: launched.relayEndpoint,
@@ -261,11 +262,11 @@ async function prepareTestDaemonConfig(
     providerCatalogRefreshTimeoutMs: options.providerCatalogRefreshTimeoutMs,
     agentStoragePath: path.join(paseoHome, "agents"),
     relayEnabled: options.relayEnabled ?? false,
-    relayEndpoint: options.relayEndpoint ?? "relay.paseo.sh:443",
+    relayEndpoint: options.relayEndpoint ?? "relay.concurrent.invalid:443",
     relayUseTls: options.relayUseTls,
     relayPublicUseTls: options.relayPublicUseTls,
     relayRequireProtectedSecurity: options.relayRequireProtectedSecurity,
-    appBaseUrl: "https://app.paseo.sh",
+    appBaseUrl: "https://app.concurrent.invalid",
     auth: options.auth,
     pushNotifications: options.pushNotifications,
     webUi: options.webUi,

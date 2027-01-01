@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Service } from "@opencode/client/service";
 import { homedir, networkInterfaces } from "node:os";
 import path from "node:path";
@@ -9,10 +10,10 @@ export type OpenCodeServiceSelection =
 
 // Provider env keys that choose and reach a server rather than configure its process.
 const CONNECTION_ENV = new Set([
-  "PASEO_OPENCODE_SERVER_URL",
-  "PASEO_OPENCODE_SERVER_PASSWORD",
-  "PASEO_OPENCODE_BRIDGE_URL",
-  "PASEO_OPENCODE_BRIDGE_PORT",
+  "CONCURRENT_OPENCODE_SERVER_URL",
+  "CONCURRENT_OPENCODE_SERVER_PASSWORD",
+  "CONCURRENT_OPENCODE_BRIDGE_URL",
+  "CONCURRENT_OPENCODE_BRIDGE_PORT",
 ]);
 // A discovered service is found through these, and its configuration directory is checked.
 const DISCOVERY_ENV = new Set(["XDG_CONFIG_HOME", "XDG_STATE_HOME", "OPENCODE_CONFIG_DIR"]);

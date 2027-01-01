@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { ForgeService, PullRequestCheckoutTarget } from "../services/forge-service.js";
 import { describeHeadRepository } from "../utils/change-request-checkout.js";
 import type { WorktreeCheckoutRef, WorktreeSource } from "../utils/worktree.js";
@@ -179,7 +180,7 @@ async function fetchChangeRequestHead(params: {
     deps,
   });
   const { untrustedSource } = checkout;
-  const startPoint = `refs/paseo/change-requests/${changeRequest.number}`;
+  const startPoint = `refs/concurrent/change-requests/${changeRequest.number}`;
   const remote = await deps.fetchRef({
     repoRoot,
     sources: checkout.checkoutRefs,

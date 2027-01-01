@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
@@ -7,7 +8,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 /** A real OpenCode v2 binary; local end-to-end tests run against whatever this resolves to. */
-export const OPENCODE_V2_COMMAND = process.env.PASEO_OPENCODE_V2_BIN ?? "opencode";
+export const OPENCODE_V2_COMMAND = process.env.CONCURRENT_OPENCODE_V2_BIN ?? "opencode";
 export const SCRIPTED_MODEL = "test/test-model";
 
 export interface ScriptedTool {

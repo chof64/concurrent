@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { realpath } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { stat } from "node:fs/promises";
@@ -425,7 +426,7 @@ export class WorkspaceReconciliationService {
     await mapBounded(missingUnownedWorkspaces, async (workspace) => {
       const managedScope = await resolveManagedWorkspaceScopeAsync(workspace.cwd, this.paseoHome);
       if (!workspace.isPaseoOwnedDirectory && !managedScope) return;
-      // Check $PASEO_HOME (grandparent of $PASEO_HOME/workspaces/<id>, or parent of
+      // Check $CONCURRENT_HOME (grandparent of $CONCURRENT_HOME/workspaces/<id>, or parent of
       // workspacesRoot for nested managed subdirectories) so deleting the workspaces/
       // root or nested directory archives records while an unmounted home stays protected.
       const anchorDirectory = managedScope

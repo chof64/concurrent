@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -55,8 +56,8 @@ export interface OpenCodeOmoRealRuntime {
 export async function createOpenCodeOmoRealRuntime(): Promise<OpenCodeOmoRealRuntime> {
   const paths = createRuntimePaths();
   const openCodeVersion =
-    process.env.PASEO_REAL_OPENCODE_VERSION?.trim() || PINNED_OPENCODE_VERSION;
-  const omoVersion = process.env.PASEO_REAL_OMO_VERSION?.trim() || PINNED_OMO_VERSION;
+    process.env.CONCURRENT_REAL_OPENCODE_VERSION?.trim() || PINNED_OPENCODE_VERSION;
+  const omoVersion = process.env.CONCURRENT_REAL_OMO_VERSION?.trim() || PINNED_OMO_VERSION;
   const openRouterApiKey = process.env.OPENROUTER_API_KEY?.trim() || null;
   const model = resolveModel(openRouterApiKey);
   const secrets = collectEnvironmentSecrets(openRouterApiKey);
@@ -137,24 +138,24 @@ export async function createOpenCodeOmoRealRuntime(): Promise<OpenCodeOmoRealRun
   if (model === NO_AUTH_MODEL) {
     await runCommand({
       command: openCodeCommand,
-      args: ["run", "--model", model, "Reply with exactly: PASEO_BIG_PICKLE_PROBE_OK"],
+      args: ["run", "--model", model, "Reply with exactly: CONCURRENT_BIG_PICKLE_PROBE_OK"],
       cwd: paths.workspace,
       env: runtimeEnv,
       artifactName: "big-pickle-probe.log",
       artifacts: paths.artifacts,
       secrets,
-      requiredOutput: "PASEO_BIG_PICKLE_PROBE_OK",
+      requiredOutput: "CONCURRENT_BIG_PICKLE_PROBE_OK",
     });
   }
 
-  const previousPaseoHome = process.env.PASEO_HOME;
+  const previousPaseoHome = process.env.CONCURRENT_HOME;
   let traceDestination: ReturnType<typeof pino.destination> | null = null;
   let closeTrace: (() => void) | null = null;
   let serverManager: OpenCodeServerManager | null = null;
   let daemon: TestPaseoDaemon | null = null;
   let client: DaemonClient | null = null;
   try {
-    process.env.PASEO_HOME = path.join(paths.paseoHomeRoot, ".paseo");
+    process.env.CONCURRENT_HOME = path.join(paths.paseoHomeRoot, ".paseo");
     traceDestination = pino.destination({
       dest: path.join(paths.artifacts, "daemon.log"),
       sync: true,
@@ -205,7 +206,7 @@ export async function createOpenCodeOmoRealRuntime(): Promise<OpenCodeOmoRealRun
             rmSync(paths.root, { recursive: true, force: true });
           }
         } finally {
-          restoreEnvironment("PASEO_HOME", previousPaseoHome);
+          restoreEnvironment("CONCURRENT_HOME", previousPaseoHome);
         }
       },
     };
@@ -220,7 +221,7 @@ export async function createOpenCodeOmoRealRuntime(): Promise<OpenCodeOmoRealRun
         traceDestination?.end();
       }
     } finally {
-      restoreEnvironment("PASEO_HOME", previousPaseoHome);
+      restoreEnvironment("CONCURRENT_HOME", previousPaseoHome);
     }
     throw withArtifactLocation(error, paths.artifacts);
   }
@@ -253,7 +254,7 @@ function createRuntimePaths(): RuntimePaths {
 }
 
 function resolveModel(openRouterApiKey: string | null): string {
-  const explicitModel = process.env.PASEO_REAL_OPENCODE_MODEL?.trim();
+  const explicitModel = process.env.CONCURRENT_REAL_OPENCODE_MODEL?.trim();
   if (explicitModel) {
     return explicitModel;
   }
@@ -273,7 +274,7 @@ function buildRuntimeEnv(paths: RuntimePaths, openRouterApiKey: string | null): 
     SSL_CERT_DIR: process.env.SSL_CERT_DIR,
     HOME: paths.home,
     ...(process.platform === "win32" ? resolveWindowsHomeEnv(paths.home, paths.temporary) : {}),
-    PASEO_HOME: path.join(paths.paseoHomeRoot, ".paseo"),
+    CONCURRENT_HOME: path.join(paths.paseoHomeRoot, ".paseo"),
     XDG_CONFIG_HOME: paths.xdgConfig,
     XDG_DATA_HOME: paths.xdgData,
     XDG_CACHE_HOME: paths.xdgCache,

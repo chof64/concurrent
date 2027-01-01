@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 
@@ -11,9 +12,9 @@ import {
 import { PaseoToolInputError, type PaseoToolCatalog } from "../../tools/types.js";
 
 const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
-const DIRECT_PASEO_TOOL_NAMES = new Set(["speak"]);
+const DIRECT_CONCURRENT_TOOL_NAMES = new Set(["speak"]);
 
-export const PI_PASEO_TOOL_NAMESPACE = {
+export const PI_CONCURRENT_TOOL_NAMESPACE = {
   name: "paseo",
   description: "Paseo agents, workspaces, terminals, schedules, browser, and host tools",
 } as const;
@@ -64,7 +65,7 @@ export function serializePiPaseoTools(catalog: PaseoToolCatalog): PiSerializedPa
     // Empty JSON Schema `{}` renders as `Promise<unknown>` in Pi codemode so schema-less
     // tools resolve to `structuredContent` when present and fall back to text when absent.
     outputSchema: serializePaseoToolOutputSchema(tool.inlineImageOutput ?? tool) ?? {},
-    exposure: DIRECT_PASEO_TOOL_NAMES.has(tool.name) ? "direct" : "deferred",
+    exposure: DIRECT_CONCURRENT_TOOL_NAMES.has(tool.name) ? "direct" : "deferred",
   }));
 }
 
@@ -102,7 +103,7 @@ export class PiPaseoToolBridge {
     this.extensionConfig = {
       baseUrl: input.baseUrl,
       token: input.token,
-      namespace: { ...PI_PASEO_TOOL_NAMESPACE },
+      namespace: { ...PI_CONCURRENT_TOOL_NAMESPACE },
       tools: input.tools,
     };
   }

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import type pino from "pino";
 import {
@@ -101,7 +102,7 @@ export interface WorkspaceObservationCoordinatorMetrics extends WorkspaceGitObse
 /**
  * Owns the complete per-session workspace observation lifecycle:
  * - Mode 1 (Full Live Watch, uncapped): demand leases/subscriptions and foreground running
- *   workspaces (working-tree + `.git` + `paseo.json` + Forge PR polling).
+ *   workspaces (working-tree + `.git` + `concurrent.json` + Forge PR polling).
  * - Mode 2 (Forge-Only PR Poll, zero file watchers): non-demanded, non-running foreground Git
  *   workspaces with an open PR (pending or settled checks), automatically released on merge/close.
  * - Mode 3 (Prioritized One-Shot Refresh, bounded concurrency, zero persistent watchers):

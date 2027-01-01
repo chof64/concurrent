@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
 import type { SessionDelivery } from "../owned-subscriptions/index.js";
 import { isAbsolute } from "node:path";
@@ -152,7 +153,7 @@ export interface CheckoutSessionOptions {
  * workspace git observer streams branch changes through emitStatusUpdate().
  */
 export class CheckoutSession {
-  private static readonly PASEO_STASH_PREFIX = "paseo-auto-stash:";
+  private static readonly CONCURRENT_STASH_PREFIX = "paseo-auto-stash:";
 
   private readonly host: CheckoutSessionHost;
   private readonly gitMutation: Pick<
@@ -765,8 +766,8 @@ export class CheckoutSession {
       await this.ensureCheckoutGitRepository(cwd);
       const branchLabel = msg.branch?.trim() ?? "";
       const message = branchLabel
-        ? `${CheckoutSession.PASEO_STASH_PREFIX} ${branchLabel}`
-        : `${CheckoutSession.PASEO_STASH_PREFIX} unnamed`;
+        ? `${CheckoutSession.CONCURRENT_STASH_PREFIX} ${branchLabel}`
+        : `${CheckoutSession.CONCURRENT_STASH_PREFIX} unnamed`;
       await pushStash(cwd, message, { paseoHome: this.paseoHome });
       await this.gitMutation.notifyGitMutation(cwd, "stash-push");
       await this.scheduleDiffRefresh(cwd);

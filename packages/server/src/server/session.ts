@@ -2431,7 +2431,7 @@ export class Session {
         .catch((error) =>
           this.sessionLogger.warn(
             { err: error, cwd: repoRoot },
-            "Failed to emit workspace update after shared paseo.json change",
+            "Failed to emit workspace update after shared concurrent.json change",
           ),
         );
     });

@@ -4,7 +4,7 @@ import { expandProductEnvKeys } from "./product-env.js";
 
 // Daemon configuration inputs. General provider credentials and executable/runtime
 // controls remain available to managed launches and their agent processes.
-// Each suffix expands to both CONCURRENT_* (canonical) and PASEO_* (legacy fallback).
+// Each suffix expands to its CONCURRENT_* variable.
 const DAEMON_SETTING_ENV_SUFFIXES = [
   "MCP_DEBUG",
   "OPENAI_STT_BASE_URL",
@@ -108,16 +108,11 @@ export function daemonLaunchEnvironment(input: {
     for (const key of DAEMON_SETTING_ENV_KEYS) delete env[key];
   }
   delete env.CONCURRENT_HOST;
-  delete env.PASEO_HOST;
   delete env.CONCURRENT_DESKTOP_MANAGED;
-  delete env.PASEO_DESKTOP_MANAGED;
   stripLinuxDesktopRuntimeEnv(env, { platform: input.platform });
   env.CONCURRENT_HOME = input.home;
-  // Legacy spelling for older supervised children during upgrades.
-  env.PASEO_HOME = input.home;
   if (input.desktopManaged) {
     env.CONCURRENT_DESKTOP_MANAGED = "1";
-    env.PASEO_DESKTOP_MANAGED = "1";
   }
   return env;
 }

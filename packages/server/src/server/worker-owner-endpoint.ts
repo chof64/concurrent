@@ -6,7 +6,7 @@ import { writePrivateFileAtomic } from "./private-files.js";
 
 // COMPAT(legacySupervisorOwnerEndpoint): added in v0.22.0, remove after 2027-06-15.
 // An in-place upgrade keeps a supervisor up to v0.21.6 running while it respawns the new worker.
-// That supervisor drops `ownerEndpoint` from the worker's paseo:ready message, so concurrent.pid
+// That supervisor drops `ownerEndpoint` from the worker's concurrent:ready message, so concurrent.pid
 // names only the TCP listener, which no longer accepts local credentials. The supervised worker
 // also publishes its owner endpoint in this private file. Readers use it only when concurrent.pid
 // has a

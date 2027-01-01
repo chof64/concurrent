@@ -5,7 +5,7 @@ import { z } from "zod";
 import { execCommand } from "../../../utils/spawn.js";
 
 // The fork's published CLI package: self-update inspects and reinstalls this global install.
-export const PASEO_CLI_PACKAGE = "@chof64/concurrent-cli";
+export const CONCURRENT_CLI_PACKAGE = "@chof64/concurrent-cli";
 
 const NPM_PROBE_TIMEOUT_MS = 10_000;
 const NPM_INSTALL_TIMEOUT_MS = 300_000;
@@ -107,7 +107,7 @@ function parseNpmGlobalPaseoInstall(stdout: string): NpmGlobalPaseoInstall | nul
     return null;
   }
 
-  const rawCliPackage = list.data.dependencies?.[PASEO_CLI_PACKAGE];
+  const rawCliPackage = list.data.dependencies?.[CONCURRENT_CLI_PACKAGE];
   const cliPackage = NpmGlobalCliPackageSchema.safeParse(rawCliPackage);
   if (!cliPackage.success) {
     return null;
@@ -130,7 +130,7 @@ export class DefaultNpmGlobalPaseoCli implements NpmGlobalPaseoCli {
     const prefixArgs = options.prefix ? ["--prefix", options.prefix] : [];
     const result = await this.runCommand(
       "npm",
-      ["-g", "ls", PASEO_CLI_PACKAGE, "--json", "--depth=0", "--long", ...prefixArgs],
+      ["-g", "ls", CONCURRENT_CLI_PACKAGE, "--json", "--depth=0", "--long", ...prefixArgs],
       {
         timeout: NPM_PROBE_TIMEOUT_MS,
         maxBuffer: NPM_MAX_BUFFER_BYTES,
@@ -143,7 +143,7 @@ export class DefaultNpmGlobalPaseoCli implements NpmGlobalPaseoCli {
 
     const install = parseNpmGlobalPaseoInstall(result.stdout);
     if (!install) {
-      throw new Error(`${PASEO_CLI_PACKAGE} is not installed with npm -g on this host`);
+      throw new Error(`${CONCURRENT_CLI_PACKAGE} is not installed with npm -g on this host`);
     }
     return install;
   }
@@ -152,7 +152,7 @@ export class DefaultNpmGlobalPaseoCli implements NpmGlobalPaseoCli {
     const prefixArgs = options.prefix ? ["--prefix", options.prefix] : [];
     return this.runCommand(
       "npm",
-      ["install", "-g", `${PASEO_CLI_PACKAGE}@${distTag}`, ...prefixArgs],
+      ["install", "-g", `${CONCURRENT_CLI_PACKAGE}@${distTag}`, ...prefixArgs],
       {
         timeout: NPM_INSTALL_TIMEOUT_MS,
         maxBuffer: NPM_MAX_BUFFER_BYTES,

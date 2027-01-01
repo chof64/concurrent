@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdtempSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -27,7 +28,7 @@ if (isRealOrLocalE2ETest()) {
   restoreIsolatedEnv = applyIsolatedTestHomeToProcessEnv(isolatedHome);
 }
 
-process.env.PASEO_SUPERVISED = "0";
+process.env.CONCURRENT_SUPERVISED = "0";
 process.env.GIT_TERMINAL_PROMPT = "0";
 process.env.GIT_SSH_COMMAND = "ssh -oBatchMode=yes";
 process.env.SSH_ASKPASS = "/usr/bin/false";

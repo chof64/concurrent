@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -7,9 +8,9 @@ import { promisify } from "node:util";
 import { createFileObserver } from "../src/server/file-observer/index.js";
 
 const execFileAsync = promisify(execFile);
-const ITERATIONS = readPositiveInteger("PASEO_WATCH_REPRO_ITERATIONS", 200);
+const ITERATIONS = readPositiveInteger("CONCURRENT_WATCH_REPRO_ITERATIONS", 200);
 const CHILD_TIMEOUT_MS = readPositiveInteger(
-  "PASEO_WATCH_REPRO_TIMEOUT_MS",
+  "CONCURRENT_WATCH_REPRO_TIMEOUT_MS",
   Math.max(45_000, ITERATIONS * 150),
 );
 

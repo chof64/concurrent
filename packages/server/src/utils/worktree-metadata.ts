@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { mkdir, open, realpath, rename, stat, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
@@ -196,7 +197,7 @@ export async function getPaseoWorktreeMetadataPath(worktreeRoot: string): Promis
 }
 
 export function worktreeMetadataPathForGitDir(gitDir: string): string {
-  return join(gitDir, "paseo", "worktree.json");
+  return join(gitDir, "concurrent", "worktree.json");
 }
 
 export function isQualifiedRef(ref: string): boolean {
@@ -417,9 +418,9 @@ export async function hasPaseoWorktreeMetadata(worktreeRoot: string): Promise<bo
 }
 
 /**
- * Filesystem-only search for a Paseo worktree root at or above cwd: the
+ * Filesystem-only search for a Concurrent worktree root at or above cwd: the
  * first directory containing a .git entry wins, and it only counts when
- * its git admin dir holds the paseo/worktree.json marker. Lets callers
+ * its git admin dir holds the concurrent/worktree.json marker. Lets callers
  * cheaply rule out plain directories before running git ownership checks.
  */
 export async function findPaseoWorktreeRootForCwd(cwd: string): Promise<string | null> {
@@ -486,7 +487,7 @@ export async function requirePaseoWorktreeBaseRefName(worktreeRoot: string): Pro
   const metadataPath = await getPaseoWorktreeMetadataPath(worktreeRoot);
   const metadata = await readPaseoWorktreeMetadata(worktreeRoot);
   if (!metadata) {
-    throw new Error(`Missing Paseo worktree base metadata: ${metadataPath}`);
+    throw new Error(`Missing Concurrent worktree base metadata: ${metadataPath}`);
   }
   return metadata.baseRefName;
 }
@@ -513,7 +514,7 @@ async function writePaseoWorktreeMetadataFile(
   }
   // Never recreate an archived Git directory while a queued mutation is pending.
   try {
-    await mkdir(join(await getGitDirForWorktreeRoot(worktreeRoot), "paseo"));
+    await mkdir(join(await getGitDirForWorktreeRoot(worktreeRoot), "concurrent"));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
   }

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { cp, mkdir } from "node:fs/promises";
 import { request } from "node:http";
 import { connect } from "node:net";
@@ -79,7 +80,7 @@ export interface HostPlugins {
 }
 
 export type StoredAccess = "off" | "relay only" | "everywhere";
-export type PasswordSource = "none" | "config.json" | "PASEO_PASSWORD";
+export type PasswordSource = "none" | "config.json" | "CONCURRENT_PASSWORD";
 
 const STORED_ACCESS_PATCH: Record<
   Exclude<StoredAccess, "off">,
@@ -96,7 +97,7 @@ export function describePolicy(policy: AccessPolicy): StoredAccess {
 
 function passwordAuth(source: PasswordSource): DaemonAuthConfig | undefined {
   if (source === "none") return undefined;
-  return { password: PASSWORD_HASH, managedByEnv: source === "PASEO_PASSWORD" };
+  return { password: PASSWORD_HASH, managedByEnv: source === "CONCURRENT_PASSWORD" };
 }
 
 export interface RunningHost extends DaemonAddress {
@@ -258,7 +259,7 @@ export function createAdmissionHosts() {
       let managedByEnv: boolean | undefined;
       const host = await startSeeded(stored, (paseoHome) => {
         writeConfigPassword(paseoHome, inputs.configFileHash);
-        const env = { PASEO_PASSWORD: inputs.environmentPassword };
+        const env = { CONCURRENT_PASSWORD: inputs.environmentPassword };
         const { auth } = loadConfig(paseoHome, { env });
         managedByEnv = auth?.managedByEnv;
         return auth;

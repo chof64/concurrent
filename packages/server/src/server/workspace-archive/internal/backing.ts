@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { readdir, rm, rmdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -78,7 +79,7 @@ export interface WorkspaceBacking {
 export interface BackingDescriptor {
   path: string;
   isPaseoOwnedWorktree: boolean;
-  // True only for the exact `$PASEO_HOME/workspaces/<id>` directory of a Paseo-created
+  // True only for the exact `$CONCURRENT_HOME/workspaces/<id>` directory of a Paseo-created
   // projectless workspace. Nested, outside, and symlinked paths never qualify.
   isPaseoOwnedDirectory: boolean;
   // True when the directory backs a worktree workspace (or a worktree-scope
@@ -102,7 +103,7 @@ export interface ResolvedWorkspaceBacking {
 }
 
 const UNPROVEN_OWNERSHIP_REASON =
-  "no ownership proof (not under the Paseo worktrees root, no paseo/worktree.json marker, no registry record)";
+  "no ownership proof (not under the Concurrent worktrees root, no concurrent/worktree.json marker, no registry record)";
 
 class ExternalDirectoryBacking implements WorkspaceBacking {
   readonly key: string;

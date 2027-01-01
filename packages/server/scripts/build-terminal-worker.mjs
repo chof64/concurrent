@@ -1,5 +1,6 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 // Bundles the terminal worker into one file with its shell integration and libghostty-vt WASM
-// beside it. The daemon copies this directory (plus node-pty) into $PASEO_HOME/terminal-worker/ and launches the worker
+// beside it. The daemon copies this directory (plus node-pty) into $CONCURRENT_HOME/terminal-worker/ and launches the worker
 // from the copy, so a worker that outlives an upgrade never loads files from the installation
 // that replaced the one it came from. See docs/terminal.md.
 //

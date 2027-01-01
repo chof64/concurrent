@@ -1,10 +1,11 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { stat } from "node:fs/promises";
 import os from "node:os";
 
 // libuv sizes its threadpool from UV_THREADPOOL_SIZE once, at the first pool request. The daemon
 // worker starts with Paseo's default, then removes it so agents and terminals do not inherit it.
 const SIZE_KEY = "UV_THREADPOOL_SIZE";
-const DEFAULT_MARKER = "PASEO_INTERNAL_DEFAULT_UV_THREADPOOL_SIZE";
+const DEFAULT_MARKER = "CONCURRENT_INTERNAL_DEFAULT_UV_THREADPOOL_SIZE";
 // libuv's own 4 threads let a burst of fsyncs stall every other file read and DNS lookup.
 const MIN_DEFAULT_SIZE = 16;
 const MAX_DEFAULT_SIZE = 32;

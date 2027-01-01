@@ -1,8 +1,10 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { connect } from "node:net";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { openClientSecureChannel, type Transport } from "@getpaseo/relay/e2ee";
 import { WebSocket } from "ws";
 import { buildDeviceAuthTranscript } from "../access/index.js";
@@ -13,7 +15,7 @@ import { buildDeviceAuthTranscript } from "../access/index.js";
  * v0.22.4 (Stable), e81d0ce04c^ and e81d0ce04c (Nightly before and since #14501):
  *
  * - a password goes in `hello.auth`, and off the relay also in the upgrade's Authorization header
- *   and `paseo.bearer.*` subprotocol;
+ *   and `concurrent.bearer.*` subprotocol;
  * - a device key goes in `hello.device` and signs the daemon's `hello.challenge`;
  * - an invitation token goes in `hello.invite`, alongside the new device key.
  *
@@ -164,7 +166,8 @@ export async function connectClient(
     type: "hello",
     clientId: `cid_admission_${connectionCounter}`,
     clientType: "mobile",
-    protocolVersion: 1,
+    protocolVersion: WS_PROTOCOL_VERSION,
+    product: CONCURRENT_PRODUCT_ID,
     appVersion: "0.22.4",
     ...(password ? { auth: { kind: "password", password } } : {}),
     ...(pluginAuth ? { auth: { kind: "plugin", payload: pluginAuth } } : {}),
@@ -237,7 +240,7 @@ async function openSocketWire(
 ): Promise<Wire> {
   const ws = new WebSocket(
     `ws://127.0.0.1:${daemon.port}/ws`,
-    password ? [`paseo.bearer.${password}`] : undefined,
+    password ? [`concurrent.bearer.${password}`] : undefined,
     {
       ...(password ? { headers: { Authorization: `Bearer ${password}` } } : {}),
       ...(route === "socket" ? { createConnection: () => connect(daemon.socketPath) } : {}),

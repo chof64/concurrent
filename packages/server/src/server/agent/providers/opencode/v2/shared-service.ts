@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { OpenCode } from "@opencode/client";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -103,8 +104,8 @@ export async function connectSharedService(
     });
   }
   const advertised =
-    options.settings?.env?.PASEO_OPENCODE_BRIDGE_URL ??
-    globalThis.process.env.PASEO_OPENCODE_BRIDGE_URL;
+    options.settings?.env?.CONCURRENT_OPENCODE_BRIDGE_URL ??
+    globalThis.process.env.CONCURRENT_OPENCODE_BRIDGE_URL;
   validateBridgeAddress(selection, bridge, advertised);
   const generation: SharedService = {
     client,
@@ -137,15 +138,15 @@ function validateBridgeAddress(
     try {
       bridgeUrl = new URL(advertised);
     } catch {
-      throw new Error("PASEO_OPENCODE_BRIDGE_URL must be an absolute HTTP or HTTPS URL");
+      throw new Error("CONCURRENT_OPENCODE_BRIDGE_URL must be an absolute HTTP or HTTPS URL");
     }
     if (bridgeUrl.protocol !== "http:" && bridgeUrl.protocol !== "https:")
-      throw new Error("PASEO_OPENCODE_BRIDGE_URL must be an absolute HTTP or HTTPS URL");
+      throw new Error("CONCURRENT_OPENCODE_BRIDGE_URL must be an absolute HTTP or HTTPS URL");
   }
   const hostname = new URL(selection.server.url).hostname;
   if (bridge && selection.kind === "explicit" && !advertised && !isLocalOpenCodeHost(hostname))
     throw new Error(
-      "Remote OpenCode requires PASEO_OPENCODE_BRIDGE_URL pointing to a reachable Paseo bridge tunnel and the Paseo plugin installed on the server",
+      "Remote OpenCode requires CONCURRENT_OPENCODE_BRIDGE_URL pointing to a reachable Paseo bridge tunnel and the Paseo plugin installed on the server",
     );
 }
 

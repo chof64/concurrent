@@ -2,16 +2,13 @@
 import path from "node:path";
 import { readProductEnv } from "./product-env.js";
 
-const PASEO_NODE_ENV = "PASEO_NODE_ENV";
 const ELECTRON_RUN_AS_NODE = "ELECTRON_RUN_AS_NODE";
 const WINDOWS_NO_DEFAULT_CWD_IN_EXE_PATH = "NoDefaultCurrentDirectoryInExePath";
 
 const RUNTIME_CONTROL_ENV_KEYS = [
-  PASEO_NODE_ENV,
   "CONCURRENT_NODE_ENV",
-  "PASEO_DESKTOP_MANAGED",
   "CONCURRENT_DESKTOP_MANAGED",
-  "PASEO_SUPERVISED",
+  "CONCURRENT_SUPERVISED",
   ELECTRON_RUN_AS_NODE,
   "ELECTRON_NO_ATTACH_CONSOLE",
   "ESBUILD_BINARY_PATH",
@@ -102,6 +99,8 @@ export function stripLinuxDesktopRuntimeEnv(
   const platform = options?.platform ?? process.platform;
   if (platform !== "linux") return;
 
+  // Launcher hygiene, not product compatibility: never propagate a parent
+  // desktop identity (ours or Paseo's) into daemon children.
   if (
     env.CHROME_DESKTOP === "Paseo.desktop" ||
     env.CHROME_DESKTOP === "paseo-desktop.desktop" ||
@@ -110,22 +109,21 @@ export function stripLinuxDesktopRuntimeEnv(
   ) {
     delete env.CHROME_DESKTOP;
   }
-  delete env.PASEO_DESKTOP_SANDBOX_REASON;
   delete env.CONCURRENT_DESKTOP_SANDBOX_REASON;
   stripAppImageRuntimeEnv(env, { platform });
 }
 
 export const AGENT_IDENTITY_ENV = {
-  agentId: "PASEO_AGENT_ID",
-  agentCwd: "PASEO_AGENT_CWD",
-  workspaceId: "PASEO_WORKSPACE_ID",
+  agentId: "CONCURRENT_AGENT_ID",
+  agentCwd: "CONCURRENT_AGENT_CWD",
+  workspaceId: "CONCURRENT_WORKSPACE_ID",
 } as const;
 
 export const AGENT_IDENTITY_ENV_KEYS: ReadonlySet<string> = new Set(
   Object.values(AGENT_IDENTITY_ENV),
 );
 
-/** Remove per-agent Paseo identity variables before sharing a launch env outside that agent. */
+/** Remove per-agent Concurrent identity variables before sharing a launch env outside that agent. */
 export function stripAgentIdentityEnv(
   env: Readonly<Record<string, string>>,
   options?: { platform?: NodeJS.Platform },

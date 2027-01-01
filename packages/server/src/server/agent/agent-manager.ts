@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { isDeepStrictEqual } from "node:util";
 import { setImmediate } from "node:timers/promises";
 import type {
@@ -186,7 +187,7 @@ import { DefaultProviderExecutableNotFoundError } from "./provider-launch-config
 import { AgentMcpTokenRegistry } from "./mcp-token-registry.js";
 import {
   hasInternalPaseoMcpServer,
-  PASEO_MCP_SERVER_NAME,
+  CONCURRENT_MCP_SERVER_NAME,
   stripInternalPaseoMcpServer,
   withRuntimePaseoMcpServer,
 } from "./runtime-mcp-config.js";
@@ -1298,8 +1299,8 @@ function agentEntityData(source?: { labels?: Record<string, string>; metadata?: 
   return { labels: source?.labels ?? {}, metadata: source?.metadata ?? {} };
 }
 
-// PASEO_WORKSPACE_ID lets an agent rename or archive its own workspace; several workspaces can
-// share one cwd, so the agent can't work it out from PASEO_AGENT_CWD.
+// CONCURRENT_WORKSPACE_ID lets an agent rename or archive its own workspace; several workspaces can
+// share one cwd, so the agent can't work it out from CONCURRENT_AGENT_CWD.
 function agentIdentityEnv({
   agentId,
   cwd,
@@ -8127,7 +8128,7 @@ export class AgentManager {
     }
     const hasNativeSpeak = launchContext.paseoTools?.tools.has("speak") === true;
     const hasMcpSpeak =
-      Boolean(launchConfig.mcpServers?.[PASEO_MCP_SERVER_NAME]) &&
+      Boolean(launchConfig.mcpServers?.[CONCURRENT_MCP_SERVER_NAME]) &&
       supportsHttpMcpServers(session.capabilities);
     if (hasNativeSpeak || hasMcpSpeak) {
       return;
@@ -10222,7 +10223,10 @@ export class AgentManager {
 
   private validateToolPolicyServers(config: AgentSessionConfig): void {
     // The daemon adds its own server at launch, so a request never carries it.
-    const serverNames = new Set([PASEO_MCP_SERVER_NAME, ...Object.keys(config.mcpServers ?? {})]);
+    const serverNames = new Set([
+      CONCURRENT_MCP_SERVER_NAME,
+      ...Object.keys(config.mcpServers ?? {}),
+    ]);
     for (const grant of preapprovedMcpTools(config.toolPolicy)) {
       if (!serverNames.has(grant.server)) {
         throw new Error(
@@ -10412,7 +10416,7 @@ export class AgentManager {
       voiceActive: this.hasActiveVoiceTools(agentId),
       purpose,
       internal: opening?.internal,
-      hasCustomPaseoMcpServer: Boolean(storedConfig.mcpServers?.[PASEO_MCP_SERVER_NAME]),
+      hasCustomPaseoMcpServer: Boolean(storedConfig.mcpServers?.[CONCURRENT_MCP_SERVER_NAME]),
     });
     if (this.pluginSessions) {
       const request: SessionOpenWireRequest = {
@@ -10516,7 +10520,7 @@ export class AgentManager {
     );
     for (const name of Object.keys(launchContext.mcpServers ?? {})) {
       const owner = launchContext.mcpServerOwners?.[name];
-      if (name === PASEO_MCP_SERVER_NAME || savedServerNames.has(name)) {
+      if (name === CONCURRENT_MCP_SERVER_NAME || savedServerNames.has(name)) {
         const existingOwner = savedServerNames.has(name)
           ? "agent saved configuration"
           : "Paseo internal MCP server";

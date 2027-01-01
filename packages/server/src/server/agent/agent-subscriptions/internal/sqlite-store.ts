@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { readFile, rename } from "node:fs/promises";
 import { join } from "node:path";
@@ -311,7 +312,7 @@ export interface LegacyUndeliveredNotice {
 }
 
 /**
- * One-time migration from legacy `$PASEO_HOME/finish-subscriptions.json` into SQLite
+ * One-time migration from legacy `$CONCURRENT_HOME/finish-subscriptions.json` into SQLite
  * `agent_subscriptions`. Renames the legacy file to `finish-subscriptions.json.migrated` once
  * imported so in-flight watches survive upgrade without repeating migration.
  */

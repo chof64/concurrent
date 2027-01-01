@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import type pino from "pino";
 import type { ProjectConfigStore } from "../../../utils/paseo-config-file.js";
@@ -33,7 +34,7 @@ export type ObservedWorkspaceInput = Pick<
 >;
 
 /**
- * Observes a workspace's git state on disk (via WorkspaceGitService) and its paseo.json
+ * Observes a workspace's git state on disk (via WorkspaceGitService) and its concurrent.json
  * (via ProjectConfigStore), driving live update fan-out: branch-change notifications,
  * workspace-card refreshes, and checkout status updates. Filesystem subscriptions are keyed by
  * cwd while descriptor and branch state remain keyed by workspace id, so same-directory
@@ -43,7 +44,7 @@ export type ObservedWorkspaceInput = Pick<
  * on-disk snapshot listener (handleBranchSnapshot) and the workspace-emit loop's Git runtime
  * projection (recordDescriptorState). Both stay inside this module so the shared state is coherent.
  *
- * Every workspace, Git or not, watches its paseo.json through the daemon's ProjectConfigStore
+ * Every workspace, Git or not, watches its concurrent.json through the daemon's ProjectConfigStore
  * and refreshes its workspace cards when the effective config changes.
  */
 export interface WorkspaceGitObserverService {
@@ -174,7 +175,7 @@ export function createWorkspaceGitObserverService(deps: {
           void emitWorkspaceUpdateForCwd(normalizedCwd).catch((error) => {
             logger.warn(
               { err: error, cwd: normalizedCwd },
-              "Failed to emit workspace update after paseo.json change",
+              "Failed to emit workspace update after concurrent.json change",
             );
           });
         },

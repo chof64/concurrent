@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -17,7 +18,7 @@ server.registerTool(
             type: "text",
             text: JSON.stringify({
               runtime: process.env.OMP_MCP_RUNTIME_ENV,
-              agent: process.env.PASEO_AGENT_ID,
+              agent: process.env.CONCURRENT_AGENT_ID,
               precedence: process.env.OMP_MCP_PRECEDENCE,
             }),
           },

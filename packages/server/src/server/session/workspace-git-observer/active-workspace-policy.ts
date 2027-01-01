@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import {
   getWorkspaceStateBucketPriority,
@@ -55,7 +56,7 @@ export interface WorkspaceObservationPlanInput {
 
 export interface WorkspaceObservationPlan {
   /**
-   * Mode 1 (Full Live Watch, uncapped): workspaces that hold working-tree + `.git` + `paseo.json`
+   * Mode 1 (Full Live Watch, uncapped): workspaces that hold working-tree + `.git` + `concurrent.json`
    * + Forge PR watches. Covers directly demanded workspaces and foreground running workspaces.
    */
   liveWatch: ActiveWorkspaceCandidate[];
