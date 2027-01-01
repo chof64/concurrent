@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import { Agent as IpcAgent } from "undici";
@@ -446,7 +447,7 @@ async function callBrowserTool(client, name, args = {}) {
 }
 
 function ownerRequest(paseoHome) {
-  const pidLock = JSON.parse(fs.readFileSync(path.join(paseoHome, "paseo.pid"), "utf8"));
+  const pidLock = JSON.parse(fs.readFileSync(path.join(paseoHome, "concurrent.pid"), "utf8"));
   return { dispatcher: new IpcAgent({ socketPath: pidLock.ownerEndpoint }) };
 }
 

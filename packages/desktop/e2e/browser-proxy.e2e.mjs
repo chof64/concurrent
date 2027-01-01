@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Modified in 2026 for Concurrent (@chof64/concurrent)
 
 import { Agent as IpcAgent } from "undici";
@@ -1075,7 +1076,7 @@ async function createMcpClient({ daemonPort, password, paseoHome, callerAgentId 
   let requestInit;
   if (password) requestInit = { headers: { Authorization: `Bearer ${password}` } };
   else if (paseoHome) {
-    const pidLock = JSON.parse(fs.readFileSync(path.join(paseoHome, "paseo.pid"), "utf8"));
+    const pidLock = JSON.parse(fs.readFileSync(path.join(paseoHome, "concurrent.pid"), "utf8"));
     requestInit = { dispatcher: new IpcAgent({ socketPath: pidLock.ownerEndpoint }) };
   }
   const transport = new StreamableHTTPClientTransport(url, { requestInit });

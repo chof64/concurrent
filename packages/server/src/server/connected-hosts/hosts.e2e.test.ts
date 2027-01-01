@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ensureAgentLoaded } from "../agent/agent-loading.js";
 import { channel as diagnosticsChannel } from "node:diagnostics_channel";
 import { randomBytes } from "node:crypto";
@@ -24,6 +24,7 @@ import {
 import { openDaemonDatabase } from "../database/index.js";
 import { existsSync } from "node:fs";
 import type { HostDirectory } from "@getpaseo/protocol/hosts";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { createServer as createTcpServer, type AddressInfo } from "node:net";
 import {
   decodeNetworkTunnelFrame,
@@ -198,7 +199,8 @@ async function openCliSocket(host: TestPaseoDaemon, clientId: string) {
       type: "hello",
       clientId,
       clientType: "cli",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       capabilities: { owned_subscriptions: true },
     }),
   );
@@ -543,7 +545,8 @@ class RoutePeer {
         type: "hello",
         clientId: "same-untrusted-client",
         clientType: "cli",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         capabilities: { owned_subscriptions: true },
       }),
     );
@@ -927,6 +930,8 @@ test("old capabilities fail before execution and authentication errors recover t
                 serverId: "srv_old",
                 hostname: "old",
                 version: "0.1.0",
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
               },
             },
           }),
@@ -1028,6 +1033,8 @@ async function updatableDestination() {
                 serverId: "srv_updated",
                 hostname: "updated",
                 version: "0.12.0",
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
                 ...(features ? { features } : {}),
               },
             },
@@ -1180,6 +1187,8 @@ test("a capability retry over a relay keeps the protected endpoint security it n
                     serverId: "srv_relayed",
                     hostname: "relayed",
                     version: "0.12.0",
+                    protocolVersion: WS_PROTOCOL_VERSION,
+                    product: CONCURRENT_PRODUCT_ID,
                   },
                 },
               }),
@@ -1283,6 +1292,8 @@ test("disposing an origin during routed handshake settles acquisition and closes
                 serverId: "srv_pending",
                 hostname: "pending",
                 version: "0.12.0",
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
                 features: {
                   connectedHosts: true,
                   hostMultiplexing: true,

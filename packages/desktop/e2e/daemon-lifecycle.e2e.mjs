@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { verifyAttachedDaemonControls } from "./daemon-lifecycle-renderer.electron.mjs";
 import { once } from "node:events";
 import assert from "node:assert/strict";
@@ -188,7 +188,7 @@ try {
   const next = await command("start_desktop_daemon");
   captured = await readDaemonInstance(home);
   assert.equal(next.ownedByDesktop, true);
-  // This Desktop bundles the daemon it just started, so paseo.pid and its own version must say
+  // This Desktop bundles the daemon it just started, so concurrent.pid and its own version must say
   // exactly what the running daemon reports.
   assert.deepEqual(next, await command("desktop_daemon_status"));
   await closeDesktop();

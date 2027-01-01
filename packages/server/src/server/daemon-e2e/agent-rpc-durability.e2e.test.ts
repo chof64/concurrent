@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import path from "node:path";
 import { expect, test } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -644,7 +646,8 @@ async function connectRawSessionPeer(port: number): Promise<RawSessionPeer> {
       type: "hello",
       clientType: "browser",
       clientId: "clid_ws_discovery_e2e",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       appVersion: "0.19.2",
       capabilities: {},
     }),
