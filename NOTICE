@@ -82,3 +82,4 @@ metadata) and were modified in 2026 for Concurrent (@chof64/concurrent):
 - packages/server/src/server/agent/providers/pi/extensions/edxeth-pi-subagents/fixtures/
   background.json, foreground.json, background-child-session.jsonl,
   foreground-child-session.jsonl (test fixtures; env renamed PASEO_* to CONCURRENT_*)
+- paseo.json (re-added in 2027 for Paseo workspace tooling; kept until the first Concurrent release)
