@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
 import { describe, expect, it } from "vitest";
 import {
@@ -28,7 +29,7 @@ const SPLIT: DaemonRelayStatus = {
 };
 const PUBLIC_LOCK = {
   publicEndpointLockedBy: "launch",
-  publicEndpointLockedBySource: "PASEO_RELAY_PUBLIC_ENDPOINT",
+  publicEndpointLockedBySource: "CONCURRENT_RELAY_PUBLIC_ENDPOINT",
 } as const;
 
 function edit(status: DaemonRelayStatus, change: Partial<RelayServerDraft> = {}) {
@@ -170,7 +171,7 @@ describe("addresses fixed at startup", () => {
   describe("with a lock that may cover only the TLS of the public address", () => {
     const TLS_LOCK = {
       publicEndpointLockedBy: "launch",
-      publicEndpointLockedBySource: "PASEO_RELAY_PUBLIC_USE_TLS",
+      publicEndpointLockedBySource: "CONCURRENT_RELAY_PUBLIC_USE_TLS",
     } as const;
 
     it("warns of a new invite when the shared address moves, and promises no invite address", () => {
@@ -179,7 +180,7 @@ describe("addresses fixed at startup", () => {
       expect(form.publicEndpoint).toEqual({
         text: "",
         address: null,
-        lock: { source: "PASEO_RELAY_PUBLIC_USE_TLS" },
+        lock: { source: "CONCURRENT_RELAY_PUBLIC_USE_TLS" },
       });
       expect(form.change).toEqual({ endpoint: "relay.mycorp.com:443", useTls: true });
     });
@@ -203,15 +204,15 @@ describe("addresses fixed at startup", () => {
     );
     expect(form.publicEndpoint).toMatchObject({
       text: "relay.example.com:443",
-      lock: { source: "PASEO_RELAY_PUBLIC_ENDPOINT" },
+      lock: { source: "CONCURRENT_RELAY_PUBLIC_ENDPOINT" },
     });
     expect(form.change).toEqual({ endpoint: "10.0.0.6:8080", useTls: false });
   });
 
   it("names the environment variable when the host does not say what set it", () => {
     const form = edit({ ...SPLIT, endpointLockedBy: "launch", publicEndpointLockedBy: "launch" });
-    expect(form.endpoint.lock).toEqual({ source: "PASEO_RELAY_ENDPOINT" });
-    expect(form.publicEndpoint.lock).toEqual({ source: "PASEO_RELAY_PUBLIC_ENDPOINT" });
+    expect(form.endpoint.lock).toEqual({ source: "CONCURRENT_RELAY_ENDPOINT" });
+    expect(form.publicEndpoint.lock).toEqual({ source: "CONCURRENT_RELAY_PUBLIC_ENDPOINT" });
   });
 });
 

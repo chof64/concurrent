@@ -126,14 +126,14 @@ function resolveWebAnchorHref(rawHref: string | undefined): string | undefined {
   }
   const classified = classifyLink(rawHref);
   if (classified.kind === "block") {
-    // Blocked schemes and unroutable paseo:// links become inert spans.
+    // Blocked schemes and unroutable concurrent:// links become inert spans.
     // Non-URL strings (reason === "invalid") stay intact for relative/workspace file paths.
     return classified.reason === "invalid" ? rawHref : undefined;
   }
   if (classified.kind === "internal") {
-    // On plain browser Web, rewrite navigable paseo:// links to their in-app route so
-    // middle-click opens a new Paseo Web tab instead of launching Desktop. On Electron,
-    // keep paseo:// so setWindowOpenHandler routes it through the desktop opener.
+    // On plain browser Web, rewrite navigable concurrent:// links to their in-app route so
+    // middle-click opens a new Concurrent Web tab instead of launching Desktop. On Electron,
+    // keep concurrent:// so setWindowOpenHandler routes it through the desktop opener.
     return getIsElectron() ? rawHref : buildInternalLinkRoute(classified.target);
   }
   return rawHref;

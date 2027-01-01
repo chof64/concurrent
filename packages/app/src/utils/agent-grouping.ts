@@ -3,16 +3,9 @@ import { isSidebarActiveAgent } from "@/utils/sidebar-agent-state";
 
 /**
  * Derives the project key for grouping agents.
- * For worktrees, returns the parent repo path.
- * For regular repos/directories, returns the cwd.
+ * Callers group by remote URL first; this is the local fallback.
  */
 export function deriveProjectKey(cwd: string): string {
-  const worktreeMarker = ".paseo/worktrees/";
-  const idx = cwd.indexOf(worktreeMarker);
-  if (idx !== -1) {
-    // Return parent repo path (before .paseo/worktrees/)
-    return cwd.slice(0, idx).replace(/\/$/, "");
-  }
   return cwd;
 }
 

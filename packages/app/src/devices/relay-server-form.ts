@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
 import {
   DEFAULT_RELAY_ENDPOINT,
@@ -104,11 +105,11 @@ function startupLocks(status: DaemonRelayStatus): {
   return {
     endpointLock:
       status.endpointLockedBy === "launch"
-        ? { source: status.endpointLockedBySource ?? "PASEO_RELAY_ENDPOINT" }
+        ? { source: status.endpointLockedBySource ?? "CONCURRENT_RELAY_ENDPOINT" }
         : null,
     publicLock:
       status.publicEndpointLockedBy === "launch"
-        ? { source: status.publicEndpointLockedBySource ?? "PASEO_RELAY_PUBLIC_ENDPOINT" }
+        ? { source: status.publicEndpointLockedBySource ?? "CONCURRENT_RELAY_PUBLIC_ENDPOINT" }
         : null,
   };
 }

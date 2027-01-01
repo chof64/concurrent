@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { isNightlyVersion } from "@getpaseo/protocol/release-track";
 import { isElectronRuntime } from "@/desktop/host";
 import { listenToDesktopEvent, type DesktopEventUnlisten } from "@/desktop/electron/events";
@@ -69,7 +70,7 @@ export interface LocalDaemonVersionResult {
   error: string | null;
 }
 
-const RELEASES_BASE_URL = "https://github.com/getpaseo/paseo/releases";
+const RELEASES_BASE_URL = "https://github.com/chof64/concurrent/releases";
 const RELEASE_DOWNLOAD_BASE_URL = `${RELEASES_BASE_URL}/download`;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -263,7 +264,7 @@ export function buildMacAppleSiliconDownloadUrl(version: string | null | undefin
     return null;
   }
 
-  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/Paseo-${normalizedVersion}-arm64.dmg`;
+  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/Concurrent-${normalizedVersion}-arm64.dmg`;
 }
 
 export function buildNightlyChangesUrl(appVersion: string | null | undefined): string {

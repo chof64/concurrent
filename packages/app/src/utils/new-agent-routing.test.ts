@@ -13,26 +13,22 @@ describe("resolveNewAgentWorkingDir", () => {
     expect(resolveNewAgentWorkingDir("/repo/path", null)).toBe("/repo/path");
   });
 
-  it("falls back to repo root when checkout metadata is unavailable", () => {
-    expect(resolveNewAgentWorkingDir("/repo/.paseo/worktrees/feature", null)).toBe("/repo");
-  });
-
-  it("supports windows-style concurrent worktree paths without checkout metadata", () => {
-    expect(resolveNewAgentWorkingDir("C:\\Users\\me\\repo\\.paseo\\worktrees\\feature", null)).toBe(
-      "C:\\Users\\me\\repo",
+  it("keeps the cwd when checkout metadata is unavailable", () => {
+    expect(resolveNewAgentWorkingDir("/home/me/.concurrent/worktrees/abc123/feature", null)).toBe(
+      "/home/me/.concurrent/worktrees/abc123/feature",
     );
   });
 
-  it("returns the main repo root for paseo-owned worktrees", () => {
+  it("returns the main repo root for daemon-owned worktrees", () => {
     const checkout = {
       isPaseoOwnedWorktree: true,
-      worktreeRoot: "/repo/.paseo/worktrees/feature",
+      worktreeRoot: "/home/me/.concurrent/worktrees/abc123/feature",
       mainRepoRoot: "/repo/main",
     } as unknown as CheckoutStatusPayload;
 
-    expect(resolveNewAgentWorkingDir("/repo/.paseo/worktrees/feature", checkout)).toBe(
-      "/repo/main",
-    );
+    expect(
+      resolveNewAgentWorkingDir("/home/me/.concurrent/worktrees/abc123/feature", checkout),
+    ).toBe("/repo/main");
   });
 });
 

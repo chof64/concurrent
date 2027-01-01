@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -31,7 +32,7 @@ import { useFreshListings } from "./queries";
 import { createSourceInstall } from "./source-install";
 import type { PluginGallery } from "./use-plugin-gallery";
 
-const PLUGIN_SOURCE_DOCS_URL = "https://paseo.sh/docs/plugins/reference#plugin-sources";
+const PLUGIN_SOURCE_DOCS_URL = "https://github.com/chof64/concurrent";
 // Any host that installs from sources can take the one being typed.
 const TYPED_SOURCE = { source: "typed", subject: undefined, listingId: undefined };
 

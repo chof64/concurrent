@@ -28,6 +28,7 @@ const RELAY_LINK = "relay://relay.paseo.test:443/srv_abc?key=daemon-key&ssl=true
 // The link `concurrent daemon pair` prints first, next to the relay:// URI.
 const OFFER_LINK = `https://app.paseo.sh/#offer=${encodeConnectionOffer({
   v: 2,
+  product: "concurrent",
   serverId: "srv_offer",
   daemonPublicKeyB64: "daemon-key",
   relay: { endpoint: "relay.paseo.test:443" },

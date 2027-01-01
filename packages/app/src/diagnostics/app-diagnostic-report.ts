@@ -124,7 +124,7 @@ const RELAY_ROUTE_ID_GLOBAL_PATTERN = new RegExp(
 
 export function redactAppDiagnosticReport(report: string, hosts: HostProfile[]): string {
   let redacted = report
-    .replace(/paseo:\/\/\S+/gi, "paseo://[redacted]")
+    .replace(/(?:concurrent|paseo):\/\/\S+/gi, "concurrent://[redacted]")
     .replace(/(#(?:offer|connect)=)[^\s"']+/gi, "$1[redacted]")
     .replace(RELAY_ROUTE_ID_GLOBAL_PATTERN, "rt-[redacted]")
     .replace(/\b(?:preimage|grant)\.v1\.[^\s"']+/gi, "[redacted]");

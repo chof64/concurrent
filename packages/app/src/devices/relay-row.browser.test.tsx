@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { act } from "react";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
@@ -29,7 +30,7 @@ const CONNECTED: DaemonRelayStatus = {
   connectedClientCount: 0,
   disconnectsCurrentConnection: false,
 };
-const LAUNCH_SETTING = "PASEO_RELAY_ENABLED";
+const LAUNCH_SETTING = "CONCURRENT_RELAY_ENABLED";
 const NOBODY: LiveClients = { status: "ready", sessions: [] };
 const PHONE: DaemonSessionSummary = {
   sessionId: "phone",

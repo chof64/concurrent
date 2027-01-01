@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
 import { en } from "@/i18n/resources/en";
@@ -129,7 +130,7 @@ describe("resolveHostRefusal", () => {
     expect(isPasswordRefusal({ reason: "password_expired", accepts: ["password"] })).toBe(true);
   });
 
-  it("asks to update Paseo when an unknown reason requires an unsupported credential kind", () => {
+  it("asks to update Concurrent when an unknown reason requires an unsupported credential kind", () => {
     const result = resolveHostRefusal({
       rejection: {
         reason: "pairing_required",
@@ -361,7 +362,7 @@ describe("resolveHostRefusal", () => {
       "invalid_invite",
       "invite_used",
       "credential_revoked",
-    ])("never asks to update Paseo for %s", (reason) => {
+    ])("never asks to update Concurrent for %s", (reason) => {
       const presentation = resolve(reason, ["device_auth", "invite", "password"]);
       expect(presentation.title).not.toBe("Update Paseo to connect");
       expect(presentation.primaryAction.kind).not.toBe("update_app");

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
 import { describe, expect, it } from "vitest";
 import { i18n } from "@/i18n/i18next";
@@ -54,13 +55,18 @@ describe("describeRelay", () => {
     ],
     [
       "locked off by a named source",
-      { enabled: false, state: "off", lockedBy: "launch", lockedBySource: "PASEO_RELAY_ENABLED" },
-      { text: "Set by PASEO_RELAY_ENABLED" },
+      {
+        enabled: false,
+        state: "off",
+        lockedBy: "launch",
+        lockedBySource: "CONCURRENT_RELAY_ENABLED",
+      },
+      { text: "Set by CONCURRENT_RELAY_ENABLED" },
     ],
     [
       "locked off by an unnamed source",
       { enabled: false, state: "off", lockedBy: "launch" },
-      { text: "Set by PASEO_RELAY_ENABLED or --relay" },
+      { text: "Set by CONCURRENT_RELAY_ENABLED or --relay" },
     ],
   ])("describes Relay that is %s", (_name, status, hint) => {
     expect(describeRelay({ ...connected, ...status }, i18n.t)).toEqual(hint);

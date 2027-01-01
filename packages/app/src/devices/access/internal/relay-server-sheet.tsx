@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, type RefObject } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -34,7 +35,7 @@ import { createChangeLock, runFromSheet, type SheetOutcome } from "./change-lock
 import { ConfirmChangeSheet, SheetIntro, type SheetForm } from "./confirm-change-sheet";
 
 const TEST_ID = "relay-server";
-const RELAY_ENCRYPTION_DOCS_URL = "https://paseo.sh/docs/security/relay-encryption";
+const RELAY_ENCRYPTION_DOCS_URL = "https://github.com/chof64/concurrent";
 // An address, the same in every language.
 const ENDPOINT_PLACEHOLDER = "wss://relay.example.com";
 

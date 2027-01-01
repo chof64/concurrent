@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import mermaid from "mermaid";
 import {
   parseMermaidRuntimeRenderMessage,
@@ -10,7 +11,7 @@ declare global {
     ReactNativeWebView?: {
       postMessage?: (data: string) => void;
     };
-    __PASEO_MERMAID_RUNTIME_RECEIVE__?: (message: unknown) => void;
+    __CONCURRENT_MERMAID_RUNTIME_RECEIVE__?: (message: unknown) => void;
   }
 }
 
@@ -190,7 +191,7 @@ function receiveRender(value: unknown): void {
   }, 0);
 }
 
-window.__PASEO_MERMAID_RUNTIME_RECEIVE__ = receiveRender;
+window.__CONCURRENT_MERMAID_RUNTIME_RECEIVE__ = receiveRender;
 window.addEventListener("message", (event) => {
   if (event.source === window.parent) {
     receiveRender(event.data);

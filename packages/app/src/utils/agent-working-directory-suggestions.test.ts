@@ -21,23 +21,19 @@ describe("collectAgentWorkingDirectorySuggestions", () => {
     expect(results).toEqual(["/Users/me/project-alpha", "/Users/me/project-beta"]);
   });
 
-  it("excludes Paseo-owned worktree paths", () => {
+  it("suggests worktree directories like any other cwd", () => {
     const results = collectAgentWorkingDirectorySuggestions([
       {
-        cwd: "/Users/me/repo/.paseo/worktrees/feature-a",
+        cwd: "/Users/me/.concurrent/worktrees/abc123/feature-a",
         createdAt: new Date("2026-02-12T10:00:00.000Z"),
       },
       {
         cwd: "/Users/me/repo",
         createdAt: new Date("2026-02-10T10:00:00.000Z"),
       },
-      {
-        cwd: "C:\\Users\\me\\repo\\.paseo\\worktrees\\feature-b",
-        createdAt: new Date("2026-02-11T10:00:00.000Z"),
-      },
     ]);
 
-    expect(results).toEqual(["/Users/me/repo"]);
+    expect(results).toEqual(["/Users/me/.concurrent/worktrees/abc123/feature-a", "/Users/me/repo"]);
   });
 
   it("ignores empty cwd values", () => {

@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { CompactSidebarTopChrome } from "./desktop/compact-sidebar-top-chrome";
 import { router } from "expo-router";
 import { SidebarViewSlot, useIsDefaultSidebarViewShown } from "@/plugins/sidebar-view";
@@ -173,7 +174,7 @@ const FOOTER_PADDING_RIGHT: SizingValue = {
   pointer: footerPaddingForSizing("pointer").right,
 };
 
-const DEV_BUILD_LABEL = process.env.EXPO_PUBLIC_PASEO_DEV_BUILD_LABEL?.trim() || null;
+const DEV_BUILD_LABEL = process.env.EXPO_PUBLIC_CONCURRENT_DEV_BUILD_LABEL?.trim() || null;
 
 const ThemedGitBranch = withUnistyles(GitBranch);
 const accentForegroundColorMapping = (theme: Theme) => ({

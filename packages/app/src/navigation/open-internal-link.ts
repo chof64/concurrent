@@ -23,8 +23,8 @@ const DEFAULT_DEPS: InternalLinkNavigatorDeps = {
 };
 
 /**
- * Navigates to a validated `paseo://` internal link target through Paseo's
- * route owners (`navigateToAgent`, `navigateToWorkspace`, `router.navigate`),
+ * Navigates to a validated `concurrent://` internal link target through
+ * Concurrent's route owners (`navigateToAgent`, `navigateToWorkspace`, `router.navigate`),
  * preserving Expo Router stack invariants across Desktop, Web, and Mobile.
  */
 export function openInternalLink(

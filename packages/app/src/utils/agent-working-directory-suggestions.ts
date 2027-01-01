@@ -1,10 +1,9 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 export interface AgentWorkingDirectorySource {
   cwd?: string | null;
   createdAt?: Date | null;
   lastActivityAt?: Date | null;
 }
-
-const PASEO_WORKTREE_PATH_PATTERN = /(^|\/)\.paseo\/worktrees(\/|$)/;
 
 export function collectAgentWorkingDirectorySuggestions(
   sources: Iterable<AgentWorkingDirectorySource>,
@@ -14,9 +13,6 @@ export function collectAgentWorkingDirectorySuggestions(
   for (const source of sources) {
     const cwd = source.cwd?.trim();
     if (!cwd) {
-      continue;
-    }
-    if (isPaseoOwnedWorktreePath(cwd)) {
       continue;
     }
 
@@ -36,10 +32,6 @@ export function collectAgentWorkingDirectorySuggestions(
       return left[0].localeCompare(right[0]);
     })
     .map(([cwd]) => cwd);
-}
-
-function isPaseoOwnedWorktreePath(cwd: string): boolean {
-  return PASEO_WORKTREE_PATH_PATTERN.test(cwd.replace(/\\/g, "/"));
 }
 
 function toEpochMs(date: Date | null | undefined): number {

@@ -39,7 +39,7 @@ export interface DescribeConnectionOptions {
 }
 
 // Standard secure/plain web ports carry no information in the host display, so
-// "relay.paseo.sh:443" reads as "relay.paseo.sh" while "127.0.0.1:6777" is kept.
+// "relay.concurrent.invalid:443" reads as "relay.concurrent.invalid" while "127.0.0.1:6777" is kept.
 export function formatConnectionEndpoint(endpoint: string): string {
   return endpoint.replace(/:(?:443|80)$/, "");
 }

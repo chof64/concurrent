@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { applyBrandName } from "./brand-post-processor";
 import { i18n } from "./i18next";
@@ -17,10 +18,12 @@ describe("brand post-processor", () => {
   });
 
   it("preserves technical tokens, env vars, domains, and paths", () => {
-    expect(applyBrandName("Set by PASEO_LISTEN or --listen")).toBe(
-      "Set by PASEO_LISTEN or --listen",
+    expect(applyBrandName("Set by CONCURRENT_LISTEN or --listen")).toBe(
+      "Set by CONCURRENT_LISTEN or --listen",
     );
-    expect(applyBrandName("Check ~/.paseo and paseo.json")).toBe("Check ~/.paseo and paseo.json");
+    expect(applyBrandName("Check ~/.paseo and concurrent.json")).toBe(
+      "Check ~/.paseo and concurrent.json",
+    );
     expect(applyBrandName("Open https://paseo.sh or paseo://new")).toBe(
       "Open https://paseo.sh or paseo://new",
     );

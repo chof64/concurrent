@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { Text, View } from "react-native";
 import Network from "lucide-react-native/icons/network";
 import RotateCw from "lucide-react-native/icons/rotate-cw";
@@ -19,8 +20,8 @@ import { PairingQrTile } from "./pairing-qr-tile";
 import { describeRelayLock } from "./relay-hint";
 import { useRelayPairing, type RelayLock, type RelayOfferState } from "./use-relay-pairing";
 
-const RELAY_DOCS_URL = "https://paseo.sh/docs/security";
-export const CONNECTIVITY_DOCS_URL = "https://paseo.sh/docs/connectivity";
+const RELAY_DOCS_URL = "https://github.com/chof64/concurrent";
+export const CONNECTIVITY_DOCS_URL = "https://github.com/chof64/concurrent";
 const TAILSCALE_DOCS_URL = `${CONNECTIVITY_DOCS_URL}#tailscale`;
 const FLEX_ONE_STYLE = { flex: 1 } as const;
 const ThemedShieldCheck = withUnistyles(ShieldCheck);

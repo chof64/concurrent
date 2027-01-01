@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { workspaceDeckRetentionLimit } from "@/constants/resource-budget";
 import type { WorkspaceRef } from "@/workspace/ref";
 
@@ -20,7 +21,7 @@ const SINGLE_REBOUND_SLOT: WorkspaceDeckSlots = {
 };
 
 type DeckSlotsE2ETestGlobals = typeof globalThis & {
-  __PASEO_E2E_SINGLE_WORKSPACE_DECK_SLOT?: unknown;
+  __CONCURRENT_E2E_SINGLE_WORKSPACE_DECK_SLOT?: unknown;
 };
 
 export function resolveWorkspaceDeckSlots(
@@ -28,7 +29,7 @@ export function resolveWorkspaceDeckSlots(
 ): WorkspaceDeckSlots {
   // Web retains several screens; this lets its browser tests drive the single-screen deck.
   const forcesSingleSlot =
-    (globalThis as DeckSlotsE2ETestGlobals).__PASEO_E2E_SINGLE_WORKSPACE_DECK_SLOT === true;
+    (globalThis as DeckSlotsE2ETestGlobals).__CONCURRENT_E2E_SINGLE_WORKSPACE_DECK_SLOT === true;
   if (forcesSingleSlot || retentionLimit === 1) return SINGLE_REBOUND_SLOT;
   return { maxMountedWorkspaces: retentionLimit, deckSlotKey: (workspace) => workspace.key };
 }

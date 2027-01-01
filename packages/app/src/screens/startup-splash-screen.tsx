@@ -1,3 +1,4 @@
+// Modified in 2026 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -27,7 +28,7 @@ interface StartupSplashScreenProps {
   bootstrapState?: StartupSplashBootstrapState;
 }
 
-const DOCS_URL = "https://paseo.sh/docs";
+const DOCS_URL = "https://github.com/chof64/concurrent";
 
 function openDocs(): void {
   void openExternalUrl(DOCS_URL);
