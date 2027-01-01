@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, metroTest as test } from "../support/fixtures";
 import { startupScenario } from "../support/helpers/startup-dsl";
 import {
@@ -40,7 +40,7 @@ test("a new user in the browser installs Paseo and connects", async ({ page, con
     const command = await copyInstallCommand(page, "docker", 1);
     expect(command).toContain("docker run -d --name concurrent \\\n");
     expect(command).toContain("ghcr.io/chof64/concurrent:latest");
-    expect(await followExternalLink(page, /Guide/)).toBe("https://paseo.sh/docs/server/docker");
+    expect(await followExternalLink(page, /Guide/)).toBe("https://github.com/chof64/concurrent");
   });
 
   await test.step("the desktop app is a download", async () => {
@@ -52,7 +52,7 @@ test("a new user in the browser installs Paseo and connects", async ({ page, con
       "Choose Connect a device",
     ]);
     await expectConnectButtons(page, BROWSER_CONNECTIONS);
-    expect(await followExternalLink(page, "Download")).toBe("https://paseo.sh/download");
+    expect(await followExternalLink(page, "Download")).toBe("https://github.com/chof64/concurrent");
   });
 
   await test.step("each button opens its connection form", async () => {

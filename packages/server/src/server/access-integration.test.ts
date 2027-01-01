@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir } from "node:fs/promises";
 import { createTempDir, removeTempDir } from "../test-utils/temp-dir.js";
 import { request as httpRequest } from "node:http";
@@ -30,8 +30,8 @@ import { createPushNotifications } from "./push/index.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import { hashDaemonPassword } from "./auth.js";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 
-const DAEMON_PROTOCOL_VERSION = 1;
 const WS_CLOSE_INCOMPATIBLE_PROTOCOL = 4003;
 const WS_CLOSE_INVALID_HELLO = 4002;
 
@@ -276,7 +276,8 @@ async function openRoutedChannel(
   );
   sendRouted({
     type: "hello",
-    protocolVersion: DAEMON_PROTOCOL_VERSION,
+    protocolVersion: WS_PROTOCOL_VERSION,
+    product: CONCURRENT_PRODUCT_ID,
     clientId,
     clientType: "browser",
     ...(sessionPermissions ? { sessionPermissions } : {}),
@@ -377,7 +378,8 @@ function connectBrowserDevice(options: {
     url: options.wsUrl,
     hello: {
       type: "hello",
-      protocolVersion: DAEMON_PROTOCOL_VERSION,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       clientId: options.clientId,
       clientType: "browser",
       capabilities: {
@@ -409,7 +411,8 @@ function connectInvitedDevice(options: {
     url: options.wsUrl,
     hello: {
       type: "hello",
-      protocolVersion: DAEMON_PROTOCOL_VERSION,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       clientId: options.clientId,
       clientType: "mobile",
       capabilities: {
@@ -512,7 +515,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_anon_web",
         clientType: "browser",
         capabilities: { [CLIENT_CAPS.evolvableHelloRejection]: true },
@@ -525,7 +529,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_ipc_desktop",
         clientType: "browser",
       },
@@ -566,7 +571,8 @@ describe("daemon accounts & admission integration", () => {
       bearerWs.send(
         JSON.stringify({
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: "cid_bearer",
           clientType: "browser",
           capabilities: { [CLIENT_CAPS.evolvableHelloRejection]: true },
@@ -579,28 +585,37 @@ describe("daemon accounts & admission integration", () => {
     expect(bearerClose.code).toBe(4401);
 
     // 5. 4-way skew:
-    // Old hello_rejection-only client without device_auth hitting protected passwordless daemon -> incompatible_protocol + 4003
+    // Old hello_rejection-only client without device_auth hitting protected passwordless
+    // daemon -> auth_required + 4401. Rejection reasons are no longer downgraded to
+    // incompatible_protocol for legacy clients; only the product gate uses that reason.
     const legacySkew = await expectHelloRejected({
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_legacy",
         clientType: "browser",
         capabilities: { [CLIENT_CAPS.helloRejection]: true },
       },
     });
     expect(legacySkew.frames).toEqual([
-      { type: "hello.rejected", reason: "incompatible_protocol", accepts: [] },
+      {
+        type: "hello.rejected",
+        reason: "auth_required",
+        accepts: ["device_auth", "invite"],
+        message: "Invite required",
+      },
     ]);
-    expect(legacySkew.close.code).toBe(WS_CLOSE_INCOMPATIBLE_PROTOCOL);
+    expect(legacySkew.close.code).toBe(4401);
 
     // Evolvable client without device_auth -> auth_required + 4401
     const evolvableSkew = await expectHelloRejected({
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_evolvable",
         clientType: "browser",
         capabilities: { [CLIENT_CAPS.evolvableHelloRejection]: true },
@@ -611,6 +626,23 @@ describe("daemon accounts & admission integration", () => {
       reason: "auth_required",
     });
     expect(evolvableSkew.close.code).toBe(4401);
+
+    // A version-1 hello without the product tag (all Paseo software) never reaches
+    // admission: the product gate rejects it as incompatible_protocol + 4003.
+    const foreignSkew = await expectHelloRejected({
+      url: wsUrl,
+      hello: {
+        type: "hello",
+        protocolVersion: 1,
+        clientId: "cid_foreign",
+        clientType: "browser",
+        capabilities: { [CLIENT_CAPS.evolvableHelloRejection]: true },
+      },
+    });
+    expect(foreignSkew.frames).toEqual([
+      { type: "hello.rejected", reason: "incompatible_protocol", accepts: [] },
+    ]);
+    expect(foreignSkew.close.code).toBe(WS_CLOSE_INCOMPATIBLE_PROTOCOL);
 
     ownerRemote.ws.close();
     ipcOwner.ws.close();
@@ -655,7 +687,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_ipc",
         clientType: "browser",
       },
@@ -676,7 +709,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_alice_phone",
         clientType: "mobile",
         capabilities: {
@@ -787,7 +821,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_alice_ipad",
         clientType: "mobile",
         capabilities: {
@@ -837,7 +872,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_alice_phone",
         clientType: "mobile",
         capabilities: {
@@ -871,7 +907,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_phone",
         clientType: "mobile",
         capabilities: {
@@ -892,7 +929,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_phone",
         clientType: "mobile",
         capabilities: {
@@ -915,7 +953,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_ipc_self_revoke",
         clientType: "browser",
       },
@@ -987,7 +1026,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_ipc_cred",
         clientType: "browser",
       },
@@ -1009,7 +1049,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_dev_a",
         clientType: "mobile",
         capabilities: {
@@ -1026,7 +1067,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_dev_b",
         clientType: "mobile",
         capabilities: {
@@ -1063,7 +1105,8 @@ describe("daemon accounts & admission integration", () => {
       url: wsUrl,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_owner_dev_a",
         clientType: "mobile",
         capabilities: {
@@ -1097,7 +1140,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_shared_ipc",
         clientType: "browser",
       },
@@ -1228,7 +1272,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_self_revoke_ipc",
         clientType: "browser",
       },
@@ -1283,7 +1328,8 @@ describe("daemon accounts & admission integration", () => {
     const device = { alg: "ed25519", publicKeyB64: phoneKey.publicKeyB64, label: "Owner Phone" };
     const hello = (extra: Record<string, unknown>) => ({
       type: "hello",
-      protocolVersion: DAEMON_PROTOCOL_VERSION,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       clientId: "cid_resume_phone",
       clientType: "mobile",
       capabilities,
@@ -1295,7 +1341,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_resume_ipc",
         clientType: "browser",
       },
@@ -1366,7 +1413,8 @@ describe("daemon accounts & admission integration", () => {
         url: `ws://127.0.0.1:${daemon.port}/ws`,
         hello: {
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: sharedClientId,
           clientType: "browser",
           capabilities,
@@ -1447,7 +1495,8 @@ describe("daemon accounts & admission integration", () => {
         createConnection: () => connect(daemon.ownerEndpoint!),
         hello: {
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: "cid_open_mode_revoker",
           clientType: "browser",
         },
@@ -1472,7 +1521,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_blank_ipc",
         clientType: "browser",
       },
@@ -1487,7 +1537,8 @@ describe("daemon accounts & admission integration", () => {
     const deviceKey = makeDeviceKeyPair();
     const hello = (clientId: string) => ({
       type: "hello",
-      protocolVersion: DAEMON_PROTOCOL_VERSION,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
       clientId,
       clientType: "mobile",
       capabilities: {
@@ -1525,7 +1576,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(daemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_observer_ipc",
         clientType: "browser",
       },
@@ -1552,7 +1604,8 @@ describe("daemon accounts & admission integration", () => {
       createConnection: () => connect(protectedDaemon.ownerEndpoint!),
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_accepts_ipc",
         clientType: "browser",
       },
@@ -1563,7 +1616,8 @@ describe("daemon accounts & admission integration", () => {
       url: `ws://127.0.0.1:${protectedDaemon.port}/ws`,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_accepts_anon",
         clientType: "browser",
         capabilities: { [CLIENT_CAPS.evolvableHelloRejection]: true },
@@ -1583,7 +1637,8 @@ describe("daemon accounts & admission integration", () => {
       url: `ws://127.0.0.1:${passwordDaemon.port}/ws`,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_accepts_anon_pw",
         clientType: "browser",
         capabilities: {
@@ -1635,7 +1690,8 @@ describe("daemon accounts & admission integration", () => {
         createConnection: () => connect(daemon.ownerEndpoint!),
         hello: {
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: "cid_owner_ipc",
           clientType: "browser",
         },
@@ -1652,7 +1708,8 @@ describe("daemon accounts & admission integration", () => {
         url: wsUrl,
         hello: {
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: "cid_alex_phone",
           clientType: "mobile",
           capabilities: {
@@ -1809,7 +1866,8 @@ describe("daemon accounts & admission integration", () => {
         createConnection: () => connect(restarted.ownerEndpoint!),
         hello: {
           type: "hello",
-          protocolVersion: DAEMON_PROTOCOL_VERSION,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           clientId: "cid_owner_ipc_again",
           clientType: "browser",
         },
@@ -1988,7 +2046,8 @@ describe("daemon accounts & admission integration", () => {
       url: `ws://127.0.0.1:${daemon.port}/ws`,
       hello: {
         type: "hello",
-        protocolVersion: DAEMON_PROTOCOL_VERSION,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
         clientId: "cid_link",
         clientType: "browser",
       },

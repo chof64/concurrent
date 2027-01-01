@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -93,7 +94,7 @@ it("marks pre-0.8 plugins failed on startup and recovers after migration and rel
   expect(await service.listPlugins()).toEqual([
     expect.objectContaining({
       status: "failed",
-      error: expect.stringContaining("https://paseo.sh/docs/plugins/migration"),
+      error: expect.stringContaining("https://github.com/chof64/concurrent"),
     }),
   ]);
   await writePlugin(root, ">=0.8.0");
@@ -110,7 +111,7 @@ it("still requires entry migration when an old plugin adds a compatible requirem
   await writeFile(path.join(root, "index.ts"), "export default () => () => {};");
   const { service } = await host();
   await expect(service.installDirectory({ path: root })).rejects.toThrow(
-    "https://paseo.sh/docs/plugins/migration",
+    "https://github.com/chof64/concurrent",
   );
 });
 

@@ -1,8 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { once } from "node:events";
 import { Agent, createServer } from "node:http";
 import { Socket } from "node:net";
 import { afterEach, expect, test } from "vitest";
 import { WebSocketServer, WebSocket } from "ws";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { createHostTransportFactory, HostTransportBudget } from "./index.js";
 const cleanup: (() => Promise<unknown>)[] = [];
 afterEach(async () => {
@@ -248,6 +250,8 @@ async function fakeOriginDaemon() {
             serverId: "srv-origin",
             hostname: "origin",
             version: "0.18.3",
+            protocolVersion: WS_PROTOCOL_VERSION,
+            product: CONCURRENT_PRODUCT_ID,
             features: { connectedHosts: true },
           },
         });

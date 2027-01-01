@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient, type DaemonTransport } from "./daemon-client.js";
 
 function createFakeTransport(features: Record<string, boolean | undefined>): {
@@ -55,6 +57,8 @@ function createFakeTransport(features: Record<string, boolean | undefined>): {
                 status: "server_info",
                 serverId: "srv_test",
                 version: "0.17.6",
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
                 features,
               },
             },

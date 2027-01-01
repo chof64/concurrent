@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { DaemonClient, DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { afterEach, expect, test } from "vitest";
 import { createRemoteHost } from "../test-utils/remote-host.js";
 import { remoteRoute } from "../test-utils/remote-route.js";
@@ -45,6 +47,8 @@ class OlderHostSocket {
           serverId: "srv_older",
           hostname: null,
           version: null,
+          protocolVersion: WS_PROTOCOL_VERSION,
+          product: CONCURRENT_PRODUCT_ID,
           features: {
             providerUsageList: true,
             providersSnapshotCwd: true,
@@ -168,7 +172,15 @@ function makeCompatAgentRecord(
 function serverInfo(serverId: string, features: Record<string, boolean>) {
   return {
     type: "status",
-    payload: { status: "server_info", serverId, hostname: null, version: null, features },
+    payload: {
+      status: "server_info",
+      serverId,
+      hostname: null,
+      version: null,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
+      features,
+    },
   };
 }
 function agentsResponse(requestId: unknown, entries: unknown[], subscriptionId?: string) {
@@ -401,6 +413,8 @@ test("remote updateWorkspace requires an explicit workspaceId and forwards metad
               serverId: "srv_modern",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {
                 providerUsageList: true,
                 providersSnapshotCwd: true,
@@ -527,6 +541,8 @@ test("remote createWorkspace strips null metadata keys before forwarding", async
               serverId: "srv_modern",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {
                 providerUsageList: true,
                 providersSnapshotCwd: true,
@@ -651,6 +667,8 @@ test("capable remote host routes listWorkspaces, inspectWorkspace, and listAgent
               serverId: "srv_modern",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {
                 providerUsageList: true,
                 providersSnapshotCwd: true,
@@ -1249,6 +1267,8 @@ test("routed host client advertises projectless_workspaces and rounds-trip isola
               serverId: "srv_modern_projectless",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {
                 ownedSubscriptions: true,
                 discoveryQuery: true,

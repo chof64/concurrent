@@ -1,10 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { EventEmitter } from "node:events";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import pino from "pino";
 import { WSInboundMessageSchema } from "../messages.js";
 
@@ -1668,6 +1669,8 @@ describe("DictationStreamManager (progress-resetting watchdog and debug audio ga
               serverId: "srv_joint_test",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {},
             },
           },

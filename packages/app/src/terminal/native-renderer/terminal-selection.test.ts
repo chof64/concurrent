@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
 import { createNativeHeadlessTerminal } from "./headless-terminal-state";
@@ -145,7 +145,7 @@ describe("native terminal selection", () => {
     }).toEqual({
       selection: {
         start: { row, col: 7 },
-        end: { row, col: 18 },
+        end: { row, col: 23 },
         coordinateEpoch: terminal.getBufferBounds().coordinateEpoch,
       },
       text: "CONCURRENT_TARGET",

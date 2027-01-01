@@ -1,10 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
 import { describe, expect, it } from "vitest";
 import { describeRelayStatus } from "./relay-status.js";
 
 const hosted = {
   enabled: true,
-  endpoint: "relay.paseo.sh:443",
-  publicEndpoint: "relay.paseo.sh:443",
+  endpoint: DEFAULT_RELAY_ENDPOINT,
+  publicEndpoint: DEFAULT_RELAY_ENDPOINT,
   useTls: true,
   publicUseTls: true,
 };

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   classifyLink,
   normalizePersistedExternalProtocol,
@@ -187,7 +188,7 @@ export function createExternalProtocolPolicy<TContext = undefined>({
       if (classified.kind === "web") {
         return true;
       }
-      // Internal `paseo:` links are routed in-app, never authorized as OS external links.
+      // Internal `concurrent:` links are routed in-app, never authorized as OS external links.
       if (classified.kind !== "external-protocol") {
         return false;
       }

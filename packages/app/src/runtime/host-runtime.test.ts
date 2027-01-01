@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { AppStateStatus } from "react-native";
 import {
@@ -25,6 +25,7 @@ import {
   type ConnectionOffer,
 } from "@getpaseo/protocol/connection-offer";
 import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
 import {
   relayConnectionFromOffer,
@@ -5695,6 +5696,7 @@ describe("HostRuntimeStore", () => {
     answerHostConfirmations(store, true);
     const oldPairingUrl = encodeOfferUrl({
       v: 2,
+      product: "concurrent",
       serverId: "srv_offer",
       daemonPublicKeyB64: "pk_test_offer",
       relay: { endpoint: "relay.paseo.sh:443" },
@@ -6160,6 +6162,7 @@ describe("HostRuntimeStore", () => {
 
       const rotatedOfferUrl = encodeOfferUrl({
         v: 3,
+        product: "concurrent",
         serverId: "srv_offer",
         daemonPublicKeyB64: "pk_saved_key",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId: routeB },
@@ -6246,6 +6249,7 @@ describe("HostRuntimeStore", () => {
 
       const v3OfferUrl = encodeOfferUrl({
         v: 3,
+        product: "concurrent",
         serverId: "srv_offer",
         daemonPublicKeyB64: "pk_saved_key",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -6312,6 +6316,7 @@ describe("HostRuntimeStore", () => {
 
       const v2OfferUrl = encodeOfferUrl({
         v: 2,
+        product: "concurrent",
         serverId: "srv_offer",
         daemonPublicKeyB64: "pk_saved_key",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true },
@@ -6427,6 +6432,7 @@ describe("HostRuntimeStore", () => {
 
       const v3OfferUrl = encodeOfferUrl({
         v: 3,
+        product: "concurrent",
         serverId: "srv_offer",
         daemonPublicKeyB64: "pk_unverified_relay",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -6477,6 +6483,7 @@ describe("HostRuntimeStore", () => {
 
       const v3OfferUrl = encodeOfferUrl({
         v: 3,
+        product: "concurrent",
         serverId: "srv_offer",
         daemonPublicKeyB64: "pk_saved_key",
         relay: { endpoint: "relay.paseo.sh:443", useTls: true, routeId },
@@ -8089,6 +8096,8 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
                       serverId: "srv_local_cred_fallback",
                       hostname: "lan-host",
                       version: "0.21.0",
+                      protocolVersion: WS_PROTOCOL_VERSION,
+                      product: CONCURRENT_PRODUCT_ID,
                       features: { ownedSubscriptions: true },
                     },
                   },

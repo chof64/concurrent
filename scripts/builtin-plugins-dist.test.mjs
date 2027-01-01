@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -46,6 +47,8 @@ test("built output starts every listed built-in from its prebuilt bundles", asyn
                 serverId: "builtin-dist-test",
                 hostname: "builtin-dist-test",
                 version,
+                protocolVersion: 2,
+                product: "concurrent",
                 features: {},
               },
             },

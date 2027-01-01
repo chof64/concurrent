@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import {
   buildSshArgs,
@@ -231,7 +231,7 @@ describe("local transport session lifecycle", () => {
     expect(events).toEqual([]);
   });
 
-  it("refreshes a rotated Windows owner pipe from concurrent.pid on reconnect without falling back to TCP", async () => {
+  it("dials a legacy Paseo owner pipe verbatim on reconnect without falling back to TCP", async () => {
     const oldPipe = "\\\\.\\pipe\\paseo-owner-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     const newPipe = "\\\\.\\pipe\\paseo-owner-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
@@ -247,13 +247,13 @@ describe("local transport session lifecycle", () => {
       serverId: "srv_local",
     });
 
-    // Matching daemon identity follows the newly published random owner pipe.
+    // Legacy Paseo owner pipes are foreign: never follow rotation, dial verbatim.
     await expect(
       resolveLocalTransportSocketPath(
         { transportType: "pipe", transportPath: oldPipe, serverId: "srv_local" },
         async () => ({ serverId: "srv_local", ownerEndpoint: newPipe }),
       ),
-    ).resolves.toBe(newPipe);
+    ).resolves.toBe(oldPipe);
 
     // Different daemon identity keeps the originally requested pipe.
     await expect(

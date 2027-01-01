@@ -1,6 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { WebSocketServer, type WebSocket } from "ws";
 import { KNOWN_HELLO_REJECTED_REASONS } from "@getpaseo/protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import {
   exportPublicKey,
   generateKeyPair,
@@ -28,6 +30,8 @@ function handleDirectServerConnection(ws: WebSocket, beforeHosts: unknown[] = []
               serverId: "srv_lean_test",
               hostname: "lean-host",
               version: "0.18.1",
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: {
                 ownedSubscriptions: true,
                 connectedHosts: true,
@@ -107,6 +111,8 @@ async function handleRelayServerConnection(
                   serverId: "srv_relay_lean",
                   hostname: "relay-host",
                   version: "0.18.1",
+                  protocolVersion: WS_PROTOCOL_VERSION,
+                  product: CONCURRENT_PRODUCT_ID,
                   features: { relayProtectedSecurity: true },
                 },
               },

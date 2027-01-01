@@ -1,5 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { SyncRequest, SyncResource } from "@getpaseo/protocol/sync/descriptor";
 import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { SessionDelivery } from "../../session/owned-subscriptions/index.js";
 import { handleSyncRequest, type SyncBackend, type SyncReadResult } from "../handler.js";
 
@@ -160,6 +162,8 @@ export function createSyncTestHost<TSession = undefined>(options: {
               serverId: "sync-test-host",
               hostname: null,
               version: null,
+              protocolVersion: WS_PROTOCOL_VERSION,
+              product: CONCURRENT_PRODUCT_ID,
               features: { ownedSubscriptions: true, syncErrorCodes: true, ...options.features },
             },
           } as SessionOutboundMessage);

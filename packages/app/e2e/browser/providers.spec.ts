@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Dialog, Locator } from "@playwright/test";
@@ -2677,7 +2677,7 @@ authTest.describe("Provider authentication", () => {
       await copyCommand(
         authentication,
         "Copy CLI command",
-        "paseo auth login synthetic-login-only --method command",
+        "concurrent auth login synthetic-login-only --method command",
       );
       expect(injected()).toBe(true);
       await expectUnknownActionSkipped(authentication, "Should be skipped cleanly");

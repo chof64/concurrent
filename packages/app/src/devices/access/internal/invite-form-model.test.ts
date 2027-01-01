@@ -1,5 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+import {
+  buildConnectionOffer,
+  encodeConnectionOffer,
+} from "@getpaseo/protocol/connection-offer-wire";
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessAccountEntry,
@@ -19,8 +24,13 @@ import {
 } from "./invite-form-model";
 import { account, credential } from "./test-fixtures";
 
-const OFFER_URL =
-  "https://app.paseo.sh/#offer=eyJ2IjoyLCJzZXJ2ZXJJZCI6InNydl90ZXN0IiwiZGFlbW9uUHVibGljS2V5QjY0IjoiYWFhYSIsInJlbGF5Ijp7ImVuZHBvaW50IjoicmVsYXkucGFzZW8uc2g6NDQzIn19";
+const OFFER_URL = `https://app.paseo.sh/#offer=${encodeConnectionOffer(
+  buildConnectionOffer({
+    serverId: "srv_test",
+    daemonPublicKeyB64: "aaaa",
+    endpoint: "relay.paseo.sh:443",
+  }),
+)}`;
 const START_MS = Date.parse("2026-12-19T10:00:00.000Z");
 const TOKEN = "inv_token_1";
 const LAN = { hostPort: "192.168.1.20:6767", useTls: false };

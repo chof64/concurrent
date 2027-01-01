@@ -1,5 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test, vi } from "vitest";
 import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { DaemonClient, type DaemonTransport } from "./daemon-client";
 
 function connection(
@@ -44,6 +46,8 @@ function connection(
                 serverId: "test",
                 hostname: null,
                 version: null,
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
                 features: {
                   ...(options.ownedSubscriptions === false ? {} : { ownedSubscriptions: true }),
                   workspaceMultiplicity: options.workspaceMultiplicity ?? true,

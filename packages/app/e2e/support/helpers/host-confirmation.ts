@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Locator, type Page } from "@playwright/test";
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 
@@ -21,6 +22,7 @@ export function onAppUnderTest(link: string): string {
 export function buildPairingLink(host: LinkedHost): string {
   const offer = {
     v: 2,
+    product: "concurrent",
     serverId: host.serverId,
     daemonPublicKeyB64: host.daemonPublicKeyB64,
     relay: { endpoint: host.relayEndpoint, useTls: false },
