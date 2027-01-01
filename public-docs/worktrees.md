@@ -354,3 +354,5 @@ Concurrent removes a worktree directory only if it can verify that it owns the w
 If an owned worktree is due for removal, staged or unstaged changes and untracked files that Git does not ignore block the archive by default. Gitignored files, including files copied by `.worktreeinclude`, can be deleted with the directory even without `--force`.
 
 Use `--force` (`force: true` in the API) to skip archive safety checks and allow deletion of uncommitted changes and untracked files. Ownership and active workspace checks still apply. If teardown or removal fails, the workspace can still be archived. The CLI reports **RETAINED PATH** and **REASON** when it has a reason to report. In JSON output, `removedDirectory` reports whether removal succeeded, and `directoryLeftBehind`, when present, gives the retained path and reason.
+
+Repos with worktrees archived by Paseo may still carry `refs/paseo/*` git refs and `.git/paseo/worktree.json` markers. Concurrent ignores them; they are safe to delete by hand.

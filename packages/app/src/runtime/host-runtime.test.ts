@@ -19,7 +19,11 @@ import {
   type DaemonHelloRejection,
 } from "@getpaseo/client/internal/daemon-client";
 import type { HostDirectory } from "@getpaseo/protocol/hosts";
-import { encodeConnectionOffer, type ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+import {
+  encodeConnectionOffer,
+  ForeignProductOfferError,
+  type ConnectionOffer,
+} from "@getpaseo/protocol/connection-offer";
 import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
 import {
@@ -7774,6 +7778,24 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
       await expect(
         store.beginLinkPairing().submitExternal("https://app.paseo.sh/#offer=%"),
       ).resolves.toEqual({ status: "failed", error: expect.any(Error) });
+      store.syncHosts([]);
+    });
+
+    it("reports another product's scanned link as foreign, not malformed", async () => {
+      const store = createFailingStore(failure);
+      const encoded = Buffer.from(
+        JSON.stringify({
+          v: 2,
+          serverId: "srv_foreign",
+          daemonPublicKeyB64: "pubkey",
+          relay: { endpoint: "relay.example:443" },
+        }),
+        "utf8",
+      ).toString("base64url");
+
+      await expect(
+        store.beginLinkPairing().submitExternal(`https://app.example/#offer=${encoded}`),
+      ).resolves.toEqual({ status: "failed", error: expect.any(ForeignProductOfferError) });
       store.syncHosts([]);
     });
 

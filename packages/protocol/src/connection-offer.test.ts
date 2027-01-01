@@ -2,11 +2,13 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  assertConcurrentOfferProduct,
   ConnectionOfferSchema,
   ConnectionOfferV2Schema,
   ConnectionOfferV3Schema,
   decodeOfferFragmentPayload,
   encodeConnectionOffer,
+  ForeignProductOfferError,
   parseConnectionOffer,
   parseConnectionOfferFromUrl,
 } from "./connection-offer.js";
@@ -174,8 +176,25 @@ describe("connection offer", () => {
       relay: { endpoint: "relay.example.com:443" },
     };
     expect(() => ConnectionOfferSchema.parse(foreign)).toThrow();
-    expect(() => parseConnectionOffer(foreign)).toThrow();
+    expect(() => parseConnectionOffer(foreign)).toThrow(ForeignProductOfferError);
+    expect(() => parseConnectionOffer(foreign)).toThrow("This pairing link is for Paseo");
     const encoded = encodeBase64UrlNoPadUtf8(JSON.stringify(foreign));
-    expect(() => parseConnectionOfferFromUrl(`https://example.com/#offer=${encoded}`)).toThrow();
+    expect(() => parseConnectionOfferFromUrl(`https://example.com/#offer=${encoded}`)).toThrow(
+      ForeignProductOfferError,
+    );
   });
+
+  it.each([{ v: 2 }, { v: 3 }])(
+    "assertConcurrentOfferProduct flags foreign v$v offers only",
+    ({ v }) => {
+      expect(() => assertConcurrentOfferProduct({ v, product: "paseo" })).toThrow(
+        ForeignProductOfferError,
+      );
+      expect(() => assertConcurrentOfferProduct({ v })).toThrow(ForeignProductOfferError);
+      expect(() => assertConcurrentOfferProduct({ v, product: "concurrent" })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct({ v: 99 })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct({ nope: true })).not.toThrow();
+      expect(() => assertConcurrentOfferProduct(null)).not.toThrow();
+    },
+  );
 });

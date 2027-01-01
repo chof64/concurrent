@@ -13,6 +13,30 @@ import { CONCURRENT_PRODUCT_ID } from "./product.js";
 
 export const RELAY_ROUTE_ID_PATTERN = /^rt-[a-z2-7]{52}$/;
 
+/**
+ * A pairing offer stamped for another product (in practice, an untagged Paseo
+ * link). Typed so pairing UI can tell "wrong app" apart from a malformed link;
+ * the message renders as-is, so it names Paseo directly.
+ */
+export class ForeignProductOfferError extends Error {
+  constructor() {
+    super("This pairing link is for Paseo, not Concurrent.");
+    this.name = "ForeignProductOfferError";
+  }
+}
+
+/**
+ * Throws ForeignProductOfferError when a decoded payload has an offer shape
+ * (v2/v3) but is tagged for another product. Anything else is left for schema
+ * validation to report, so malformed links keep their existing errors.
+ */
+export function assertConcurrentOfferProduct(payload: unknown): void {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return;
+  const record = payload as Record<string, unknown>;
+  if (record.v !== 2 && record.v !== 3) return;
+  if (record.product !== CONCURRENT_PRODUCT_ID) throw new ForeignProductOfferError();
+}
+
 export function isReservedRelayRouteId(value: string): boolean {
   return /^rt-/i.test(value);
 }
@@ -156,9 +180,7 @@ function assertConnectionOfferIdentity(record: Record<string, unknown>): asserts
   if (record.v !== 2 && record.v !== 3) {
     throw new Error("Unsupported connection offer version");
   }
-  if (record.product !== CONCURRENT_PRODUCT_ID) {
-    throw new Error("Connection offer is not for Concurrent");
-  }
+  assertConcurrentOfferProduct(record);
   if (typeof record.serverId !== "string" || record.serverId.length === 0) {
     throw new Error("Invalid connection offer serverId");
   }

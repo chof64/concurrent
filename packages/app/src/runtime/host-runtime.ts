@@ -69,7 +69,11 @@ import {
 import { resolveAppVersion } from "@/utils/app-version";
 import { resolveAppClientIdentity } from "@/devices/client-info";
 import { getAppDeviceKeyStore, type AppDeviceKeyStore } from "@/devices/device-key-store";
-import { ConnectionOfferSchema, type ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+import {
+  assertConcurrentOfferProduct,
+  ConnectionOfferSchema,
+  type ConnectionOffer,
+} from "@getpaseo/protocol/connection-offer";
 import {
   HostConfirmations,
   type HostConfirmationRequest,
@@ -2367,6 +2371,7 @@ function readOfferConnectionUrl(input: string): { offer: ConnectionOffer; passwo
   const encoded = input.slice(idx + marker.length).trim();
   if (!encoded) throw new Error("Offer payload is empty");
   const payload = decodeOfferFragmentPayload(encoded);
+  assertConcurrentOfferProduct(payload);
   return { offer: ConnectionOfferSchema.parse(payload) };
 }
 

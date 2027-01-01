@@ -3,9 +3,11 @@ import { z } from "zod";
 import { RELAY_ROUTE_ID_PATTERN } from "./connection-offer-wire.js";
 import { CONCURRENT_PRODUCT_ID } from "./product.js";
 export {
+  assertConcurrentOfferProduct,
   buildConnectionOffer,
   decodeOfferFragmentPayload,
   encodeConnectionOffer,
+  ForeignProductOfferError,
   isRelayPreimageRouteId,
   isReservedRelayRouteId,
   parseConnectionOffer,
