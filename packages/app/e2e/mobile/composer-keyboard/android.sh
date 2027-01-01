@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd)"
@@ -592,7 +592,7 @@ run_host_overlays() {
     select_claude_model
   fi
   # Chat lists the mock provider's command; drafts list the release skills in
-  # this repository's .claude/skills for the selected Claude model.
+  # this repository's .agents/skills for the selected Claude model.
   local command_query=/release command_match=/release-beta command_inserted="/release-beta "
   if [[ "${host}" == chat ]]; then command_query=/mo command_match=/mock command_inserted="/mock "; fi
   for order in keyboard-closed before-keyboard after-keyboard; do

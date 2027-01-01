@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Composer autocomplete placement on iOS with the software keyboard: chat, workspace
 // draft tab, and New workspace. Run where agent-device reaches the simulator, with the
 // development app connected to the fixture host. See docs/mobile-testing.md.
@@ -39,7 +39,7 @@ const grownPrefix = "grown line one\ngrown line two\ngrown line three\n";
 // Partial queries with known best matches. `inserted` is the composer text after
 // tapping the best match.
 const fileCase = { text: "@app", expected: "packages/app", inserted: '"packages/app"' };
-// The release skills ship in this repository's .claude/skills.
+// The release skills ship in this repository's .agents/skills.
 const skillCase = { text: "/release", expected: "/release-beta", inserted: "/release-beta " };
 // The chat fixture's mock provider lists one command.
 const chatCommandCase = { text: "/mo", expected: "/mock", inserted: "/mock " };

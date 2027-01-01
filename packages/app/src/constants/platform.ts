@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Platform } from "react-native";
 import { isElectronRuntime, isElectronRuntimeMac } from "@/desktop/host";
 
 // ---------------------------------------------------------------------------
 // Runtime environment constants
 //
-// These are the ONLY platform gates in the app. See CLAUDE.md for the
+// These are the ONLY platform gates in the app. See AGENTS.md for the
 // decision matrix on when to use each one.
 //
 // Default is cross-platform. Gate only when you must:
