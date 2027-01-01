@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
 import { createHostClient } from "@getpaseo/client/node";
 import { hashSync } from "bcryptjs";
@@ -13,6 +13,7 @@ import {
   DaemonClient as HostClient,
 } from "@getpaseo/client/internal/daemon-client";
 import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
 import { describe, expect, test } from "vitest";
 import { withTimeout } from "../../utils/promise-timeout.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
@@ -206,7 +207,8 @@ async function openUpdatedRelayClient(args: {
       type: "hello",
       clientId: args.clientId,
       clientType: "cli",
-      protocolVersion: 1,
+      product: CONCURRENT_PRODUCT_ID,
+      protocolVersion: WS_PROTOCOL_VERSION,
     }),
   );
   const serverInfoMessage = (await waitFor(isServerInfo)) as {
@@ -958,7 +960,8 @@ async function waitForCapturedLog(
                 type: "hello",
                 clientId: stableClientId,
                 clientType: "cli",
-                protocolVersion: 1,
+                product: CONCURRENT_PRODUCT_ID,
+                protocolVersion: WS_PROTOCOL_VERSION,
               }),
             );
           } catch (err) {
@@ -1406,7 +1409,8 @@ async function waitForCapturedLog(
                 type: "hello",
                 clientId: stableClientId,
                 clientType: "cli",
-                protocolVersion: 1,
+                product: CONCURRENT_PRODUCT_ID,
+                protocolVersion: WS_PROTOCOL_VERSION,
               }),
             );
           } catch (err) {
@@ -1499,7 +1503,8 @@ async function waitForCapturedLog(
                   type: "hello",
                   clientId: "cid_relay_pipelined_hello",
                   clientType: "cli",
-                  protocolVersion: 1,
+                  product: CONCURRENT_PRODUCT_ID,
+                  protocolVersion: WS_PROTOCOL_VERSION,
                 }),
               ),
             ),
@@ -1661,7 +1666,8 @@ async function openConnectedHostTerminal(origin: HostClient, serverId: string, t
         type: "hello",
         clientId: "relay-binary",
         clientType: "cli",
-        protocolVersion: 1,
+        product: CONCURRENT_PRODUCT_ID,
+        protocolVersion: WS_PROTOCOL_VERSION,
       }),
     );
     await expect

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import fs from "node:fs";
 import path from "node:path";
 import { expect } from "@playwright/test";
@@ -9,10 +9,10 @@ const VSCODE_SDK_OPEN_URL = "vscode://vscode-remote/ssh-remote+qa-box/home/user/
 const CURSOR_CANCELLED_URL = "cursor://file/tmp/cancelled.ts";
 const BLOCKED_FILE_URL = "file:///etc/passwd";
 const BLOCKED_MSDT_URL = "ms-msdt:/id%20PCWDiagnostic";
-const BLOCKED_CONCURRENT_PAIR_URL = "paseo://pair#offer=evil-token";
-const INTERNAL_SETTINGS_URL = "paseo://settings/general";
-const INTERNAL_OPEN_PROJECT_URL = "paseo://open-project";
-const INTERNAL_SCHEDULES_URL = "paseo://schedules";
+const BLOCKED_CONCURRENT_PAIR_URL = "concurrent://pair#offer=evil-token";
+const INTERNAL_SETTINGS_URL = "concurrent://settings/general";
+const INTERNAL_OPEN_PROJECT_URL = "concurrent://open-project";
+const INTERNAL_SCHEDULES_URL = "concurrent://schedules";
 
 export function seedPluginLinks(paseoHome, workspaceId, url, remoteWorkspaceId) {
   const directory = path.join(paseoHome, "link-plugin");
@@ -45,14 +45,14 @@ function Links({ navigation }) {
     <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(INTERNAL_SETTINGS_URL)})}><Text>Open internal settings via openExternalUrl</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(INTERNAL_OPEN_PROJECT_URL)}, "_blank"); }}><Text>Open internal home via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.location.href = ${JSON.stringify(INTERNAL_SCHEDULES_URL)}; }}><Text>Open internal schedules via location</Text></Pressable>
-    <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)})}><Text>Open blocked paseo pair via openExternalUrl</Text></Pressable>
-    <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)}, "_blank"); }}><Text>Open blocked paseo pair via window.open</Text></Pressable>
+    <Pressable accessibilityRole="button" onPress={() => openExternalUrl(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)})}><Text>Open blocked concurrent pair via openExternalUrl</Text></Pressable>
+    <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_CONCURRENT_PAIR_URL)}, "_blank"); }}><Text>Open blocked concurrent pair via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.location.href = ${JSON.stringify(BLOCKED_FILE_URL)}; }}><Text>Open blocked file via location</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_FILE_URL)}, "_blank"); }}><Text>Open blocked file via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_MSDT_URL)}, "_blank"); }}><Text>Open blocked ms-msdt via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => setShowSandboxEscape(true)}><Text>Trigger sandboxed iframe external link</Text></Pressable>
     {showSandboxEscape ? <iframe title="sandbox-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="vscode://sandbox/escape";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
-    {showSandboxEscape ? <iframe title="sandbox-paseo-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="paseo://settings/general";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
+    {showSandboxEscape ? <iframe title="sandbox-concurrent-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="concurrent://settings/general";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
     <Pressable accessibilityRole="button" onPress={() => navigation.openBrowser({ url: ${JSON.stringify(url)}, workspaceId: ${JSON.stringify(remoteWorkspaceId)}, serverId: "plugin-links-remote" })}><Text>Open remote workspace browser</Text></Pressable>
     <Text role="status">{navigation.openBrowser ? "Browser available" : "Browser unavailable"}</Text>
     <Pressable accessibilityRole="button" onPress={() => navigation.openBrowser({ url: ${JSON.stringify(url)}, workspaceId: ${JSON.stringify(workspaceId)} })}><Text>Open workspace browser</Text></Pressable>
@@ -214,9 +214,9 @@ async function runCustomProtocolConsentChecks({
       .poll(() => evaluateMain("return globalThis.__paseoTestExternalPrompts.length;"))
       .toBe(2);
 
-    // 4. Hard-blocked schemes, unroutable paseo://pair, and sandboxed iframes never prompt, navigate, or reach the OS.
-    await clickPluginLink(page, "Open blocked paseo pair via openExternalUrl");
-    await clickPluginLink(page, "Open blocked paseo pair via window.open");
+    // 4. Hard-blocked schemes, unroutable concurrent://pair, and sandboxed iframes never prompt, navigate, or reach the OS.
+    await clickPluginLink(page, "Open blocked concurrent pair via openExternalUrl");
+    await clickPluginLink(page, "Open blocked concurrent pair via window.open");
     await clickLocationLink(page, "Open blocked file via location");
     await clickPluginLink(page, "Open blocked file via window.open");
     await clickPluginLink(page, "Open blocked ms-msdt via window.open");
@@ -229,7 +229,7 @@ async function runCustomProtocolConsentChecks({
       popups,
     });
 
-    // 5. Navigable paseo:// links route in-app via openExternalUrl, window.open, and location without leaving the app origin.
+    // 5. Navigable concurrent:// links route in-app via openExternalUrl, window.open, and location without leaving the app origin.
     await clickPluginLink(page, "Open internal settings via openExternalUrl");
     await expect(page).toHaveURL(/\/settings\/general$/);
     expect(await page.evaluate(() => window.location.origin)).toBe(appOrigin);
