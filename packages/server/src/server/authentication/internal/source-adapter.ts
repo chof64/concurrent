@@ -1,16 +1,17 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AuthenticationError,
   type AuthFlowContext,
   type AuthStep,
   type AuthenticationSource,
-} from "@getpaseo/plugin/server/authentication";
+} from "@chof64/concurrent-plugin/server/authentication";
 import {
   AuthProblemSchema,
   AuthSourceSchema,
   AuthStatusSchema,
   type AuthSource,
-} from "@getpaseo/protocol/messages";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/messages";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { z } from "zod";
 
 export type AuthSourceMetadata = Omit<AuthSource, "status">;

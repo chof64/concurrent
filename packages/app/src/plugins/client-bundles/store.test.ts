@@ -1,7 +1,7 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { expect, test } from "vitest";
 import { createPluginClientBundleStore, type PluginBundleFiles } from "./store";
 

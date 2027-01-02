@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { UsageInput } from "../shared/input.js";
 import { z } from "zod";
 import {
@@ -9,7 +10,7 @@ import {
   type UsageReport,
   type UsageScope,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import {
   ACCOUNT_SWITCHED_ERROR,
   discoverActiveLogin,

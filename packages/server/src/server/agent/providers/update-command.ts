@@ -1,4 +1,5 @@
-import type { ProviderUpdateResult } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderUpdateResult } from "@chof64/concurrent-plugin/server/provider";
 import { spawnProcess } from "../../../utils/spawn.js";
 import type { AgentClientUpdateContext } from "../agent-sdk-types.js";
 import type { ProviderEnvSpec } from "../provider-launch-config.js";

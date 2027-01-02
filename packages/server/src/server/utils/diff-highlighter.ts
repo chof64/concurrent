@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { open } from "node:fs/promises";
 import { constants } from "node:fs";
 import { setImmediate } from "node:timers/promises";
@@ -8,7 +9,7 @@ import {
   HIGHLIGHT_MAX_SOURCE_BYTES,
   isLanguageSupported,
   type HighlightToken,
-} from "@getpaseo/highlight";
+} from "@chof64/concurrent-highlight";
 import { unquoteGitPath } from "../../utils/git-quoted-path.js";
 
 const MAX_DIFF_HIGHLIGHT_LINE_CHARS = 10_000;

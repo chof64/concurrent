@@ -1,5 +1,6 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
-import { isAgentBusy, isAgentTurnRunning } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
+import { isAgentBusy, isAgentTurnRunning } from "@chof64/concurrent-protocol/agent-state-bucket";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import type { View } from "react-native";
 import { BackgroundWorkTrack, createHostBackgroundWorkModel } from "@/background-work";

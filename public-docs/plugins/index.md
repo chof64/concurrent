@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Plugin quickstart
 description: Scaffold, install, reload, share, and debug a trusted Concurrent plugin.
 nav: Plugin quickstart
@@ -72,8 +72,8 @@ Each entry default-exports one function that registers contributions and returns
 function. `index.client.tsx` registers the screen and the sidebar item that opens it:
 
 ```tsx
-import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import type { PluginClientContext, PluginSidebarItemProps } from "@chof64/concurrent-plugin/client";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { GreetingScreen } from "./client/greeting";
 
 function GreetingItem({ currentScreen, openScreen }: PluginSidebarItemProps) {
@@ -96,7 +96,7 @@ export default function contribute(client: PluginClientContext) {
 `index.server.ts` registers the handler for the contract in `shared/greeting.ts`:
 
 ```ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { createGreeting } from "./server/greeting";
 import { greetingRpc } from "./shared/greeting";
 
@@ -165,7 +165,7 @@ daemon-side output, including load errors.
 A workspace panel opens as a tab next to agents, terminals, and files. Create `client/overview.tsx`:
 
 ```tsx
-import { type PluginWorkspacePanelProps, useWorkspace } from "@getpaseo/plugin/client";
+import { type PluginWorkspacePanelProps, useWorkspace } from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -13,7 +13,7 @@ import { loadConfig } from "./config.js";
 import { loadPersistedConfig } from "./persisted-config.js";
 import { mergeSpeechSettingsPatch, readSpeechSettings } from "./speech/speech-settings.js";
 import type { PersistedConfig } from "./persisted-config.js";
-import type { MutableDaemonConfig } from "@getpaseo/protocol/messages";
+import type { MutableDaemonConfig } from "@chof64/concurrent-protocol/messages";
 import { resolveRelayRuntimeConfig, type RelayLocks } from "./relay-settings.js";
 
 function usageEnabled(persisted: PersistedConfig): boolean {

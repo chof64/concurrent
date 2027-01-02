@@ -1,4 +1,5 @@
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import type {
   AgentCapabilityFlags,
   AgentMetric,
@@ -6,15 +7,15 @@ import type {
   JsonValue,
   ToolCallTimelineItem,
   UserMessageAuthor,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentSnapshotPayload,
   ProjectPlacementPayload,
   WorkspaceDescriptorPayload,
   WorkspaceProjectDescriptorPayload,
   WorkspaceScriptPayload,
-} from "@getpaseo/protocol/messages";
-import type { PluginTimelineData } from "@getpaseo/plugin";
+} from "@chof64/concurrent-protocol/messages";
+import type { PluginTimelineData } from "@chof64/concurrent-plugin";
 import {
   normalizeProjectDescriptor,
   normalizeWorkspaceDescriptor,

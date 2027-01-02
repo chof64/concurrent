@@ -1,4 +1,5 @@
-import { createPluginReferenceApi } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createPluginReferenceApi } from "@chof64/concurrent-plugin/client/host";
 import { router } from "expo-router";
 import { i18n } from "@/i18n/i18next";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";

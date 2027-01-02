@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
-import type { PaseoConfigRaw } from "@getpaseo/protocol/paseo-config-schema";
+import type { PaseoConfigRaw } from "@chof64/concurrent-protocol/paseo-config-schema";
 import { startGitCommandMetrics, stopGitCommandMetrics } from "../../../utils/run-git-command.js";
 import { hasUncommittedWorktreeSetupChanges } from "./worktree-setup-commit-status.js";
 

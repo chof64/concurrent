@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import type {
   AgentPermissionRequest,
   AgentPermissionResponse,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import { connectToDaemon } from "../../utils/client.js";
 import type { CommandOptions, ListResult, OutputSchema, CommandError } from "../../output/index.js";
 

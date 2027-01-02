@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
 import { hasUnhealthyScripts, scriptStatus, summarizeScripts } from "./script-status";
 
 function service(

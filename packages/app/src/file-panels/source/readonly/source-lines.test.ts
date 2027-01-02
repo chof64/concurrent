@@ -1,4 +1,9 @@
-import { highlightCode, isLanguageSupported, type HighlightToken } from "@getpaseo/highlight";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  highlightCode,
+  isLanguageSupported,
+  type HighlightToken,
+} from "@chof64/concurrent-highlight";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { HighlightEngine } from "@/utils/highlight-cache";
 import { buildSourceLines } from "./source-lines";

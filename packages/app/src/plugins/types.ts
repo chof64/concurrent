@@ -1,13 +1,14 @@
-import type { PluginText } from "@getpaseo/plugin/client";
-import type { PaseoApi } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginText } from "@chof64/concurrent-plugin/client";
+import type { PaseoApi } from "@chof64/concurrent-client";
 import type { QueryClient } from "@tanstack/react-query";
-import type { PluginRequirements } from "@getpaseo/protocol/messages";
+import type { PluginRequirements } from "@chof64/concurrent-protocol/messages";
 import type { PluginMarkdownMatcher } from "./markdown-matchers/contribution";
 import type {
   PluginAttachmentSourceContribution as SDKPluginAttachmentSourceContribution,
   PluginCleanup,
   PluginThemeContribution as SDKPluginThemeContribution,
-} from "@getpaseo/plugin";
+} from "@chof64/concurrent-plugin";
 import type {
   PluginAgentPanelParams,
   PluginAgentPanelProps,
@@ -36,7 +37,7 @@ import type {
   PluginPanelParamsSchema,
   PluginPanelTargetParams,
   PluginWorkspacePanelProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import type { ComponentType } from "react";
 
 type PluginFilePanelContribution = SDKPluginFilePanelContribution<PluginText>;
@@ -132,13 +133,13 @@ export interface InstalledPlugin extends EvaluatedPlugin {
   lifetime: AbortController;
   /** Immutable presentation locale, refreshed without replacing the installation lifetime. */
   locale: string;
-  i18n: import("@getpaseo/plugin/client/host").PluginTranslationRuntime;
+  i18n: import("@chof64/concurrent-plugin/client/host").PluginTranslationRuntime;
   /** The plugin's one Paseo client, `usePaseo()` in every surface; disposed at teardown. */
   paseo: PaseoApi;
   /** Calls one of the plugin's server RPC methods on its host. */
   invoke(method: string, input: unknown): Promise<unknown>;
   /** Subscribes to one of the plugin's server subscriptions; released with the lifetime. */
-  subscribe: import("@getpaseo/plugin/client/host").PluginSubscribe;
+  subscribe: import("@chof64/concurrent-plugin/client/host").PluginSubscribe;
   serverId: string;
   requirements?: PluginRequirements;
   clientBundle: string;

@@ -1,4 +1,5 @@
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import type { LiveClients } from "@/devices/live-clients";
 
 /** The changes that make a host ask for a sign-in it did not ask for before. */

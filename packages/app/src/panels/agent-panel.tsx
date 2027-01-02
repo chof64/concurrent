@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 import { useNativeSplashHold } from "@/native-splash";
 import {
@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { LoadingState } from "@/components/ui/loading-state";
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@chof64/concurrent-client/internal/daemon-client";
 import type { TFunction } from "i18next";
 import SquarePen from "lucide-react-native/icons/square-pen";
 import React, {

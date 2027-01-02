@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { memo } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { AgentMetric } from "@getpaseo/protocol/agent-types";
+import type { AgentMetric } from "@chof64/concurrent-protocol/agent-types";
 
 /**
  * Label and value rows a provider reports for a session or a turn. The provider owns the words and

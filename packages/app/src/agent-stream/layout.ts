@@ -1,4 +1,5 @@
-import type { AgentMetric } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentMetric } from "@chof64/concurrent-protocol/agent-types";
 import type { TurnTiming } from "@/timeline/turn-time";
 import { getAssistantReply, type StreamItem } from "@/types/stream";
 import {

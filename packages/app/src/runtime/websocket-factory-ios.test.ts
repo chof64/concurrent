@@ -1,4 +1,5 @@
-import type { WebSocketFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WebSocketFactory } from "@chof64/concurrent-client/internal/daemon-client-transport-types";
 import { expect, test } from "vitest";
 import { withIpv6HandshakeHeaders } from "./websocket-factory.ios";
 

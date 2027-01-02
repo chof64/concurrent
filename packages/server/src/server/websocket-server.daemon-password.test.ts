@@ -1,13 +1,17 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import { WebSocket } from "ws";
-import { createMemoryDeviceKeyStore, DaemonRpcError, type DeviceKeyStore } from "@getpaseo/client";
+import {
+  createMemoryDeviceKeyStore,
+  DaemonRpcError,
+  type DeviceKeyStore,
+} from "@chof64/concurrent-client";
 import {
   DaemonClient as SocketDaemonClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { createTestPaseoDaemon, DaemonClient, type TestPaseoDaemon } from "./test-utils/index.js";
 import { gate } from "./test-utils/gate.js";
 import { createCountingPassword } from "./test-utils/admission-host.js";

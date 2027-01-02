@@ -1,4 +1,5 @@
-import type { StreamedTextProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { StreamedTextProps } from "@chof64/concurrent-plugin/client/ui";
 import { Text } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { useRevealedText } from "@/hooks/use-revealed-text";

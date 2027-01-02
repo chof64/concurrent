@@ -1,4 +1,5 @@
-import { compareMatchScores, scoreTextFields } from "@getpaseo/protocol/search/text-match";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { compareMatchScores, scoreTextFields } from "@chof64/concurrent-protocol/search/text-match";
 import { getNextActiveIndex } from "@/components/ui/combobox-keyboard";
 import {
   filterAndRankModelRows,

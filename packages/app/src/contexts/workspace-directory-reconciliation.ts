@@ -1,4 +1,5 @@
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { normalizeWorkspaceDescriptor, type WorkspaceDescriptor } from "@/stores/session-store";
 import { shouldSuppressWorkspaceForLocalArchive } from "./session-workspace-upserts";
 

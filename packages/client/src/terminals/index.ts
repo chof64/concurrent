@@ -1,4 +1,5 @@
-import type { SubscribeTerminalRequest } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { SubscribeTerminalRequest } from "@chof64/concurrent-protocol/messages";
 import type { Own } from "../connection/index.js";
 import type { DaemonClientCore } from "../daemon-client-core.js";
 import { followSubscription, type FollowedSubscription } from "../followed-subscription/index.js";

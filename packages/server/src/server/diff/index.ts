@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import { TOTAL_DIFF_MAX_BYTES } from "../../utils/checkout-git.js";
 import { DEFAULT_MAX_OUTPUT_BYTES, runGitCommand } from "../../utils/run-git-command.js";
@@ -10,13 +11,13 @@ import {
   type DiffFrame,
   type DiffEntry,
   type DiffBody,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type {
   DiffError,
   DiffEndpoint,
   ParsedDiffFile,
   CheckoutCommitFileDiffRequest,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { WorkspaceGitService } from "../workspace-git-service.js";
 import {
   listComparison,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
 import {
@@ -6,8 +7,8 @@ import {
   type AgentToolCallItem,
   isAgentToolCallItem,
 } from "./stream";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
-import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
+import type { ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
 
 interface HarnessUpdate {
   event: AgentStreamEventPayload;

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TerminalReplayCommitResult } from "@/components/terminal-emulator-contract";
 import type { TerminalViewportState } from "./headless-terminal-state";
 import { nativeTerminalPerformanceNow } from "./terminal-performance";
@@ -14,7 +15,7 @@ export interface NativeTerminalParseSample {
 
 export interface NativeTerminalOutputDrain {
   replay(
-    event: import("@getpaseo/client").TerminalReplayEvent,
+    event: import("@chof64/concurrent-client").TerminalReplayEvent,
   ): Promise<TerminalReplayCommitResult> | void;
   enqueueText(text: string): void;
   resize(): void;

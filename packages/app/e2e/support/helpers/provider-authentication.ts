@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createServer } from "node:http";
 import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { test as base, expect, type Page } from "../fixtures";
 import { expectProviderError, expectProviderStatus } from "./provider-header";
 import { connectDaemonClient } from "./daemon-client-loader";

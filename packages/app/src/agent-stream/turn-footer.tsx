@@ -1,4 +1,5 @@
-import type { AgentMetric } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentMetric } from "@chof64/concurrent-protocol/agent-types";
 import React, { memo, useCallback, useMemo, type ReactNode } from "react";
 import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

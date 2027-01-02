@@ -1,4 +1,5 @@
-import { useRpc, type PluginScreenProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { useRpc, type PluginScreenProps } from "@chof64/concurrent-plugin/client";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { sendBuildAlert } from "../shared/alerts";

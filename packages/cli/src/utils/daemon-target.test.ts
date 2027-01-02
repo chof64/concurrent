@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { parseHostTarget } from "@getpaseo/protocol/host-target";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseHostTarget } from "@chof64/concurrent-protocol/host-target";
 import { test, expect } from "vitest";
 import { selectDaemonTarget, describeDaemonTarget } from "./daemon-target.js";
 import {

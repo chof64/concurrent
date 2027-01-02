@@ -1,4 +1,5 @@
-import type { ProviderUpdateCheck } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderUpdateCheck } from "@chof64/concurrent-plugin/server/provider";
 import type { AgentClientInstallation } from "../agent-sdk-types.js";
 import {
   checkProviderLaunchAvailable,

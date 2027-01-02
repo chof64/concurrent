@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * A real daemon for app tests. It runs in its own process because the app's TypeScript program
  * cannot compile the daemon's source.
@@ -5,7 +6,7 @@
 import { once } from "node:events";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import {
   daemonProcessAppendedSchema,
   daemonProcessReadySchema,

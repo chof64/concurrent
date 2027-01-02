@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { connect } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocket } from "ws";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { createTempDir } from "../../../test-utils/temp-dir.js";
 
 let nextClientSeq = 1;
@@ -40,8 +41,8 @@ export async function writeProbePlugin(options: {
   const dir = await writeTestPlugin(
     id,
     version,
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import { ${probeName} } from "./server/probe";
 

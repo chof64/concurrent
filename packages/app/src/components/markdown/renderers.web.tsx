@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Text, View } from "react-native";
 import {
   forwardRef,
@@ -17,8 +18,8 @@ import {
   type MarkdownRenderers,
 } from "react-native-enriched-markdown";
 import { StyleSheet } from "react-native-unistyles";
-import { buildInternalLinkRoute } from "@getpaseo/protocol/internal-link";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import { buildInternalLinkRoute } from "@chof64/concurrent-protocol/internal-link";
+import { classifyLink } from "@chof64/concurrent-protocol/link-classification";
 import { isExternalHref, parseFileProtocolUrl } from "@/assistant-file-links/parse";
 import { useFileLink } from "@/assistant-file-links";
 import {

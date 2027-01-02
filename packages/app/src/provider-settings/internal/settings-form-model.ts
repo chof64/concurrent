@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DirectoryFieldValueSchema,
   effectiveProviderSettings,
   visibleProviderConfigFields,
   type DirectoryFieldValue,
   type ProviderConfigField,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import equal from "fast-deep-equal";
 import { toErrorMessage } from "@/utils/error-messages";
 import {

@@ -1,3 +1,4 @@
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 name: Deploy Relay
 
 on:
@@ -18,10 +19,10 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: node scripts/npm-retry.mjs ci --workspace=@getpaseo/relay --include-workspace-root
+        run: node scripts/npm-retry.mjs ci --workspace=@chof64/concurrent-relay --include-workspace-root
 
       - name: Typecheck
-        run: npm run typecheck --workspace=@getpaseo/relay
+        run: npm run typecheck --workspace=@chof64/concurrent-relay
 
       - name: Deploy worker
         run: cd packages/relay && npx wrangler deploy

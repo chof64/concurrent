@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Emit the set of files the daemon and CLI need at runtime, computed by
 // static module-graph tracing (@vercel/nft) from the daemon entry points.
 // Used by docker/base/Dockerfile's closure stage to materialize /opt/concurrent
@@ -165,8 +165,8 @@ async function main() {
   // paths. Analyze them at their real importer so nft retains the package exports,
   // manifests and workspace symlinks used by Node's resolution.
   const runtimeDependencies = new Map([
-    ["packages/cli/dist/index.js", ["@getpaseo/server"]],
-    [terminalModule, ["@getpaseo/cli/bin/concurrent", "node-pty/package.json"]],
+    ["packages/cli/dist/index.js", ["@chof64/concurrent-server"]],
+    [terminalModule, ["@chof64/concurrent-cli/bin/concurrent", "node-pty/package.json"]],
     [sherpaModule, ["sherpa-onnx-node"]],
     [sherpaEnvModule, [`${sherpaPlatformPackageName()}/package.json`]],
   ]);

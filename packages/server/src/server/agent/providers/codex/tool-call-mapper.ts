@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 import type { McpToolIdentity, ToolCallTimelineItem } from "../../agent-sdk-types.js";
@@ -8,7 +9,7 @@ import {
   truncateDiffText,
 } from "../tool-call-mapper-utils.js";
 import { deriveCodexToolDetail, normalizeCodexFilePath } from "./tool-call-detail-parser.js";
-import { isSpeakToolName } from "@getpaseo/protocol/tool-name-normalization";
+import { isSpeakToolName } from "@chof64/concurrent-protocol/tool-name-normalization";
 
 interface CodexMapperOptions {
   cwd?: string | null;

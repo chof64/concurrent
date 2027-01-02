@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { displayKeysFor, getDisplayPlatform, useKeybindings } from "@/keyboard";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { useCallback, useMemo, type ReactElement } from "react";
@@ -51,7 +52,7 @@ import {
   workspaceLabels,
   type WorkspaceLabelHostSnapshot,
 } from "@/workspace-labels";
-import type { WorkspaceLabelDefinition } from "@getpaseo/protocol/workspace-labels";
+import type { WorkspaceLabelDefinition } from "@chof64/concurrent-protocol/workspace-labels";
 import { getLabelCommandCenterIcon } from "@/workspace-labels/command-center-icon";
 import { buildWorkspaceTabPersistenceKey } from "@/workspace-tabs/model";
 import { getCommandCenterIcon } from "./icon";

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { configurationEnvironment } from "./config-environment.js";
 import { productEnvKey, readProductEnv } from "./product-env.js";
 import { DEFAULT_DAEMON_PORT } from "./daemon-config-layout.js";
@@ -22,7 +22,7 @@ import type {
   ProviderOverride,
 } from "./agent/provider-launch-config.js";
 import { ProviderOverrideSchema } from "./agent/provider-launch-config.js";
-import { AgentProviderSchema } from "@getpaseo/protocol/provider-manifest";
+import { AgentProviderSchema } from "@chof64/concurrent-protocol/provider-manifest";
 import { createEnvironmentPasswordSeed } from "./auth/daemon-password-store.js";
 import { resolveSpeechConfig } from "./speech/speech-config-resolver.js";
 import { readSpeechSettings } from "./speech/speech-settings.js";
@@ -30,7 +30,7 @@ import { mergeHostnames, parseHostnamesEnv, type HostnamesConfig } from "./hostn
 import {
   resolveRelayEndpoints,
   type ResolvedRelayEndpoints,
-} from "@getpaseo/protocol/relay-endpoints";
+} from "@chof64/concurrent-protocol/relay-endpoints";
 import type { RelayLaunchSources } from "./relay-settings.js";
 import { resolveGitProcessPolicy } from "../utils/git-process-scheduler.js";
 import { normalizeDaemonToolGroups, type ResolvedDaemonToolsConfig } from "./tools-config.js";

@@ -1,9 +1,9 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { basename } from "node:path";
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 import { createE2ETestContext } from "./helpers/test-daemon.ts";
 
 console.log("=== Workspace Rename Command ===\n");

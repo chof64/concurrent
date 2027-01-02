@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 import { afterEach, expect, test } from "vitest";
 import { createTempDir, removeTempDir } from "../../test-utils/temp-dir.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";

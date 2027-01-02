@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { PluginIdSchema, PluginRequirementsSchema } from "@getpaseo/protocol/messages";
+import { PluginIdSchema, PluginRequirementsSchema } from "@chof64/concurrent-protocol/messages";
 import {
   assertPluginCompatibility,
   validatePluginRequirements,
-} from "@getpaseo/protocol/plugin-requirements";
+} from "@chof64/concurrent-protocol/plugin-requirements";
 
 const MANIFEST_FILENAME = "paseo-plugin.json";
 const PluginBuildCommandSchema = z

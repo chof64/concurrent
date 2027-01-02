@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { execCommand } from "@getpaseo/plugin/server";
-import type { UsageScope } from "@getpaseo/plugin/server/usage";
+import { execCommand } from "@chof64/concurrent-plugin/server";
+import type { UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { inputSchema, type UsageInput } from "../shared/input.js";
 import { createSystemEnvironment, discover, fetchUsage, type UsageEnvironment } from "./usage.js";

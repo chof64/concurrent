@@ -1,5 +1,6 @@
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
-import type { AgentModelDefinition, AgentProvider } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
+import type { AgentModelDefinition, AgentProvider } from "@chof64/concurrent-protocol/agent-types";
 import type { FormPreferences } from "@/hooks/use-form-preferences";
 import {
   INITIAL_AGENT_FORM_RESOLUTION,

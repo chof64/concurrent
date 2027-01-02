@@ -1,6 +1,9 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
-import { DaemonClient, DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import {
+  DaemonClient,
+  DaemonConnectionError,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { afterEach, expect, test } from "vitest";
 import { createRemoteHost } from "../test-utils/remote-host.js";
 import { remoteRoute } from "../test-utils/remote-route.js";

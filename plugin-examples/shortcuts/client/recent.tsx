@@ -1,5 +1,6 @@
-import type { PluginPopoverProps, PluginSidebarItemProps } from "@getpaseo/plugin/client";
-import { Shortcut, SidebarRow } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginPopoverProps, PluginSidebarItemProps } from "@chof64/concurrent-plugin/client";
+import { Shortcut, SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
 import { DecisionList } from "./decision-list";

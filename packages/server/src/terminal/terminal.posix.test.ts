@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expectPaletteColor, readTerminalState } from "./test-utils/terminal-state.js";
-import type { TerminalState } from "@getpaseo/protocol/messages";
+import type { TerminalState } from "@chof64/concurrent-protocol/messages";
 // POSIX-only: node-pty + POSIX shell assertions
 /* eslint-disable max-nested-callbacks */
 import { describe, it, expect, afterEach } from "vitest";
@@ -705,8 +705,8 @@ describe.skipIf(isPlatform("win32"))("terminal POSIX-only", () => {
         fakeAppRoot,
         "app.asar",
         "node_modules",
-        "@getpaseo",
-        "server",
+        "@chof64",
+        "concurrent-server",
         "dist",
         "server",
         "terminal",
@@ -717,8 +717,8 @@ describe.skipIf(isPlatform("win32"))("terminal POSIX-only", () => {
         fakeAppRoot,
         "app.asar.unpacked",
         "node_modules",
-        "@getpaseo",
-        "server",
+        "@chof64",
+        "concurrent-server",
         "dist",
         "server",
         "terminal",

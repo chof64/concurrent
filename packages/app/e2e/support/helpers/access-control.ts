@@ -1,6 +1,7 @@
-import { createMemoryDeviceKeyStore } from "@getpaseo/client";
-import { createHostClient } from "@getpaseo/client/node";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createMemoryDeviceKeyStore } from "@chof64/concurrent-client";
+import { createHostClient } from "@chof64/concurrent-client/node";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/access";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { ClientRequestRouteHandle, DaemonWebSocketGate } from "./daemon-websocket-gate";
 import { connectAsOwner } from "./host-owner";

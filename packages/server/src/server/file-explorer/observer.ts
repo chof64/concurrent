@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { stat } from "node:fs/promises";
 import path from "node:path";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
 import { watchDirectory } from "../../utils/watch-directory.js";
 import { getExplorerFileVersion, resolveExplorerFilePath } from "./service.js";
 

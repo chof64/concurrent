@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import {
   createMemoryDeviceKeyStore,
   createPaseoApi,
   type DaemonClientsSnapshot,
-} from "@getpaseo/client";
-import { createHostClient } from "@getpaseo/client/node";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-client";
+import { createHostClient } from "@chof64/concurrent-client/node";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { hashDaemonPassword } from "./auth.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 

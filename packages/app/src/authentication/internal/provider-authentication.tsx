@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -6,15 +6,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Copy from "lucide-react-native/icons/copy";
 import { openRecoveryStore } from "./recovery";
 import { openAuthenticationUrl, copyAuthenticationValue } from "./actions";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   parseAuthAttemptState,
   readAuthStep,
   type AuthAction,
   type AuthAttempt,
   type AuthSource,
-} from "@getpaseo/protocol/authentication";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/authentication";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Field, FormTextInput } from "@/components/ui/form-field";

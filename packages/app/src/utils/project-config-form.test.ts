@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { PaseoConfigRawSchema } from "@getpaseo/protocol/paseo-config-schema";
-import type { PaseoConfigRaw } from "@getpaseo/protocol/messages";
+import { PaseoConfigRawSchema } from "@chof64/concurrent-protocol/paseo-config-schema";
+import type { PaseoConfigRaw } from "@chof64/concurrent-protocol/messages";
 import { applyDraftToConfig, configToDraft, type ProjectConfigDraft } from "./project-config-form";
 
 function emptyDraft(): ProjectConfigDraft {

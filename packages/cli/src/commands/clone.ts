@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
-import { isCompleteGitRemote } from "@getpaseo/protocol/git-remote";
+import { isCompleteGitRemote } from "@chof64/concurrent-protocol/git-remote";
 import { connectToDaemon } from "../utils/client.js";
 import { resolveCallerPath } from "../utils/paths.js";
 import type { CommandError, OutputSchema, SingleResult } from "../output/index.js";

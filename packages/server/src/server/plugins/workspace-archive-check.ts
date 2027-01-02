@@ -1,5 +1,6 @@
-import type { PluginHookWorkspace } from "@getpaseo/plugin/server";
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginHookWorkspace } from "@chof64/concurrent-plugin/server";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 import type { WorkspaceArchiveCheck } from "../workspace-archive/index.js";
 import type { PersistedWorkspaceRecord } from "../workspace-registry.js";

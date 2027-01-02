@@ -1,6 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import type { ModalComponent, ModalContentProps, ModalProps } from "@getpaseo/plugin/client/ui";
-import { usePluginRuntimeContextBridge } from "@getpaseo/plugin/client/host";
+import type {
+  ModalComponent,
+  ModalContentProps,
+  ModalProps,
+} from "@chof64/concurrent-plugin/client/ui";
+import { usePluginRuntimeContextBridge } from "@chof64/concurrent-plugin/client/host";
 import { createContext, useCallback, useContext, useMemo, useRef, type ReactNode } from "react";
 import { useAssistantFileLinkEnvironmentBridge } from "@/assistant-file-links";
 import { useMarkdownOccurrenceBridge } from "@/components/markdown/occurrence-context";

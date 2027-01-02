@@ -1,15 +1,15 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   createXtermReceiver,
   replayCursorPresentation,
   writeAndWait,
 } from "./test-utils/xterm-receiver.js";
 import { resolveDefaultTerminalShell } from "./default-terminal-shell.js";
-import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
+import { TerminalInputModeTracker } from "@chof64/concurrent-protocol/terminal-input-mode";
 import { createHeadlessTerminalEmulator } from "./headless-terminal.js";
 import { resolveTerminalPalette } from "./terminal-palette.js";
 import { readTerminalState } from "./test-utils/terminal-state.js";
-import type { TerminalState } from "@getpaseo/protocol/messages";
+import type { TerminalState } from "@chof64/concurrent-protocol/messages";
 import { describe, it, expect, afterEach, onTestFinished, vi } from "vitest";
 import { isPlatform } from "../test-utils/platform.js";
 import {

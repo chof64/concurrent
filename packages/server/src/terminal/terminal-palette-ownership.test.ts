@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
 import type { ClientMessage, TerminalSession } from "./terminal.js";
 import {
   applyTerminalPalette,

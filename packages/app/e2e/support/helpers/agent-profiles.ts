@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Dialog, type Locator, type Page } from "@playwright/test";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import { buildAgentProfileSettingsRoute, buildSettingsHostSectionRoute } from "@/utils/host-routes";
 import { gotoAppShell, openSettings } from "./app";
 import { connectDaemonClient } from "./daemon-client-loader";

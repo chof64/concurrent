@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isDeepStrictEqual } from "node:util";
-import type { ToolPolicy, ToolRef } from "@getpaseo/protocol/agent-types";
+import type { ToolPolicy, ToolRef } from "@chof64/concurrent-protocol/agent-types";
 
 import { CONCURRENT_MCP_SERVER_NAME } from "./agent/runtime-mcp-config.js";
 

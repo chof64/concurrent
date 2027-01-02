@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { spawnProcess, terminateProcess } from "../process.js";
@@ -29,13 +30,13 @@ import {
   type Stream,
 } from "@agentclientprotocol/sdk";
 import { z } from "zod";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { renderPromptAttachmentAsText } from "@getpaseo/protocol/prompt-attachment-text";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import { renderPromptAttachmentAsText } from "@chof64/concurrent-protocol/prompt-attachment-text";
 import {
   createBoundedNdJsonStream,
   ProviderStreamLimitError,
-} from "@getpaseo/protocol/provider-line-reader";
-import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
+} from "@chof64/concurrent-protocol/provider-line-reader";
+import { parseMcpToolName } from "@chof64/concurrent-protocol/mcp-tool-name";
 import type {
   AcpConfigAccess,
   AcpConfigChange,

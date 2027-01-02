@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { useMemo } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { AgentMode } from "@getpaseo/protocol/agent-types";
+import type { AgentMode } from "@chof64/concurrent-protocol/agent-types";
 import { ComposerKeyboardScopeProvider } from "@/composer/keyboard-scope";
 import { ActionRegistryProvider } from "@/actions";
 import { createCoreRegistries, type CoreRegistries } from "@/core-actions";

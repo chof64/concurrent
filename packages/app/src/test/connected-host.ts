@@ -1,5 +1,9 @@
-import { DaemonClient, type ConnectionState } from "@getpaseo/client/internal/daemon-client";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  DaemonClient,
+  type ConnectionState,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 import { expect, vi } from "vitest";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { HostRuntimeStore } from "@/runtime/host-runtime";

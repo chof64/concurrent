@@ -1,4 +1,8 @@
-import type { SyncResponseMeta, SyncUpdatePayload } from "@getpaseo/protocol/sync/descriptor";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  SyncResponseMeta,
+  SyncUpdatePayload,
+} from "@chof64/concurrent-protocol/sync/descriptor";
 
 /**
  * Folds a resource's wire shapes into the state callers read. Every method returns a new state, or

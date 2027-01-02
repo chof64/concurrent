@@ -1,4 +1,8 @@
-import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  ProviderEvent,
+  ProviderRegistration,
+} from "@chof64/concurrent-plugin/server/provider";
 
 export interface CatalogConnectionOptions {
   /** The one model the connection's catalogue offers. */

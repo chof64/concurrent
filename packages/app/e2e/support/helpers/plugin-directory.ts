@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -315,7 +315,7 @@ async function startRegistry(
           label: "Workspace panel",
           summary: "Renders a checklist tab inside Paseo workspaces.",
           details:
-            "Registers a client workspace panel via @getpaseo/plugin/client in index.client.ts.",
+            "Registers a client workspace panel via @chof64/concurrent-plugin/client in index.client.ts.",
         },
         {
           id: "cap.storage",

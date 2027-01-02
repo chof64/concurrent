@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { UsageScope } from "@getpaseo/plugin/server/usage";
+import type { UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { createCodexKeyringLogins } from "./keyring-login.js";
 import { discover, fetchUsage, type CodexLookup } from "./usage.js";

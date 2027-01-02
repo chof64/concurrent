@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -7,8 +8,11 @@ import {
   parsePersistedExternalProtocols,
   serializePersistedExternalProtocols,
   type ExternalProtocolPromptResult,
-} from "@getpaseo/protocol/external-protocol-policy";
-import { classifyLink, type LinkClassification } from "@getpaseo/protocol/link-classification";
+} from "@chof64/concurrent-protocol/external-protocol-policy";
+import {
+  classifyLink,
+  type LinkClassification,
+} from "@chof64/concurrent-protocol/link-classification";
 
 const EXTERNAL_PROTOCOLS_FILENAME = "external-protocols.json";
 
@@ -36,7 +40,7 @@ export interface ExternalProtocolPolicy {
 
 /**
  * Desktop filesystem-backed external protocol consent policy.
- * Delegates classification and prompt/storage state management to `@getpaseo/protocol`.
+ * Delegates classification and prompt/storage state management to `@chof64/concurrent-protocol`.
  */
 export function createExternalProtocolPolicy({
   userDataPath,

@@ -1,6 +1,7 @@
-import type { PluginWorkspacePanelProps } from "@getpaseo/plugin/client";
-import { useActionHandler, useActionScope } from "@getpaseo/plugin/client";
-import { Shortcut } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginWorkspacePanelProps } from "@chof64/concurrent-plugin/client";
+import { useActionHandler, useActionScope } from "@chof64/concurrent-plugin/client";
+import { Shortcut } from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { z } from "zod";

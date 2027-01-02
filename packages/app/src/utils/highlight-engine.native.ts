@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   createLanguageRegistry,
   diffLine,
@@ -7,8 +8,8 @@ import {
   plainLine,
   previewLineCount,
   previewOf,
-} from "@getpaseo/highlight/rules";
-import type { HighlightToken } from "@getpaseo/highlight/themes";
+} from "@chof64/concurrent-highlight/rules";
+import type { HighlightToken } from "@chof64/concurrent-highlight/themes";
 import type { CodeHighlighter, CodeHighlightSpan } from "react-native-enriched-markdown";
 import type { HighlightEngine, HighlightStep } from "./highlight-cache";
 

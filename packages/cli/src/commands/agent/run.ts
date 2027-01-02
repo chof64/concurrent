@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command, Option } from "commander";
 import {
   getStructuredAgentResponse,
   StructuredAgentResponseError,
-} from "@getpaseo/server/agent-response";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-server/agent-response";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { resolveCallerAgentId } from "../../utils/caller-agent.js";
 import { connectToDaemon } from "../../utils/client.js";
 import type {

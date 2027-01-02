@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 /**
  * Regressions on one supervised daemon:
@@ -18,8 +18,8 @@ import {
   DaemonClient,
   DaemonConnectionError,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
-import { readDaemonInstance, isSameDaemonInstance } from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import { readDaemonInstance, isSameDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import { removeDaemonHome } from "./helpers/daemon-env.ts";
 import { getAvailablePort } from "./helpers/network.ts";
 import { isProcessRunning, waitUntil } from "./helpers/process.ts";

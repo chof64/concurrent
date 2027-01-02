@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo, type ReactElement } from "react";
 import { Text, type StyleProp, type TextStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { MatchRange } from "@getpaseo/protocol/search/text-match";
+import type { MatchRange } from "@chof64/concurrent-protocol/search/text-match";
 import { toHighlightSegments } from "./highlighted-text-segments";
 
 export interface HighlightedTextProps {

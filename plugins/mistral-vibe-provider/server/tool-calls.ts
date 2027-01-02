@@ -1,4 +1,5 @@
-import type { AcpToolCallContext, AcpToolCallSnapshot } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AcpToolCallContext, AcpToolCallSnapshot } from "@chof64/concurrent-plugin/server/acp";
 import { z } from "zod";
 
 const textContentBlockSchema = z.object({

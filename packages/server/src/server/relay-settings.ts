@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   parseRelayAddress,
   parseRelayEndpointInput,
   resolveRelayEndpoints,
-} from "@getpaseo/protocol/relay-endpoints";
-import type { DaemonRelaySetRequest } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/relay-endpoints";
+import type { DaemonRelaySetRequest } from "@chof64/concurrent-protocol/messages";
 import type { PersistedConfig } from "./persisted-config.js";
 import type { RelayRuntimeConfig } from "./relay-runtime.js";
 

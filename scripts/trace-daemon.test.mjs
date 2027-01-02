@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -22,7 +23,7 @@ async function createWorkspaceFixture() {
     JSON.stringify({ name: "fixture-root", private: true }),
   );
 
-  // Server workspace with package exports (mirrors @getpaseo/server).
+  // Server workspace with package exports (mirrors @chof64/concurrent-server).
   await writeFixtureFile(
     root,
     "packages/server/package.json",

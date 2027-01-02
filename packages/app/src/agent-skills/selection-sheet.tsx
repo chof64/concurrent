@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -12,7 +13,7 @@ import { confirmDialog } from "@/utils/confirm-dialog";
 import type {
   AgentSkillSelection as SkillSelection,
   AgentSkillsSaveResult as SkillsSaveResult,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 interface SkillSelectionSheetProps {
   visible: boolean;

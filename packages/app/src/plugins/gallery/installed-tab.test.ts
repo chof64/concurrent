@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
-import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
+import type { PluginListing } from "@chof64/concurrent-protocol/plugin-registry";
 import { installedPluginDescription, matchesInstalledQuery } from "./installed-tab";
 
 const plugin: PluginListItem = {

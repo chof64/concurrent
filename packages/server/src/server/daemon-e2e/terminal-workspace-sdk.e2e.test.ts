@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
-import { createPaseoClient, type PaseoClient, type PaseoTerminal } from "@getpaseo/client";
+import { createPaseoClient, type PaseoClient, type PaseoTerminal } from "@chof64/concurrent-client";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "../test-utils/paseo-daemon.js";
@@ -216,7 +216,7 @@ test("plugin handlers operate terminals through their host-owned Paseo API", asy
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
     `
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 const operate = defineRpc({ name: "operate", input: z.object({ workspaceId: z.string(), command: z.string() }), output: z.object({ workspaceIds: z.array(z.string()), lines: z.array(z.string()), remaining: z.number() }) });
 async function waitForTerminalOutput(terminal, text) {

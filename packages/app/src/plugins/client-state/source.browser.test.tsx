@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Nested } from "../../../../../plugin-examples/sidebar-views/client/nested";
 import { lightTheme } from "@/styles/theme";
 import { toPluginTheme } from "../theme";
@@ -7,7 +7,7 @@ import { i18n } from "@/i18n/i18next";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { createEntityRefs, PluginClientStateProvider } from "@getpaseo/plugin/client/host";
+import { createEntityRefs, PluginClientStateProvider } from "@chof64/concurrent-plugin/client/host";
 import {
   useAgents,
   useWorkspaces,
@@ -15,7 +15,7 @@ import {
   useAgent,
   type WorkspaceRef,
   type AgentRef,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import { createPluginClientStateSource, type PluginConnectedHostsSource } from "./source";
 import { agent, workspace } from "./fixtures";

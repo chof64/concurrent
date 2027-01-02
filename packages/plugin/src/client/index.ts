@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export type {
   PluginHostProps,
   PluginHostNavigationActions,
@@ -180,7 +181,9 @@ export interface PluginHostSummary {
 /** Live configured hosts. Supplied by the app's client bundle loader. */
 export declare function useHosts(): readonly PluginHostSummary[];
 /** Borrow an online host's API under this installation's lifetime. */
-export declare function getPaseoClient(serverId: string): import("@getpaseo/client").PaseoApi;
+export declare function getPaseoClient(
+  serverId: string,
+): import("@chof64/concurrent-client").PaseoApi;
 /**
  * Open a URL using Paseo's unified link policy:
  * - HTTP(S) URLs open in the system browser

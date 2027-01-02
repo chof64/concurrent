@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-// Bundles @getpaseo/cli into thin ESM entrypoints plus lazy code-split command chunks.
-// Keeps @getpaseo/server's thin subpaths (daemon-files, compile-cache) bundled for cheap startup
-// while leaving @getpaseo/server and its heavy subpaths external so daemon spawning and heavy commands
-// resolve from the installed @getpaseo/server package.
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+// Bundles @chof64/concurrent-cli into thin ESM entrypoints plus lazy code-split command chunks.
+// Keeps @chof64/concurrent-server's thin subpaths (daemon-files, compile-cache) bundled for cheap startup
+// while leaving @chof64/concurrent-server and its heavy subpaths external so daemon spawning and heavy commands
+// resolve from the installed @chof64/concurrent-server package.
 
 import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -13,15 +13,15 @@ const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const defaultOutDir = path.join(packageRoot, "dist");
 
 const BUNDLED_SERVER_SUBPATHS = new Set([
-  "@getpaseo/server/daemon-files",
-  "@getpaseo/server/compile-cache",
+  "@chof64/concurrent-server/daemon-files",
+  "@chof64/concurrent-server/compile-cache",
 ]);
 
 // Exported so the startup boundary test analyzes the same graph the build ships.
 export const externalServerExceptThinSubpaths = {
   name: "external-server-except-thin-subpaths",
   setup(buildContext) {
-    buildContext.onResolve({ filter: /^@getpaseo\/server(\/.*)?$/ }, (args) => {
+    buildContext.onResolve({ filter: /^@chof64\/concurrent-server(\/.*)?$/ }, (args) => {
       if (BUNDLED_SERVER_SUBPATHS.has(args.path)) {
         return null;
       }
@@ -31,7 +31,7 @@ export const externalServerExceptThinSubpaths = {
 };
 
 /**
- * Bundles `@getpaseo/cli` into thin ESM entrypoints and shared lazy command chunks.
+ * Bundles `@chof64/concurrent-cli` into thin ESM entrypoints and shared lazy command chunks.
  */
 export async function buildCli(options = {}) {
   const outDir = options.outDir ?? defaultOutDir;

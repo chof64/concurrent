@@ -1,5 +1,6 @@
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentPermissionRequest } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import { render } from "../../output/render.js";
 import { permitResponseSchema, toPermissionResponseItem } from "./allow.js";

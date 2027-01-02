@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Page } from "@playwright/test";
 import { openArchivedAgent } from "./archive-tab";
 import { gotoAppShell } from "./app";
@@ -12,8 +13,8 @@ const EMPTY_PLUGIN_ID = "chat-footer-empty";
 
 const ALPHA_SOURCE = `import React from "react";
 import { Text, View } from "react-native";
-import { useAgent } from "@getpaseo/plugin/client";
-import { AgentChat } from "@getpaseo/plugin/client/ui";
+import { useAgent } from "@chof64/concurrent-plugin/client";
+import { AgentChat } from "@chof64/concurrent-plugin/client/ui";
 
 function AlphaFooter({ agentId, theme }) {
   const title = useAgent(agentId, (entry) => entry.title);
@@ -48,7 +49,7 @@ export default function contribute(client) {
 
 const BETA_SOURCE = `import React from "react";
 import { Pressable, Text, View } from "react-native";
-import { AgentChat } from "@getpaseo/plugin/client/ui";
+import { AgentChat } from "@chof64/concurrent-plugin/client/ui";
 
 function SummaryScreen({ theme, params }) {
   return (

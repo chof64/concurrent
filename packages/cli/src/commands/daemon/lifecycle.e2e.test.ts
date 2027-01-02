@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -6,8 +6,8 @@ import net from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { hashDaemonPassword } from "@getpaseo/server/auth";
-import { startDaemonInstance, readDaemonInstance } from "@getpaseo/server/daemon-control";
+import { hashDaemonPassword } from "@chof64/concurrent-server/auth";
+import { startDaemonInstance, readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import { describe, expect, test } from "vitest";
 import { connectToDaemon } from "../../utils/client.js";
 

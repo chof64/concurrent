@@ -1,14 +1,14 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
-import { encodeTerminalKeyInput } from "@getpaseo/protocol/terminal-key-input";
-import type { SubscribeTerminalRequest } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { TerminalInputModeTracker } from "@chof64/concurrent-protocol/terminal-input-mode";
+import { encodeTerminalKeyInput } from "@chof64/concurrent-protocol/terminal-key-input";
+import type { SubscribeTerminalRequest } from "@chof64/concurrent-protocol/messages";
 import { TerminalSessionController } from "./terminal-session-controller.js";
 import { SessionDelivery } from "../server/session/owned-subscriptions/index.js";
 import {
   decodeTerminalStreamFrame,
   TerminalStreamOpcode,
   type TerminalStreamFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type { SessionOutboundMessage } from "../server/messages.js";
 import { createConnection } from "node:net";
 import { attachFramedSocket } from "./terminal-worker-frames.js";
@@ -43,8 +43,8 @@ import {
   resolvePaseoCliExecutablePath,
   type TerminalSession,
 } from "./terminal.js";
-import type { TerminalState } from "@getpaseo/protocol/messages";
-import type { TerminalActivity } from "@getpaseo/protocol/terminal-activity";
+import type { TerminalState } from "@chof64/concurrent-protocol/messages";
+import type { TerminalActivity } from "@chof64/concurrent-protocol/terminal-activity";
 import type {
   TerminalWorkerRequest,
   WorkerListedTerminal,

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { router } from "expo-router";
 import { useCallback, useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
-import { formatPluginInstallation } from "@getpaseo/protocol/plugin-source-reference";
-import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
+import { formatPluginInstallation } from "@chof64/concurrent-protocol/plugin-source-reference";
+import type { PluginListing } from "@chof64/concurrent-protocol/plugin-registry";
 import { SettingsCard, SettingsSection } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";

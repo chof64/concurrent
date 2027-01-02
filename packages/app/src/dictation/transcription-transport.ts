@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DictationStreamError,
   type ConnectionState,
   type StartDictationStreamOptions,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import type { AudioBufferReader } from "./local-audio-recording";
 
 export const DEFAULT_START_TIMEOUT_MS = 15_000;

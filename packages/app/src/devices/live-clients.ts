@@ -1,4 +1,5 @@
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 
 /** The host's live sessions, or why they cannot be listed. Reading them needs `access.manage`. */
 export type LiveClients =

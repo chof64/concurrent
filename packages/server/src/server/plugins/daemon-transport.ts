@@ -1,4 +1,5 @@
-import type { DaemonTransportFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonTransportFactory } from "@chof64/concurrent-client/internal/daemon-client-transport-types";
 import type { PluginProcessMessage, PluginProcessRequest } from "./plugin-process-protocol.js";
 
 interface PluginProcessPort {

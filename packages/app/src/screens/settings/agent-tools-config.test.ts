@@ -1,4 +1,5 @@
-import type { MutableDaemonConfig } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { MutableDaemonConfig } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import {
   createAgentToolGroupPatch,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useReducer } from "react";
 import { useTranslation } from "react-i18next";
 import type { AttachmentMetadata, ComposerAttachment } from "@/attachments/types";
@@ -10,7 +11,7 @@ import { isActiveCreateFlowForDraft, useCreateFlowStore } from "@/stores/create-
 import { handoffCreatedAgentMessageSubmission } from "@/composer/submission/writer";
 import { useSessionStore } from "@/stores/session-store";
 import { createUserMessage } from "@/types/stream";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 
 interface CreateAttempt {
   clientMessageId: string;

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { posix, win32 } from "node:path";
-import { isOpenAgentTabLabel } from "@getpaseo/protocol/agent-labels";
+import { isOpenAgentTabLabel } from "@chof64/concurrent-protocol/agent-labels";
 import {
   compareMatchClasses,
   textFieldsMatchClass,
   type MatchClass,
-} from "@getpaseo/protocol/search/text-match";
-import { resolveWorkspaceIsolation } from "@getpaseo/protocol/workspace-isolation";
+} from "@chof64/concurrent-protocol/search/text-match";
+import { resolveWorkspaceIsolation } from "@chof64/concurrent-protocol/workspace-isolation";
 import { z } from "zod";
 import type {
   AgentSnapshotPayload,

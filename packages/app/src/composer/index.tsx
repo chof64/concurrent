@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   useComposerEditingSession,
   useComposerFullscreen,
@@ -174,8 +175,8 @@ import { useAppSettings } from "@/hooks/use-settings";
 import { RenderProfile } from "@/utils/render-profiler";
 import { AfterPaintPublication } from "@/composer/after-paint-publication";
 import { isWeb, isNative } from "@/constants/platform";
-import type { ForgeSearchItem } from "@getpaseo/protocol/messages";
-import type { AgentMetric } from "@getpaseo/protocol/agent-types";
+import type { ForgeSearchItem } from "@chof64/concurrent-protocol/messages";
+import type { AgentMetric } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AttachmentMetadata,
   ComposerAttachment,

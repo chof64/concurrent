@@ -3,7 +3,7 @@ import {
   MockLoadTestAgentClient,
   MockLoadTestAgentSession,
 } from "./agent/providers/mock-load-test-agent.js";
-import { createPaseoApi } from "@getpaseo/client";
+import { createPaseoApi } from "@chof64/concurrent-client";
 import type { AgentManager } from "./agent/agent-manager.js";
 import type { AgentStreamEvent } from "./agent/agent-sdk-types.js";
 import { execFileSync } from "node:child_process";
@@ -19,8 +19,8 @@ import {
   encodeFileTransferFrame,
   FileTransferOpcode,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+} from "@chof64/concurrent-protocol/binary-frames/index";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { DaemonClient } from "./test-utils/daemon-client.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
 import { createTestPaseoDaemon } from "./test-utils/paseo-daemon.js";

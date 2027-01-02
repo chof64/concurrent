@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import type {
   SyncCollectionDelta,
@@ -6,7 +7,7 @@ import type {
   SyncCursor,
   SyncPageRequest,
   VersionedItem,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import type { SyncBackend, SyncLiveFrame, SyncReadResult } from "./handler.js";
 import { type CollectionRead, VersionedCollection } from "./versioned-collection.js";
 

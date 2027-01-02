@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -345,7 +345,7 @@ test("notes include off-GitHub download links without platform status tables or 
       notes,
       /- \*\*iOS:\*\* \[TestFlight\]\(https:\/\/testflight\.apple\.com\/join\/Y5HpSQjJ\)/,
     );
-    assert.match(notes, /- \*\*CLI:\*\* `npm install -g @getpaseo\/cli@nightly`/);
+    assert.match(notes, /- \*\*CLI:\*\* `npm install -g @chof64\/concurrent-cli@nightly`/);
     assert.doesNotMatch(notes, /\| Platform \| Status \| Available since \|/);
     assert.doesNotMatch(notes, /paseo\.sh\/download/);
     assert.doesNotMatch(notes, /Source code archives below are not this Nightly/);

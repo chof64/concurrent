@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, type ReactElement, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -11,7 +12,7 @@ import Paperclip from "lucide-react-native/icons/paperclip";
 import Pause from "lucide-react-native/icons/pause";
 import Pencil from "lucide-react-native/icons/pencil";
 import X from "lucide-react-native/icons/x";
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+import type { PaseoAgentQueueItem } from "@chof64/concurrent-client";
 import { useAgentQueue } from "@/agent-queue";
 import { Button } from "@/components/ui/button";
 import { mutedIconColorMapping } from "@/components/ui/icon-button-chrome";

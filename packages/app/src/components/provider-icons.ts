@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useStore } from "zustand";
 import { providerSnapshotIcons, type SnapshotProviderIcon } from "@/data/provider-icons";
 import Bot from "lucide-react-native/icons/bot";
 import { createElement, useCallback, type ComponentType } from "react";
 import { SvgXml } from "react-native-svg";
-import { TERMINAL_PROFILE_ICON_NAMES } from "@getpaseo/protocol/provider-icon-names";
+import { TERMINAL_PROFILE_ICON_NAMES } from "@chof64/concurrent-protocol/provider-icon-names";
 import { AntigravityIcon } from "@/components/icons/antigravity-icon";
 import { ClaudeIcon } from "@/components/icons/claude-icon";
 import { CodexIcon } from "@/components/icons/codex-icon";

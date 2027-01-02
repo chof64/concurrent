@@ -1,10 +1,11 @@
-import type { AccessPolicy } from "@getpaseo/protocol/access";
-import type { DaemonSessionTransport } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessPolicy } from "@chof64/concurrent-protocol/access";
+import type { DaemonSessionTransport } from "@chof64/concurrent-protocol/daemon-clients";
 import {
   describeSignIn,
   signInRulesOf,
   type SignInStatus,
-} from "@getpaseo/protocol/sign-in-status";
+} from "@chof64/concurrent-protocol/sign-in-status";
 import type { DeviceView } from "./model";
 
 type SignedOutDevice = Pick<

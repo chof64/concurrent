@@ -1,5 +1,6 @@
-import type { PluginServerContext } from "@getpaseo/plugin/server";
-import { runAcpProvider, type AcpStreamMessage } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
+import { runAcpProvider, type AcpStreamMessage } from "@chof64/concurrent-plugin/server/acp";
 
 function connect() {
   let controller: ReadableStreamDefaultController<AcpStreamMessage>;

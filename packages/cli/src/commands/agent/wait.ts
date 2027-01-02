@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { connectToDaemon } from "../../utils/client.js";
 import type {
   CommandOptions,
@@ -8,7 +8,7 @@ import type {
   OutputSchema,
   CommandError,
 } from "../../output/index.js";
-import { curateAgentActivity } from "@getpaseo/server/agent-activity";
+import { curateAgentActivity } from "@chof64/concurrent-server/agent-activity";
 import { fetchAgentTimelineItems } from "./logs.js";
 import { parseDuration } from "../../utils/duration.js";
 

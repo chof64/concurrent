@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -136,7 +136,7 @@ describe("DaemonSelfUpdater", () => {
         npm,
         installOrigin: {
           resolveCurrentServerPackageRoot: () =>
-            path.join(packagePath, "node_modules", "@getpaseo", "server"),
+            path.join(packagePath, "node_modules", "@chof64", "concurrent-server"),
         },
       },
     });
@@ -175,7 +175,7 @@ describe("DaemonSelfUpdater", () => {
           npm,
           installOrigin: {
             resolveCurrentServerPackageRoot: () =>
-              path.join(packagePath, "node_modules", "@getpaseo", "server"),
+              path.join(packagePath, "node_modules", "@chof64", "concurrent-server"),
           },
         },
         daemonVersion: version,

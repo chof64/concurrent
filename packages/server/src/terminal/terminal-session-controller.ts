@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { DaemonCaller } from "../server/authorization/index.js";
 import type {
   OwnedSubscription,
@@ -23,7 +24,7 @@ import {
   decodeTerminalResizePayload,
   encodeTerminalStreamFrame,
   type TerminalStreamFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import { TerminalOutputCoalescer } from "./terminal-output-coalescer.js";
 import {
   MAX_CLIENT_BUFFERED_BYTES,
@@ -43,7 +44,7 @@ import {
   claimInitialTerminalPaletteOwner,
 } from "./terminal-palette-ownership.js";
 import { TerminalWorkerIncompatibleError } from "./terminal-worker-pool.js";
-import { terminalSubscriptionKey } from "@getpaseo/protocol/terminal-subscription-key";
+import { terminalSubscriptionKey } from "@chof64/concurrent-protocol/terminal-subscription-key";
 
 const MAX_TERMINAL_STREAM_SLOTS = 256;
 

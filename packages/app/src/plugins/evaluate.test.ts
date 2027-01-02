@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 // eslint-disable-next-line no-restricted-imports -- verify plugin runtime does not leak raw ReactNative.
@@ -479,7 +480,7 @@ describe("evaluatePluginClientBundle", () => {
     const plugin = evaluatePluginClientBundle(
       "footer-icon",
       bundle(`
-        const ui = require("@getpaseo/plugin/client/ui");
+        const ui = require("@chof64/concurrent-plugin/client/ui");
         const remove = plugin.addSidebarFooterIcon({ id: "inbox", title: "Inbox", Component: ui.SidebarFooterIcon });
         remove();
         plugin.addSidebarFooterIcon({ id: "inbox", title: "New inbox", Component: ui.SidebarFooterIcon });
@@ -1092,11 +1093,11 @@ describe("evaluatePluginClientBundle", () => {
     ).toThrow("must return a cleanup function");
   });
 
-  it("provides the host Icon component through @getpaseo/plugin/client/ui", () => {
+  it("provides the host Icon component through @chof64/concurrent-plugin/client/ui", () => {
     const plugin = evaluatePluginClientBundle(
       "example",
       `(function(require) {
-        const { Icon } = require("@getpaseo/plugin/client/ui");
+        const { Icon } = require("@chof64/concurrent-plugin/client/ui");
         const module = { exports: {} };
         module.exports.default = function(plugin) {
           plugin.addScreen({ id: "main", title: "Main", Component: function Surface() {
@@ -1114,11 +1115,11 @@ describe("evaluatePluginClientBundle", () => {
     expect(element).toMatchObject({ props: { size: 18, color: "#123456" } });
   });
 
-  it("provides Paseo UI through @getpaseo/plugin/client/ui", () => {
+  it("provides Paseo UI through @chof64/concurrent-plugin/client/ui", () => {
     const plugin = evaluatePluginClientBundle(
       "example",
       `(function(require) {
-        const { Icon, ProjectIcon, ProviderIcon, Modal, useToast, SettingsSection, SidebarRow, ComposerPill, StreamedText, HtmlFrame } = require("@getpaseo/plugin/client/ui");
+        const { Icon, ProjectIcon, ProviderIcon, Modal, useToast, SettingsSection, SidebarRow, ComposerPill, StreamedText, HtmlFrame } = require("@chof64/concurrent-plugin/client/ui");
         const module = { exports: {} };
         module.exports.default = function(plugin) {
           if (typeof Icon !== "function" || typeof ProjectIcon !== "function" || typeof ProviderIcon !== "function" || typeof Modal !== "function" || typeof Modal.Content !== "function" || typeof useToast !== "function" || typeof SettingsSection !== "function" || typeof SidebarRow !== "function" || typeof ComposerPill !== "function" || typeof StreamedText !== "function" || !HtmlFrame || typeof HtmlFrame.render !== "function") {
@@ -1138,8 +1139,8 @@ describe("evaluatePluginClientBundle", () => {
     const plugin = evaluatePluginClientBundle(
       "legacy-reveal",
       bundle(`
-        const legacy = require("@getpaseo/plugin/client/react-native");
-        const ui = require("@getpaseo/plugin/client/ui");
+        const legacy = require("@chof64/concurrent-plugin/client/react-native");
+        const ui = require("@chof64/concurrent-plugin/client/ui");
         if (typeof legacy.useRevealedText !== "function") throw new Error("Missing legacy reveal hook");
         if (legacy.StreamedText !== ui.StreamedText) throw new Error("Missing current UI exports");
         if ("useRevealedText" in ui) throw new Error("Legacy hook leaked into current UI");
@@ -1154,9 +1155,9 @@ describe("evaluatePluginClientBundle", () => {
       evaluatePluginClientBundle(
         "example",
         `(function(require) {
-      const shared = require("@getpaseo/plugin");
-      const client = require("@getpaseo/plugin/client");
-      const { AgentChat, ExternalLink, Loading, Markdown } = require("@getpaseo/plugin/client/ui");
+      const shared = require("@chof64/concurrent-plugin");
+      const client = require("@chof64/concurrent-plugin/client");
+      const { AgentChat, ExternalLink, Loading, Markdown } = require("@chof64/concurrent-plugin/client/ui");
       if (typeof AgentChat !== "function") throw new Error("AgentChat");
       if (typeof Markdown !== "function") throw new Error("Markdown");
       if (typeof ExternalLink !== "function") throw new Error("ExternalLink");
@@ -1172,13 +1173,13 @@ describe("evaluatePluginClientBundle", () => {
   });
 
   it.each([
-    "@getpaseo/plugin/server",
-    "@getpaseo/plugin/server/provider",
-    "@getpaseo/plugin/server/acp",
-    "@getpaseo/plugin/client/host",
-    "@getpaseo/plugin/react-native",
-    "@getpaseo/plugin/ui",
-    "@getpaseo/plugin/host",
+    "@chof64/concurrent-plugin/server",
+    "@chof64/concurrent-plugin/server/provider",
+    "@chof64/concurrent-plugin/server/acp",
+    "@chof64/concurrent-plugin/client/host",
+    "@chof64/concurrent-plugin/react-native",
+    "@chof64/concurrent-plugin/ui",
+    "@chof64/concurrent-plugin/host",
     "@paseo/plugin",
   ])("rejects %s in the client loader", (specifier) => {
     expect(() =>
@@ -1189,11 +1190,11 @@ describe("evaluatePluginClientBundle", () => {
     ).toThrow("not available in plugin client code");
   });
 
-  it("resolves shared RPC helpers from @getpaseo/plugin", () => {
+  it("resolves shared RPC helpers from @chof64/concurrent-plugin", () => {
     const plugin = evaluatePluginClientBundle(
       "example",
       `(function(require) {
-        const { defineRpc, defineAttachmentSource } = require("@getpaseo/plugin");
+        const { defineRpc, defineAttachmentSource } = require("@chof64/concurrent-plugin");
         const search = defineRpc({ name: "issues.search", input: {}, output: {} });
         const module = { exports: {} };
         module.exports.default = function(plugin) {
@@ -1366,7 +1367,7 @@ it("binds imported getters to each originating installation across delayed callb
     },
   });
   const source = bundle(`
-    const { getPaseoClient } = require("@getpaseo/plugin/client");
+    const { getPaseoClient } = require("@chof64/concurrent-plugin/client");
     getPaseoClient("entry-host");
     plugin.addCommandCenterItem({
       id: "read", title: "Read", icon: "Server", context: "global",
@@ -1655,13 +1656,13 @@ describe("actions and keybindings", () => {
     expect(() =>
       evaluatePluginClientBundle(
         "inbox",
-        bundle(`require("@getpaseo/plugin/client").useActionHandler("missing", () => {})`),
+        bundle(`require("@chof64/concurrent-plugin/client").useActionHandler("missing", () => {})`),
       ),
     ).toThrow('Unknown action "missing"');
     expect(() =>
       evaluatePluginClientBundle(
         "inbox",
-        bundle(`require("@getpaseo/plugin/client/ui").Shortcut({ action: "missing" })`),
+        bundle(`require("@chof64/concurrent-plugin/client/ui").Shortcut({ action: "missing" })`),
       ),
     ).toThrow('Unknown action "missing"');
   });

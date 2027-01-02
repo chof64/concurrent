@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { enableCompileCache } from "@getpaseo/server/compile-cache";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { enableCompileCache } from "@chof64/concurrent-server/compile-cache";
 
 enableCompileCache(process.env);
 // Dynamic, so the CLI's modules compile after the cache is on.

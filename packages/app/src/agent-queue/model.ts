@@ -1,6 +1,11 @@
-import { AgentQueueCollection, type PaseoAgentQueueItem, type SyncStatus } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ActiveTurnBehavior } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  AgentQueueCollection,
+  type PaseoAgentQueueItem,
+  type SyncStatus,
+} from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ActiveTurnBehavior } from "@chof64/concurrent-protocol/messages";
 import {
   createHostSyncStore,
   type HostSyncConnection,

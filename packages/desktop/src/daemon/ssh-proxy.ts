@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createServer, type Server, type Socket } from "node:net";
 import {
@@ -5,8 +6,8 @@ import {
   DEFAULT_SSH_DAEMON_PORT,
   validatePort,
   validateSshHost,
-} from "@getpaseo/protocol/ssh-transport";
-import { stripLinuxDesktopRuntimeEnv } from "@getpaseo/server/process";
+} from "@chof64/concurrent-protocol/ssh-transport";
+import { stripLinuxDesktopRuntimeEnv } from "@chof64/concurrent-server/process";
 import { loginShellEnv } from "../login-shell-env.js";
 
 export interface SshProxyTarget {

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, expect, test } from "vitest";
-import type { AuthAttempt } from "@getpaseo/protocol/messages";
+import type { AuthAttempt } from "@chof64/concurrent-protocol/messages";
 import { describeAttempt, observeFlow } from "./flow.js";
 
 function deferred<T>() {

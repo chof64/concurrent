@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -9,8 +9,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { WebSocket } from "ws";
-import { DaemonClient, type WebSocketLike } from "@getpaseo/client/internal/daemon-client";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
+import { DaemonClient, type WebSocketLike } from "@chof64/concurrent-client/internal/daemon-client";
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import { runLocalPaseo } from "./helpers/local-cli.ts";
 
 const paseoHome = await mkdtemp(join(tmpdir(), "paseo-sigint-supervisor-"));

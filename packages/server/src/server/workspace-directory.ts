@@ -1,12 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { basename, resolve } from "node:path";
 import type pino from "pino";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   compareMatchClasses,
   textFieldsMatchClass,
   type MatchClass,
-} from "@getpaseo/protocol/search/text-match";
+} from "@chof64/concurrent-protocol/search/text-match";
 import type {
   AgentSnapshotPayload,
   SessionInboundMessage,
@@ -20,8 +20,8 @@ import {
   isAgentTurnRunning,
   getWorkspaceStateBucketPriority,
   type WorkspaceStateBucket,
-} from "@getpaseo/protocol/agent-state-bucket";
-import { getParentAgentIdFromLabels } from "@getpaseo/protocol/agent-labels";
+} from "@chof64/concurrent-protocol/agent-state-bucket";
+import { getParentAgentIdFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 import { expandUserPath, isSameOrDescendantPath } from "./path-utils.js";
 import { CursorError } from "./pagination/cursor.js";
 import { SortablePager } from "./pagination/sortable-pager.js";
@@ -40,7 +40,7 @@ import {
 import {
   deriveTerminalActivityStatusBucket,
   type TerminalActivity,
-} from "@getpaseo/protocol/terminal-activity";
+} from "@chof64/concurrent-protocol/terminal-activity";
 import type { ProviderSubagentDescriptor } from "./agent/provider-subagents/store.js";
 
 const FETCH_WORKSPACES_SORT_KEYS = [

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as joinPath } from "node:path";
@@ -10,7 +10,7 @@ import type {
   BrowserAutomationConsoleLogEntry,
   BrowserAutomationDialogEvent,
   BrowserAutomationExecuteRequest,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 import type { BrowserWorkspaceScope } from "../browser-webviews/registry.js";
 import { BrowserSnapshotEngine } from "./snapshot-engine.js";
 import type {

@@ -1,5 +1,6 @@
-import type { PluginListItem, PluginUpdatePreview } from "@getpaseo/protocol/messages";
-import { formatPluginIdentity } from "@getpaseo/protocol/plugin-source-reference";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginListItem, PluginUpdatePreview } from "@chof64/concurrent-protocol/messages";
+import { formatPluginIdentity } from "@chof64/concurrent-protocol/plugin-source-reference";
 import { installedListingId } from "./listing";
 import type { PluginOperation, PluginOperationKind } from "./operations";
 

@@ -1,4 +1,5 @@
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 import type { AgentManager } from "../../agent/agent-manager.js";
 import type { WorkspaceBacking } from "./backing.js";

@@ -1,13 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   CreateWorkspaceRequestOptions,
   DaemonClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentAttachment,
   AgentSnapshotPayload,
   CreationSnapshot,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { draftCreationKey } from "@/composer/draft/creation-key";
 import type { LaunchTarget } from "@/new-workspace-launch/target";
 import { getHostProjectId, type HostProjectListItem } from "@/projects/host-projects";

@@ -1,4 +1,5 @@
-import type { MarkdownProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { MarkdownProps } from "@chof64/concurrent-plugin/client/ui";
 import { useEffect, type ReactNode } from "react";
 import { useAssistantFileLinkEnvironment, type InlinePathTarget } from "@/assistant-file-links";
 import { MarkdownRenderer } from "@/components/markdown/renderer";

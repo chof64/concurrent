@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { test, expect, vi } from "vitest";
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -161,7 +162,7 @@ test("streamed Changes preserves BOM-prefixed paths and highlighted content", as
     writeFileSync(join(cwd, "\uFEFFbom.ts"), "\uFEFFexport const value = 1;\n");
     writeFileSync(join(cwd, "other.txt"), "other edit\n");
     await client.connect();
-    const states: import("@getpaseo/client").DiffState[] = [];
+    const states: import("@chof64/concurrent-client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd,
       base: { kind: "empty" },
@@ -208,7 +209,7 @@ test("checkout refresh from a subdirectory updates a pinned streamed comparison"
     commitInFreshRepo(git, "base");
     const head = git("rev-parse", "HEAD");
     await client.connect();
-    const states: import("@getpaseo/client").DiffState[] = [];
+    const states: import("@chof64/concurrent-client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd: workspace,
       base: { kind: "empty" },
@@ -259,7 +260,7 @@ test("refreshing a non-Git workspace succeeds while a Git comparison is open", a
     git("add", ".");
     git("-c", "commit.gpgsign=false", "commit", "-m", "base");
     await client.connect();
-    const states: import("@getpaseo/client").DiffState[] = [];
+    const states: import("@chof64/concurrent-client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd,
       base: { kind: "empty" },

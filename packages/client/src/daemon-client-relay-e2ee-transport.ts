@@ -1,12 +1,13 @@
-import { maxSecuredPlaintextByteLength } from "@getpaseo/relay";
-import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { maxSecuredPlaintextByteLength } from "@chof64/concurrent-relay";
+import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@chof64/concurrent-protocol/websocket-message-limit";
 import {
   openClientSecureChannel,
   PROTECTED_HANDSHAKE_FAILED_CLOSE_CODE,
   type SecureChannel,
   type SecurityMode,
   type Transport as RelayTransport,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 import type {
   DaemonTransport,
   DaemonTransportFactory,

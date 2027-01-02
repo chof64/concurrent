@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { setTimeout as pause } from "node:timers/promises";
 import type { Logger } from "pino";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
-import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
+import { getParentAddressFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 
 type AgentStatus = AgentSnapshotPayload["status"];
 import type {

@@ -1,4 +1,5 @@
-import type { PaseoApi } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoApi } from "@chof64/concurrent-client";
 
 export type TunnelStability = "ephemeral" | "stable";
 

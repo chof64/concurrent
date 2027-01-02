@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DiffOpcode,
   materializeDiffFile,
   type DiffBegin,
   type DiffBody,
   type DiffFrame,
-} from "@getpaseo/protocol/binary-frames/diff";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/binary-frames/diff";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import type { DiffState } from "./index.js";
 
 /** Owns revision assembly. End, rather than a local body count, commits the snapshot. */

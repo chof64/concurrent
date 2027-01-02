@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   BUILT_IN_OWNER_ACCOUNT_ID,
   classifyHumanAccountRole,
@@ -5,19 +6,19 @@ import {
   type AccessCredentialSummary,
   type AccessInvitationSummary,
   type AccessPolicy,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 import type {
   DaemonSessionSummary,
   DaemonSessionTransport,
-} from "@getpaseo/protocol/daemon-clients";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/daemon-clients";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import { canManageAccess } from "@/devices/can-manage-access";
 import { partitionSessions, sessionsSignedInAs, type LiveClients } from "@/devices/live-clients";
 import {
   describeSignIn,
   signInRulesOf,
   type SignInStatus,
-} from "@getpaseo/protocol/sign-in-status";
+} from "@chof64/concurrent-protocol/sign-in-status";
 import {
   describeAccessControlChange,
   isRelayOpen,

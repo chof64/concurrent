@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { UsageInput } from "../shared/input.js";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -17,7 +18,7 @@ import {
   type UsageBalance,
   type UsageScope,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 
 const ApiNumberSchema = z.coerce.number().finite();
 const ApiNullableNumberSchema = z.preprocess(

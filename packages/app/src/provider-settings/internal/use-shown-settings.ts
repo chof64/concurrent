@@ -1,5 +1,6 @@
-import type { MutableDaemonConfig } from "@getpaseo/protocol/messages";
-import type { ProviderInstanceSettingsSnapshot } from "@getpaseo/protocol/provider-config";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { MutableDaemonConfig } from "@chof64/concurrent-protocol/messages";
+import type { ProviderInstanceSettingsSnapshot } from "@chof64/concurrent-protocol/provider-config";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { daemonConfigQueryKey } from "@/data/daemon-config";

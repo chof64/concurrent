@@ -1,4 +1,5 @@
-import type { AcpConfigChange, AcpConfigureContext } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AcpConfigChange, AcpConfigureContext } from "@chof64/concurrent-plugin/server/acp";
 import { describe, expect, it } from "vitest";
 import { legacyModes } from "./legacy-modes.js";
 

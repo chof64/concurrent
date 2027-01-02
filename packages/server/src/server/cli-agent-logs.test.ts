@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { test } from "vitest";
 import assert from "node:assert";
 import { execFile, spawn } from "node:child_process";
@@ -12,7 +12,7 @@ import type { Readable } from "node:stream";
 import { join } from "node:path";
 import { createDaemonTestContext } from "./test-utils/daemon-test-context.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
-import type { AgentStreamEvent } from "@getpaseo/protocol/agent-types";
+import type { AgentStreamEvent } from "@chof64/concurrent-protocol/agent-types";
 
 interface CliResult {
   exitCode: number | null;

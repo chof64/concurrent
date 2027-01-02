@@ -1,5 +1,6 @@
-import { forgeWebHost } from "@getpaseo/protocol/git-remote";
-import type { ForgeWeb } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { forgeWebHost } from "@chof64/concurrent-protocol/git-remote";
+import type { ForgeWeb } from "@chof64/concurrent-protocol/messages";
 import type { ForgeResolution } from "../services/forge-resolver.js";
 
 // A failed reference-repository lookup (signed out, network down, rate limit) is retried after this long.

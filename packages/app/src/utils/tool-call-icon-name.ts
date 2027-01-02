@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   McpToolIdentity,
   ToolCallDetail,
   ToolCallIconName,
-} from "@getpaseo/protocol/agent-types";
-import { isPaseoToolName } from "@getpaseo/protocol/tool-name-normalization";
+} from "@chof64/concurrent-protocol/agent-types";
+import { isPaseoToolName } from "@chof64/concurrent-protocol/tool-name-normalization";
 
 export type ToolCallIcon = ToolCallIconName | "paseo";
 

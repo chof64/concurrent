@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AgentQueueCollection,
   type PaseoAgentQueueItem,
   type PaseoAgentQueueState,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import {
   connectDaemonClient,
   createMemoryCollectionBackend,

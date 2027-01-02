@@ -1,8 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+import type {
+  MutableDaemonConfig,
+  MutableDaemonConfigPatch,
+} from "@chof64/concurrent-protocol/messages";
 import type { DismissToast } from "@/components/toast-host";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/contexts/toast-context";

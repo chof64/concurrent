@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, useContext } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Text } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { PluginCodeBlockRenderInput } from "@getpaseo/plugin/client";
+import type { PluginCodeBlockRenderInput } from "@chof64/concurrent-plugin/client";
 import {
   CodeFenceRegistryContext,
   type CodeFence,

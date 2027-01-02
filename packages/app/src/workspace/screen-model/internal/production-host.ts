@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import * as Clipboard from "expo-clipboard";
-import { resolveTerminalProfileLaunch } from "@getpaseo/protocol/terminal-profiles";
+import { resolveTerminalProfileLaunch } from "@chof64/concurrent-protocol/terminal-profiles";
 import { getIsElectron } from "@/constants/platform";
 import { createWorkspaceBrowser, getBrowserRecord } from "@/desktop/browser/store";
 import { queryClient } from "@/data/query-client";

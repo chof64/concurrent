@@ -9,8 +9,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pLimit, { type LimitFunction } from "p-limit";
 import pino from "pino";
-import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import type {
+  ProviderEvent,
+  ProviderRegistration,
+} from "@chof64/concurrent-plugin/server/provider";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { AgentStreamEvent } from "../agent/agent-sdk-types.js";
 import { PluginAgentClientRegistry } from "../agent/plugin-provider.js";
@@ -605,8 +608,8 @@ export default function contribute(server) {
   it("runs a provider connection through the real plugin subprocess boundary", async () => {
     const directory = await createPlugin(
       "provider-round-trip",
-      `import type { PluginServerContext } from "@getpaseo/plugin/server";
-import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+      `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
+import type { ProviderEvent, ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 
 const provider: ProviderRegistration = {
   id: "direct-example",
@@ -867,8 +870,8 @@ export default function contribute(server: PluginServerContext) {
     );
     const directory = await createPlugin(
       "provider-acp-round-trip",
-      `import type { PluginServerContext } from "@getpaseo/plugin/server";
-import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+      `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
+import { runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
 import { vendorEditTransformer } from "./server/vendor-edit.js";
 
 export default function contribute(server: PluginServerContext) {
@@ -1005,7 +1008,7 @@ lines.on("line", (line) => {
   it("rejects a malformed provider event from a real plugin subprocess", async () => {
     const directory = await createPlugin(
       "malicious-provider",
-      `import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+      `import type { ProviderEvent, ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 let connectionId = "";
 process.on("message", (message: unknown) => {
   const value = message as { type?: string; connectionId?: string };
@@ -1072,7 +1075,7 @@ export default function contribute(server: any) { server.registerProvider(provid
   it("drops events of a kind this daemon does not know and keeps the connection", async () => {
     const directory = await createPlugin(
       "newer-provider",
-      `import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+      `import type { ProviderEvent, ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 const provider: ProviderRegistration = {
   id: "newer",
   label: "Newer",
@@ -1158,7 +1161,7 @@ export default function contribute(server: any) { server.registerProvider(provid
   it("emits runtime failure for live sessions when a real plugin process dies", async () => {
     const directory = await createPlugin(
       "dying-provider",
-      `import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+      `import type { ProviderEvent, ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 const provider: ProviderRegistration = {
   id: "dying",
   label: "Dying",
@@ -1455,7 +1458,7 @@ export default function contribute(plugin: unknown) {
   it("rejects provider input while a connection is closing", async () => {
     const directory = await createPlugin(
       "closing-provider",
-      `import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
+      `import type { ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 const closeReleased = Promise.withResolvers<void>();
 const provider: ProviderRegistration = {
   id: "delayed",
@@ -1521,7 +1524,7 @@ export default function contribute(server: { registerProvider(provider: Provider
     const directory = await createPlugin(
       "shutdown-connect",
       `import { writeFile } from "node:fs/promises";
-import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
+import type { ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 
 const provider: ProviderRegistration = {
   id: "delayed",
@@ -2003,7 +2006,7 @@ export default function contribute(server: { registerProvider(provider: Provider
       path.join(directory, "index.client.tsx"),
       `import React from "react";
 import { Text } from "react-native";
-import { defineAttachmentSource } from "@getpaseo/plugin";
+import { defineAttachmentSource } from "@chof64/concurrent-plugin";
 import { greetRpc } from "./shared/greet";
 
 const attachments = defineAttachmentSource({
@@ -2035,7 +2038,7 @@ export default function contribute(client: any) {
     await writeFile(
       path.join(directory, "shared", "greet.ts"),
       `import { z } from "zod";
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 export const greetRpc = defineRpc({
   name: "greet",
   input: z.object({ name: z.string() }),
@@ -2091,7 +2094,7 @@ export default function contribute(server: any) {
       ),
       writeFile(
         path.join(directory, "index.client.tsx"),
-        `import type { PluginClientContext } from "@getpaseo/plugin/client";
+        `import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { Surface } from "./client/surface";
 export default function contribute(client: PluginClientContext) {
   client.addSurface("main", Surface);
@@ -2101,7 +2104,7 @@ export default function contribute(client: PluginClientContext) {
       ),
       writeFile(
         path.join(directory, "index.server.ts"),
-        `import type { PluginServerContext } from "@getpaseo/plugin/server";
+        `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { inspectRpc } from "./shared/inspect";
 import { inspectHost } from "./server/inspect";
 export default function contribute(server: PluginServerContext) {
@@ -2124,7 +2127,7 @@ export function Surface() {
       ),
       writeFile(
         path.join(directory, "shared", "inspect.ts"),
-        `import { defineRpc } from "@getpaseo/plugin";
+        `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 export const inspectRpc = defineRpc({
@@ -2164,7 +2167,7 @@ export function inspectHost(_input: z.input<typeof inspectRpc.input>) {
     const directory = await createPlugin(
       "invalid-output",
       `import { z } from "zod";
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 const brokenRpc = defineRpc({
   name: "broken",
   input: z.object({}),

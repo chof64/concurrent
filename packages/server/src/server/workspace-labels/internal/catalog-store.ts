@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { promises as fs } from "node:fs";
 import { z } from "zod";
 import {
   WORKSPACE_LABEL_COLORS,
   type WorkspaceLabelDefinition,
-} from "@getpaseo/protocol/workspace-labels";
-import { WorkspaceLabelDefinitionSchema } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/workspace-labels";
+import { WorkspaceLabelDefinitionSchema } from "@chof64/concurrent-protocol/messages";
 import { writeJsonFileAtomic } from "../../atomic-file.js";
 import type {
   PersistedWorkspaceRecord,

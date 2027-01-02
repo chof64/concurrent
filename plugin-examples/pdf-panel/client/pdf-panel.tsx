@@ -1,5 +1,6 @@
-import { type PluginFilePanelProps, useFileUrl } from "@getpaseo/plugin/client";
-import { DocumentFrame, Loading } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { type PluginFilePanelProps, useFileUrl } from "@chof64/concurrent-plugin/client";
+import { DocumentFrame, Loading } from "@chof64/concurrent-plugin/client/ui";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { createRequire } from "node:module";
 import { resolveCliShimPath } from "./path.js";
@@ -19,6 +19,7 @@ export function getBundledCliShimPath(): string {
     platform: process.platform,
     isPackaged: app.isPackaged,
     executablePath: app.getPath("exe"),
-    resolveWorkspaceCli: () => createRequire(__filename).resolve("@getpaseo/cli/bin/concurrent"),
+    resolveWorkspaceCli: () =>
+      createRequire(__filename).resolve("@chof64/concurrent-cli/bin/concurrent"),
   });
 }

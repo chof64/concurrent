@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { test, expect, beforeEach, afterEach } from "vitest";
 import { mkdirSync, writeFileSync } from "fs";
 import path from "path";
@@ -207,7 +208,7 @@ test.skipIf(process.platform !== "linux")(
       head: { kind: "worktree" },
       mergeBase: true,
     });
-    let current: import("@getpaseo/client").DiffState | undefined;
+    let current: import("@chof64/concurrent-client").DiffState | undefined;
     const unsubscribe = changes.subscribe({
       snapshot: (state) => {
         current = state;

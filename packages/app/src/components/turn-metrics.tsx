@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { memo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import ChartNoAxesColumn from "lucide-react-native/icons/chart-no-axes-column";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { AgentMetric } from "@getpaseo/protocol/agent-types";
+import type { AgentMetric } from "@chof64/concurrent-protocol/agent-types";
 import {
   HoverCard,
   HoverCardContent,

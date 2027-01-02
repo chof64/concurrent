@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { access, readFile, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 import { runGitCommand } from "../../../utils/run-git-command.js";
 import { readWorktreeRisks } from "../../../utils/worktree.js";

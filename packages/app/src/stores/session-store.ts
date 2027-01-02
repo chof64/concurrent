@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import equal from "fast-deep-equal";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import type { ViewedTimelineOwner } from "@/timeline/viewed-timeline-sync";
 import type { AgentDirectoryEntry } from "@/types/agent-directory";
 import {
@@ -24,7 +25,7 @@ import {
   type MessageSubmissionRejectionOutcome,
 } from "@/composer/submission/model";
 import type { PendingPermission } from "@/types/shared";
-import type { AgentLifecycleStatus } from "@getpaseo/protocol/agent-lifecycle";
+import type { AgentLifecycleStatus } from "@chof64/concurrent-protocol/agent-lifecycle";
 import type {
   AgentPermissionRequest,
   AgentOptionControl,
@@ -36,7 +37,7 @@ import type {
   AgentUsage,
   AgentMetric,
   AgentPersistenceHandle,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentBackgroundWorkSummary,
   ServerInfoStatusPayload,
@@ -44,7 +45,7 @@ import type {
   ServerCapabilities,
   WorkspaceDescriptorPayload,
   WorkspaceProjectDescriptorPayload,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   normalizeWorkspaceOpaqueId,
   normalizeWorkspacePath,

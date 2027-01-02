@@ -1,6 +1,6 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile, execFileSync } from "node:child_process";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
@@ -333,7 +333,8 @@ interface DiffWireResult {
 }
 async function openDiffWireProbe(port: number, cwd: string) {
   const { WebSocket } = await import("ws");
-  const { decodeDiffFrame, DiffOpcode } = await import("@getpaseo/protocol/binary-frames/index");
+  const { decodeDiffFrame, DiffOpcode } =
+    await import("@chof64/concurrent-protocol/binary-frames/index");
   const activeSocket = new WebSocket(`ws://127.0.0.1:${port}/ws`);
   await new Promise<void>((resolve, reject) => {
     activeSocket.once("open", resolve);
@@ -433,7 +434,7 @@ test("SDK diff journey publishes a tag tree, commits a one-file refresh and shar
       head: { kind: "worktree" },
       mergeBase: true,
     } as const;
-    const states: import("@getpaseo/client").DiffState[] = [];
+    const states: import("@chof64/concurrent-client").DiffState[] = [];
     const observation = ctx.client.observeDiff(compare);
     observation.subscribe({ snapshot: (state) => states.push(state), update: () => {} });
     await expect.poll(() => states.at(-1)?.phase, { timeout: 15000 }).toBe("ready");
@@ -446,7 +447,7 @@ test("SDK diff journey publishes a tag tree, commits a one-file refresh and shar
     const initialStateCount = states.length;
     await second.connect();
     startGitCommandMetrics();
-    const duplicateStates: import("@getpaseo/client").DiffState[] = [];
+    const duplicateStates: import("@chof64/concurrent-client").DiffState[] = [];
     const duplicate = second.observeDiff(compare);
     duplicate.subscribe({ snapshot: (state) => duplicateStates.push(state), update: () => {} });
     await expect.poll(() => duplicateStates.at(-1)?.phase).toBe("ready");

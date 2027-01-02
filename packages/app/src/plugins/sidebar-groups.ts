@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   getPluginContributionHosts,
   legacySidebarItemHostKey,
@@ -9,7 +10,7 @@ import type {
   PluginSidebarItemContribution,
   PluginSidebarSection,
 } from "./types";
-import type { PluginIcon } from "@getpaseo/plugin/client";
+import type { PluginIcon } from "@chof64/concurrent-plugin/client";
 
 export interface PluginSidebarTarget {
   plugin: InstalledPlugin;

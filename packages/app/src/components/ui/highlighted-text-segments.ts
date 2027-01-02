@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   fuzzyPolicyForToken,
   matchRanges,
@@ -5,7 +6,7 @@ import {
   tokenizeQuery,
   type MatchRange,
   type TextFieldsOptions,
-} from "@getpaseo/protocol/search/text-match";
+} from "@chof64/concurrent-protocol/search/text-match";
 
 export interface HighlightSegment {
   /** Offset into the source text; unique per segment, so it doubles as a key. */

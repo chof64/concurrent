@@ -1,4 +1,5 @@
-import type { LocalSpeechModel } from "@getpaseo/protocol/speech/rpc-schemas";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { LocalSpeechModel } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 
 import type { SessionInboundMessage, SessionOutboundMessage } from "../../messages.js";
 import { LocalSpeechModelIdSchema } from "../../speech/providers/local/models.js";

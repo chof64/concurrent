@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { buildPluginSettingsRoute } from "./settings/routes";
 import { router } from "expo-router";
 import { createContext, createElement, useCallback, useContext, type ReactNode } from "react";
@@ -5,7 +6,7 @@ import type {
   PluginOpenScreenInput,
   PluginPanelLocation,
   PluginScreenParams,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { usePanelStore } from "@/stores/panel-store";
 import { useWorkspaceLayoutStore } from "@/stores/workspace-layout-store";

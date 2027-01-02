@@ -1,5 +1,6 @@
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
-import { createTerminalId } from "@getpaseo/protocol/terminal-id";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TerminalProfile } from "@chof64/concurrent-protocol/messages";
+import { createTerminalId } from "@chof64/concurrent-protocol/terminal-id";
 import type { WorkspaceRef } from "@/workspace/ref";
 import { toErrorMessage } from "@/utils/error-messages";
 import type {

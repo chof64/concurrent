@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import type { HighlightToken } from "@getpaseo/highlight/themes";
+import type { HighlightToken } from "@chof64/concurrent-highlight/themes";
 import { loadHighlightEngine } from "./highlight-engine";
 import { LRUCache } from "./lru-cache";
 
@@ -26,13 +27,13 @@ export interface KeyedLine {
 export type HighlightStep = HighlightToken[][] | Promise<void> | undefined;
 
 export interface HighlightEngine {
-  highlightCode: typeof import("@getpaseo/highlight").highlightCode;
+  highlightCode: typeof import("@chof64/concurrent-highlight").highlightCode;
   highlightCodeInSteps: (
     code: string,
     filename: string,
     options?: { firstLines?: number },
   ) => Generator<HighlightStep, HighlightToken[][], void>;
-  isLanguageSupported: typeof import("@getpaseo/highlight").isLanguageSupported;
+  isLanguageSupported: typeof import("@chof64/concurrent-highlight").isLanguageSupported;
 }
 
 export interface HighlightEngineLoader {

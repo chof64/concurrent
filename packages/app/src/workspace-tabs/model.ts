@@ -1,5 +1,6 @@
-import type { AgentProvider } from "@getpaseo/protocol/agent-types";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentProvider } from "@chof64/concurrent-protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { WorkspaceFileTabTarget } from "@/workspace/file-open";
 import { parseWorkspaceRef, workspaceRefFromKey } from "@/workspace/ref";
 

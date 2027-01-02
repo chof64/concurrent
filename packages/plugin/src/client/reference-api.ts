@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PaseoApi,
   PaseoAgent,
@@ -5,8 +6,8 @@ import type {
   PaseoWorkspace,
   PaseoWorkspaceHandle,
   PaseoWorkspaceCreateOptions,
-} from "@getpaseo/client";
-import type { PaseoTerminal, PaseoTerminalHandle } from "@getpaseo/client";
+} from "@chof64/concurrent-client";
+import type { PaseoTerminal, PaseoTerminalHandle } from "@chof64/concurrent-client";
 import type { PluginProjectSnapshot } from "../contracts.js";
 import type { AgentRef, ProjectRef, TerminalRef, WorkspaceRef } from "../refs.js";
 import type { PluginSidebarViewProps } from "./contracts.js";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClient } from "@tanstack/react-query";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -205,7 +206,7 @@ describe("LeftSidebar footer glyph rails", () => {
     const plugin = "rail-overflow-plugins";
     const bundle = `(function(require) {
       const React = require("react");
-      const ui = require("@getpaseo/plugin/client/ui");
+      const ui = require("@chof64/concurrent-plugin/client/ui");
       return { default(client) {
         const stops = ["one", "two", "three"].map((id) =>
           client.addSidebarFooterIcon({
@@ -288,7 +289,7 @@ describe("LeftSidebar wide touch capsules", () => {
   const installBellPlugin = (pluginId: string) => {
     const bundle = `(function(require) {
       const React = require("react");
-      const ui = require("@getpaseo/plugin/client/ui");
+      const ui = require("@chof64/concurrent-plugin/client/ui");
       return { default(client) {
         const stop = client.addSidebarFooterIcon({
           id: "bell",

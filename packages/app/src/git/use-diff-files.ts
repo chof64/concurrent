@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { CheckoutCommitFile, ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { CheckoutCommitFile, ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { useHostQueries } from "@/data/host-query";
 import { commitFileDiffQueryOptions } from "./commit-file-diff-query";

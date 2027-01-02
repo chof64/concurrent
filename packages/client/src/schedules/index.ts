@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ScheduleCadence,
   ScheduleRun,
   ScheduleSummary,
   StoredSchedule,
-} from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-protocol/schedule/types";
 import type {
   CreateScheduleOptions,
   DaemonClient,

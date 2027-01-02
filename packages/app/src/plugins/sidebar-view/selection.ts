@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { PluginCleanup } from "@getpaseo/plugin";
-import type { PluginSidebarViewController } from "@getpaseo/plugin/client";
+import type { PluginCleanup } from "@chof64/concurrent-plugin";
+import type { PluginSidebarViewController } from "@chof64/concurrent-plugin/client";
 
 const key = "sidebar.view";
 

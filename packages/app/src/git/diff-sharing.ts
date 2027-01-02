@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { replaceEqualDeep } from "@tanstack/react-query";
 import type { CheckoutDiffSnapshot } from "./diff-snapshot";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 
 type DiffPayload = CheckoutDiffSnapshot;
 

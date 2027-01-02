@@ -1,4 +1,5 @@
-import type { PaseoApi } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoApi } from "@chof64/concurrent-client";
 import type { z } from "zod";
 import type { PluginHookAgent } from "./lifecycle.js";
 import type { PluginNotifications } from "./notifications.js";

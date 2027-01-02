@@ -1,5 +1,6 @@
-import type { OwnedSubscription, SubscriptionObserver } from "@getpaseo/client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { OwnedSubscription, SubscriptionObserver } from "@chof64/concurrent-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 /** Public observation dependency for the directory/host runtime tests. */
 export function subscriptionFixture<T>(

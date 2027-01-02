@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -46,7 +46,7 @@ async function writeClientProbeSource(
     path.join(directory, "index.client.tsx"),
     `import React from "react";
 import { Text, View } from "react-native";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 
 const executed = (globalThis.__paseoPluginExecutions = globalThis.__paseoPluginExecutions || []);
 executed.push(${JSON.stringify(spec.markerKey)});

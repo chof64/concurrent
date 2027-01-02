@@ -1,10 +1,11 @@
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import {
   negotiateProviderCapabilities,
   type ProviderConnection,
   type ProviderEvent,
   type ProviderInput,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const CAPABILITIES = [
   "prompt.message",

@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { resolveSyntaxColors } from "@getpaseo/highlight/themes";
+import { resolveSyntaxColors } from "@chof64/concurrent-highlight/themes";
 import { expect, test, type Page } from "../support/fixtures";
 import {
   openFileExplorer,

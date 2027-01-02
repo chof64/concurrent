@@ -1,4 +1,5 @@
-import { MAX_HOST_CHANNEL_FRAME_BYTES } from "@getpaseo/protocol/binary-frames/host-route";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { MAX_HOST_CHANNEL_FRAME_BYTES } from "@chof64/concurrent-protocol/binary-frames/host-route";
 import { safeRandomId } from "../daemon-client-transport-utils.js";
 import { DaemonClient, SDK_CLIENT_CAPABILITIES } from "../daemon-client.js";
 import type { DaemonTransportFactory } from "../daemon-client-transport-types.js";
@@ -9,7 +10,12 @@ import {
   type OwnedSubscription,
 } from "../connection/index.js";
 import type { PaseoApi, createPaseoApi } from "../index.js";
-import type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@getpaseo/protocol/hosts";
+import type {
+  HostAdd,
+  HostUpdate,
+  HostSummary,
+  HostDirectory,
+} from "@chof64/concurrent-protocol/hosts";
 
 export interface PaseoHostActions {
   list(): Promise<HostDirectory>;

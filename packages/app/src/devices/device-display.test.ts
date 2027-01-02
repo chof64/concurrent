@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import {
   describeSessionStatus,
   formatAppDetail,

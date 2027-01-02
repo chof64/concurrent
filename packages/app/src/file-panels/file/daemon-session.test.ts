@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { createLocalFileAttachmentStore } from "@/attachments/local-file-attachment-store";
 import { createTestAttachmentFileSystem } from "@/attachments/test-attachment-file-system";
@@ -5,7 +6,7 @@ import {
   createWorkspaceFileCache,
   type WorkspaceFileCacheStorage,
 } from "@/attachments/workspace-file-cache";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { createDaemonFileSession } from "./daemon-session";
 import { FileHandle } from "./handle";
 

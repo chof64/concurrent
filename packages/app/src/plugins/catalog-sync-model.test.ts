@@ -1,14 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getPluginClientApi } from "./client-state/api";
 import appPackage from "../../package.json";
 import { afterEach, expect, it } from "vitest";
 import { QueryObserver } from "@tanstack/react-query";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import type {
   GetProvidersSnapshotResponseMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
-import { compactProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-codec";
-import { settingsRpc } from "@getpaseo/plugin";
+} from "@chof64/concurrent-protocol/messages";
+import { compactProviderSnapshot } from "@chof64/concurrent-protocol/provider-snapshot-codec";
+import { settingsRpc } from "@chof64/concurrent-plugin";
 import { providerSnapshotIcons, replaceProviderSnapshotIcons } from "@/data/provider-icons";
 import { syncPluginCatalog } from "./catalog-sync-model";
 import { createPluginHosts } from "./hosts";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -6,8 +7,8 @@ import { afterEach, describe, expect, test } from "vitest";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/notification-preferences";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { PRESENCE_THRESHOLD_MS } from "../agent-attention-policy.js";
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { createPushNotifications, type PushPayload } from "../push/index.js";
@@ -32,11 +33,11 @@ async function writeNotificationPlugin(pluginId: string): Promise<string> {
   );
   await writeFile(
     path.join(dir, "index.server.ts"),
-    `import { defineRpc } from "@getpaseo/plugin";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
 import type {
   PluginNotificationSendInput,
   PluginServerContext,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const sendRpc = defineRpc({

@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   GetProvidersSnapshotResponseMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 type Update = Extract<SessionOutboundMessage, { type: "providers_snapshot_update" }>;
 type Snapshot = GetProvidersSnapshotResponseMessage["payload"];

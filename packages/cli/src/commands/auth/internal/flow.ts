@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isCancel, password, text } from "@clack/prompts";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { isAuthAttemptInProgress, readAuthStep } from "@getpaseo/protocol/authentication";
-import type { AuthAttempt } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { isAuthAttemptInProgress, readAuthStep } from "@chof64/concurrent-protocol/authentication";
+import type { AuthAttempt } from "@chof64/concurrent-protocol/messages";
 import { SystemBrowser, type BrowserOpener } from "../../../utils/browser.js";
 
 export interface AttemptReceipt {

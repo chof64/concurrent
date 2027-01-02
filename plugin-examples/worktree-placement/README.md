@@ -1,3 +1,5 @@
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
 # Worktree placement
 
 Place worktrees next to their source checkout, using the repository directory name and branch.
@@ -14,7 +16,7 @@ The plugin is one file, `index.server.ts`:
 
 ```ts
 import { basename, dirname, join } from "node:path";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
 export default function contribute(server: PluginServerContext) {
   return server.addHook("worktree.create.before", async ({ request }) => ({

@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createServer, type Server, type Socket } from "node:net";
-import { buildSshTunnelArgs, type SshTransportTarget } from "@getpaseo/protocol/ssh-transport";
+import {
+  buildSshTunnelArgs,
+  type SshTransportTarget,
+} from "@chof64/concurrent-protocol/ssh-transport";
 
 const SSH_STDERR_LIMIT = 8192;
 

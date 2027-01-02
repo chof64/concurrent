@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { access, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, onTestFinished, test, vi } from "vitest";
-import type { UserMessageAuthor } from "@getpaseo/protocol/agent-types";
+import type { UserMessageAuthor } from "@chof64/concurrent-protocol/agent-types";
 import { createTestLogger } from "../../../test-utils/test-logger.js";
 import {
   createDispatchTracker,

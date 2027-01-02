@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { UsageInput } from "../shared/input.js";
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
@@ -9,7 +10,7 @@ import {
   type UsageScope,
   type UsageReport,
   type UsageDetail,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 
 const ApiOptionalStringSchema = z.preprocess(
   (value) => (value == null ? undefined : value),

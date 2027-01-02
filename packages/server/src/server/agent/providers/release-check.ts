@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { realpath } from "node:fs/promises";
-import type { ProviderUpdateCheck } from "@getpaseo/plugin/server/provider";
+import type { ProviderUpdateCheck } from "@chof64/concurrent-plugin/server/provider";
 
 /**
  * Returns the newest version a provider's release channel offers for the installed executable.

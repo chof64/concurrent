@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { acquireDaemonUploadedImage, buildCacheKey } from "./daemon-uploaded-image";
 import type { AttachmentMetadata } from "@/attachments/types";
 import type { DaemonUploadedImageAttachment } from "@/types/stream";

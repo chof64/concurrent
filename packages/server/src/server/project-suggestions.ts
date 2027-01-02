@@ -1,8 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, join, parse, resolve } from "node:path";
 import pLimit from "p-limit";
-import type { ProjectSuggestion, ProjectSuggestionsRequest } from "@getpaseo/protocol/messages";
+import type {
+  ProjectSuggestion,
+  ProjectSuggestionsRequest,
+} from "@chof64/concurrent-protocol/messages";
 import type { AgentManager, ManagedImportableProviderSession } from "./agent/agent-manager.js";
 import { isMetadataGenerationSession } from "./agent/import-sessions.js";
 import type { WorkspaceGitService } from "./workspace-git-service.js";

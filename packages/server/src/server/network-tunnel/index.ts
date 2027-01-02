@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
-import { WS_CLOSE_DAEMON_AUTH_FAILED } from "@getpaseo/protocol/websocket-close-codes";
+import { WS_CLOSE_DAEMON_AUTH_FAILED } from "@chof64/concurrent-protocol/websocket-close-codes";
 import type { DaemonPermission } from "../authorization/index.js";
 import {
   bindAdmissionToCredential,

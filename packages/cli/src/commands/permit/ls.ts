@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentPermissionRequest } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { connectToDaemon } from "../../utils/client.js";
 import { fetchAllAgents, type AgentDirectoryClient } from "../../utils/agent-directory.js";
 import type { CommandOptions, ListResult, OutputSchema, CommandError } from "../../output/index.js";

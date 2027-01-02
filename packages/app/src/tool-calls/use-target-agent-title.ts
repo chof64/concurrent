@@ -1,5 +1,6 @@
-import type { ToolCallDetail, McpToolIdentity } from "@getpaseo/protocol/agent-types";
-import { getPaseoToolTargetAgentId } from "@getpaseo/protocol/paseo-tool-presentation/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ToolCallDetail, McpToolIdentity } from "@chof64/concurrent-protocol/agent-types";
+import { getPaseoToolTargetAgentId } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
 import { useSessionStore } from "@/stores/session-store";
 
 /** Title of the agent a Paseo tool call acts on, when this host knows it. */

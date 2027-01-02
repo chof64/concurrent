@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client-core";
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client-core";
 import {
   readDaemonInstance,
   readDaemonConfigSummary,
   isSameDaemonInstance,
   DaemonInstanceError,
-} from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-server/daemon-control";
 import {
   connectToDaemon,
   defaultConnectTimeout,
@@ -14,7 +15,7 @@ import {
 import { withOutput, toCommandError, type CommandOptions } from "../../output/index.js";
 import { addJsonAndDaemonHostOptions } from "../../utils/command-options.js";
 import { describeDaemonTarget, type DaemonTarget } from "../../utils/daemon-target.js";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import { describeRelayStatus } from "./relay-status.js";
 
 /** Live fields of a status report. Only `relay` has its own human rendering. */

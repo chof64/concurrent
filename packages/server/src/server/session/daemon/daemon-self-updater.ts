@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
-import { isNightlyVersion } from "@getpaseo/protocol/release-track";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
+import { isNightlyVersion } from "@chof64/concurrent-protocol/release-track";
 import {
   daemonInstallOriginRuntime,
   resolveNpmGlobalPrefix,

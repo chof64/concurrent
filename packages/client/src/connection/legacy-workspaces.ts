@@ -1,8 +1,12 @@
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  AgentSnapshotPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import {
   deriveAgentStateBucket,
   getWorkspaceStateBucketPriority,
-} from "@getpaseo/protocol/agent-state-bucket";
+} from "@chof64/concurrent-protocol/agent-state-bucket";
 
 type AgentEntry = Extract<
   SessionOutboundMessage,

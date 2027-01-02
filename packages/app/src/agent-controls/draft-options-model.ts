@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentOptionControl,
   AgentSessionConfig,
   ProviderOptions,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import { shallow } from "zustand/shallow";
 import { withoutLostControls } from "./lost-controls";
 

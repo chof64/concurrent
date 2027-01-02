@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import * as pty from "node-pty";
-import { createTerminalId } from "@getpaseo/protocol/terminal-id";
+import { createTerminalId } from "@chof64/concurrent-protocol/terminal-id";
 import {
   accessSync,
   chmodSync,
@@ -18,7 +18,7 @@ import {
   isWindowsCommandScript,
   windowsCommandLine,
   windowsCommandShell,
-} from "@getpaseo/plugin/internal/windows-command";
+} from "@chof64/concurrent-plugin/internal/windows-command";
 import { createExternalProcessEnv } from "../server/paseo-env.js";
 import {
   resolveExternalProcessPath,
@@ -41,10 +41,13 @@ import {
   type CaptureTerminalLinesResult,
 } from "./terminal-capture.js";
 import type { TerminalReplayOptions, TerminalReplayMetadata } from "./terminal-replay.js";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
 import { TerminalActivityTracker } from "./activity/terminal-activity-tracker.js";
 import { resolveDefaultTerminalShell } from "./default-terminal-shell.js";
-import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
+import type {
+  TerminalActivity,
+  TerminalActivityState,
+} from "@chof64/concurrent-protocol/terminal-activity";
 import { resolveTerminalPalette } from "./terminal-palette.js";
 
 const require = createRequire(import.meta.url);

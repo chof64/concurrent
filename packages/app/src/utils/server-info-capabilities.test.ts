@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { ServerCapabilities } from "@getpaseo/protocol/messages";
+import type { ServerCapabilities } from "@chof64/concurrent-protocol/messages";
 import type { DaemonServerInfo } from "@/stores/session-store";
 import {
   getServerCapabilities,

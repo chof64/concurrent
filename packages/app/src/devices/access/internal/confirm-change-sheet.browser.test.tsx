@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ReactNode } from "react";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { userEvent } from "vitest/browser";
@@ -5,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import type { AccessControlEffects } from "./access-control-effects";
 import { AccessControlSheet } from "./access-control-sheet";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import type { RelayDisconnects } from "@/devices/relay-disconnects";
 import type { SheetOutcome } from "./change-lock";
 import { RelayTurnOffSheet } from "./relay-turn-off-sheet";

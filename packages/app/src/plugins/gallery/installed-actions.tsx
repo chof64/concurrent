@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { withUnistyles } from "react-native-unistyles";
@@ -7,7 +8,7 @@ import ShieldAlert from "lucide-react-native/icons/shield-alert";
 import ShieldCheck from "lucide-react-native/icons/shield-check";
 import ShieldOff from "lucide-react-native/icons/shield-off";
 import Trash2 from "lucide-react-native/icons/trash";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { mutedIconColorMapping } from "@/components/ui/icon-color";
 import { useToast } from "@/contexts/toast-api-context";

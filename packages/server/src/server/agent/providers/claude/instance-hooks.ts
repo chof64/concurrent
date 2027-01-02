@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { z } from "zod";
@@ -6,8 +7,8 @@ import {
   type ProviderInstanceContext,
   type ProviderConfigField,
   type ProviderInstanceHooks,
-} from "@getpaseo/plugin/server/provider";
-import { hashAccountKey } from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/provider";
+import { hashAccountKey } from "@chof64/concurrent-plugin/server/usage";
 
 import { linkStaticEntries, selectInstanceHome } from "../../provider-instances/index.js";
 import { claudeConfigDir } from "./project-dir.js";

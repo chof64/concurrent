@@ -1,4 +1,5 @@
-import type { TerminalInputModeState } from "@getpaseo/protocol/terminal-input-mode";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TerminalInputModeState } from "@chof64/concurrent-protocol/terminal-input-mode";
 import { describe, expect, it } from "vitest";
 import {
   createTerminalKeyInput,

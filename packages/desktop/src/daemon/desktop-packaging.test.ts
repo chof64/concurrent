@@ -116,10 +116,10 @@ describe("desktop packaging", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
     expect(config).toContain(
-      "node_modules/@getpaseo/server/dist/server/terminal/shell-integration/**/*",
+      "node_modules/@chof64/concurrent-server/dist/server/terminal/shell-integration/**/*",
     );
     expect(config).not.toContain(
-      "node_modules/@getpaseo/server/dist/src/terminal/shell-integration/**/*",
+      "node_modules/@chof64/concurrent-server/dist/src/terminal/shell-integration/**/*",
     );
   });
 
@@ -127,15 +127,15 @@ describe("desktop packaging", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
     expect(config).toContain("!**/*.map");
-    expect(config).toContain("!node_modules/@getpaseo/*/src/**");
-    expect(config).toContain("!node_modules/@getpaseo/**/*.test.*");
-    expect(config).toContain("!node_modules/@getpaseo/**/*.spec.*");
+    expect(config).toContain("!node_modules/@chof64/concurrent-*/src/**");
+    expect(config).toContain("!node_modules/@chof64/concurrent-*/**/*.test.*");
+    expect(config).toContain("!node_modules/@chof64/concurrent-*/**/*.spec.*");
   });
 
   it("excludes the bundled daemon web UI from the packaged app", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
-    expect(config).toContain("!node_modules/@getpaseo/server/dist/server/web-ui/**");
+    expect(config).toContain("!node_modules/@chof64/concurrent-server/dist/server/web-ui/**");
   });
 
   it("uses the server skill catalog without a duplicate desktop resource", () => {
@@ -172,7 +172,7 @@ describe("desktop packaging", () => {
     };
     const deps = pkg.dependencies ?? {};
 
-    for (const required of ["@getpaseo/cli", "@getpaseo/server"]) {
+    for (const required of ["@chof64/concurrent-cli", "@chof64/concurrent-server"]) {
       expect(deps[required], `${required} must be declared in dependencies`).toBe("*");
     }
   });
@@ -191,7 +191,7 @@ describe("desktop packaging", () => {
       expect(result.stdout).toContain(`plugin-helper env=1/production cli=${bundle.shimPath}`);
       expect(result.stdout).toContain("node-entrypoint-runner.js");
       expect(result.stdout).toContain("node-script");
-      expect(result.stdout).toContain("@getpaseo/cli/dist/index.js");
+      expect(result.stdout).toContain("@chof64/concurrent-cli/dist/index.js");
       expect(result.stdout).toContain("--version");
       expect(result.stdout).not.toContain("main-executable");
       expect(result.stdout).not.toContain("generic-helper-executable");
@@ -414,8 +414,8 @@ describe("desktop packaging", () => {
         "Resources",
         "app.asar.unpacked",
         "node_modules",
-        "@getpaseo",
-        "server",
+        "@chof64",
+        "concurrent-server",
         "node_modules",
         "node-pty",
         "prebuilds",
@@ -607,7 +607,7 @@ it("installs the Linux helper as root-owned 4755 regardless of root's namespace 
   expect(installer).not.toContain("chmod 0755");
 });
 
-it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @getpaseo/server", async () => {
+it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @chof64/concurrent-server", async () => {
   const afterPack = requireFromTest("../../scripts/after-pack.js").default as (context: {
     appOutDir: string;
     electronPlatformName: string;
@@ -627,7 +627,7 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
     );
     const roots = [
       unpackedNodeModules,
-      join(unpackedNodeModules, "@getpaseo", "server", "node_modules"),
+      join(unpackedNodeModules, "@chof64", "concurrent-server", "node_modules"),
     ];
 
     const fixtures = roots.map((moduleRoot) => {

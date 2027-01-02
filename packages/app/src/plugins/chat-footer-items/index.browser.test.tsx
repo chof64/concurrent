@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, useCallback, useState, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Pressable, Text, View } from "react-native";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PortalProvider } from "@gorhom/portal";
 import { router } from "expo-router";
@@ -13,8 +14,8 @@ import {
   useAgent,
   type PluginChatFooterItemProps,
   type PluginTimelineItemProps,
-} from "@getpaseo/plugin/client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { AgentStreamView } from "@/agent-stream/view";
 import type { ToastApi } from "@/components/toast-host";
 import { FloatingPanelPortalHost } from "@/components/ui/floating-panel-portal";

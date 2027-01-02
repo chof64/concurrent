@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,7 +74,7 @@ function globalNodeModulesPath(globalRootPath: string): string {
     : path.join(normalized, "node_modules");
 }
 
-const SERVER_PACKAGE_NAMES = new Set(["@chof64/concurrent-server", "@getpaseo/server"]);
+const SERVER_PACKAGE_NAMES = new Set(["@chof64/concurrent-server"]);
 
 function resolveCurrentServerPackageRoot(): string | null {
   return resolvePackageRootFrom(fileURLToPath(import.meta.url), SERVER_PACKAGE_NAMES);

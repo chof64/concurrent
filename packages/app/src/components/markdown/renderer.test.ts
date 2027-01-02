@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toNativeLinkRecognition } from "react-native-enriched-markdown/src/utils/regexParser";
 import {
@@ -20,7 +21,7 @@ import {
   SYNTAX_THEME_IDS,
   resolveSyntaxColors,
   type SyntaxThemeId,
-} from "@getpaseo/highlight/themes";
+} from "@chof64/concurrent-highlight/themes";
 import { darkTheme, lightTheme, type Theme } from "@/styles/theme";
 import { createMarkdownStyles } from "./styles";
 import { resolveHostImageContext } from "./renderer";

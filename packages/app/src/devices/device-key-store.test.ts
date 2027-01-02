@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   generateDeviceKeypair,
   parseDeviceKeypairJson,
   serializeDeviceKeypairJson,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import { describe, expect, it } from "vitest";
 import { createAppDeviceKeyStore, type DeviceKeyStorage } from "./device-key-store";
 import { inMemoryDeviceKeyStorage } from "@/test-utils/device-key-storage";

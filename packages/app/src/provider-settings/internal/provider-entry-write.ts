@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Writes to a field of one provider's config that the host replaces whole, such as `env`.
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  MutableDaemonConfig,
+  MutableDaemonConfigPatch,
+} from "@chof64/concurrent-protocol/messages";
 import {
   MutationObserver,
   useMutation,

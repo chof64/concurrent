@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { writeFile, rm, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import pino from "pino";
 import { expect, test } from "vitest";
-import { DiffOpcode } from "@getpaseo/protocol/binary-frames/index";
+import { DiffOpcode } from "@chof64/concurrent-protocol/binary-frames/index";
 import { createGitFixture } from "../test-utils/git-fixture.js";
 import { renameWithWindowsRetry } from "./atomic-file.js";
 import { CheckoutDiffManager, type CheckoutDiffSnapshotPayload } from "./checkout-diff-manager.js";

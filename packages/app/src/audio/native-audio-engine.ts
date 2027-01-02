@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AudioCaptureStopOptions,
   AudioEngine,
@@ -23,7 +24,7 @@ export interface TwoWayAudioStopOptions {
   signal?: AbortSignal;
 }
 
-/** The surface of `@getpaseo/expo-two-way-audio` the engine drives. */
+/** The surface of `@chof64/concurrent-expo-two-way-audio` the engine drives. */
 export interface TwoWayAudioModule {
   initialize(): Promise<boolean>;
   tearDown(): void;

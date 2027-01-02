@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@getpaseo/client";
-import { createFileDeviceKeyStore } from "@getpaseo/client/node";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@chof64/concurrent-client";
+import { createFileDeviceKeyStore } from "@chof64/concurrent-client/node";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { afterAll, afterEach, expect, test } from "vitest";
 import { hashDaemonPassword } from "../auth.js";
 import { authenticateAndResolve, finalizeAdmissionWithRefresh } from "./access-policy.js";
@@ -32,8 +33,8 @@ const makeOwnerClient = (ownerEndpoint: string) =>
 test("registerAccessAuthenticator, access.admit.before narrowing, expiry eviction, break-glass IPC, and HTTP auth", async () => {
   const authDir = await writePlugin(
     "sso-auth",
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const events: unknown[] = [];
@@ -90,7 +91,7 @@ export default function contribute(server: PluginServerContext) {
   );
   const narrowDir = await writePlugin(
     "z-narrow",
-    `import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 export default function contribute(server: PluginServerContext) {
   server.addHook("access.admit.before", async ({ request }) => {
     if (request.sessionMetadata?.hookOne === true) {
@@ -261,8 +262,8 @@ test("required vs optional plugin errors and coarse blocking policy hooks", asyn
   const workspaceDir = await createTempDir("paseo-policy-ws-");
   const gateDir = await writePlugin(
     "gates",
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const state = { blockPolicy: true, blockInvite: true, blockMessage: true, permMode: "deny" as "deny" | "allow" | "pass" };
@@ -286,8 +287,8 @@ export default function contribute(server: PluginServerContext) {
   );
   const optErrDir = await writePlugin(
     "opt-err",
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 const attempts = { auth: 0, admit: 0 };
 const getAttempts = defineRpc({ name: "attempts", permissions: ["daemon.manage"], input: z.object({}), output: z.object({ auth: z.number(), admit: z.number() }) });
@@ -449,7 +450,7 @@ export default function contribute(server: PluginServerContext) {
 test("required plugin errors fail closed without leaking exception details while owner IPC stays break-glass", async () => {
   const reqErrDir = await writePlugin(
     "req-err",
-    `import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 export default function contribute(server: PluginServerContext) {
   server.addHook("access.admit.before", async () => { throw new Error("internal-secret-url"); });
   return () => {};
@@ -476,8 +477,8 @@ export default function contribute(server: PluginServerContext) {
 test("open daemon with unenrolled device client runs registerAccessAuthenticator and preserves custom refusal message", async () => {
   const openAuthDir = await writePlugin(
     "open-sso",
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 let mode: "challenge" | "auth" = "challenge";
 class OpenSsoAuthenticator {
@@ -537,8 +538,8 @@ export default function contribute(server: PluginServerContext) {
  * An authenticator that answers as it was last told to, and notes what it was shown. The plugin
  * also notes the sign-in method its admission hook is told.
  */
-const SWITCHABLE_AUTHENTICATOR = `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+const SWITCHABLE_AUTHENTICATOR = `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const answer = defineRpc({ name: "answer", permissions: ["daemon.manage"], input: z.object({ verdict: z.string() }), output: z.object({ asked: z.array(z.string()), methods: z.array(z.string()) }) });

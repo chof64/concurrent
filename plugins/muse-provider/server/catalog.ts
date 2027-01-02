@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ProviderCatalog,
   ProviderLaunch,
   ProviderMode,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import type { z } from "zod";
 import { createHash } from "node:crypto";
 import { MspConnection } from "./connection.js";

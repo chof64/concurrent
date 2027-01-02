@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 
 export function addAttachOptions(cmd: Command): Command {
@@ -19,9 +19,9 @@ import {
   fetchProjectedTimelineItems,
   LIVE_HISTORY_FETCH_TIMEOUT_MS,
 } from "../../utils/timeline.js";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
 
 /**
  * Format and print a timeline item to the terminal

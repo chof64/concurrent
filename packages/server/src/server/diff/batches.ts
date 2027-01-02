@@ -1,4 +1,9 @@
-import { encodeDiffFrame, DiffOpcode, type DiffBody } from "@getpaseo/protocol/binary-frames/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  encodeDiffFrame,
+  DiffOpcode,
+  type DiffBody,
+} from "@chof64/concurrent-protocol/binary-frames/index";
 
 export async function* packBodies(
   files: AsyncIterable<DiffBody> | Iterable<DiffBody>,

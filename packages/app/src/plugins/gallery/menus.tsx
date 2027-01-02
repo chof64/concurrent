@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View, type PressableStateCallbackType } from "react-native";
@@ -14,13 +15,13 @@ import Package from "lucide-react-native/icons/package";
 import PackagePlus from "lucide-react-native/icons/package-plus";
 import Power from "lucide-react-native/icons/power";
 import RotateCw from "lucide-react-native/icons/rotate-cw";
-import type { PluginListItem, PluginLogEntry } from "@getpaseo/protocol/messages";
+import type { PluginListItem, PluginLogEntry } from "@chof64/concurrent-protocol/messages";
 import {
   pluginReportBugUrl,
   pluginSafeHttpsUrl,
   pluginSafeLinks,
   type PluginListing,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import {
   AdaptiveModalSheet,
   SheetHeaderIconButton,

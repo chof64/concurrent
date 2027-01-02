@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { DaemonTarget } from "../../utils/daemon-target.js";
-import type { PaseoTerminalActions } from "@getpaseo/client";
-import { createTerminalActions } from "@getpaseo/client/node/lean";
+import type { PaseoTerminalActions } from "@chof64/concurrent-client";
+import { createTerminalActions } from "@chof64/concurrent-client/node/lean";
 import { connectToDaemon, getDaemonHost } from "../../utils/client.js";
 import type { CommandError, CommandOptions } from "../../output/index.js";
 

@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   ARCHIVE_HEAD_LIMIT,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
-} from "@getpaseo/protocol/sync/resources";
+} from "@chof64/concurrent-protocol/sync/resources";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,

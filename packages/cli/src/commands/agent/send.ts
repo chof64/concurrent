@@ -1,9 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { type Command, Option } from "commander";
-import type { AgentActiveTurnBehavior, AgentMessageDisposition } from "@getpaseo/protocol/messages";
+import type {
+  AgentActiveTurnBehavior,
+  AgentMessageDisposition,
+} from "@chof64/concurrent-protocol/messages";
 import { collectMultiple } from "../../utils/command-options.js";
 import { connectToDaemon } from "../../utils/client.js";
-import type { AgentMessageReceipt } from "@getpaseo/client/internal/daemon-client";
+import type { AgentMessageReceipt } from "@chof64/concurrent-client/internal/daemon-client";
 import type {
   CommandOptions,
   SingleResult,

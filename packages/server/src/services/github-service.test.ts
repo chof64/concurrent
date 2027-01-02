@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,7 +19,7 @@ import {
   type GitHubPullRequestStatusFacts,
 } from "./github-service.js";
 import { isPlatform } from "../test-utils/platform.js";
-import { CheckoutPrStatusResponseSchema } from "@getpaseo/protocol/messages";
+import { CheckoutPrStatusResponseSchema } from "@chof64/concurrent-protocol/messages";
 import type { ChangeRequestSnapshot } from "./change-request-source.js";
 
 const EXPECTED_GITHUB_FAST_POLL_MS = 20_000;

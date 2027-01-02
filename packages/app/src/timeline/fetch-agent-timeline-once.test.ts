@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { fetchAgentTimelineOnce } from "./fetch-agent-timeline-once";
 
 type TimelinePage = Awaited<ReturnType<DaemonClient["fetchAgentTimeline"]>>;

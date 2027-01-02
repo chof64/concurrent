@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef, useState } from "react";
 import * as Clipboard from "expo-clipboard";
 import { useTranslation } from "react-i18next";
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { useHostQuery } from "@/data/host-query";
 import { useSessionStore, type WorkspaceDescriptor } from "@/stores/session-store";
 import { useHostRuntimeSnapshot } from "@/runtime/host-runtime";

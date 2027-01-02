@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ActionProps,
   ComboboxItem,
   ComboboxProps,
   SelectProps,
   ToggleProps,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

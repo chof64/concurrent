@@ -1,15 +1,16 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   findTimelineTurnFooter,
   continuesMetricTurn,
   isTimelineTurnTrigger,
-} from "@getpaseo/protocol/timeline-turn";
+} from "@chof64/concurrent-protocol/timeline-turn";
 import type {
   AgentMetric,
   AgentProvider,
   AgentTimelineItem,
   ToolCallDetail,
 } from "./agent-sdk-types.js";
-import { timelineItemIdentity } from "@getpaseo/protocol/timeline-identity";
+import { timelineItemIdentity } from "@chof64/concurrent-protocol/timeline-identity";
 
 import type { AgentTimelineRow } from "./agent-timeline-store-types.js";
 import {

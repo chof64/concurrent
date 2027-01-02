@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import { daemonConfigQueryKey } from "@/data/daemon-config";
 import { pluginListQueryKey, pluginUpdatesQueryKey } from "@/plugins/plugin-list";
 import {

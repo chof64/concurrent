@@ -1,10 +1,11 @@
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { i18n } from "@/i18n/i18next";
 import type { AudioEngine } from "@/audio";
 import { useMemo, useSyncExternalStore } from "react";
 import { QueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { assertPluginCompatibility } from "@getpaseo/protocol/plugin-requirements";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { assertPluginCompatibility } from "@chof64/concurrent-protocol/plugin-requirements";
 import { resolveAppVersion } from "@/utils/app-version";
 import { createPluginClientRuntime } from "./client-runtime";
 import {
@@ -42,7 +43,7 @@ export class PluginRegistry {
 
   constructor(
     private readonly dependencies: {
-      localeSource: import("@getpaseo/plugin/client/host").PluginLocaleSource;
+      localeSource: import("@chof64/concurrent-plugin/client/host").PluginLocaleSource;
       version: string | null;
       createRuntime: typeof createPluginClientRuntime;
       /**

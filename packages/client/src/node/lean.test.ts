@@ -1,14 +1,14 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { WebSocketServer, type WebSocket } from "ws";
-import { KNOWN_HELLO_REJECTED_REASONS } from "@getpaseo/protocol/messages";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { KNOWN_HELLO_REJECTED_REASONS } from "@chof64/concurrent-protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import {
   exportPublicKey,
   generateKeyPair,
   openDaemonSecureChannel,
   type Transport,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 import { leanProtocolCodec } from "../daemon-protocol-codec-lean.js";
 import { strictProtocolCodec } from "../daemon-protocol-codec-strict.js";
 import { createLeanHostClient } from "./lean.js";

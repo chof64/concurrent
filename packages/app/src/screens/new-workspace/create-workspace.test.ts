@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   CreateWorkspaceRequestOptions,
   DaemonClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import type { HostProjectListItem } from "@/projects/host-projects";
 import type { WorkspaceDescriptor } from "@/stores/session-store";

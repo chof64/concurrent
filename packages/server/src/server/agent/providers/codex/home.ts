@@ -1,4 +1,5 @@
-import type { ProviderInstanceContext } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderInstanceContext } from "@chof64/concurrent-plugin/server/provider";
 import { selectInstanceHome } from "../../provider-instances/index.js";
 import os from "node:os";
 import path from "node:path";

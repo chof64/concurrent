@@ -1,5 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it } from "vitest";
-import type { DaemonClient, FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
+import type {
+  DaemonClient,
+  FetchAgentsEntry,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import { deriveWorkspaceAgentVisibility } from "@/workspace-tabs/agent-visibility";
 import { buildAgentDirectoryState } from "@/utils/agent-directory-sync";

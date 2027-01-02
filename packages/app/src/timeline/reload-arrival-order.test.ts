@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it } from "vitest";
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
 import type { CachedTimeline } from "@/runtime/replica-cache";
 import { selectAgentTimelineState, useSessionStore } from "@/stores/session-store";
 import { createTestTimelineOwner } from "@/test/timeline-owner";

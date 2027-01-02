@@ -1,13 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
-import type { SyncOptimisticHandle } from "@getpaseo/client";
+import type { SyncOptimisticHandle } from "@chof64/concurrent-client";
 import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import type {
   CreateScheduleOptions,
   DaemonClient,
   UpdateScheduleOptions,
-} from "@getpaseo/client/internal/daemon-client";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { useHostRuntimeStore } from "@/runtime/host-runtime";
 import { hostSchedulesQueryKey } from "@/schedules/aggregated-schedules";
 import {

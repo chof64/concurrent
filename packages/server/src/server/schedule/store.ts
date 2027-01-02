@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
@@ -7,7 +8,7 @@ import {
   type ScheduleSummary,
   type ScheduleTarget,
   type StoredSchedule,
-} from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-protocol/schedule/types";
 
 /** Projects a persisted schedule to the wire summary shared across list, sync, and MCP. */
 export function toScheduleSummary(schedule: StoredSchedule): ScheduleSummary {

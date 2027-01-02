@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AcpSessionObserver,
   AcpSessionObserverContext,
   AcpSessionObserverEvent,
   AcpToolCallSnapshot,
-} from "@getpaseo/plugin/server/acp";
-import type { ProviderTimelineItem } from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderTimelineItem } from "@chof64/concurrent-plugin/server/provider";
 import {
   buildToolCallItem,
   type CreatedSubagentRecord,

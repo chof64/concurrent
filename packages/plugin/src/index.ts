@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Shared SDK entry. Keep runtime-specific imports and re-exports on /client or /server.
 export type {
   PluginFontSizes,
@@ -42,16 +43,16 @@ export {
   type PluginSerializableIcon,
   type PluginSvgIcon,
 } from "./icons.js";
-export type { SessionScope } from "@getpaseo/protocol/session-scope";
+export type { SessionScope } from "@chof64/concurrent-protocol/session-scope";
 export type {
   AgentMetric,
   AgentMetricTone,
   AgentPermissionRequest,
   AgentPermissionResponse,
   AgentUsage,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 
 export {
   DirectoryFieldValueSchema,
   type DirectoryFieldValue,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";

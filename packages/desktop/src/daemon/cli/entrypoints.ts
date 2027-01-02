@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -9,7 +10,7 @@ import {
   resolvePackagedAsarPath,
 } from "../package-paths.js";
 
-const CLI_PACKAGE_NAME = "@getpaseo/cli";
+const CLI_PACKAGE_NAME = "@chof64/concurrent-cli";
 const CLI_BIN_ENTRY = `${CLI_PACKAGE_NAME}/bin/concurrent`;
 const CLI_RUN_ENTRY = `${CLI_PACKAGE_NAME}/dist/run.js`;
 
@@ -30,8 +31,8 @@ export function resolveExternalCliEntrypoint(): NodeEntrypointSpec {
         filePath: path.join(
           resolvePackagedAsarPath(),
           "node_modules",
-          "@getpaseo",
-          "cli",
+          "@chof64",
+          "concurrent-cli",
           "dist",
           "index.js",
         ),
@@ -65,8 +66,8 @@ export function resolvePassthroughCliEntrypoint(): string {
       filePath: path.join(
         resolvePackagedAsarPath(),
         "node_modules",
-        "@getpaseo",
-        "cli",
+        "@chof64",
+        "concurrent-cli",
         "dist",
         "run.js",
       ),

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -130,7 +131,7 @@ async function withLayoutExample(
   }
 }
 
-const OPEN_ELSEWHERE_ENTRY = `import type { PluginClientContext } from "@getpaseo/plugin/client";
+const OPEN_ELSEWHERE_ENTRY = `import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 
 export default function contribute(client: PluginClientContext) {
   client.addSlashCommand({
@@ -238,7 +239,7 @@ const PARAMS_IDENTITY_AND_MIN_WIDTH_ENTRY = `import {
   type PluginWorkspacePanelProps,
   useTabState,
   useWorkspaceLayout,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { Pressable, Text, View } from "react-native";
 import { z } from "zod";
 
@@ -477,8 +478,8 @@ function panelsPluginClientSource(input: {
 }): string {
   return `import React, { useRef } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useAgent, useWorkspace, openExternalUrl } from "@getpaseo/plugin/client";
-import { ExternalLink } from "@getpaseo/plugin/client/ui";
+import { useAgent, useWorkspace, openExternalUrl } from "@chof64/concurrent-plugin/client";
+import { ExternalLink } from "@chof64/concurrent-plugin/client/ui";
 import { recordComposerOpen } from "./shared/rpc";
 
 function WorkspacePanel({ workspaceId, host, layout, openScreen }) {
@@ -604,7 +605,7 @@ export default function contribute(client) {
 }`;
 }
 
-const PANELS_SHARED_SOURCE = `import { defineRpc } from "@getpaseo/plugin";
+const PANELS_SHARED_SOURCE = `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 export const recordComposerOpen = defineRpc({
@@ -717,7 +718,7 @@ import type {
   PluginClientContext,
   PluginFilePanelProps,
   PluginWorkspacePanelProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 
 const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="${SVG_PATH}" /></svg>';
 
@@ -863,7 +864,7 @@ const APP_SETTINGS_KEY = "@paseo:app-settings";
 const ROW_BADGES_PLUGIN_ID = "row-badges-e2e";
 const BADGE_TITLE = "Badge host workspace";
 
-const ROW_BADGES_SOURCE = `import { WorkspaceRowBadge } from "@getpaseo/plugin/client/ui";
+const ROW_BADGES_SOURCE = `import { WorkspaceRowBadge } from "@chof64/concurrent-plugin/client/ui";
 
 function Review() {
   return <WorkspaceRowBadge icon="Eye" label="In review" tone="warning" />;

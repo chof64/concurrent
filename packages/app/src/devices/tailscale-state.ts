@@ -1,4 +1,5 @@
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TailscaleStatus } from "@chof64/concurrent-protocol/messages";
 
 export type TailscaleErrorKey =
   | "devices.tailscale.turnOnError"

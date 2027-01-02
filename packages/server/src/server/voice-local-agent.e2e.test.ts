@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import path from "node:path";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -8,7 +8,7 @@ import pino from "pino";
 import { createDaemonTestContext, type DaemonTestContext } from "./test-utils/index.js";
 import { getFullAccessConfig } from "./daemon-e2e/agent-configs.js";
 import { OpenAITTS } from "./speech/providers/openai/tts.js";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 type SessionMessage<T extends SessionOutboundMessage["type"]> = Extract<
   SessionOutboundMessage,

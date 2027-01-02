@@ -192,7 +192,7 @@ function buildPlacePluginSource(
     )
     .join("\n  ");
   return `import React from "react";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 
 function Item() {
   return <SidebarRow icon="Blocks" onPress={() => {}} />;

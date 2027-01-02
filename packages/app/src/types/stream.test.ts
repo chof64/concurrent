@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import invariant from "tiny-invariant";
 import { describe, expect, it } from "vitest";
@@ -17,10 +18,14 @@ import {
   upsertUserMessage,
   upsertUserMessageAcrossStream,
 } from "./stream";
-import type { AgentMetric, AgentProvider, ToolCallDetail } from "@getpaseo/protocol/agent-types";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
-import { buildToolCallDisplayModel } from "@getpaseo/protocol/tool-call-display";
-import { timelineItemIdentity } from "@getpaseo/protocol/timeline-identity";
+import type {
+  AgentMetric,
+  AgentProvider,
+  ToolCallDetail,
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
+import { buildToolCallDisplayModel } from "@chof64/concurrent-protocol/tool-call-display";
+import { timelineItemIdentity } from "@chof64/concurrent-protocol/timeline-identity";
 
 import { canonicalToolTimeline } from "./stream.fixtures";
 

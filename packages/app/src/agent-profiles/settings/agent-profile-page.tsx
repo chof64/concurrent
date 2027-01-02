@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, type ReactElement } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import Copy from "lucide-react-native/icons/copy";
 import Trash2 from "lucide-react-native/icons/trash";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import type { PageTitleParent } from "@/components/page-layout";
 import { SettingsDetailHeader } from "@/components/settings";
 import { SettingsRowMenu } from "@/components/settings/row-menu";

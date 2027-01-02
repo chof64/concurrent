@@ -1,13 +1,14 @@
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { createPaseoApi, type PaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   defineRpc,
   type PluginAgentSnapshot,
   type PluginWorkspaceSnapshot,
-} from "@getpaseo/plugin";
-import { type PluginCommandCenterItemContribution } from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin";
+import { type PluginCommandCenterItemContribution } from "@chof64/concurrent-plugin/client";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { InstalledPlugin } from "../types";

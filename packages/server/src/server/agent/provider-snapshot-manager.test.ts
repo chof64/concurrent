@@ -1,6 +1,6 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import pino from "pino";
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
+import { BUILTIN_PROVIDER_IDS } from "@chof64/concurrent-protocol/provider-manifest";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
@@ -10,7 +10,7 @@ import type {
   ProviderEvent,
   ProviderRegistration,
   ProviderLaunch,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 import { isPlatform } from "../../test-utils/platform.js";
 import { createTempDir } from "../../test-utils/temp-dir.js";

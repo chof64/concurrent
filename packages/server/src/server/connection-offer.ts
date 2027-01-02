@@ -1,8 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import os from "node:os";
 
-import { ConnectionOfferV2Schema, type ConnectionOffer } from "@getpaseo/protocol/connection-offer";
-import { CONCURRENT_PRODUCT_ID } from "@getpaseo/protocol/product";
+import {
+  ConnectionOfferV2Schema,
+  type ConnectionOffer,
+} from "@chof64/concurrent-protocol/connection-offer";
+import { CONCURRENT_PRODUCT_ID } from "@chof64/concurrent-protocol/product";
 
 interface BuildOfferEndpointsArgs {
   listenHost: string;

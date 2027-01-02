@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { beforeEach, describe, expect, it, onTestFinished } from "vitest";
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import { createTestDevice, type TestDevice } from "@/runtime/replica-cache/device.test-fixture";
 import { useSessionStore } from "@/stores/session-store";
 import { createDeferred } from "@/test-utils/deferred";

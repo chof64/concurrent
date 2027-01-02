@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { AuthProblemSchema } from "@getpaseo/protocol/messages";
-import type { AuthenticationSource, PluginAuthentication } from "@getpaseo/plugin/server";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import { AuthProblemSchema } from "@chof64/concurrent-protocol/messages";
+import type { AuthenticationSource, PluginAuthentication } from "@chof64/concurrent-plugin/server";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type {
   PluginAuthenticationSourceMetadata,
   PluginProcessMessage,

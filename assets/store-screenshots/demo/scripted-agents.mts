@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Scripted Claude Code and Codex clients for staging store screenshots.
 // Each agent replays a fixed conversation through the real daemon, so the app
 // renders real timeline rows, permission prompts, and running states.
@@ -18,7 +19,7 @@ import type {
   AgentTimelineItem,
   ToolCallDetail,
 } from "../../../packages/server/src/server/agent/agent-sdk-types.js";
-import { getAgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import { getAgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 
 export type ScriptStep =
   | { kind: "say"; text: string }

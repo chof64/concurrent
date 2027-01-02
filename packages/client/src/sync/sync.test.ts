@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,9 +8,9 @@ import {
   type SyncCollectionSnapshot,
   type SyncResponsePayload,
   type SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { AgentQueueCollection } from "@getpaseo/protocol/sync/resources";
+} from "@chof64/concurrent-protocol/sync/descriptor";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import { AgentQueueCollection } from "@chof64/concurrent-protocol/sync/resources";
 import { afterEach, describe, expect, test, vi } from "vitest";
 // The daemon side of these proofs is the server's own sync code; the client never ships it.
 import type { PersistedQueuedMessage } from "../../../server/src/server/agent/agent-messages/store.js";

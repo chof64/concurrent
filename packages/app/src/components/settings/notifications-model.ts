@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   normalizeNotificationPreferences,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@chof64/concurrent-protocol/notification-preferences";
 import type { HostFeatureName, HostFeatureSessionState } from "@/runtime/host-features";
 
 export type NotificationEventKey = keyof NotificationPreferences["events"];

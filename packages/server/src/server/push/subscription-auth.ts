@@ -1,6 +1,7 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { DaemonPermissionSchema } from "@getpaseo/protocol/daemon-permissions";
-import { SessionScopeSchema } from "@getpaseo/protocol/session-scope";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import { DaemonPermissionSchema } from "@chof64/concurrent-protocol/daemon-permissions";
+import { SessionScopeSchema } from "@chof64/concurrent-protocol/session-scope";
 import { z } from "zod";
 
 /**

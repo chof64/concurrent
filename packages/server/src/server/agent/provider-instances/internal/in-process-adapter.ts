@@ -1,4 +1,5 @@
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
 import { buildInstanceContext } from "./fields.js";
 import { ProviderInstanceConfigurationError, type InstanceHookAdapter } from "./hook-adapter.js";
 

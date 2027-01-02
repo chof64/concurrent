@@ -1,4 +1,5 @@
-import { DEFAULT_NOTIFICATION_PREFERENCES } from "@getpaseo/protocol/notification-preferences";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DEFAULT_NOTIFICATION_PREFERENCES } from "@chof64/concurrent-protocol/notification-preferences";
 import { describe, expect, it } from "vitest";
 import {
   collectNotificationPluginIds,

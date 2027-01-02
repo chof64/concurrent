@@ -3,8 +3,11 @@
 import appPackage from "../../../package.json";
 import { router } from "expo-router";
 import { buildHostAgentDetailRoute } from "@/utils/host-routes";
-import { DaemonClient, type DaemonTransport } from "@getpaseo/client/internal/daemon-client";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import {
+  DaemonClient,
+  type DaemonTransport,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import React, { act, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -431,7 +434,7 @@ it("a renderer releases its observation on the plugin's client when it crashes, 
   selectedHost.client = client;
   const liveBundle = `(function(require) {
     const React = require("react");
-    const { usePaseo } = require("@getpaseo/plugin/client");
+    const { usePaseo } = require("@chof64/concurrent-plugin/client");
     return { default(plugin) {
       function Card(props) {
         const paseo = usePaseo();

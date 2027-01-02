@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -326,8 +327,8 @@ export async function writeNotifyPlugin(pluginId: string) {
   );
   await writeFile(
     path.join(directory, "index.server.ts"),
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginNotificationSendInput, PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginNotificationSendInput, PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const notify = defineRpc({ name: "notify", input: z.unknown(), output: z.unknown() });

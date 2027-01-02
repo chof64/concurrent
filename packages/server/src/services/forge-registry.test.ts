@@ -1,4 +1,5 @@
-import { FORGE_IDS } from "@getpaseo/protocol/forge-manifest";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { FORGE_IDS } from "@chof64/concurrent-protocol/forge-manifest";
 import { describe, expect, it, vi } from "vitest";
 
 import { createForgeService, defaultForgeRegistry, ForgeRegistry } from "./forge-registry.js";

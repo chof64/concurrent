@@ -1,4 +1,5 @@
-import type { PluginMarkdownMatcherStyle } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginMarkdownMatcherStyle } from "@chof64/concurrent-plugin/client";
 import type {
   MarkdownLinkVariantOptions,
   MarkdownLinkVariants,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // The plugin the demo agent "builds" in the store screenshots: a Deploys pill on
 // every composer that opens the latest preview deploy for each branch. The
 // deploys are fixed sample data; the UI is a real plugin surface.
@@ -5,7 +6,7 @@ import type {
   PluginButtonContentProps,
   PluginButtonRegistration,
   PluginClientContext,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 

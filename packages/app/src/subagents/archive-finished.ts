@@ -1,4 +1,5 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import type { Agent } from "@/stores/session-store";
 import type { SubagentRow } from "./select";
 

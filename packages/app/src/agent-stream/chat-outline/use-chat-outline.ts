@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import type { AgentTimelinePromptIndexPayload } from "@getpaseo/client/internal/daemon-client";
+import type { AgentTimelinePromptIndexPayload } from "@chof64/concurrent-client/internal/daemon-client";
 import { isWeb } from "@/constants/platform";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";

@@ -1,4 +1,4 @@
-<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
 
 # Protocol Compatibility
 
@@ -22,7 +22,7 @@ Gate new features once on `server_info.features.*`, then run the feature or ask 
 
 ## Client capability ownership
 
-Add every new capability to `@getpaseo/client` exhaustive defaults and implement its decoding or subscription behavior there. On capable daemons, connecting creates no stream or event demand; subscriptions own their membership and restore on reconnect.
+Add every new capability to `@chof64/concurrent-client` exhaustive defaults and implement its decoding or subscription behavior there. On capable daemons, connecting creates no stream or event demand; subscriptions own their membership and restore on reconnect.
 
 When a new daemon behavior would shorten the reply to an existing request, gate it on a client capability: the schema still parses, but older clients read the reply as complete. `bounded_timeline_pages` is the example ([timeline-sync.md](timeline-sync.md#core-delivery-and-bounding)).
 

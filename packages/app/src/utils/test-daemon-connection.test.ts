@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { DaemonClientConfig } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClientConfig } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   DaemonAuthenticationError,
   DaemonHelloRejectedError,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import type { DaemonConnectionDependencies, DaemonProbeClient } from "./test-daemon-connection";
 import { createHostLogger } from "@/runtime/host-logger";
 import { createDeferred, type Deferred } from "@/test-utils/deferred";
@@ -498,7 +499,7 @@ describe("test-daemon-connection connectToDaemon", () => {
 
   it("wires deviceKeyStore, serverId, and transient invite into buildClientConfig", async () => {
     const { buildClientConfig } = await import("./test-daemon-connection");
-    const { createMemoryDeviceKeyStore } = await import("@getpaseo/client");
+    const { createMemoryDeviceKeyStore } = await import("@chof64/concurrent-client");
     const keyStore = createMemoryDeviceKeyStore();
     const config = await buildClientConfig(
       {

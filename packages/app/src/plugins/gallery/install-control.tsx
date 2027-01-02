@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListing } from "@chof64/concurrent-protocol/plugin-registry";
 import { Button } from "@/components/ui/button";
 import { usePluginActivity } from "./host-copy";
 import { PluginHostMenu } from "./host-menu";

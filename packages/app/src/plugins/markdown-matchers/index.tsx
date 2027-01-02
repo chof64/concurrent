@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo, type ReactNode } from "react";
-import type { PluginMarkdownMatcherPressContext } from "@getpaseo/plugin/client";
+import type { PluginMarkdownMatcherPressContext } from "@chof64/concurrent-plugin/client";
 import {
   HostMarkdownMatchersContext,
   type HostMarkdownMatcherSet,

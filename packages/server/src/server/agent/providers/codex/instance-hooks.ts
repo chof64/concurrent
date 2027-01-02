@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -5,7 +6,7 @@ import {
   DirectoryFieldValueSchema,
   type ProviderConfigField,
   type ProviderInstanceHooks,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 import { writeFileAtomic } from "../../../atomic-file.js";
 import { linkStaticEntries } from "../../provider-instances/index.js";

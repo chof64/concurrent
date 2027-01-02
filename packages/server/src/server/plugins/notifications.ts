@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import type {
   PluginNotificationOpenTarget,
   PluginNotificationSendResult,
-} from "@getpaseo/plugin/server";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-plugin/server";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 
 export const MAX_PLUGIN_NOTIFICATION_TITLE_CHARS = 160;
 export const MAX_PLUGIN_NOTIFICATION_BODY_CHARS = 500;

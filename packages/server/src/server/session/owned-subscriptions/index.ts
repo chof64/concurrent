@@ -1,7 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isReply } from "./replies.js";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type {
+  SessionInboundMessage,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 
 interface Source {
   socket: object;

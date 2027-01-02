@@ -1,4 +1,5 @@
-import type { HighlightStyle } from "@getpaseo/highlight/themes";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { HighlightStyle } from "@chof64/concurrent-highlight/themes";
 import type { Theme } from "@/styles/theme";
 import type { WorkspaceFileLocation } from "@/workspace/file-open";
 import type { FileEditorModel } from "./model";

@@ -1,4 +1,5 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import { useEffect, useMemo } from "react";
 import { usePendingArchiveAgentKeys } from "@/hooks/use-archive-agent";
 import { useRunAfterWorkspaceSwitch } from "@/mobile-panels/switch-cover";
@@ -8,7 +9,7 @@ import { selectSubagentBucket } from "@/stores/session-agent-index";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import { parentPrefix, type ProviderDescriptors } from "./provider-index";
 import { refreshProviderSubagents, useProviderSubagentStore } from "./provider-store";
-import type { ProviderSubagentDescriptorPayload } from "@getpaseo/protocol/messages";
+import type { ProviderSubagentDescriptorPayload } from "@chof64/concurrent-protocol/messages";
 
 export interface PaseoSubagentRow {
   kind: "paseo";

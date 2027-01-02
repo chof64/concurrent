@@ -1,9 +1,13 @@
-import { matchArchivedWorkspace } from "@getpaseo/protocol/search/archived-workspace-match";
-import { compareMatchClasses, type MatchClass } from "@getpaseo/protocol/search/text-match";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { matchArchivedWorkspace } from "@chof64/concurrent-protocol/search/archived-workspace-match";
+import {
+  compareMatchClasses,
+  type MatchClass,
+} from "@chof64/concurrent-protocol/search/text-match";
 import { onOnlineHostFeaturesChange } from "@/runtime/host-features";
 import type { SearchHit, SearchSource } from "@/search";
 import { useSessionStore } from "@/stores/session-store";
-import { ARCHIVE_HEAD_LIMIT } from "@getpaseo/client";
+import { ARCHIVE_HEAD_LIMIT } from "@chof64/concurrent-client";
 import {
   onWorkspaceHeadsChange,
   readWorkspaceHead,

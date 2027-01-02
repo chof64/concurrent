@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   BrowserAutomationBackResultSchema,
@@ -23,7 +24,7 @@ import {
   BrowserAutomationUploadResultSchema,
   BrowserAutomationWaitResultSchema,
   type BrowserAutomationCommandName,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 import type { BrowserToolsBroker, BrowserToolsExecuteInput } from "./broker.js";
 import {
   BrowserHostTargetSchema,

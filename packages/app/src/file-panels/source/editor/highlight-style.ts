@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { HighlightStyle as CodeMirrorHighlightStyle } from "@codemirror/language";
-import type { HighlightStyle } from "@getpaseo/highlight/themes";
+import type { HighlightStyle } from "@chof64/concurrent-highlight/themes";
 import { tags, type Tag } from "@lezer/highlight";
 
 /** The Paseo role each Lezer tag is painted as. */

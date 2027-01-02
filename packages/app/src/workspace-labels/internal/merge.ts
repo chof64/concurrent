@@ -1,5 +1,6 @@
-import type { WorkspaceLabelDefinition } from "@getpaseo/protocol/workspace-labels";
-import { workspaceLabelKey } from "@getpaseo/protocol/workspace-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceLabelDefinition } from "@chof64/concurrent-protocol/workspace-labels";
+import { workspaceLabelKey } from "@chof64/concurrent-protocol/workspace-labels";
 
 export interface HostLabelCatalog {
   serverId: string;

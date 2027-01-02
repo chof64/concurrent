@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isAbsolute } from "node:path";
 import {
   executableExists,
@@ -22,7 +23,7 @@ export {
   type ProviderOverrides,
   type ProviderProfileModel,
   type ProviderRuntimeSettings,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import {
   ProviderOverrideSchema,
   ProviderOverridesSchema,
@@ -31,7 +32,7 @@ import {
   type ProviderOverride,
   type ProviderOverrides,
   type ProviderRuntimeSettings,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 
 export interface ProviderCommandPrefix {
   command: string;
@@ -384,7 +385,7 @@ export function buildProviderUsageLaunch(
   defaultBinary: string,
   runtimeSettings: ProviderRuntimeSettings | undefined,
   env: Record<string, string>,
-): import("@getpaseo/plugin/server/provider").ProviderLaunch {
+): import("@chof64/concurrent-plugin/server/provider").ProviderLaunch {
   const commandConfig = runtimeSettings?.command;
   if (commandConfig?.mode === "replace") {
     return {

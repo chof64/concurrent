@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
-import type { McpServerStatus } from "@getpaseo/protocol/messages";
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+import type { McpServerStatus } from "@chof64/concurrent-protocol/messages";
+import type { TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import {
   SettingsAction,

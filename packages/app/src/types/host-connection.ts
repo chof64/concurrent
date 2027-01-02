@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   buildConnectionOffer,
   RELAY_ROUTE_ID_PATTERN,
   type ConnectionOffer,
-} from "@getpaseo/protocol/connection-offer";
+} from "@chof64/concurrent-protocol/connection-offer";
 import {
   normalizeHostPort,
   normalizeLoopbackToLocalhost,
@@ -11,17 +11,17 @@ import {
   serializeConnectionUri,
   serializeRelayConnectionUri,
   shouldUseTlsForDefaultHostedRelay,
-} from "@getpaseo/protocol/daemon-endpoints";
+} from "@chof64/concurrent-protocol/daemon-endpoints";
 import {
   DirectTcpHostConnectionSchema,
   type DirectTcpHostConnection as WireDirectTcpHostConnection,
-} from "@getpaseo/protocol/host-connection-schema";
+} from "@chof64/concurrent-protocol/host-connection-schema";
 import {
   DEFAULT_SSH_DAEMON_PORT,
   serializeSshTransportUri,
   validatePort,
   validateSshHost,
-} from "@getpaseo/protocol/ssh-transport";
+} from "@chof64/concurrent-protocol/ssh-transport";
 import {
   type HostAppearance,
   defaultHostAppearance,
@@ -508,7 +508,7 @@ export function connectionFromListen(listen: string): HostConnection | null {
 }
 
 /**
- * The host connection string (`@getpaseo/protocol/host-target` grammar) that dials
+ * The host connection string (`@chof64/concurrent-protocol/host-target` grammar) that dials
  * this connection, or null for a routed connection, which has no address of its own.
  */
 export function hostConnectionUri(connection: HostConnection, serverId: string): string | null {

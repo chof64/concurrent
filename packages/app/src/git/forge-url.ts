@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Forge-neutral web URL builders for "Open on <forge>" actions (a file blob or a
  * branch tree). The host comes from the workspace remote — not a hardcoded
@@ -15,8 +16,8 @@ import {
   forgeWebHost,
   isForgeCloudHost,
   parseGitRemoteLocation,
-} from "@getpaseo/protocol/git-remote";
-import type { ForgeWeb } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/git-remote";
+import type { ForgeWeb } from "@chof64/concurrent-protocol/messages";
 import type { ForgeReferenceSigil } from "@/git/client-forge-module";
 import { getClientForgeLogicModule } from "@/git/forges";
 

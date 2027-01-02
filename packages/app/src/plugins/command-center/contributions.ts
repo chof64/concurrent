@@ -1,4 +1,5 @@
-import type { PluginClientStateSource } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginClientStateSource } from "@chof64/concurrent-plugin/client/host";
 import type { CommandCenterContribution } from "@/command-center/contributions";
 import { getCommandCenterIcon } from "@/command-center/icon";
 import { pluginIconComponent } from "../icons";

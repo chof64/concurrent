@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { LRUCache } from "lru-cache";
 import type { ChangeRequestSource } from "./change-request-source.js";
 import {
@@ -14,7 +14,7 @@ import {
   isGitHubHost,
   parseGitHubRemoteIdentity,
   parseGitRemoteLocation,
-} from "@getpaseo/protocol/git-remote";
+} from "@chof64/concurrent-protocol/git-remote";
 import { isExecutableLaunchFailure } from "../executable-resolution/executable-resolution.js";
 import { createGitMetadataReader, type GitMetadataReader } from "../git-metadata/index.js";
 import { createRunGitCommand, type RunGitCommand } from "../utils/run-git-command.js";

@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PluginActionHandler,
   PluginActionHandlerOptions,
   PluginActionScope,
   PluginActionScopeOptions,
-} from "@getpaseo/plugin/client";
-import type { ShortcutProps } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import type { ShortcutProps } from "@chof64/concurrent-plugin/client/ui";
 import type { ReactElement } from "react";
 import { type ScopeActivation, useActionHandler, useActionScope } from "@/actions";
 import { useShortcutKeys } from "@/keyboard";

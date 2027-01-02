@@ -1,6 +1,7 @@
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
-// A plugin cannot import `@getpaseo/client`, so the event type comes from its own SDK.
+// A plugin cannot import `@chof64/concurrent-client`, so the event type comes from its own SDK.
 type AttentionListener = Parameters<
   PluginServerContext["paseo"]["agents"]["subscribeAttention"]
 >[0];

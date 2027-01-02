@@ -1,16 +1,17 @@
-import type { PersistedSyncState, SyncPersistence } from "@getpaseo/client";
-import { parseSyncPartitionKey } from "@getpaseo/client/internal/sync-partition-codec";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PersistedSyncState, SyncPersistence } from "@chof64/concurrent-client";
+import { parseSyncPartitionKey } from "@chof64/concurrent-client/internal/sync-partition-codec";
 import type {
   SyncCollectionSnapshot,
   SyncCursor,
   VersionedItem,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import {
   AgentQueueCollection,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
   LiveHeartbeatCollection,
-} from "@getpaseo/protocol/sync/resources";
+} from "@chof64/concurrent-protocol/sync/resources";
 import { replicaPayloadBytes } from "./payload-bytes";
 import type { ReplicaCache } from "./index";
 
@@ -165,7 +166,7 @@ function isCollectionSnapshot(value: unknown): value is SyncCollectionSnapshot<u
   return isRecord(value) && Array.isArray(value.items) && "meta" in value;
 }
 
-/** Projects a cached `"sync"` entry into `@getpaseo/client`'s persisted hydration envelope. */
+/** Projects a cached `"sync"` entry into `@chof64/concurrent-client`'s persisted hydration envelope. */
 export function toPersistedSyncState(entry: CachedSyncEntry): PersistedSyncState<unknown> {
   return {
     cursor: entry.cursor,
@@ -175,7 +176,7 @@ export function toPersistedSyncState(entry: CachedSyncEntry): PersistedSyncState
 }
 
 /**
- * Adapts `ReplicaCache` to `@getpaseo/client`'s `SyncPersistence` interface for one host.
+ * Adapts `ReplicaCache` to `@chof64/concurrent-client`'s `SyncPersistence` interface for one host.
  * `save` and `delete` enqueue synchronously onto `ReplicaCache` so call order per key is preserved
  * before the debounced persist timer flushes.
  */

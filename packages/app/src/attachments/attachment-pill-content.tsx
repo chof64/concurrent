@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ReactNode } from "react";
 import type { TFunction } from "i18next";
 import React from "react";
@@ -7,12 +8,12 @@ import GitPullRequest from "lucide-react-native/icons/git-pull-request";
 import MessageSquareCode from "lucide-react-native/icons/message-square-code";
 import MousePointer2 from "lucide-react-native/icons/mouse-pointer-2";
 import { withUnistyles } from "react-native-unistyles";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 import type {
   WorkspaceComposerAttachment,
   WorkspaceFileComposerAttachment,
 } from "@/attachments/types";
-import type { ForgeSearchItem } from "@getpaseo/protocol/messages";
+import type { ForgeSearchItem } from "@chof64/concurrent-protocol/messages";
 import { getFileTypeLabel } from "@/attachments/file-types";
 import { isPullRequestContextAttachment } from "@/attachments/workspace-attachment-utils";
 import { getForgePresentation } from "@/git/forge";

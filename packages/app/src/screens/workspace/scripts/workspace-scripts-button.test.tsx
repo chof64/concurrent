@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
 import { i18n as testI18n } from "@/i18n/i18next";
 import React, { type ReactElement } from "react";
 import { act, fireEvent, waitFor } from "@testing-library/react";
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
+import type { TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRoot } from "react-dom/client";
 import { resolveWorkspaceScriptLink } from "@/utils/workspace-script-links";

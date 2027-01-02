@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   DaemonPermission,
   McpServerApproval,
@@ -6,7 +7,7 @@ import type {
   McpServerStatus,
   SessionOutboundMessage,
   TunnelProviderInfo,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 /** A daemon subscription as the client hands it out: a snapshot, then change messages. */
 export interface McpServerObservation<Snapshot> {

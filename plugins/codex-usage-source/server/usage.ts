@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   opencodeStorePaths,
   piAuthPath,
@@ -22,7 +23,7 @@ import {
   windowFromReportedDuration,
   type UsageReport,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import { z } from "zod";
 import { codexAccountKey, firstNonEmptyId } from "./account-key.js";
 import type { CodexUsageInput } from "../shared/input.js";

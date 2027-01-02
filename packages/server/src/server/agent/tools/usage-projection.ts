@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   ProviderUsageWindowSchema,
   ProviderUsageBalanceSchema,
   ProviderUsageDetailSchema,
   UsageProblemSchema,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { TargetUsageReport } from "../../plugins/usage-sources/index.js";
 
 const WindowSchema = ProviderUsageWindowSchema.omit({

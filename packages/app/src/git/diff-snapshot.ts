@@ -1,9 +1,10 @@
-import type { DiffState, DiffEntry } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DiffState, DiffEntry } from "@chof64/concurrent-client";
 import type {
   DiffError,
   ParsedDiffFile,
   SubscribeCheckoutDiffRequest,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 export type DiffFileHeader = Omit<ParsedDiffFile, "hunks">;
 export interface CheckoutDiffSnapshot {
   requestId: string;

@@ -1,5 +1,6 @@
-import { FORGE_DEFINITIONS } from "@getpaseo/protocol/forge-manifest";
-import { normalizeHost, parseGitRemoteLocation } from "@getpaseo/protocol/git-remote";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { FORGE_DEFINITIONS } from "@chof64/concurrent-protocol/forge-manifest";
+import { normalizeHost, parseGitRemoteLocation } from "@chof64/concurrent-protocol/git-remote";
 import type { ForgeReferencePath } from "@/git/client-forge-module";
 import { CLIENT_FORGE_LOGIC_MODULES } from "@/git/forges";
 

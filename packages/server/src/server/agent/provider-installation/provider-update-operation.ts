@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ProviderInstallationUpdate,
   ProviderInstallationUpdateOperation,
   ProviderInstallationUpdateOutput,
   ProviderInstallationUpdateProgress,
-} from "@getpaseo/protocol/messages";
-import type { ProviderUpdateResult } from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-protocol/messages";
+import type { ProviderUpdateResult } from "@chof64/concurrent-plugin/server/provider";
 
 interface ProviderUpdateOperationOptions {
   id: string;

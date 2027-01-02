@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * What `timeline-projection.ts` offers. Kept apart from it so a test in another package can
  * import the types without compiling the daemon.
  */
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 type TimelinePage = Extract<
   SessionOutboundMessage,

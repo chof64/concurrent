@@ -1,5 +1,5 @@
 // Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import type { ToastApi } from "@/components/toast-host";
 import type { DiffPalette, DiffSurfaceProps } from "./types";
 

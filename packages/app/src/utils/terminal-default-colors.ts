@@ -1,4 +1,5 @@
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
 import { UnistylesRuntime } from "react-native-unistyles";
 import type { Theme } from "@/styles/theme";
 

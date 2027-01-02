@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -66,9 +66,9 @@ test("publishes all workspaces to latest in dependency order and never touches t
 
 test("skips already-published packages cleanly so partial failures can be rerun", async () => {
   const published = new Set([
-    "@getpaseo/highlight@0.17.1-nightly.20261214.2",
-    "@getpaseo/relay@0.17.1-nightly.20261214.2",
-    "@getpaseo/protocol@0.17.1-nightly.20261214.2",
+    "@chof64/concurrent-highlight@0.17.1-nightly.20261214.2",
+    "@chof64/concurrent-relay@0.17.1-nightly.20261214.2",
+    "@chof64/concurrent-protocol@0.17.1-nightly.20261214.2",
   ]);
   const publishTargets = [];
 
@@ -98,10 +98,10 @@ test("skips already-published packages cleanly so partial failures can be rerun"
   );
 
   assert.deepEqual(publishTargets, [
-    "@getpaseo/client",
-    "@getpaseo/plugin",
-    "@getpaseo/server",
-    "@getpaseo/cli",
+    "@chof64/concurrent-client",
+    "@chof64/concurrent-plugin",
+    "@chof64/concurrent-server",
+    "@chof64/concurrent-cli",
   ]);
 });
 
@@ -123,8 +123,8 @@ test("retries transient publish errors, waits for delayed registry propagation, 
           }
           const count = (visibilityChecks.get(spec) ?? 0) + 1;
           visibilityChecks.set(spec, count);
-          // Simulate npm CDN lag on @getpaseo/server for 2 polls before becoming visible.
-          if (spec === "@getpaseo/server@0.17.1-nightly.20261214.2" && count < 3) {
+          // Simulate npm CDN lag on @chof64/concurrent-server for 2 polls before becoming visible.
+          if (spec === "@chof64/concurrent-server@0.17.1-nightly.20261214.2" && count < 3) {
             return fail("npm error code E404");
           }
           return ok(JSON.stringify("0.17.1-nightly.20261214.2"));
@@ -135,15 +135,15 @@ test("retries transient publish errors, waits for delayed registry propagation, 
             .slice("--workspace=".length);
           const count = (attempts.get(pkg) ?? 0) + 1;
           attempts.set(pkg, count);
-          if (pkg === "@getpaseo/client" && count === 1) {
+          if (pkg === "@chof64/concurrent-client" && count === 1) {
             return fail("npm error code E503\n503 Service Unavailable");
           }
-          if (pkg === "@getpaseo/server" && count === 1) {
+          if (pkg === "@chof64/concurrent-server" && count === 1) {
             // Timed out after npm accepted the tarball.
             published.add(`${pkg}@0.17.1-nightly.20261214.2`);
             return fail("npm error code ETIMEDOUT");
           }
-          if (pkg === "@getpaseo/server" && count === 2) {
+          if (pkg === "@chof64/concurrent-server" && count === 2) {
             return fail(
               "npm error code E403\nYou cannot publish over the previously published versions: 0.17.1-nightly.20261214.2.",
             );
@@ -156,9 +156,9 @@ test("retries transient publish errors, waits for delayed registry propagation, 
     },
   );
 
-  assert.equal(attempts.get("@getpaseo/client"), 2);
-  assert.equal(attempts.get("@getpaseo/server"), 2);
-  assert.equal(visibilityChecks.get("@getpaseo/server@0.17.1-nightly.20261214.2"), 3);
+  assert.equal(attempts.get("@chof64/concurrent-client"), 2);
+  assert.equal(attempts.get("@chof64/concurrent-server"), 2);
+  assert.equal(visibilityChecks.get("@chof64/concurrent-server@0.17.1-nightly.20261214.2"), 3);
 });
 
 test("does not retry deterministic npm auth errors", async () => {
@@ -303,7 +303,7 @@ test("marks publish invocations interactive and forwards --otp when supplied", a
 
 test("published workspaces identify their repository and directory", () => {
   for (const workspace of PUBLISH_WORKSPACES) {
-    const directory = `packages/${workspace.split("/")[1]}`;
+    const directory = `packages/${workspace.replace("@chof64/concurrent-", "")}`;
     const pkg = JSON.parse(readFileSync(new URL(`../${directory}/package.json`, import.meta.url)));
     assert.deepEqual(pkg.repository, {
       type: "git",
@@ -408,7 +408,7 @@ test("refuses a late Nightly retry before it can move a newer nightly tag backwa
               return ok(
                 JSON.stringify({
                   nightly:
-                    args[1] === "@getpaseo/client"
+                    args[1] === "@chof64/concurrent-client"
                       ? "0.17.1-nightly.20261214.2"
                       : "0.17.1-nightly.20261214.1",
                 }),
@@ -423,7 +423,7 @@ test("refuses a late Nightly retry before it can move a newer nightly tag backwa
 });
 
 test("canary publishes selected workspaces only with the canary tag", async () => {
-  for (const target of ["@getpaseo/highlight", "all"]) {
+  for (const target of ["@chof64/concurrent-highlight", "all"]) {
     const calls = [];
     const version = "0.17.0-canary.123";
     const published = new Set();
@@ -473,7 +473,7 @@ test("canary rejects unsafe suffixes and non-leaf targets", async () => {
       publishReleasePackages({
         version: "0.17.0-canary.1",
         canarySuffix: "canary.1",
-        package: "@getpaseo/cli",
+        package: "@chof64/concurrent-cli",
       }),
     /package/i,
   );
@@ -492,19 +492,26 @@ test("canary stamping leaves private app versions intact and updates published d
       version: "0.17.0",
       workspaces: ["packages/app", "packages/highlight", "packages/client"],
     });
-    write("packages/app/package.json", { name: "@getpaseo/app", private: true, version: "0.17.0" });
-    write("packages/highlight/package.json", { name: "@getpaseo/highlight", version: "0.17.0" });
-    write("packages/client/package.json", {
-      name: "@getpaseo/client",
+    write("packages/app/package.json", {
+      name: "@chof64/concurrent-app",
+      private: true,
       version: "0.17.0",
-      dependencies: { "@getpaseo/highlight": "0.17.0" },
+    });
+    write("packages/highlight/package.json", {
+      name: "@chof64/concurrent-highlight",
+      version: "0.17.0",
+    });
+    write("packages/client/package.json", {
+      name: "@chof64/concurrent-client",
+      version: "0.17.0",
+      dependencies: { "@chof64/concurrent-highlight": "0.17.0" },
     });
     prepareCanary("canary.123", "all", dir);
     const read = (file) => JSON.parse(readFileSync(path.join(dir, file), "utf8"));
     assert.equal(read("packages/app/package.json").version, "0.17.0");
     assert.equal(read("packages/highlight/package.json").version, "0.17.0-canary.123");
     assert.equal(
-      read("packages/client/package.json").dependencies["@getpaseo/highlight"],
+      read("packages/client/package.json").dependencies["@chof64/concurrent-highlight"],
       "0.17.0-canary.123",
     );
   } finally {
@@ -516,7 +523,11 @@ test("canary rejects an existing version rather than reporting a successful publ
   await assert.rejects(
     () =>
       publishReleasePackages(
-        { version: "0.17.0-canary.1", canarySuffix: "canary.1", package: "@getpaseo/highlight" },
+        {
+          version: "0.17.0-canary.1",
+          canarySuffix: "canary.1",
+          package: "@chof64/concurrent-highlight",
+        },
         { runNpm: () => ok(JSON.stringify("0.17.0-canary.1")), sleep: noSleep },
       ),
     /already published/i,
@@ -527,7 +538,11 @@ test("canary reports a publish conflict instead of accepting an existing version
   await assert.rejects(
     () =>
       publishReleasePackages(
-        { version: "0.17.0-canary.1", canarySuffix: "canary.1", package: "@getpaseo/highlight" },
+        {
+          version: "0.17.0-canary.1",
+          canarySuffix: "canary.1",
+          package: "@chof64/concurrent-highlight",
+        },
         {
           runNpm: (args) => (args[0] === "view" ? fail("E404") : fail("EPUBLISHCONFLICT")),
           sleep: noSleep,
@@ -542,7 +557,7 @@ test("rejects a package selector without a canary suffix before invoking npm", a
   await assert.rejects(
     () =>
       publishReleasePackages(
-        { version: "0.17.0", package: "@getpaseo/highlight" },
+        { version: "0.17.0", package: "@chof64/concurrent-highlight" },
         {
           runNpm() {
             called = true;
@@ -644,7 +659,7 @@ test("visibility timeout includes time spent in registry requests", async () => 
         {
           version: "0.17.0-canary.123",
           canarySuffix: "canary.123",
-          package: "@getpaseo/highlight",
+          package: "@chof64/concurrent-highlight",
         },
         {
           now: () => time,
@@ -684,7 +699,7 @@ test("default visibility wait succeeds past 10 minutes within the 20-minute wind
       },
       checkVersion: async (pkg, version) => {
         if (!published.has(`${pkg}@${version}`)) return fail("E404");
-        if (pkg === "@getpaseo/server" && time < 615_000) return fail("E404");
+        if (pkg === "@chof64/concurrent-server" && time < 615_000) return fail("E404");
         return ok(JSON.stringify(version));
       },
       runNpm(args) {
@@ -715,7 +730,7 @@ test("default visibility wait times out at 20 minutes with aligned poll count", 
         {
           version: "0.17.0-canary.123",
           canarySuffix: "canary.123",
-          package: "@getpaseo/highlight",
+          package: "@chof64/concurrent-highlight",
         },
         {
           now: () => time,
@@ -745,7 +760,7 @@ test("default visibility wait times out at 20 minutes with aligned poll count", 
         {
           version: "0.17.0-canary.123",
           canarySuffix: "canary.123",
-          package: "@getpaseo/highlight",
+          package: "@chof64/concurrent-highlight",
         },
         {
           now: () => 0,
@@ -775,10 +790,10 @@ test("publishes staged @chof64/concurrent-* directories in manifest order when f
         packages: [
           {
             name: "@chof64/concurrent-highlight",
-            internal: "@getpaseo/highlight",
+            internal: "@chof64/concurrent-highlight",
             dir: "highlight",
           },
-          { name: "@chof64/concurrent-cli", internal: "@getpaseo/cli", dir: "cli" },
+          { name: "@chof64/concurrent-cli", internal: "@chof64/concurrent-cli", dir: "cli" },
         ],
       }),
     );

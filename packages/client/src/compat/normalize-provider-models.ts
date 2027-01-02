@@ -1,11 +1,15 @@
-import type { AgentModelDefinition, ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import { normalizeAgentModelDefinition } from "@getpaseo/protocol/agent-types";
-import { expandProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-codec";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  AgentModelDefinition,
+  ProviderSnapshotEntry,
+} from "@chof64/concurrent-protocol/agent-types";
+import { normalizeAgentModelDefinition } from "@chof64/concurrent-protocol/agent-types";
+import { expandProviderSnapshot } from "@chof64/concurrent-protocol/provider-snapshot-codec";
 import type {
   GetProvidersSnapshotResponseMessage,
   ListProviderModelsResponseMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 type ListProviderModelsPayload = ListProviderModelsResponseMessage["payload"];
 type GetProvidersSnapshotPayload = GetProvidersSnapshotResponseMessage["payload"];

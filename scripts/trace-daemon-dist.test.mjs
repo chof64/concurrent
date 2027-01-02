@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdtemp, rm } from "node:fs/promises";
@@ -42,8 +42,8 @@ test("traced daemon closure ships runtime dependencies and OpenCode bridge plugi
       pathToFileURL(path.join(outRoot, sherpaEnvModule)).href
     );
     const runtimeEdges = [
-      [cliEntry, "@getpaseo/server"],
-      [terminalModule, "@getpaseo/cli/bin/concurrent"],
+      [cliEntry, "@chof64/concurrent-server"],
+      [terminalModule, "@chof64/concurrent-cli/bin/concurrent"],
       [terminalModule, "node-pty/package.json"],
       [sherpaModule, "sherpa-onnx-node"],
       [sherpaEnvModule, `${sherpaPlatformPackageName()}/package.json`],

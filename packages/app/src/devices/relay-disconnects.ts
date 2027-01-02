@@ -1,5 +1,6 @@
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import type { LiveClients } from "./live-clients";
 
 /** Who loses their connection when Relay is turned off or moved to another server. */

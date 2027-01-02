@@ -1,4 +1,5 @@
-import { AgentTimelineItemPayloadSchema } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { AgentTimelineItemPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, test } from "vitest";
 
 import type { AgentTimelineItem } from "./agent-sdk-types.js";

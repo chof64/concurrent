@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
-import { deriveAgentStateBucket } from "@getpaseo/protocol/agent-state-bucket";
+import { deriveAgentStateBucket } from "@chof64/concurrent-protocol/agent-state-bucket";
 import { AgentManager } from "../agent/agent-manager.js";
 import {
   TestAgentStorage as AgentStorage,
@@ -45,7 +46,7 @@ import type {
   CreateScheduleInput,
   ScheduleExecutionResult,
   StoredSchedule,
-} from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-protocol/schedule/types";
 import type { SqliteWorkspaceRegistry } from "../sqlite-workspace-registry.js";
 import { createTestWorkspaceRegistry } from "../test-utils/workspace-registry.js";
 

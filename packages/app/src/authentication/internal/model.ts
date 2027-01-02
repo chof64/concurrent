@@ -1,10 +1,11 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   isAuthAttemptInProgress,
   parseAuthAttemptState,
   type AuthAttempt,
   type AuthSource,
-} from "@getpaseo/protocol/authentication";
+} from "@chof64/concurrent-protocol/authentication";
 
 export type AuthenticationClient = Pick<DaemonClient, "subscribeConnectionStatus"> & {
   authentication: Pick<

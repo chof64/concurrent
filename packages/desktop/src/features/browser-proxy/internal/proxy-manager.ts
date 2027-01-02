@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import net, { type AddressInfo, type Server, type Socket } from "node:net";
 import {
   DEFAULT_BROWSER_PROFILE_SLUG,
@@ -13,7 +14,7 @@ import {
   writeSocks5Reply,
 } from "./socks5.js";
 import { TunnelMuxClient } from "./tunnel-mux.js";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
+import type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
 import { targetsEqual } from "./target.js";
 import type { TunnelWireConnection } from "./tunnel-transport.js";
 

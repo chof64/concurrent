@@ -1,4 +1,5 @@
-import { defineRpc } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 export const consume = defineRpc({
   name: "consume",

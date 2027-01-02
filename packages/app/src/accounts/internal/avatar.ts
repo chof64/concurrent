@@ -1,4 +1,5 @@
-import type { AccessAccountAvatarGetResponse } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessAccountAvatarGetResponse } from "@chof64/concurrent-client";
 import { useHostQuery, type HostQueryInput } from "@/data/host-query";
 import { useHostFeature } from "@/runtime/host-features";
 

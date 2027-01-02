@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
 import { onTestFinished } from "vitest";
 
 import { openDaemonDatabase, type DaemonDatabase } from "../database/index.js";

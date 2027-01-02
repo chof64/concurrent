@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
-import { execCommand } from "@getpaseo/plugin/server";
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import type { Input } from "../shared/input.js";
 
 /** The OpenCode installed for the daemon's user. */

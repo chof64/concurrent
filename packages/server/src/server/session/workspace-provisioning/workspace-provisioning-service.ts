@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { WorkspaceArchiveRestoreRequest } from "../../workspace-archive-service.js";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { PluginLifecycle } from "../../plugins/lifecycle/index.js";
 import type { DaemonCaller } from "../../authorization/index.js";
 import { describeHookWorkspace } from "../../plugins/lifecycle/index.js";
 import { mkdir, rm } from "node:fs/promises";
 import { basename, resolve } from "node:path";
-import type { ProjectCheckoutLitePayload } from "@getpaseo/protocol/messages";
+import type { ProjectCheckoutLitePayload } from "@chof64/concurrent-protocol/messages";
 import type { Logger } from "pino";
 import {
   resolveManagedWorkspaceDirectory,

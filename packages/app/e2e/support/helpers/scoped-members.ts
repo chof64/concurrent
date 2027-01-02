@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { glob, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -22,7 +23,7 @@ export async function scopeMembersToSharedChat(
     );
     await writeFile(
       path.join(directory, "index.server.ts"),
-      `import type { PluginServerContext } from "@getpaseo/plugin/server";
+      `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 const readOnly = ${JSON.stringify(options.readOnly ?? [])};
 export default function contribute(server: PluginServerContext) {
   server.addHook("access.admit.before", async (_event, ctx) => ({

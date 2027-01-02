@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -24,7 +24,7 @@ const FORBIDDEN_PATTERNS = [
   /node_modules\/mime-db\//,
   /node_modules\/bcryptjs\//,
   /packages\/relay\//,
-  /@getpaseo\/relay/,
+  /@chof64\/concurrent-relay/,
   /node_modules\/chalk\//,
   /node_modules\/@clack\//,
   /persisted-config\.[jt]s$/,

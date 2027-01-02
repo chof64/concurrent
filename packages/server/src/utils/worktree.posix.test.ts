@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // POSIX-only: git worktree and teardown shell fixtures
 /* eslint-disable max-nested-callbacks */
 import { validateWorktreePath } from "./worktree-path.js";
@@ -24,7 +24,7 @@ import {
   type WorktreeConfig,
 } from "./worktree";
 import { createTestProjectConfigStore } from "../test-utils/project-config-store.js";
-import type { PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
+import type { PaseoConfig } from "@chof64/concurrent-protocol/paseo-config-schema";
 import {
   getPaseoWorktreeMetadataPath,
   readPaseoWorktreeMetadata,

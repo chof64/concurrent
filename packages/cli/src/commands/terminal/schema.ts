@@ -1,5 +1,6 @@
-import type { PaseoTerminal } from "@getpaseo/client";
-import { formatShortTerminalId } from "@getpaseo/protocol/terminal-id";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoTerminal } from "@chof64/concurrent-client";
+import { formatShortTerminalId } from "@chof64/concurrent-protocol/terminal-id";
 import type { OutputSchema } from "../../output/index.js";
 
 export type TerminalRow = PaseoTerminal;

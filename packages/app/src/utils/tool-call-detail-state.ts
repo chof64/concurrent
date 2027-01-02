@@ -1,4 +1,5 @@
-import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
 
 function hasMeaningfulUnknownValue(value: unknown): boolean {
   if (value === null || value === undefined) {

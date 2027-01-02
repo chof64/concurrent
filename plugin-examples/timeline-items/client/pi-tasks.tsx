@@ -1,4 +1,5 @@
-import type { PluginTimelineItemProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTimelineItemProps } from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 import type { z } from "zod";

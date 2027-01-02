@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { isIP } from "node:net";
 import { networkInterfaces } from "node:os";
@@ -12,7 +13,7 @@ import type {
   McpServerStatus,
   McpServerTunnelStatus,
   TunnelExposure,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonDatabase } from "../database/index.js";
 import type { DaemonMcpServerAuthConfig, DaemonMcpServerConfig } from "../persisted-config.js";
 import type { TunnelManager } from "../tunnels/manager.js";

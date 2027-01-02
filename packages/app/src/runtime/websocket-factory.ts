@@ -1,5 +1,6 @@
-import { nativeWebSocketFactory } from "@getpaseo/client/internal/daemon-client-websocket-transport";
-import type { WebSocketFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { nativeWebSocketFactory } from "@chof64/concurrent-client/internal/daemon-client-websocket-transport";
+import type { WebSocketFactory } from "@chof64/concurrent-client/internal/daemon-client-transport-types";
 
 export function createAppWebSocketFactory(): WebSocketFactory {
   return nativeWebSocketFactory;

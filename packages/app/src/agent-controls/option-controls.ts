@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentOptionControl,
   AgentOptionSelectControl,
   AgentOptionToggleControl,
   ProviderOptions,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 
 /**
  * The composer's option controls. A control only describes how to draw one option key; the

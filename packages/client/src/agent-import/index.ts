@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentSnapshotPayload,
   RecentProviderSessionDescriptorPayload,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonClient } from "../daemon-client.js";
 import { requireHostFeature } from "../host-features/index.js";
 import type { PaseoAgentProvider } from "../index.js";

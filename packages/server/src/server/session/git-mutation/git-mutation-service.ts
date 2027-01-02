@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
 import {
   checkoutResolvedBranch,
   assertCheckoutBranchName,

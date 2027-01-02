@@ -1,8 +1,9 @@
-import { PluginClientStateProvider } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginClientStateProvider } from "@chof64/concurrent-plugin/client/host";
 import { createPluginClientStateSource } from "@/plugins/client-state/source";
 import { useMemo } from "react";
-import type { PluginFilePanelProps } from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import type { PluginFilePanelProps } from "@chof64/concurrent-plugin/client";
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import { withUnistyles } from "react-native-unistyles";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { usePaneContext } from "@/panels/pane-context";

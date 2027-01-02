@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 /**
  * `concurrent access`: access control, invitations, accounts, devices, and revocation.
@@ -19,8 +19,11 @@ import {
   createMemoryDeviceKeyStore,
   generateDeviceKeypair,
   serializeDeviceKeypairJson,
-} from "@getpaseo/client";
-import { createFileDeviceKeyStore, createLeanHostClient } from "@getpaseo/client/node/lean";
+} from "@chof64/concurrent-client";
+import {
+  createFileDeviceKeyStore,
+  createLeanHostClient,
+} from "@chof64/concurrent-client/node/lean";
 import { connectToDaemon } from "../src/utils/client.js";
 import { runLocalPaseo } from "./helpers/local-cli.ts";
 import { createTempDirs, startTestDaemon } from "./helpers/test-daemon.ts";

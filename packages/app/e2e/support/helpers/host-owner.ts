@@ -1,5 +1,6 @@
-import { createHostClient } from "@getpaseo/client/node";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createHostClient } from "@chof64/concurrent-client/node";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/access";
 import { readOwnerEndpointFromHome } from "../../../../server/src/server/test-utils/owner-request";
 import type { IsolatedHostDaemon } from "./isolated-host-daemon";
 

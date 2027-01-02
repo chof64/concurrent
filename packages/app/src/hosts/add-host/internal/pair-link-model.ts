@@ -1,4 +1,5 @@
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonHelloRejection } from "@chof64/concurrent-client/internal/daemon-client";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { isImportableConnectionLink } from "@/components/direct-connection-host";
 import type { LinkPairing, PairingOutcome } from "@/runtime/host-runtime";

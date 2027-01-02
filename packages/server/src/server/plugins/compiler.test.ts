@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { type ChildProcess, execFile, fork, type ForkOptions } from "node:child_process";
 import { createHash } from "node:crypto";
 import { realpathSync } from "node:fs";
@@ -171,11 +172,11 @@ describe("plugin runtime entries", () => {
   }, 15_000);
 
   it.each([
-    'import type { AgentTimelineItem, ToolCallDetail } from "@getpaseo/protocol/agent-types"; export type Detail = ToolCallDetail; export type Item = AgentTimelineItem;',
-    'import { type AgentTimelineItem } from "@getpaseo/protocol/agent-types"; export type Item = AgentTimelineItem;',
-    'export type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";',
-    'export type Item = import("@getpaseo/protocol/agent-types").AgentTimelineItem;',
-    'export type { AgentAttachment } from "@getpaseo/protocol/messages";',
+    'import type { AgentTimelineItem, ToolCallDetail } from "@chof64/concurrent-protocol/agent-types"; export type Detail = ToolCallDetail; export type Item = AgentTimelineItem;',
+    'import { type AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types"; export type Item = AgentTimelineItem;',
+    'export type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";',
+    'export type Item = import("@chof64/concurrent-protocol/agent-types").AgentTimelineItem;',
+    'export type { AgentAttachment } from "@chof64/concurrent-protocol/messages";',
   ])("compiles protocol types without local dependencies: %s", async (typeSource) => {
     const entries = await createSplitPlugin();
     await writeFile(
@@ -187,19 +188,19 @@ describe("plugin runtime entries", () => {
 
     expect(result.clientBundle).toContain("Client contribution");
     expect(result.serverBundle).toContain("Server contribution");
-    expect(result.clientBundle).not.toContain("@getpaseo/protocol");
-    expect(result.serverBundle).not.toContain("@getpaseo/protocol");
+    expect(result.clientBundle).not.toContain("@chof64/concurrent-protocol");
+    expect(result.serverBundle).not.toContain("@chof64/concurrent-protocol");
   });
 
   it("still requires local dependencies for protocol runtime imports", async () => {
     const entries = await createSplitPlugin();
     await writeFile(
       entries.server,
-      'import { TOOL_CALL_ICON_NAMES } from "@getpaseo/protocol/agent-types"; export default () => TOOL_CALL_ICON_NAMES;',
+      'import { TOOL_CALL_ICON_NAMES } from "@chof64/concurrent-protocol/agent-types"; export default () => TOOL_CALL_ICON_NAMES;',
     );
 
     await expect(compilePlugin(entries)).rejects.toThrow(
-      'Could not resolve "@getpaseo/protocol/agent-types"',
+      'Could not resolve "@chof64/concurrent-protocol/agent-types"',
     );
   });
 
@@ -219,8 +220,8 @@ describe("plugin runtime entries", () => {
     "react",
     "react/jsx-runtime",
     "react-native",
-    "@getpaseo/plugin/client",
-    "@getpaseo/plugin/client/ui",
+    "@chof64/concurrent-plugin/client",
+    "@chof64/concurrent-plugin/client/ui",
   ])("rejects %s from server code", async (specifier) => {
     const entries = await createSplitPlugin();
     await writeFile(
@@ -231,9 +232,9 @@ describe("plugin runtime entries", () => {
   });
 
   it.each([
-    "@getpaseo/plugin/server",
-    "@getpaseo/plugin/server/provider",
-    "@getpaseo/plugin/server/acp",
+    "@chof64/concurrent-plugin/server",
+    "@chof64/concurrent-plugin/server/provider",
+    "@chof64/concurrent-plugin/server/acp",
   ])("rejects %s from client code", async (specifier) => {
     const entries = await createSplitPlugin();
     await writeFile(
@@ -247,8 +248,8 @@ describe("plugin runtime entries", () => {
     "react",
     "node:fs",
     "fs",
-    "@getpaseo/plugin/client",
-    "@getpaseo/plugin/server",
+    "@chof64/concurrent-plugin/client",
+    "@chof64/concurrent-plugin/server",
     "../client/surface",
     "../server/handler",
   ])("rejects %s from shared code", async (specifier) => {
@@ -263,7 +264,7 @@ describe("plugin runtime entries", () => {
   it.each([
     { target: "client", dependency: "react" },
     { target: "server", dependency: "node:fs" },
-    { target: "server", dependency: "@getpaseo/plugin/server/provider" },
+    { target: "server", dependency: "@chof64/concurrent-plugin/server/provider" },
   ] as const)(
     "rejects a shared dependency reaching $dependency in the $target bundle",
     async ({ target, dependency }) => {
@@ -289,10 +290,10 @@ describe("plugin runtime entries", () => {
   );
 
   it.each([
-    'import type { PluginClientContext } from "@getpaseo/plugin/client"; export type Context = PluginClientContext;',
-    'export type { PluginClientContext } from "@getpaseo/plugin/client";',
-    'export type Context = import("@getpaseo/plugin/client").PluginClientContext;',
-    'import { type PluginClientContext } from "@getpaseo/plugin/client"; export type Context = PluginClientContext;',
+    'import type { PluginClientContext } from "@chof64/concurrent-plugin/client"; export type Context = PluginClientContext;',
+    'export type { PluginClientContext } from "@chof64/concurrent-plugin/client";',
+    'export type Context = import("@chof64/concurrent-plugin/client").PluginClientContext;',
+    'import { type PluginClientContext } from "@chof64/concurrent-plugin/client"; export type Context = PluginClientContext;',
     'import type { ComponentType } from "react"; export type Component = ComponentType;',
   ])("rejects runtime-owned types in shared code: %s", async (typeSource) => {
     const entries = await createSplitPlugin();
@@ -403,7 +404,7 @@ export type Value = string;`,
       );
       await writeFile(
         referencedFile,
-        'export type { PluginClientContext } from "@getpaseo/plugin/client";',
+        'export type { PluginClientContext } from "@chof64/concurrent-plugin/client";',
       );
       await writeFile(
         path.join(entries.directory, "shared/labels.ts"),
@@ -494,16 +495,16 @@ export type Value = string;`,
     });
     await writeFile(
       path.join(entries.directory, "shared/types.ts"),
-      'export type { PluginClientContext as Value } from "@getpaseo/plugin/client";',
+      'export type { PluginClientContext as Value } from "@chof64/concurrent-plugin/client";',
     );
     await expect(compilePlugin(entries)).rejects.toThrow("plugin shared");
   });
 
   it.each([
-    { specifier: "@getpaseo/plugin/client", importKind: "import type" },
-    { specifier: "@getpaseo/plugin/server", importKind: "import type" },
-    { specifier: "@getpaseo/plugin/client", importKind: "import" },
-    { specifier: "@getpaseo/plugin/server", importKind: "import" },
+    { specifier: "@chof64/concurrent-plugin/client", importKind: "import type" },
+    { specifier: "@chof64/concurrent-plugin/server", importKind: "import type" },
+    { specifier: "@chof64/concurrent-plugin/client", importKind: "import" },
+    { specifier: "@chof64/concurrent-plugin/server", importKind: "import" },
   ])(
     "rejects transitive declaration dependencies on $specifier through $importKind",
     async ({ specifier, importKind }) => {
@@ -536,7 +537,7 @@ export type Value = string;`,
     const entries = await createSplitPlugin();
     await writeFile(
       path.join(entries.directory, "shared/types.ts"),
-      'export type { PluginClientContext } from "@getpaseo/plugin/client";',
+      'export type { PluginClientContext } from "@chof64/concurrent-plugin/client";',
     );
     await writeFile(
       path.join(entries.directory, "shared/labels.ts"),
@@ -547,11 +548,11 @@ export type Value = string;`,
 
   it.each([
     "@paseo/plugin",
-    "@getpaseo/plugin/react-native",
-    "@getpaseo/plugin/ui",
-    "@getpaseo/plugin/provider",
-    "@getpaseo/plugin/acp",
-    "@getpaseo/plugin/host",
+    "@chof64/concurrent-plugin/react-native",
+    "@chof64/concurrent-plugin/ui",
+    "@chof64/concurrent-plugin/provider",
+    "@chof64/concurrent-plugin/acp",
+    "@chof64/concurrent-plugin/host",
   ])("rejects retired entry %s", async (specifier) => {
     const entries = await createSplitPlugin();
     await writeFile(
@@ -1408,7 +1409,7 @@ describe("pinned client bundle hashes", () => {
   it.each([
     {
       shape: "a React and plugin SDK UI",
-      hash: "90ad850fe71626583c056d6dffacb4db3a94fd63abfba9c19f788cd24b08d4eb",
+      hash: "b0e457f4e678bf1bf866f8393ff0b7a9f2e1cb860f78c6ca4e959c2b217f2696",
       files: {
         "index.client.tsx": `import { Counter } from "./client/counter";
 export default function contribute(client) {
@@ -1417,7 +1418,7 @@ export default function contribute(client) {
 }`,
         "client/counter.tsx": `import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useComposer } from "@getpaseo/plugin/client";
+import { useComposer } from "@chof64/concurrent-plugin/client";
 
 export function Counter() {
   const composer = useComposer();

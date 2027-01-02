@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -9,13 +9,13 @@ import {
   createScriptStatusEmitter,
   readPaseoConfigForProjection,
 } from "./script-status-projection.js";
-import { WorkspaceScriptPayloadSchema } from "@getpaseo/protocol/messages";
+import { WorkspaceScriptPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import { buildServiceTunnelExposureId } from "./tunnels/index.js";
 import type { ScriptHealthState } from "./script-health-monitor.js";
 import { TunnelManager, type RegisteredTunnelProvider } from "./tunnels/index.js";
 import { WorkspaceScriptRuntimeStore } from "./workspace-script-runtime-store.js";
 import { createTestProjectConfigStore } from "../test-utils/project-config-store.js";
-import type { PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
+import type { PaseoConfig } from "@chof64/concurrent-protocol/paseo-config-schema";
 import { createTestLogger } from "../test-utils/test-logger.js";
 
 function createWorkspaceRepo(options?: {

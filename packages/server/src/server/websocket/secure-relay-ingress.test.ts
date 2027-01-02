@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, expect, test, vi } from "vitest";
 import pino from "pino";
 import {
@@ -5,8 +6,8 @@ import {
   exportPublicKey,
   generateKeyPair,
   openClientSecureChannel,
-} from "@getpaseo/relay/e2ee";
-import type { Transport } from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
+import type { Transport } from "@chof64/concurrent-relay/e2ee";
 import { admitSecuredRelaySocket, type SecuredRelaySocket } from "./secure-relay-ingress.js";
 
 type Listener = (...args: unknown[]) => void;

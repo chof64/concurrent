@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   PluginFileConflictError,
@@ -5,8 +6,8 @@ import {
   type PluginFilePanelProps,
   useFileText,
   useTabState,
-} from "@getpaseo/plugin/client";
-import { Loading, Markdown } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { Loading, Markdown } from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { type MarkdownEditorHandle, mountEditor } from "./web";

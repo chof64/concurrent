@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve as resolvePath } from "node:path";
@@ -8,9 +8,7 @@ import { readProductEnv } from "../server/product-env.js";
 // terminal.ts so the daemon can resolve it without loading node-pty.
 
 const require = createRequire(import.meta.url);
-// The staged fork package first (an installed Concurrent), then the workspace spelling (dev).
 const CONCURRENT_CLI_BIN_ENTRY = "@chof64/concurrent-cli/bin/concurrent";
-const CONCURRENT_CLI_WORKSPACE_BIN_ENTRY = "@getpaseo/cli/bin/concurrent";
 
 export function resolveExternalProcessPath(filePath: string): string {
   return filePath.replace(/\.asar(?=[/\\]|$)/, ".asar.unpacked");
@@ -45,14 +43,11 @@ export function resolvePaseoCliExecutablePath(): string | null {
 }
 
 function resolvePaseoCliBinEntrypoint(): string | null {
-  for (const entry of [CONCURRENT_CLI_BIN_ENTRY, CONCURRENT_CLI_WORKSPACE_BIN_ENTRY]) {
-    try {
-      return require.resolve(entry);
-    } catch {
-      // Try the next spelling.
-    }
+  try {
+    return require.resolve(CONCURRENT_CLI_BIN_ENTRY);
+  } catch {
+    return null;
   }
-  return null;
 }
 
 function findNpmBinDir(startPath: string): string | null {

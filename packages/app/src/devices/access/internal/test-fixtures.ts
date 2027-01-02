@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessAccountEntry,
   type AccessCredentialSummary,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 
 export function credential(
   id: string,

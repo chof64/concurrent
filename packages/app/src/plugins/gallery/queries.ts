@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { skipToken, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useShallow } from "zustand/shallow";
 import { preloadMarkdownParser } from "@/components/markdown/parser-ready";
-import type { PluginUpdatePreview } from "@getpaseo/protocol/messages";
-import type { PluginListingDetail, PluginListingIndex } from "@getpaseo/protocol/plugin-registry";
+import type { PluginUpdatePreview } from "@chof64/concurrent-protocol/messages";
+import type {
+  PluginListingDetail,
+  PluginListingIndex,
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { pluginUpdatesQueryKey } from "@/plugins/plugin-list";
 import {
   hostQueryOptions,

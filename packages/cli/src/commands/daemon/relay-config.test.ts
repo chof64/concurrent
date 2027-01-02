@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { editPersistedConfig, readPersistedConfig } from "@getpaseo/server/configuration";
+import { editPersistedConfig, readPersistedConfig } from "@chof64/concurrent-server/configuration";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { editRelayConfig } from "./relay-config.js";
 

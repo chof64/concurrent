@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClient } from "@tanstack/react-query";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
-import type { ServerInfoStatusPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import type { ConnectionState } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/notification-preferences";
+import type {
+  ServerInfoStatusPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
+import type { ConnectionState } from "@chof64/concurrent-client/internal/daemon-client";
 import { describe, expect, it, vi } from "vitest";
 import { createFakeDesktopBridge, createInMemoryKeyValueStorage } from "@/hooks/use-settings/fakes";
 import {

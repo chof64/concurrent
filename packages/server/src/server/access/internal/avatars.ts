@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
-import type { AccessAvatarPayload, AccessAvatarSource } from "@getpaseo/protocol/messages";
+import type { AccessAvatarPayload, AccessAvatarSource } from "@chof64/concurrent-protocol/messages";
 import {
   InvalidSquareImageError,
   validateSquareImage,

@@ -1,5 +1,6 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { ProviderConfigState } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { ProviderConfigState } from "@chof64/concurrent-plugin/server/provider";
 import type { AgentOptionControl } from "./agent-sdk-types.js";
 
 /** How a provider session's composer options look to the daemon, whichever shape it reports. */

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Stages the demo host used for store screenshots.
 //
 //   npx tsx assets/store-screenshots/demo/stage.mts
@@ -242,7 +242,7 @@ async function main(): Promise<void> {
           name: "Bash",
           detail: {
             type: "shell",
-            command: "npm run test --workspace=@getpaseo/app -- i18n",
+            command: "npm run test --workspace=@chof64/concurrent-app -- i18n",
             output: "Test Files  3 passed (3)\n     Tests  41 passed (41)\n",
             exitCode: 0,
           },

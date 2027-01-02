@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { connect } from "node:net";
 import { ed25519 } from "@noble/curves/ed25519.js";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
-import { openClientSecureChannel, type Transport } from "@getpaseo/relay/e2ee";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/access";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { buildRelayWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import { openClientSecureChannel, type Transport } from "@chof64/concurrent-relay/e2ee";
 import { WebSocket } from "ws";
 import { buildDeviceAuthTranscript } from "../access/index.js";
 

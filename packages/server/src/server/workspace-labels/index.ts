@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { join } from "node:path";
 import type { WorkspaceLabelRegistry } from "../workspace-registry.js";
 import { WorkspaceLabelCatalogStore } from "./internal/catalog-store.js";
 import { WorkspaceLabelService } from "./internal/service.js";
-import type { WorkspaceLabelDefinition } from "@getpaseo/protocol/workspace-labels";
+import type { WorkspaceLabelDefinition } from "@chof64/concurrent-protocol/workspace-labels";
 import { WorkspaceLabelSequence } from "./internal/sequence.js";
 
 export { WorkspaceLabelError, WorkspaceLabelService } from "./internal/service.js";

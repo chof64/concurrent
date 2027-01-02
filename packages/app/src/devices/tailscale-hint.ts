@@ -1,4 +1,5 @@
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TailscaleStatus } from "@chof64/concurrent-protocol/messages";
 import type { TFunction } from "i18next";
 
 /** The line under the Tailscale label for each state the host reports, most specific first. */

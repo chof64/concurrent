@@ -1,4 +1,5 @@
-import type { ArchivedWorkspacePayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ArchivedWorkspacePayload } from "@chof64/concurrent-protocol/messages";
 
 export interface ArchivedWorkspaceAgent {
   id: string;

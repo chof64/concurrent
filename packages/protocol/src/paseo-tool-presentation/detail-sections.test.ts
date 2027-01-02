@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -194,8 +195,8 @@ import {
   buildPaseoToolDetailSections,
   type PaseoToolDetailField,
   type PaseoToolDetailSection,
-} from "@getpaseo/protocol/paseo-tool-call-detail";
-import { buildPaseoToolDetailSections as current } from "@getpaseo/protocol/paseo-tool-presentation/index";
+} from "@chof64/concurrent-protocol/paseo-tool-call-detail";
+import { buildPaseoToolDetailSections as current } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
 const field: PaseoToolDetailField = { label: "Agent", value: "agt_123" };
 const sections: PaseoToolDetailSection[] = [
   { kind: "prose", title: "Prompt", text: "Hello" },

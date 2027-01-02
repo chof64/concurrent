@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { render } from "../../output/render.js";
 import { buildAgentLsFetchOptions, listAgents } from "./ls.js";
 

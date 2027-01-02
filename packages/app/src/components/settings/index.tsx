@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   useCallback,
   useImperativeHandle,
@@ -17,7 +18,7 @@ import type {
   SettingsSelectProps,
   SettingsInputProps,
   SettingsActionProps,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import type { EditingTextInputHandle } from "@/components/ui/text-input";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";

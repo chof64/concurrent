@@ -1,7 +1,8 @@
-import { defineSubscription } from "@getpaseo/plugin";
-import { subscribePluginRpc } from "@getpaseo/plugin/client/host";
-import type { PluginSubscriptionContext } from "@getpaseo/plugin/server";
-import type { PaseoApi } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineSubscription } from "@chof64/concurrent-plugin";
+import { subscribePluginRpc } from "@chof64/concurrent-plugin/client/host";
+import type { PluginSubscriptionContext } from "@chof64/concurrent-plugin/server";
+import type { PaseoApi } from "@chof64/concurrent-client";
 import { expect, test } from "vitest";
 import { z } from "zod";
 import type { PluginProcessMessage } from "./plugin-process-protocol.js";

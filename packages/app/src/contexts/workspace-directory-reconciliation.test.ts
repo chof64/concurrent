@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, it } from "vitest";
-import type { WorkspaceDescriptorPayload } from "@getpaseo/protocol/messages";
+import type { WorkspaceDescriptorPayload } from "@chof64/concurrent-protocol/messages";
 import { normalizeWorkspaceDescriptor } from "@/stores/session-store";
 import {
   clearWorkspaceArchivePending,

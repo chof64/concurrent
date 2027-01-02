@@ -26,8 +26,8 @@ export function seedPluginLinks(paseoHome, workspaceId, url, remoteWorkspaceId) 
     `
 import { useState } from "react";
 import { Linking, View, Text, Pressable } from "react-native";
-import { openExternalUrl } from "@getpaseo/plugin/client";
-import { ExternalLink } from "@getpaseo/plugin/client/ui";
+import { openExternalUrl } from "@chof64/concurrent-plugin/client";
+import { ExternalLink } from "@chof64/concurrent-plugin/client/ui";
 function Links({ navigation }) {
   const [result, setResult] = useState("Ready");
   const [showSandboxEscape, setShowSandboxEscape] = useState(false);

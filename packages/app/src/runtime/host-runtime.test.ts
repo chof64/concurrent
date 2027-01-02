@@ -10,23 +10,23 @@ import type {
   DaemonTransport,
   FetchAgentsEntry,
   FetchAgentsOptions,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import {
   DaemonAuthenticationError,
   DaemonClient,
   DaemonConnectionError,
   DaemonHelloRejectedError,
   type DaemonHelloRejection,
-} from "@getpaseo/client/internal/daemon-client";
-import type { HostDirectory } from "@getpaseo/protocol/hosts";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { HostDirectory } from "@chof64/concurrent-protocol/hosts";
 import {
   encodeConnectionOffer,
   ForeignProductOfferError,
   type ConnectionOffer,
-} from "@getpaseo/protocol/connection-offer";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/connection-offer";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import type { AgentPermissionRequest } from "@chof64/concurrent-protocol/agent-types";
 import {
   relayConnectionFromOffer,
   type HostConnection,
@@ -8976,7 +8976,7 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
   });
 
   it("omits deviceKeyStore from runtime clients for owner local IPC socket and pipe", async () => {
-    const { createMemoryDeviceKeyStore } = await import("@getpaseo/client");
+    const { createMemoryDeviceKeyStore } = await import("@chof64/concurrent-client");
     const keyStore = createMemoryDeviceKeyStore();
     const getDeviceKeyStore = vi.fn(() => keyStore);
     const throwingKeyStore = vi.fn(() => {

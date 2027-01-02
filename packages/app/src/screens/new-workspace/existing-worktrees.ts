@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { CheckoutWorktree } from "@getpaseo/protocol/messages";
+import type { CheckoutWorktree } from "@chof64/concurrent-protocol/messages";
 import { useHostQuery } from "@/data/host-query";
 
 /** An existing worktree, as the Worktree picker lists it. */

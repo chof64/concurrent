@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, forwardRef, useLayoutEffect, useMemo, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import {
@@ -9,7 +10,7 @@ import {
 } from "react-native";
 import { createAnimatedComponent } from "react-native-reanimated";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import { buildDiffDocumentModel } from "./model";
 import { createTestDiffModelInput } from "./testing";
 import type { DiffDocumentModel, DiffScrollState } from "./types";

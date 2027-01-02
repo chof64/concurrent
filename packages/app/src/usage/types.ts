@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ProviderUsageTone,
   UsageReportEntry as WireUsageReportEntry,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 export interface UsageReportEntry extends WireUsageReportEntry {
   /** A refresh failed while this reading was cached. */

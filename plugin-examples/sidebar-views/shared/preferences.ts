@@ -1,4 +1,5 @@
-import { defineSettings } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineSettings } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 export const folders = defineSettings({
   id: "folders",

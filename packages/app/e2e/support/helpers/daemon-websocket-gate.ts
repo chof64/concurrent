@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Page, type WebSocketRoute } from "@playwright/test";
 import {
   decodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/terminal-wire";
+} from "@chof64/concurrent-protocol/binary-frames/terminal-wire";
 import { daemonWsRoutePattern, wsRoutePatternForPort } from "./daemon-port";
 import { createDroppableSockets } from "./droppable-sockets";
 import { stripServerInfoFeaturesFromText, type ServerFeature } from "./server-features";

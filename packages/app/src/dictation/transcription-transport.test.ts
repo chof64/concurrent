@@ -1,11 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   DictationStreamError,
   type ConnectionState,
   type StartDictationStreamOptions,
-} from "@getpaseo/client";
-import { DaemonConnectionError, type DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-client";
+import {
+  DaemonConnectionError,
+  type DaemonClient,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { failDictationCapture } from "./capture-recovery";
 import {
   createDaemonDictationTransportClient,

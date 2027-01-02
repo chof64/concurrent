@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // The Nightly release record and the decisions the Nightly workflow makes from
 // it. Each Nightly publishes to its own `v<version>` GitHub prerelease carrying
 // Electron desktop, Android APK, and `nightly.json`.
@@ -686,7 +686,7 @@ export function renderNightlyNotes(state, { repository, version }) {
     "Desktop installers and the Android APK are in **Assets** below.",
     "",
     `- **iOS:** [TestFlight](${TESTFLIGHT_JOIN_URL})`,
-    "- **CLI:** `npm install -g @getpaseo/cli@nightly`",
+    "- **CLI:** `npm install -g @chof64/concurrent-cli@nightly`",
   ];
 
   lines.push("", "## Changes");

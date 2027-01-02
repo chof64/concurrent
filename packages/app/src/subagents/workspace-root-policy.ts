@@ -1,4 +1,5 @@
-import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getParentAddressFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 import type { Agent } from "@/stores/session-store";
 import { normalizeWorkspaceOpaqueId } from "@/utils/workspace-identity";
 

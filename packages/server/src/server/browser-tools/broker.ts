@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import {
   BrowserAutomationExecuteRequestSchema,
@@ -6,7 +7,7 @@ import {
   type BrowserAutomationCommandName,
   type BrowserAutomationExecuteRequest,
   type BrowserAutomationExecuteResponse,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 import {
   browserToolsFailure,
   type BrowserHostTarget,

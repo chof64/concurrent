@@ -1,5 +1,6 @@
-import { maxSecuredPlaintextByteLength } from "@getpaseo/relay";
-import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { maxSecuredPlaintextByteLength } from "@chof64/concurrent-relay";
+import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@chof64/concurrent-protocol/websocket-message-limit";
 import { EventEmitter } from "node:events";
 import { MAX_PHYSICAL_SOCKET_BUFFERED_BYTES } from "./physical-socket.js";
 

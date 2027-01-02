@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   planTimelineCatchUpAfter,
   planTimelineCatchUpPastApplied,
@@ -17,7 +18,10 @@ import {
 } from "@/stores/session-store";
 import { useCreateFlowStore } from "@/stores/create-flow-store";
 import { isDaemonConnectionLostError } from "@/utils/daemon-connection-error";
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type {
+  AgentSnapshotPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import {
   getSendingClientMessageIds,
   hasActiveMessageSubmission,

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { createTestLogger } from "../../test-utils/test-logger.js";
@@ -500,7 +500,7 @@ vi.mock("./providers/kimi-acp-agent.js", () => ({
   },
 }));
 
-import { ProviderOverridesSchema } from "@getpaseo/protocol/provider-config";
+import { ProviderOverridesSchema } from "@chof64/concurrent-protocol/provider-config";
 import {
   AGENT_PROVIDER_DEFINITIONS,
   buildProviderRegistry,

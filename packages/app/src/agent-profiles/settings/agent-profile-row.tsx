@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, type ReactElement } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -11,8 +12,8 @@ import MoreVertical from "lucide-react-native/icons/ellipsis-vertical";
 import Pencil from "lucide-react-native/icons/pencil";
 import Trash2 from "lucide-react-native/icons/trash";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import { DragHandle } from "@/dnd";
 import { useSelectedRowRef } from "@/components/settings/item-row";
 import { useRowPointer, useRowSelection } from "@/components/settings/row-header";

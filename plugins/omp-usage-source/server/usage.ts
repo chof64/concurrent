@@ -1,4 +1,5 @@
-import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 import {
   balanceToneFromRemaining,
   hashAccountKey,
@@ -13,7 +14,7 @@ import {
   type UsageScope,
   type UsageSourceRegistration,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import { inputSchema } from "../shared/input.js";
 import {
   runOmpUsageCommand,

@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Provider plugins
 description: Connect a coding agent to Concurrent directly or adapt an ACP agent.
 nav: Provider plugins
@@ -33,7 +33,7 @@ Add a server entry:
 
 ```ts
 // index.server.ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { createProvider } from "./server/provider";
 
 export default function contribute(server: PluginServerContext) {
@@ -48,7 +48,7 @@ export default function contribute(server: PluginServerContext) {
 import {
   negotiateProviderCapabilities,
   type ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const supported = ["prompt.message"] as const;
 
@@ -81,7 +81,7 @@ credentials in the provider backend for status, catalogs, and session creation, 
 
 ## Launch the provider CLI
 
-Use `spawnProcess` and `execCommand` from `@getpaseo/plugin/server` for process transports
+Use `spawnProcess` and `execCommand` from `@chof64/concurrent-plugin/server` for process transports
 and CLI probes. Both handle Windows `.cmd`/`.bat` launchers and quote shell arguments.
 Raw Node `spawn` and `execFile` reject those launchers on Windows.
 
@@ -92,7 +92,7 @@ shutdown; use `terminateProcess(child)` for a forced stop. It kills the process 
 including the CLI behind a command-script launcher. Bound your final wait for closed streams.
 
 ```ts
-import { spawnProcess, execCommand } from "@getpaseo/plugin/server";
+import { spawnProcess, execCommand } from "@chof64/concurrent-plugin/server";
 
 const child = spawnProcess(launch.command, [...launch.args, "serve"], {
   env: launch.env,
@@ -489,7 +489,7 @@ emit({
 Register the renderer independently in `index.client.tsx`:
 
 ```tsx
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { z } from "zod";
 import { ReviewVerdict } from "./client/review-verdict";
 
@@ -579,11 +579,11 @@ This `example-agent` prints its version, asks `self-update --check --json` for t
 updater installs, and updates with `self-update`:
 
 ```ts
-import { execCommand, spawnProcess, terminateProcess } from "@getpaseo/plugin/server";
+import { execCommand, spawnProcess, terminateProcess } from "@chof64/concurrent-plugin/server";
 import type {
   ProviderInstallation,
   ProviderInstallationLaunch,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 async function run(launch: ProviderInstallationLaunch, args: string[], signal: AbortSignal) {
   const { stdout } = await execCommand(launch.command, [...launch.args, ...args], {
@@ -717,8 +717,8 @@ that Concurrent writes and for the rules of `status`.
 Use the ACP shim when the agent already speaks ACP:
 
 ```ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
-import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
+import { runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
 
 export default function contribute(server: PluginServerContext) {
   server.registerProvider(
@@ -745,7 +745,7 @@ Validate vendor payloads with
 Zod and leave malformed or unrelated values unchanged:
 
 ```ts
-import type { AcpTransformer } from "@getpaseo/plugin/server/acp";
+import type { AcpTransformer } from "@chof64/concurrent-plugin/server/acp";
 import { z } from "zod";
 
 const editSchema = z.object({
@@ -807,7 +807,7 @@ message that ended the reply. `lastAssistantMessage` is absent when a tool call,
 thought, or plan came after the last message.
 
 ```ts
-import type { AcpTransformer } from "@getpaseo/plugin/server/acp";
+import type { AcpTransformer } from "@chof64/concurrent-plugin/server/acp";
 
 export const vendorFailures: AcpTransformer = {
   turnEnd({ stopReason, lastAssistantMessage }) {

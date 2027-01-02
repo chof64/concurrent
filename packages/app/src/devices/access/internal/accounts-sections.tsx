@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import Link from "lucide-react-native/icons/link";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import { HostAccountAvatar } from "@/accounts";
 import {
   SettingsAddRow,

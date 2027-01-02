@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { mkdir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 import { createE2ETestContext } from "./helpers/test-daemon.ts";
 import { waitForTerminalOutput } from "./helpers/terminal.ts";
 

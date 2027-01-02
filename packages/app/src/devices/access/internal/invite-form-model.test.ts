@@ -1,17 +1,17 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   buildConnectionOffer,
   encodeConnectionOffer,
-} from "@getpaseo/protocol/connection-offer-wire";
+} from "@chof64/concurrent-protocol/connection-offer-wire";
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessAccountEntry,
   type AccessInvitationRequest,
   type AccessInvitationSummary,
-} from "@getpaseo/protocol/access";
-import { composeInviteLinks } from "@getpaseo/protocol/invite-links";
+} from "@chof64/concurrent-protocol/access";
+import { composeInviteLinks } from "@chof64/concurrent-protocol/invite-links";
 import { en } from "@/i18n/resources/en";
 import {
   INVITE_EXPIRES_IN_MS,

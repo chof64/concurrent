@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { useCallback, useLayoutEffect, useMemo, useSyncExternalStore } from "react";
 import { useHostQuery } from "@/data/host-query";
 import { useTranslation } from "react-i18next";
 import Terminal from "lucide-react-native/icons/terminal";
 import invariant from "tiny-invariant";
-import type { ListTerminalsResponse } from "@getpaseo/protocol/messages";
-import { deriveTerminalActivityStatusBucket } from "@getpaseo/protocol/terminal-activity";
+import type { ListTerminalsResponse } from "@chof64/concurrent-protocol/messages";
+import { deriveTerminalActivityStatusBucket } from "@chof64/concurrent-protocol/terminal-activity";
 import { openUrlInWorkspaceBrowser } from "@/desktop/browser/open-url-in-workspace";
 import { usePaneContext, usePaneFocus, usePaneTarget } from "@/panels/pane-context";
 import { createLazyPanel } from "@/panels/lazy-panel";

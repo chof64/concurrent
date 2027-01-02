@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** The handle's commands, each one a call into the module that already owns that operation. */
 import type {
   PluginOpenTabOptions,
   PluginTabLocation,
   PluginTabPlacement,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { revealWorkspaceExplorerEntry } from "@/file-explorer/workspace-tree";
 import { getPanelManifest, panelResourceKey } from "@/panels/panel-manifest";
 import {

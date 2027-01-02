@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { UsageReportEntry } from "@chof64/concurrent-protocol/messages";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { PortalHost, PortalProvider } from "@gorhom/portal";
@@ -251,7 +251,7 @@ async function installUsageHost(options: {
           requirements: { paseo: ">=0.0.1" },
           clientBundle: `(function(require) {
             const React = require("react");
-            const { SidebarRow } = require("@getpaseo/plugin/client/ui");
+            const { SidebarRow } = require("@chof64/concurrent-plugin/client/ui");
             return { default: function(client) {
               client.addSidebarHeaderItem({
                 id: "status",

@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import type { ResolvedProviderInstance } from "@getpaseo/plugin/server/provider";
-import { JsonWireValueSchema, type ProviderConfigField } from "@getpaseo/protocol/provider-config";
+import type { ResolvedProviderInstance } from "@chof64/concurrent-plugin/server/provider";
+import {
+  JsonWireValueSchema,
+  type ProviderConfigField,
+} from "@chof64/concurrent-protocol/provider-config";
 
 /**
  * What a plugin worker process may import. It holds no storage or filesystem code, so the worker

@@ -1,4 +1,5 @@
-import { parseDuration } from "@getpaseo/protocol/duration";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseDuration } from "@chof64/concurrent-protocol/duration";
 import { z } from "zod";
 import type { Logger } from "pino";
 
@@ -11,7 +12,7 @@ import type { AgentManager, ManagedAgent, WaitForAgentResult } from "./agent-man
 import { curateAgentActivity } from "./activity-curator.js";
 import type { AgentStorage, StoredAgentRecord } from "./agent-storage.js";
 import { serializeAgentSnapshot } from "../messages.js";
-import { parseProviderModel } from "@getpaseo/protocol/provider-model";
+import { parseProviderModel } from "@chof64/concurrent-protocol/provider-model";
 
 export const CreateAgentSettingsInputSchema = z
   .object({

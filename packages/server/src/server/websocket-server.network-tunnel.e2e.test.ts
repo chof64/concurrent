@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createServer as createHttpServer, type Server as HttpServer } from "node:http";
 import {
   createServer as createTcpServer,
@@ -6,21 +7,21 @@ import {
 } from "node:net";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { WebSocket, type RawData } from "ws";
-import { createMemoryDeviceKeyStore } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { createMemoryDeviceKeyStore } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { buildRelayWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
 import {
   decodeNetworkTunnelFrame,
   encodeNetworkTunnelFrame,
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 import {
   openClientSecureChannel,
   type SecureChannel,
   type Transport as RelayClientTransport,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 import { loadOrCreateDaemonKeyPair } from "./daemon-keypair.js";
 import { startLocalRelayBridge, type LocalRelayBridge } from "./test-utils/local-relay.js";
 import {

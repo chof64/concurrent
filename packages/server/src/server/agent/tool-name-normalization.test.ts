@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 
-import { getPaseoToolLeafName, isPaseoToolName } from "@getpaseo/protocol/tool-name-normalization";
+import {
+  getPaseoToolLeafName,
+  isPaseoToolName,
+} from "@chof64/concurrent-protocol/tool-name-normalization";
 
 describe("isPaseoToolName", () => {
   it("detects Claude Code format", () => {

@@ -1,9 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import type { ProviderEvent, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+import type {
+  ProviderEvent,
+  ProviderRegistration,
+} from "@chof64/concurrent-plugin/server/provider";
 import pino from "pino";
 import { PluginAgentClientRegistry } from "../plugin-provider.js";
 import { AgentTimeline } from "../timeline/index.js";

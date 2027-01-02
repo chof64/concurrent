@@ -1,5 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { normalizeAgentModelCatalog, type ProviderOptions } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  normalizeAgentModelCatalog,
+  type ProviderOptions,
+} from "@chof64/concurrent-protocol/agent-types";
 import { readProductEnv } from "../product-env.js";
 import { createHash } from "node:crypto";
 import { EventEmitter } from "node:events";
@@ -9,8 +12,8 @@ import { resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 import type { Logger } from "pino";
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
-import type { UsageScope } from "@getpaseo/plugin/server/usage";
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
+import type { UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import pLimit, { type LimitFunction } from "p-limit";
 
 import { invalidateExecutableCache } from "../../executable-resolution/executable-resolution.js";
@@ -62,15 +65,15 @@ import {
   type ProviderDefinition,
 } from "./provider-registry.js";
 import { providerOrder } from "./provider-order.js";
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
-import type { ProviderInstanceSettingsSnapshot } from "@getpaseo/protocol/provider-config";
+import { BUILTIN_PROVIDER_IDS } from "@chof64/concurrent-protocol/provider-manifest";
+import type { ProviderInstanceSettingsSnapshot } from "@chof64/concurrent-protocol/provider-config";
 import { applyMutableProviderConfigToOverrides } from "../daemon-config-store.js";
 import {
   formatProviderDiagnostic,
   formatProviderDiagnosticError,
 } from "./providers/diagnostic-utils.js";
 import type { MutableDaemonConfig } from "../daemon-config-store.js";
-import type { HubExecutionAgentValidationIssue } from "@getpaseo/protocol/messages";
+import type { HubExecutionAgentValidationIssue } from "@chof64/concurrent-protocol/messages";
 import {
   type AgentConfigurationValidationInput,
   validateAgentConfigurationAgainstProvider,

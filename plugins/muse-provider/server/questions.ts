@@ -1,4 +1,8 @@
-import type { ProviderEvent, ProviderPermissionResponse } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  ProviderEvent,
+  ProviderPermissionResponse,
+} from "@chof64/concurrent-plugin/server/provider";
 import type { z } from "zod";
 import { MspConnection } from "./connection.js";
 import { MuseError } from "./errors.js";

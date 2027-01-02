@@ -1,7 +1,8 @@
-import type { PaseoApi } from "@getpaseo/client";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-import type { SessionScope } from "@getpaseo/protocol/session-scope";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoApi } from "@chof64/concurrent-client";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
+import type { SessionScope } from "@chof64/concurrent-protocol/session-scope";
 
 export type { SessionScope };
 

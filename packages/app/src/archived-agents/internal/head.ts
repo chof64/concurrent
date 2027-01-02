@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { ArchivedAgentHead, type CollectionState } from "@getpaseo/client";
-import type { ArchivedAgentHeadItem, ArchiveHeadMeta } from "@getpaseo/protocol/messages";
+import { ArchivedAgentHead, type CollectionState } from "@chof64/concurrent-client";
+import type { ArchivedAgentHeadItem, ArchiveHeadMeta } from "@chof64/concurrent-protocol/messages";
 import { useHostQuery } from "@/data/host-query";
 import { useAppVisible } from "@/hooks/use-app-visible";
 import { useHostFeature } from "@/runtime/host-features";

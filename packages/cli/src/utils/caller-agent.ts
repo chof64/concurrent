@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client-core";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client-core";
 
 interface CallerLookupClient {
   fetchAgent(options: { agentId: string }): Promise<{ agent: { id: string } } | null>;

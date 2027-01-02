@@ -1,5 +1,6 @@
-import type { PluginScreenProps } from "@getpaseo/plugin/client";
-import { Modal } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginScreenProps } from "@chof64/concurrent-plugin/client";
+import { Modal } from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { DecisionList } from "./decision-list";

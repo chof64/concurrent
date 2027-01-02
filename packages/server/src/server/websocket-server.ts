@@ -1,12 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   FrameTransport,
   FrameTransportProtocolError,
   type FrameCodec,
-} from "@getpaseo/protocol/frame-transport";
-import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+} from "@chof64/concurrent-protocol/frame-transport";
+import { createNodeDeflateRawCodec } from "@chof64/concurrent-protocol/node-frame-codec";
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { type WorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import {
   createAgentMessageDelivery,
@@ -43,13 +43,13 @@ import {
   createWorkspaceBaseBranchService,
   type WorkspaceBaseBranchService,
 } from "./session/workspace-base-branch/service.js";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   parseHelloRejectedAction,
   type CreationSnapshot,
   type HelloRejectedAction,
   type WSHelloRejectedMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   authenticateAndResolve,
   intersectOptionalCeilings,
@@ -62,7 +62,7 @@ import type {
   PluginAccessInvitationRequest,
   PluginAccessPolicyChangeRequest,
   PluginAccessTransport,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import type { FileObserver } from "./file-explorer/observer.js";
 import type { ProjectConfigStore } from "../utils/paseo-config-file.js";
 import { CreationService } from "./creation/index.js";
@@ -114,14 +114,14 @@ import {
   decodeBinaryFrame,
   HOST_ROUTE_OPCODE,
   PluginFrameOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
-import type { TerminalActivity } from "@getpaseo/protocol/terminal-activity";
-import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
-import { WS_CLOSE_DAEMON_AUTH_FAILED } from "@getpaseo/protocol/websocket-close-codes";
+} from "@chof64/concurrent-protocol/binary-frames/index";
+import type { TerminalActivity } from "@chof64/concurrent-protocol/terminal-activity";
+import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@chof64/concurrent-protocol/websocket-message-limit";
+import { WS_CLOSE_DAEMON_AUTH_FAILED } from "@chof64/concurrent-protocol/websocket-close-codes";
 import {
   safeParseSkippingUnknownVariants,
   type WirePath,
-} from "@getpaseo/protocol/validation/unknown-variants";
+} from "@chof64/concurrent-protocol/validation/unknown-variants";
 import type { HostnamesConfig } from "./hostnames.js";
 import { isHostnameAllowed } from "./hostnames.js";
 import {
@@ -179,14 +179,14 @@ import type {
   PluginAccessSessionCloseReason,
   PluginAccount,
   PluginCallOrigin,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import {
   mapAccessChangeToAuditHook,
   resolvePluginActorAccount,
   toPluginAccount,
 } from "./plugins/access-audit.js";
 import { EMPTY_PLUGIN_ORIGIN, SYSTEM_PLUGIN_ACCOUNT } from "./authorization/index.js";
-import type { PluginServerHost } from "@getpaseo/plugin/server";
+import type { PluginServerHost } from "@chof64/concurrent-plugin/server";
 import type { PluginScopedSessionIdentity } from "./plugins/runtime.js";
 import type { PluginRpcCaller } from "./plugins/index.js";
 import type { PluginNotificationDelivery } from "./plugins/notifications.js";
@@ -209,7 +209,7 @@ import { createDaemonScopeResolver } from "./session/daemon-scope-resolver.js";
 import {
   buildAgentAttentionNotificationPayload,
   findLatestPermissionRequest,
-} from "@getpaseo/protocol/agent-attention-notification";
+} from "@chof64/concurrent-protocol/agent-attention-notification";
 import { createGitHubService } from "../services/github-service.js";
 import type { ForgeService } from "../services/forge-service.js";
 import {
@@ -247,9 +247,9 @@ import {
   CLIENT_SHUTDOWN_RPC_REASON,
   normalizeClientRestartRpcReason,
 } from "./lifecycle-reasons.js";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 
-import type { SecurityMode } from "@getpaseo/relay/e2ee";
+import type { SecurityMode } from "@chof64/concurrent-relay/e2ee";
 import type { BrowserToolsBroker } from "./browser-tools/broker.js";
 import type {
   DaemonPasswordChangeOutcome,
@@ -5715,8 +5715,8 @@ export class VoiceAssistantWebSocketServer {
     notificationId: string;
     title: string;
     body: string;
-    open?: import("@getpaseo/protocol/messages").PluginNotificationOpenTarget;
-    data?: Record<string, import("@getpaseo/protocol/agent-types").JsonValue>;
+    open?: import("@chof64/concurrent-protocol/messages").PluginNotificationOpenTarget;
+    data?: Record<string, import("@chof64/concurrent-protocol/agent-types").JsonValue>;
   }): Promise<PluginNotificationDelivery> {
     const event = {
       type: "plugin.notification" as const,

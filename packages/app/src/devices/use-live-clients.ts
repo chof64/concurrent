@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { DaemonClientsSnapshot } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonClientsSnapshot } from "@chof64/concurrent-protocol/daemon-clients";
 import { useRetainedValue } from "@/hooks/use-retained-value";
 import { useHostRuntimeClient, useHostRuntimeSnapshot } from "@/runtime/host-runtime";
 import { useSessionStore } from "@/stores/session-store";

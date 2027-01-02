@@ -1,4 +1,8 @@
-import type { PluginListing, PluginListingIndex } from "@getpaseo/protocol/plugin-registry";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  PluginListing,
+  PluginListingIndex,
+} from "@chof64/concurrent-protocol/plugin-registry";
 
 /** One host's directory. After a failed refresh it has both the error and what it listed before. */
 export interface HostDirectory {

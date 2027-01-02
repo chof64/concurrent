@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   defineForgeFacts,
@@ -6,9 +7,9 @@ import {
   type ClientForgeLogicModule,
   type MergeCapability,
 } from "@/git/client-forge-module";
-import type { CheckoutPrMergeMethod } from "@getpaseo/protocol/messages";
-import { CHECK_TRAIT_WARNING } from "@getpaseo/protocol/check-traits";
-import { mapGiteaCommitState } from "@getpaseo/protocol/gitea-status";
+import type { CheckoutPrMergeMethod } from "@chof64/concurrent-protocol/messages";
+import { CHECK_TRAIT_WARNING } from "@chof64/concurrent-protocol/check-traits";
+import { mapGiteaCommitState } from "@chof64/concurrent-protocol/gitea-status";
 
 const GiteaMergeFactsSchema = z
   .object({

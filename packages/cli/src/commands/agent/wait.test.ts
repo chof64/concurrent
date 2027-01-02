@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import type {
   DaemonClient,
   FetchAgentTimelinePayload,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { buildWaitResult, getRecentActivityTranscript } from "./wait.js";
 
 const agentId = "11111111-1111-4111-8111-111111111111";

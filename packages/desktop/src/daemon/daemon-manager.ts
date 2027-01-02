@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { app, ipcMain, powerMonitor } from "electron";
@@ -7,16 +7,16 @@ import {
   readDaemonInstance,
   isSameDaemonInstance,
   type DaemonInstance,
-} from "@getpaseo/server/daemon-files";
+} from "@chof64/concurrent-server/daemon-files";
 import {
   createDesktopAttachmentManager,
   type DesktopAttachmentManager,
 } from "../features/attachments.js";
-import type { stopDaemonInstance } from "@getpaseo/server/daemon-control";
+import type { stopDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import type { AppUpdateCheckIntent, AppReleaseChannel } from "../features/app-update-types.js";
 
 function loadDaemonControl() {
-  return import("@getpaseo/server/daemon-control");
+  return import("@chof64/concurrent-server/daemon-control");
 }
 
 function loadAutoUpdater() {

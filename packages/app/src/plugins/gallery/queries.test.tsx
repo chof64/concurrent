@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -5,7 +6,7 @@ import type {
   PluginListing,
   PluginListingDetail,
   PluginListingIndex,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { useHostRuntimeConnectionStatus } from "@/runtime/host-runtime";

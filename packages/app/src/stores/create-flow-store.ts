@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { create } from "zustand";
 import type { AttachmentMetadata } from "@/attachments/types";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 
 export type CreateFlowLifecycleState = "active" | "abandoned" | "sent";
 

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export { DaemonLinkEndpoint, VirtualHostSocket } from "./link.js";
 export { ConnectedHostSession } from "./session.js";
 import { randomUUID, createHash } from "node:crypto";
@@ -11,9 +12,9 @@ import {
   createHostTransportFactory,
   parseHostTarget,
   HostTransportBudget,
-} from "@getpaseo/client/node";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { DaemonTransportFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+} from "@chof64/concurrent-client/node";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { DaemonTransportFactory } from "@chof64/concurrent-client/internal/daemon-client-transport-types";
 import {
   HostSummarySchema,
   HostAddSchema,
@@ -22,13 +23,13 @@ import {
   type HostSummary,
   type HostAdd,
   type HostUpdate,
-} from "@getpaseo/protocol/hosts";
+} from "@chof64/concurrent-protocol/hosts";
 import {
   WSTunnelHelloMessageSchema,
   type DaemonPermission,
   type HelloClientPlatform,
   type WSHelloMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { webSocketProxyAgent } from "../network/index.js";
 
 function resolveNodeHostOs(platform: NodeJS.Platform): {

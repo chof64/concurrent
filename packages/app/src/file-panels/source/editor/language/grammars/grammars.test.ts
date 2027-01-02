@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { highlightTree } from "@lezer/highlight";
-import { LineTokenWriter } from "@getpaseo/highlight/rules";
+import { LineTokenWriter } from "@chof64/concurrent-highlight/rules";
 import {
   darkHighlightColors,
   type HighlightStyle,
   type HighlightToken,
-} from "@getpaseo/highlight/themes";
+} from "@chof64/concurrent-highlight/themes";
 import { describe, expect, it, vi } from "vitest";
 import { createCodeMirrorHighlightStyle } from "../../highlight-style";
 import { getLanguageForFile } from "../index.web";

@@ -1,19 +1,20 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expandTilde } from "../../../utils/path.js";
 import path from "node:path";
 import {
   DirectoryFieldValueSchema,
   publicProviderSettings,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import type {
   ProviderInstanceContext,
   ProviderInstanceHooks,
   ResolvedProviderInstance,
-} from "@getpaseo/plugin/server/provider";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-plugin/server/provider";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type {
   ProviderInstanceSettingsSnapshot,
   ProviderOverride,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import {
   ProviderInstanceConfigurationError,
   type InstanceHookAdapter,

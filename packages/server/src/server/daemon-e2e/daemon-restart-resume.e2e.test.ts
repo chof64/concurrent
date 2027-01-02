@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { withHomeAgentStorage } from "../test-utils/agent-storage.js";
 import { createTempDir, createTempDirSync } from "../../test-utils/temp-dir.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";
@@ -17,7 +17,7 @@ import {
 import { openDaemonDatabase } from "../database/index.js";
 import { createDaemonTestContext, type DaemonTestContext } from "../test-utils/index.js";
 import { ownerRequest } from "../test-utils/owner-request.js";
-import type { PersistenceHandle } from "@getpaseo/protocol/messages";
+import type { PersistenceHandle } from "@chof64/concurrent-protocol/messages";
 
 describe("daemon restart resume", () => {
   let ctx: DaemonTestContext;

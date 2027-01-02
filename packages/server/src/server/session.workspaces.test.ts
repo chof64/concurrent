@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { WorkspaceArchiveOperations } from "./workspace-archive-operations.js";
 import { normalizePathForIdentity } from "../utils/path.js";
 import { AgentProjector } from "./agent/agent-projections.js";
@@ -33,8 +33,8 @@ import { setImmediate as waitForImmediate } from "node:timers/promises";
 import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
 
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 import { createTestLogger } from "../test-utils/test-logger.js";
 import { createTestProjectConfigStore } from "../test-utils/project-config-store.js";
 import { Session } from "./session.js";
@@ -49,7 +49,7 @@ import type {
   AgentSnapshotPayload,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { TerminalManager } from "../terminal/terminal-manager.js";
 import { createTerminalManager } from "../terminal/terminal-manager.js";
 import { AgentManager, type AgentManagerEvent, type ManagedAgent } from "./agent/agent-manager.js";
@@ -12303,7 +12303,7 @@ test.each([
 );
 
 test("interactive RPC reply is not head-of-line blocked by a 200-workspace update burst", async () => {
-  const { ChunkedTransport } = await import("@getpaseo/protocol/chunked-transport");
+  const { ChunkedTransport } = await import("@chof64/concurrent-protocol/chunked-transport");
   const cwd = path.join(tmpdir(), "paseo-200-ws-burst");
   const records = Array.from({ length: 200 }, (_, index) =>
     createPersistedWorkspaceRecord({
@@ -12536,7 +12536,7 @@ test("overlapping rapid workspace updates coalesce instead of rebuilding descrip
 });
 
 test("single-workspace emit and open_project_request do not wait behind a held 200-workspace burst", async () => {
-  const { ChunkedTransport } = await import("@getpaseo/protocol/chunked-transport");
+  const { ChunkedTransport } = await import("@chof64/concurrent-protocol/chunked-transport");
   const burstCwd = path.join(tmpdir(), "paseo-200-ws-burst-p2");
   const otherCwd = path.join(tmpdir(), "paseo-other-ws-p2");
   const burstRecords = Array.from({ length: 200 }, (_, index) =>
@@ -12668,7 +12668,7 @@ test("single-workspace emit and open_project_request do not wait behind a held 2
 });
 
 test("newer workspace update supersedes an older pending update during multi-workspace bootstrap flush", async () => {
-  const { ChunkedTransport } = await import("@getpaseo/protocol/chunked-transport");
+  const { ChunkedTransport } = await import("@chof64/concurrent-protocol/chunked-transport");
   const cwdA = path.join(tmpdir(), "paseo-bootstrap-p3-a");
   const cwdB = path.join(tmpdir(), "paseo-bootstrap-p3-b");
   const recordA = createPersistedWorkspaceRecord({

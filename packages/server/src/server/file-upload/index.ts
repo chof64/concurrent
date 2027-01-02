@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { constants } from "node:fs";
 import { appendFile, lstat, mkdir, open, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, relative, sep } from "node:path";
 
-import { FileTransferOpcode, type FileTransferFrame } from "@getpaseo/protocol/binary-frames/index";
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
-import type { UploadedFileAttachment, UploadedImage } from "@getpaseo/protocol/messages";
+import {
+  FileTransferOpcode,
+  type FileTransferFrame,
+} from "@chof64/concurrent-protocol/binary-frames/index";
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
+import type { UploadedFileAttachment, UploadedImage } from "@chof64/concurrent-protocol/messages";
 import { createUploadId, uploadDirectory, uploadsRoot } from "../attachment-files.js";
 import type { FileUploadRequest, FileUploadResponse } from "../messages.js";
 

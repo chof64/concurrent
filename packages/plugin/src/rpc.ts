@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
 import {
   DaemonPermissionSchema,
   type DaemonPermission,
-} from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/daemon-permissions";
 
 export type PluginRpcPermissions = DaemonPermission | readonly DaemonPermission[];
 

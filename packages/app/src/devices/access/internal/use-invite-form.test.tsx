@@ -1,13 +1,13 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   encodeConnectionOffer,
   parseConnectionOfferFromUrl,
-} from "@getpaseo/protocol/connection-offer";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/connection-offer";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 import { act, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { accessStatusQueryKey } from "@/data/access-status";

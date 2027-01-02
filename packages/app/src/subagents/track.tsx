@@ -1,4 +1,5 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import { useHosts } from "@/runtime/host-runtime";
 import { DEFAULT_HOST_ICON, type HostBadgeModel } from "@/hosts/appearance";
 import { useHostBadges } from "@/hosts/use-host-badges";

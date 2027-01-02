@@ -1,4 +1,8 @@
-import type { AgentPermissionRequest, AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  AgentPermissionRequest,
+  AgentTimelineItem,
+} from "@chof64/concurrent-protocol/agent-types";
 
 export function latestOutputText(timeline: readonly AgentTimelineItem[]): string {
   let output = "";

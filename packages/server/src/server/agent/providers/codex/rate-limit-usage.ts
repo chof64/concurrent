@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   balanceToneFromRemaining,
   toneFromUsedPct,
   windowFromReportedDuration,
   type UsageBalance,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import { z } from "zod";
 
 /** The usage source id the built-in `plugins/codex-usage-source` registers. */

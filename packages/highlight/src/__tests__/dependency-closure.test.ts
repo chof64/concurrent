@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { builtinModules, createRequire } from "node:module";
 import fs from "node:fs";
@@ -15,7 +16,7 @@ import { darkHighlightColors, lightHighlightColors } from "../colors.js";
 // are editor extensions published as if they were bare parsers.
 //
 // This replicates the packer's traversal statically: build the closure of
-// declared dependencies reachable from @getpaseo/highlight, walk each package's
+// declared dependencies reachable from @chof64/concurrent-highlight, walk each package's
 // real entry points, and assert every bare specifier they reach lands inside
 // the closure.
 
@@ -250,7 +251,7 @@ describe("packaged dependency closure", () => {
   });
 });
 
-describe("@getpaseo/highlight entry points", () => {
+describe("@chof64/concurrent-highlight entry points", () => {
   beforeAll(() => {
     const tscBin = require.resolve("typescript/bin/tsc", { paths: [packageRoot, repoRoot] });
     execFileSync(process.execPath, [tscBin, "-p", "tsconfig.json", "--incremental", "false"], {
@@ -273,7 +274,7 @@ describe("@getpaseo/highlight entry points", () => {
     const reached = reachableImports(packageRoot, { exports: { ".": themesExport?.default } });
     expect([...reached.entries()]).toEqual([]);
 
-    const mod = await import("@getpaseo/highlight/themes");
+    const mod = await import("@chof64/concurrent-highlight/themes");
     expect(mod.darkHighlightColors).toEqual(darkHighlightColors);
     expect(mod.lightHighlightColors).toEqual(lightHighlightColors);
     expect(Object.keys(mod).sort()).toEqual([

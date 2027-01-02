@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { findStrictObjectPaths } from "@getpaseo/protocol/validation/wire-schema-audit";
+import { findStrictObjectPaths } from "@chof64/concurrent-protocol/validation/wire-schema-audit";
 import {
   ProviderEventSchema,
   ProviderInputSchema,

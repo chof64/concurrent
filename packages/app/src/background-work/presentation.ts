@@ -1,5 +1,6 @@
-import type { AgentBackgroundWorkSummary } from "@getpaseo/protocol/messages";
-import { countedBackgroundWork } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentBackgroundWorkSummary } from "@chof64/concurrent-protocol/messages";
+import { countedBackgroundWork } from "@chof64/concurrent-protocol/agent-state-bucket";
 
 /** Heartbeats have their own pill: the agent is not doing them between runs. */
 export function listedBackgroundWork<T extends { kind: string }>(items: readonly T[]): T[] {

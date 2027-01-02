@@ -1,12 +1,17 @@
-import { ARCHIVE_HEAD_LIMIT, ArchivedAgentHead, ArchivedWorkspaceHead } from "@getpaseo/client";
-import type { FetchAgentHistoryEntry } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  ARCHIVE_HEAD_LIMIT,
+  ArchivedAgentHead,
+  ArchivedWorkspaceHead,
+} from "@chof64/concurrent-client";
+import type { FetchAgentHistoryEntry } from "@chof64/concurrent-client/internal/daemon-client";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,
   ArchiveHeadMeta,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   createMemoryCollectionBackend,
   createSyncTestHost,

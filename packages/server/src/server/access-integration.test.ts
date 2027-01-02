@@ -9,16 +9,16 @@ import { afterEach, describe, expect, test } from "vitest";
 import { join } from "node:path";
 import pino from "pino";
 import { WebSocket } from "ws";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessAccountEntry,
   type DaemonSessionSummary,
   type ServerInfoStatusPayload,
-} from "@getpaseo/protocol/messages";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
+import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { buildDeviceAuthTranscript } from "./access/index.js";
 import { resolveDaemonVersion } from "./daemon-version.js";
 import {
@@ -30,7 +30,7 @@ import { createPushNotifications } from "./push/index.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import { hashDaemonPassword } from "./auth.js";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 
 const WS_CLOSE_INCOMPATIBLE_PROTOCOL = 4003;
 const WS_CLOSE_INVALID_HELLO = 4002;

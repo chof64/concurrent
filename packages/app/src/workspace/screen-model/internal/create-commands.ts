@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { generateDraftId } from "@/stores/draft-keys";
 import { FOCUSED_PANE_PLACEMENT, paneLocalPlacement } from "@/stores/workspace-layout-store";
 import type { WorkspaceTab } from "@/workspace-tabs/model";
 import type { NewTabSelection } from "@/workspace-tabs/new-tab";
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
+import type { TerminalProfile } from "@chof64/concurrent-protocol/messages";
 import type {
   WorkspaceCommandContext,
   WorkspaceTabLaunchDestination,

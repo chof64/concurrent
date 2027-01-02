@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   Fragment,
   useEffect,
@@ -29,8 +29,8 @@ import { useStableEvent } from "@/hooks/use-stable-event";
 import { useLeavePluginOverlay } from "@/plugins/overlay-leave";
 import { matchCommandLink, useAgentCommandHints, type CommandHints } from "@/agent-commands";
 import { useForgeShorthand } from "@/git/forge-shorthand";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
-import { pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
+import { classifyLink } from "@chof64/concurrent-protocol/link-classification";
+import { pluginOverviewUrl } from "@chof64/concurrent-protocol/plugin-overview";
 import { openExternalUrl } from "@/utils/open-external-url";
 import type { MarkdownMatcherPattern } from "@/markdown-matchers/pattern";
 import { useOptionalToast } from "@/contexts/toast-context";

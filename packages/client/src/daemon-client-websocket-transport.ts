@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   DaemonTransportFactory,
   WebSocketFactory,
   WebSocketLike,
 } from "./daemon-client-transport-types.js";
-import { isLocalWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { isLocalWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
 import { DaemonConnectionError } from "./daemon-connection-error.js";
 import { extractRelayMessage } from "./daemon-client-transport-utils.js";
 

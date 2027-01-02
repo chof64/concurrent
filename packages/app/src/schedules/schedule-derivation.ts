@@ -1,4 +1,5 @@
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import type { TFunction } from "i18next";
 import { describeScheduleCwd } from "@/schedules/schedule-project-targets";
 

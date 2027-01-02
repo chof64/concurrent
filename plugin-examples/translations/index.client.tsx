@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
-import { copyText, SidebarRow } from "@getpaseo/plugin/client/ui";
+import { copyText, SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import type {
   PluginButtonRegistration,
   PluginClientContext,
   PluginSidebarItemProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { messages } from "./client/messages";
 import { Notes } from "./client/notes";
 

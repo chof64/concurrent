@@ -1,5 +1,6 @@
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
-import { countedBackgroundWork } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
+import { countedBackgroundWork } from "@chof64/concurrent-protocol/agent-state-bucket";
 import type { Logger } from "pino";
 import type { AgentManager } from "../../agent-manager.js";
 import type { AgentStorage } from "../../agent-storage.js";

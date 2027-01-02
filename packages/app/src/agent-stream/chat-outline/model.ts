@@ -1,4 +1,5 @@
-import type { AgentTimelinePromptIndexPayload } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentTimelinePromptIndexPayload } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   CHAT_OUTLINE_LIST_HEIGHT,
   CHAT_OUTLINE_LIST_PADDING_Y,

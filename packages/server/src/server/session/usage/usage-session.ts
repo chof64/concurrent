@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ListUsageReportsOptions } from "../../plugins/usage-sources/index.js";
 import type pino from "pino";
-import type { ProviderUsage, UsageReportEntry } from "@getpaseo/protocol/messages";
+import type { ProviderUsage, UsageReportEntry } from "@chof64/concurrent-protocol/messages";
 import type { SessionInboundMessage, SessionOutboundMessage } from "../../messages.js";
 
 export interface UsageSessionOptions {
