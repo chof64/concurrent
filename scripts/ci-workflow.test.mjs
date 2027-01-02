@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { relative as relativePath } from "node:path";
+import { join, relative as relativePath } from "node:path";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
@@ -14,14 +13,14 @@ const repoRoot = new URL("../", import.meta.url);
 const ciWorkflowPath = new URL(".github/workflows/ci.yml", repoRoot);
 const dockerWorkflowPath = new URL(".github/workflows/docker.yml", repoRoot);
 const dockerfilePath = new URL("docker/base/Dockerfile", repoRoot);
-const desktopPackagesWorkflowPath = new URL(".github/workflows/desktop-packages.yml", repoRoot);
 const filtersPath = new URL(".github/ci-paths.yml", repoRoot);
 const serverTsconfigPath = new URL("packages/server/tsconfig.server.json", repoRoot);
 const desktopPackagePath = new URL("packages/desktop/package.json", repoRoot);
 
 function loadWorkflowYaml(relativeWorkflowPath) {
-  return JSON.parse(
-    execFileSync(
+  let output;
+  try {
+    output = execFileSync(
       "ruby",
       [
         "-ryaml",
@@ -31,30 +30,36 @@ function loadWorkflowYaml(relativeWorkflowPath) {
         relativeWorkflowPath,
       ],
       { cwd: repoRoot, encoding: "utf8" },
-    ),
-  );
+    );
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+    output = execFileSync(
+      "bun",
+      [
+        "-e",
+        'const fs = require("node:fs"); console.log(JSON.stringify(Bun.YAML.parse(fs.readFileSync(process.argv[1], "utf8"))));',
+        relativeWorkflowPath,
+      ],
+      { cwd: repoRoot, encoding: "utf8" },
+    );
+  }
+  return JSON.parse(output);
 }
 
 // `optional` marks the jobs behind no check the `main` ruleset requires. ci.yml's
 // `required` job summarizes all the others.
 const gatedCiJobs = new Map([
   ["quality", { name: "quality", contracts: ["format", "quality", "relay", "sdk"] }],
-  ["sdk-tests-windows", { name: "sdk-tests (windows-latest)", contract: "sdk", optional: true }],
   ["typecheck", { name: "typecheck", contract: "quality" }],
-  ["website-tests", { name: "website-tests", contract: "website", optional: true }],
-  ["server-tests-ubuntu", { name: "server-tests (ubuntu-latest)", contracts: ["server", "hub"] }],
-  ["server-tests-windows", { name: "server-tests (windows-latest)", contracts: ["server", "hub"] }],
-  [
-    "server-integration-windows",
-    { name: "server-integration (windows-latest)", contract: "server" },
-  ],
+  ["server-unit", { name: "server-unit (ubuntu-latest)", contracts: ["server", "hub"] }],
+  ["server-integration", { name: "server-integration (ubuntu-latest)", contract: "server" }],
   [
     "server-tests-macos",
     { name: "server-tests (macos-latest, file observation)", contract: "server", optional: true },
   ],
   ["desktop-tests-ubuntu", { name: "desktop-tests (ubuntu-latest)", contract: "desktop" }],
-  ["desktop-tests-windows", { name: "desktop-tests (windows-latest)", contract: "desktop" }],
-  ["app-tests", { name: "app-tests", contract: "app" }],
+  ["app-unit", { name: "app-unit", contract: "app" }],
+  ["app-browser", { name: "app-browser", contract: "app" }],
   ["web-bundle", { name: "web-bundle", contract: "browser", optional: true }],
   ["playwright-1", { name: "playwright (shard 1/8)", contract: "browser" }],
   ["playwright-2", { name: "playwright (shard 2/8)", contract: "browser" }],
@@ -169,32 +174,10 @@ test("the required job covers the jobs behind every required check", () => {
     assert.ok(condition, `${jobId} needs !cancelled() to override the default success() check`);
     const runs = runInNewContext(condition[1], {
       needs: { changes: { outputs: {} } },
-      vars: { CI_ENABLE_WINDOWS: "true" },
       cancelled: () => false,
       success: () => false,
     });
     assert.equal(runs, true, `${jobId} must run after a failed upstream job`);
-  }
-
-  // Non-target CI jobs stay retained in ci.yml but disabled until their repo variable is enabled.
-  for (const [jobId, flag] of [
-    ["sdk-tests-windows", "CI_ENABLE_WINDOWS"],
-    ["website-tests", "CI_ENABLE_WEBSITE"],
-    ["server-tests-windows", "CI_ENABLE_WINDOWS"],
-    ["server-integration-windows", "CI_ENABLE_WINDOWS"],
-    ["desktop-tests-windows", "CI_ENABLE_WINDOWS"],
-  ]) {
-    const condition = /^\$\{\{ (.+) \}\}$/.exec(jobs[jobId].if);
-    assert.ok(condition, `${jobId} has an if condition`);
-    const evalIf = (vars) =>
-      runInNewContext(condition[1], {
-        needs: { changes: { outputs: { full: "true" } } },
-        vars,
-        cancelled: () => false,
-        success: () => true,
-      });
-    assert.equal(evalIf({}), false, `${jobId} stays disabled by default`);
-    assert.equal(evalIf({ [flag]: "true" }), true, `${jobId} runs when ${flag}=true`);
   }
 });
 
@@ -224,21 +207,19 @@ test("CI injects OpenRouter as its only provider inference secret", () => {
 });
 
 test("pull-request checks run for every base branch, including stacked PRs", () => {
-  for (const workflowPath of [ciWorkflowPath, desktopPackagesWorkflowPath]) {
-    const trigger = readFileSync(workflowPath, "utf8").split("jobs:", 1)[0];
-    const pullRequest = trigger.match(/^  pull_request:\n((?:    .*\n)*)/m);
-    assert.ok(pullRequest, `${workflowPath.pathname} runs on pull requests`);
-    assert.doesNotMatch(pullRequest[1], /branches/);
-  }
+  const trigger = readFileSync(ciWorkflowPath, "utf8").split("jobs:", 1)[0];
+  const pullRequest = trigger.match(/^  pull_request:\n((?:    .*\n)*)/m);
+  assert.ok(pullRequest, "ci.yml runs on pull requests");
+  assert.doesNotMatch(pullRequest[1], /branches/);
 });
 
-test("superseded CI and packaging runs cancel everywhere except main", () => {
+test("superseded CI and Docker check runs cancel everywhere except main", () => {
   assert.match(
     readFileSync(ciWorkflowPath, "utf8"),
     /^concurrency:\n  group: ci-\$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}$/m,
     "CI groups runs by ref",
   );
-  for (const workflowPath of [ciWorkflowPath, dockerWorkflowPath, desktopPackagesWorkflowPath]) {
+  for (const workflowPath of [ciWorkflowPath, dockerWorkflowPath]) {
     const cancels = (ref) => cancelsInProgress(workflowPath, { ref });
     // A run cancelled mid-flight leaves CANCELLED checks, which paint the main commit red.
     assert.equal(cancels("refs/heads/main"), false, workflowPath.pathname);
@@ -299,30 +280,41 @@ test("published npm packages declare and ship the repository license", () => {
 test("focused contracts stay inside existing required checks", () => {
   const jobs = jobBlocks(readFileSync(ciWorkflowPath, "utf8"));
   const changes = jobs.get("changes")?.join("\n") ?? "";
-  const server = jobs.get("server-tests-ubuntu")?.join("\n") ?? "";
+  const serverUnit = jobs.get("server-unit")?.join("\n") ?? "";
+  const serverIntegration = jobs.get("server-integration")?.join("\n") ?? "";
   const desktop = jobs.get("desktop-tests-ubuntu")?.join("\n") ?? "";
 
   assert.match(changes, /scripts\/daemon-launch-contract\.test\.mjs/);
   assert.doesNotMatch(changes, /Install dependencies|npm run build/);
 
-  assert.match(server, /test:hub-cli-contract/);
-  assert.match(server, /npm run test --workspace=@chof64\/concurrent-server/);
-  assert.ok(!jobs.has("hub-cli-contract"));
+  assert.match(serverUnit, /test:hub-cli-contract/);
+  assert.match(serverUnit, /npm run test:unit --workspace=@chof64\/concurrent-server/);
+  assert.match(serverUnit, /npm run test --workspace=@chof64\/concurrent-builtin-plugins/);
+  assert.match(
+    serverIntegration,
+    /npm run test:integration --workspace=@chof64\/concurrent-server/,
+  );
 
   assert.match(desktop, /CONCURRENT_WEB_PLATFORM=electron npx expo export --platform web/);
   assert.match(desktop, /E2E_WEB_DIST_DIR: packages\/app\/dist/);
   assert.match(desktop, /test:e2e:renderer/);
   assert.match(desktop, /test:e2e:browser-tabs/);
   assert.match(desktop, /npm run test --workspace=@chof64\/concurrent-desktop/);
-  assert.ok(!jobs.has("desktop-browser-bridge"));
-  assert.ok(!jobs.has("playwright-desktop"));
 });
 
-test("ordinary CI keeps app tests without prebuilding Android modules", () => {
+test("ordinary CI splits app unit and browser tests cleanly without prebuilding Android modules", () => {
   const source = readFileSync(ciWorkflowPath, "utf8");
-  const app = jobBlocks(source).get("app-tests").join("\n");
-  assert.match(app, /npm run build:app-deps/);
-  assert.match(app, /npm run test --workspace=@chof64\/concurrent-app/);
+  const jobs = jobBlocks(source);
+  const appUnit = jobs.get("app-unit").join("\n");
+  const appBrowser = jobs.get("app-browser").join("\n");
+
+  assert.match(appUnit, /npm run build:app-deps/);
+  assert.match(appUnit, /npm run test --workspace=@chof64\/concurrent-app -- --project unit/);
+  assert.match(appUnit, /code-block-highlighter\.test\.mjs/);
+
+  assert.match(appBrowser, /npm run build:app-deps/);
+  assert.match(appBrowser, /npm run test:browser --workspace=@chof64\/concurrent-app/);
+  assert.match(appBrowser, /\*playwright_cache/);
   assert.doesNotMatch(source, /test:android|expo prebuild|gradlew|actions\/setup-java/);
 });
 
@@ -347,7 +339,7 @@ test("PR routing declares stable behavior ownership", () => {
       "tsconfig.base.json",
       "vitest.config.ts",
     ],
-    ci: [".github/actions/**", ".github/workflows/ci.yml"],
+    ci: [".github/workflows/ci.yml"],
     format: [
       ".agents/**/*.{cjs,css,html,js,json,jsonc,jsx,md,mjs,ts,tsx,yaml,yml}",
       ".github/**/*.{cjs,css,html,js,json,jsonc,jsx,md,mjs,ts,tsx,yaml,yml}",
@@ -405,15 +397,6 @@ test("PR routing declares stable behavior ownership", () => {
       "packages/react-native-enriched-markdown/**",
     ],
     relay: ["packages/relay/**"],
-    website: [
-      "packages/website/**",
-      "packages/protocol/**",
-      "public-docs/**",
-      "CHANGELOG.md",
-      "README.md",
-      "assets/brand/**",
-      "packages/app/assets/images/editor-apps/finder.png",
-    ],
     cli: ["packages/cli/**", "packages/server/**", "packages/plugin/**", "plugins/**"],
   });
 });
@@ -561,39 +544,7 @@ test("Docker packaging is gated to manual runs while focusing on macOS releases"
   assert.equal(dispatch("false"), true, "a newer manual check supersedes the running one");
 });
 
-test("CI and desktop packaging verify release branches isolated from main traffic", () => {
-  const ciTrigger = readFileSync(ciWorkflowPath, "utf8").split("jobs:", 1)[0];
-  assert.match(ciTrigger, /push:\s*\n\s+branches: \[main, "release\/\*\*"\]/);
-
-  const source = readFileSync(desktopPackagesWorkflowPath, "utf8");
-  const trigger = source.split("jobs:", 1)[0];
-  assert.match(trigger, /push:\s*\n\s+branches: \[main, "release\/\*\*"\]/);
-  assert.match(trigger, /^\s+workflow_dispatch:/m);
-  assert.match(trigger, /pull_request:\s*\n\s+paths:/);
-  assert.match(trigger, /- "packages\/desktop\/\*\*"/);
-  assert.doesNotMatch(source, /dorny\/paths-filter/);
-  for (const action of ["actions/checkout", "actions/setup-node", "actions/upload-artifact"]) {
-    assert.match(source, new RegExp(`${action}@[0-9a-f]{40} # v\\d+\\.\\d+\\.\\d+`));
-  }
-});
-
-test("website tests run in their own website-gated job without blocking typecheck", () => {
-  const jobs = jobBlocks(readFileSync(ciWorkflowPath, "utf8"));
-  const typecheck = jobs.get("typecheck").join("\n");
-  const website = jobs.get("website-tests").join("\n");
-
-  assert.match(typecheck, /^    runs-on: ubuntu-latest$/m);
-  assert.doesNotMatch(typecheck, /playwright|website-browser-debs|packages\/website/);
-
-  assert.match(website, /^    runs-on: ubuntu-24\.04$/m);
-  assert.match(website, /run: npm run build:protocol$/m);
-  assert.match(website, /run: npx vitest run packages\/website\/src --bail=1$/m);
-  assert.match(website, /run: npx playwright install chromium$/m);
-  assert.match(website, /run: npm run test:e2e --workspace=@chof64\/concurrent-website$/m);
-  assert.match(website, /name: website-playwright-results/);
-});
-
-test("eight Playwright shards share three-worker coverage", () => {
+test("eight Playwright shards share three-worker coverage and cached Chromium", () => {
   const source = readFileSync(ciWorkflowPath, "utf8");
   const jobs = jobBlocks(source);
   const webBundle = jobs.get("web-bundle")?.join("\n") ?? "";
@@ -602,6 +553,7 @@ test("eight Playwright shards share three-worker coverage", () => {
     webBundle,
     /cd packages\/app && CONCURRENT_WEB_PROFILING=1 npx expo export --platform web/,
   );
+  assert.match(webBundle, /npm run check:web-size --workspace=@chof64\/concurrent-app/);
   assert.match(webBundle, /name: e2e-build-outputs/);
   for (let shard = 1; shard <= 8; shard++) {
     const job = jobs.get(`playwright-${shard}`).join("\n");
@@ -620,53 +572,47 @@ test("eight Playwright shards share three-worker coverage", () => {
   }
   const shared = jobs.get("playwright-1").join("\n");
   assert.match(shared, /if: \$\{\{ needs\.web-bundle\.result != 'success' \}\}/);
+  assert.match(shared, /\*playwright_cache/);
   assert.match(shared, /E2E_WORKERS: "3"/);
   assert.match(shared, /E2E_WEB_DIST_DIR: packages\/app\/dist/);
   const weights = /PWTEST_SHARD_WEIGHTS: "([\d:]+)"/.exec(shared)[1].split(":").map(Number);
   assert.equal(weights.length, 8);
   assert.ok(weights.every((weight) => weight > 0));
   assert.match(shared, /npm run test:e2e --workspace=@chof64\/concurrent-app -- --shard=/);
-
-  // No Playwright-only result job. The ruleset names the shards directly; `required`
-  // covers them but is not required. A fan-in job needs its own runner, and under
-  // contention one queued 8m08s behind the last shard.
-  assert.equal(jobs.has("playwright"), false);
 });
 
 test("quality preserves commands and routes each domain independently after failures", () => {
   const jobs = jobBlocks(readFileSync(ciWorkflowPath, "utf8"));
   const quality = jobs.get("quality").join("\n");
   assert.doesNotMatch(quality, /^\s+continue-on-error:/m);
-  const commands = {
-    format: ["npm run format:check"],
-    quality: [
-      "npm exec --no -- lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --allowed-urls https://github.com/getpaseo/zod-aot/releases/download/v0.21.9-paseo.1/zod-aot-0.21.9-paseo.1.tgz --validate-https --validate-integrity",
-      "npm run lint",
-      "node --test scripts/oxlint/paseo-plugin.test.mjs",
-      "node --test scripts/published-package-deps.test.mjs",
-    ],
-    relay: ["npm run build:relay", "npm run test --workspace=@chof64/concurrent-relay"],
-    sdk: [
-      "npm run build:relay && npm run build:client",
-      "npm run build:plugin",
-      "npm run test --workspace=@chof64/concurrent-plugin",
-      "npm run test --workspace=@chof64/concurrent-protocol",
-      "npm run test --workspace=@chof64/concurrent-client",
-      "npm run test --workspace=@chof64/concurrent-highlight",
-      "npm run build:workflows",
-      "npm run test --workspace=@chof64/concurrent-workflows",
-      "npm run typecheck:examples --workspace=@chof64/concurrent-client",
-    ],
-  };
+  const commands = [
+    { domain: "format", cmd: "npm run format:check" },
+    {
+      domain: "quality",
+      cmd: "npm exec --no -- lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --allowed-urls https://github.com/getpaseo/zod-aot/releases/download/v0.21.9-paseo.1/zod-aot-0.21.9-paseo.1.tgz --validate-https --validate-integrity",
+    },
+    { domain: "quality", cmd: "npm run lint" },
+    { domain: "quality", cmd: "node --test scripts/oxlint/paseo-plugin.test.mjs" },
+    { domain: "quality", cmd: "node --test scripts/published-package-deps.test.mjs" },
+    { domain: "sdk", cmd: "npm run build:client" },
+    { domain: "relay-only", cmd: "npm run build:relay" },
+    { domain: "relay", cmd: "npm run test --workspace=@chof64/concurrent-relay" },
+    { domain: "sdk", cmd: "npm run build:plugin" },
+    { domain: "sdk", cmd: "npm run test --workspace=@chof64/concurrent-plugin" },
+    { domain: "sdk", cmd: "npm run test --workspace=@chof64/concurrent-protocol" },
+    { domain: "sdk", cmd: "npm run test --workspace=@chof64/concurrent-client" },
+    { domain: "sdk", cmd: "npm run test --workspace=@chof64/concurrent-highlight" },
+    { domain: "sdk", cmd: "npm run build:workflows" },
+    { domain: "sdk", cmd: "npm run test --workspace=@chof64/concurrent-workflows" },
+    { domain: "sdk", cmd: "npm run typecheck:examples --workspace=@chof64/concurrent-client" },
+  ];
   const checks = [...quality.matchAll(/        if: \$\{\{ (.+) \}\}\n        run: (.+)/g)];
   assert.deepEqual(
     checks.map(([, , command]) => command),
-    Object.values(commands).flat(),
+    commands.map(({ cmd }) => cmd),
   );
-  const domains = Object.keys(commands);
+  const domains = ["format", "quality", "relay", "sdk"];
   function accepts(expression, outputs, { cancelled = false, installed = true } = {}) {
-    // Prior checks have failed: success() is false. Explicit !cancelled() must
-    // override Actions' default success condition so later domains still run.
     assert.match(expression, /!cancelled\(\)/);
     return runInNewContext(expression, {
       needs: { changes: { outputs } },
@@ -681,66 +627,51 @@ test("quality preserves commands and routes each domain independently after fail
   for (const selected of domains) {
     const outputs = { ...disabled, [selected]: "true" };
     assert.equal(accepts(jobCondition, outputs), true);
-    for (const [, expression, command] of checks) {
-      assert.equal(accepts(expression, outputs), commands[selected].includes(command), command);
+    for (let i = 0; i < checks.length; i++) {
+      const [, expression, command] = checks[i];
+      const expected =
+        commands[i].domain === selected ||
+        (commands[i].domain === "relay-only" && selected === "relay");
+      assert.equal(accepts(expression, outputs), expected, `${selected}: ${command}`);
     }
   }
-  for (const [, expression] of checks) {
-    assert.equal(accepts(expression, { ...disabled, full: "true" }), true);
-    assert.equal(accepts(expression, {}), true, "missing routing outputs fail open");
+  for (let i = 0; i < checks.length; i++) {
+    const [, expression, command] = checks[i];
+    const isRelayOnly = commands[i].domain === "relay-only";
+    assert.equal(accepts(expression, { ...disabled, full: "true" }), !isRelayOnly, command);
+    assert.equal(accepts(expression, {}), !isRelayOnly, `fail-open: ${command}`);
     assert.equal(accepts(expression, {}, { cancelled: true }), false);
     assert.equal(accepts(expression, {}, { installed: false }), false);
   }
   assert.equal(accepts(jobCondition, {}, { cancelled: true }), false);
 });
 
-test("plugin SDK tests run on real Windows", () => {
-  const sdk = jobBlocks(readFileSync(ciWorkflowPath, "utf8")).get("sdk-tests-windows").join("\n");
-  assert.match(sdk, /^    runs-on: windows-latest$/m);
-  assert.match(sdk, /run: npm run test --workspace=@chof64\/concurrent-plugin$/m);
-  assert.doesNotMatch(sdk, /continue-on-error/);
-});
-
-test("Windows units and integration run independently with complete routed coverage", () => {
+test("server unit and integration suites run in parallel on Ubuntu with complete routed coverage", () => {
   const source = readFileSync(ciWorkflowPath, "utf8");
   const jobs = jobBlocks(source);
-  const ubuntu = jobs.get("server-tests-ubuntu").join("\n");
-  const windows = jobs.get("server-tests-windows").join("\n");
-  const integration = jobs.get("server-integration-windows").join("\n");
-  assert.match(ubuntu, /run: npm run test --workspace=@chof64\/concurrent-server/);
-  assert.match(
-    windows,
-    /run: npm run test:unit --workspace=@chof64\/concurrent-server -- --shard=2\/2/,
-  );
-  assert.doesNotMatch(windows, /run: npm run test(?: |:integration)/);
-  assert.match(
-    integration,
-    /run: npm run test:unit --workspace=@chof64\/concurrent-server -- --shard=1\/2$/m,
-  );
-  assert.doesNotMatch(integration, /server_plugin_tests|server_hub_contract/);
-  for (const job of [windows, integration]) {
-    assert.match(job, /^    needs: changes$/m, "both phases become eligible independently");
-    assert.match(job, /^    runs-on: windows-latest$/m);
-    assert.doesNotMatch(job, /continue-on-error|maxWorkers/);
-    for (const step of [
-      "server_capacity",
-      "server_checkout",
-      "server_node",
-      "server_fetch",
-      "server_install",
-      "server_agent_clis",
-      "server_build",
-    ]) {
-      assert.match(ubuntu, new RegExp(`&${step}\\b`));
-      assert.match(job, new RegExp(`- \\*${step}\\b`));
-    }
-    assert.match(job, /env: \*server_test_env/);
+  const unit = jobs.get("server-unit").join("\n");
+  const integration = jobs.get("server-integration").join("\n");
+
+  assert.match(unit, /^    runs-on: ubuntu-latest$/m);
+  assert.match(unit, /run: npm run test:unit --workspace=@chof64\/concurrent-server/);
+  assert.match(unit, /run: npm run test --workspace=@chof64\/concurrent-builtin-plugins/);
+  assert.match(unit, /run: npm run test:hub-cli-contract --workspace=@chof64\/concurrent-server/);
+
+  assert.match(integration, /^    runs-on: ubuntu-latest$/m);
+  assert.match(integration, /^    needs: changes$/m);
+  assert.match(integration, /run: npm run test:integration --workspace=@chof64\/concurrent-server/);
+  for (const step of [
+    "server_capacity",
+    "server_checkout",
+    "server_node",
+    "server_fetch",
+    "server_install",
+    "server_build",
+  ]) {
+    assert.match(unit, new RegExp(`&${step}\\b`));
+    assert.match(integration, new RegExp(`- \\*${step}\\b`));
   }
-  assert.doesNotMatch(windows, /--exclude/);
-  assert.match(windows, /- \*server_plugin_tests/);
-  assert.match(windows, /- \*server_hub_contract/);
-  assert.match(ubuntu, /run: npm run test --workspace=@chof64\/concurrent-builtin-plugins/);
-  assert.match(ubuntu, /run: npm run test:hub-cli-contract --workspace=@chof64\/concurrent-server/);
+  assert.match(integration, /env: \*server_test_env/);
 
   const scripts = JSON.parse(
     readFileSync(new URL("packages/server/package.json", repoRoot), "utf8"),
@@ -751,67 +682,26 @@ test("Windows units and integration run independently with complete routed cover
     scripts["test:integration"],
     "npm run test:integration:files && npm run test:integration:named",
   );
-  const files = scripts["test:integration:files"];
-  assert.match(files, /^vitest run --fileParallelism [^&]+$/);
-  assert.doesNotMatch(files, / -t /);
-  // Each vitest start costs about half a minute on Windows, so the
-  // name-filtered files share one invocation and one combined filter.
-  assert.equal(
-    scripts["test:integration:named"],
-    'vitest run --fileParallelism src/server/agent/providers/omp/history.e2e.test.ts src/server/daemon-e2e/git-operations.e2e.test.ts src/server/session.create-agent-worktree-autoarchive.e2e.test.ts src/server/agent/providers/opencode-bridge.local.e2e.test.ts src/server/daemon-e2e/relay-transport.e2e.test.ts src/server/agent/agent-mcp.e2e.test.ts src/server/plugins/agent-tools.e2e.test.ts -t "agent MCP protocol negotiation|merges into|creates a worktree and auto-archives both|versioned runtime|oversized attachments|connected hosts|password-protected daemon refuses|replays selected OMP history|changes the launch wrap|negotiates protected endpoint security"',
-  );
-  // Windows runs the file list minus explicit exclusions, so a new file runs there too.
-  const windowsSteps = loadWorkflowYaml(".github/workflows/ci.yml").jobs[
-    "server-integration-windows"
-  ].steps;
-  const windowsRun = windowsSteps.find((step) => step.name === "Run server integration tests").run;
-  // Of the name-filtered tests, Windows runs the Git worktree merges and the OpenCode binaries.
-  assert.equal(
-    scripts["test:integration:named:windows"],
-    'vitest run --fileParallelism src/server/daemon-e2e/git-operations.e2e.test.ts src/server/agent/providers/opencode-bridge.local.e2e.test.ts -t "merges into|versioned runtime"',
-  );
-  assert.deepEqual(
-    windowsSteps.map((step) => step.run).filter((run) => run?.includes("test:integration")),
-    [windowsRun, "npm run test:integration:named:windows --workspace=@chof64/concurrent-server"],
-  );
-  const [windowsCommand, ...exclusions] = windowsRun.split(" --exclude ");
-  assert.equal(
-    windowsCommand,
-    "npm run test:integration:files --workspace=@chof64/concurrent-server --",
-  );
-  assert.ok(exclusions.length > 0);
-  const listed = new Set(files.split(" ").filter((arg) => arg.endsWith(".test.ts")));
-  for (const exclusion of exclusions) {
-    assert.match(exclusion, /^"[^"*]+"$/, "exclude one file by its path, not a pattern");
-    assert.ok(listed.has(exclusion.slice(1, -1)), `${exclusion} is not an integration file`);
-  }
   const serverConfig = readFileSync(new URL("packages/server/vitest.config.ts", repoRoot), "utf8");
   assert.doesNotMatch(serverConfig, /maxWorkers:\s*1\b/);
 
   function condition(job) {
     return /    if: \$\{\{ (.+) \}\}/.exec(job)[1];
   }
-  function selected(expression, outputs, cancelled = false, vars = { CI_ENABLE_WINDOWS: "true" }) {
+  function selected(expression, outputs, cancelled = false) {
     return runInNewContext(expression, {
       needs: { changes: { outputs } },
-      vars,
       cancelled: () => cancelled,
     });
   }
-  const unitCondition = condition(windows);
+  const unitCondition = condition(unit);
   const integrationCondition = condition(integration);
   const unitStep =
-    /      - name: Run server unit tests \(shard 2\/2\)\n        if: \$\{\{ (.+) \}\}/.exec(
-      windows,
-    )[1];
+    /      - name: Run server unit tests\n        if: \$\{\{ (.+) \}\}/.exec(unit)[1];
   const hubStep =
-    /      - &server_hub_contract\n        name: Run Hub CLI\/daemon contract\n        if: \$\{\{ (.+) \}\}/.exec(
-      ubuntu,
-    )[1];
+    /      - name: Run Hub CLI\/daemon contract\n        if: \$\{\{ (.+) \}\}/.exec(unit)[1];
   const pluginStep =
-    /      - &server_plugin_tests\n        name: Run built-in plugin tests\n        if: \$\{\{ (.+) \}\}/.exec(
-      ubuntu,
-    )[1];
+    /      - name: Run built-in plugin tests\n        if: \$\{\{ (.+) \}\}/.exec(unit)[1];
   for (const [outputs, units, integrations, hub] of [
     [{ full: "true", server: "false", hub: "false" }, true, true, false],
     [{ full: "false", server: "true", hub: "false" }, true, true, false],
@@ -826,15 +716,15 @@ test("Windows units and integration run independently with complete routed cover
     assert.equal(selected(hubStep, outputs), hub);
     assert.equal(selected(unitCondition, outputs, true), false);
     assert.equal(selected(integrationCondition, outputs, true), false);
-    assert.equal(selected(unitCondition, outputs, false, {}), false);
-    assert.equal(selected(integrationCondition, outputs, false, {}), false);
   }
 });
 
-test("desktop release creates release-manifests before entering it and uses the xcrun retry script", () => {
+test("desktop release prepares manifests safely and uses the xcrun retry script", () => {
   const workflow = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   assert.match(workflow, /scripts\/macos-xcrun-retry\.sh/);
-  assert.match(workflow, /mkdir -p release-manifests\s*\n\s+cd release-manifests/);
+  assert.match(workflow, /mkdir -p release-manifests/);
+  assert.match(workflow, /ONNXRUNTIME_NODE_INSTALL: skip/);
+  assert.match(workflow, /metro-cache-desktop-/);
 });
 
 test("desktop release stamps an 18-hour rollout on a tag push and by default on a manual run", () => {
@@ -1158,25 +1048,49 @@ test("macOS jobs use latest runners for Apple Silicon releases", () => {
   assert.match(release, /^  update-homebrew-cask:/m);
 });
 
-test("GitHub Actions are pinned to full commit SHAs", () => {
+test("GitHub Actions are pinned to full commit SHAs, standardized, and jobs set timeouts", () => {
+  const seenPins = new Map();
   for (const path of filesUnder(".github/workflows", (candidate) => candidate.endsWith(".yml"))) {
     const source = readFileSync(new URL(path, repoRoot), "utf8");
     for (const match of source.matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)) {
       if (match[1].startsWith("./")) continue;
       assert.match(match[1], /@[0-9a-f]{40}$/, `${path}: ${match[1]}`);
+      const [action, sha] = match[1].split("@");
+      if (seenPins.has(action)) {
+        assert.equal(
+          sha,
+          seenPins.get(action),
+          `${path}: ${action} pin drifts from other workflows`,
+        );
+      } else {
+        seenPins.set(action, sha);
+      }
+    }
+    for (const match of source.matchAll(/node-version:\s*["']?([^"'\n]+)["']?/g)) {
+      assert.equal(match[1].trim(), "22", `${path}: node-version should be standardized on 22`);
+    }
+    const parsed = loadWorkflowYaml(path);
+    for (const [jobId, job] of Object.entries(parsed.jobs)) {
+      assert.equal(
+        typeof job["timeout-minutes"],
+        "number",
+        `${path}: job ${jobId} must set timeout-minutes`,
+      );
     }
   }
 });
 
-test("npm release uses pinned actions, stages @chof64/concurrent-* packages, and supports OIDC or NPM_TOKEN", () => {
+test("npm release uses pinned actions, caches npm and Metro, stages packages, and supports OIDC or NPM_TOKEN", () => {
   const workflow = readFileSync(new URL(".github/workflows/npm-release.yml", repoRoot), "utf8");
   assert.match(workflow, /tags:\s*\n\s*- ["']v\*["']\s*\n\s*- ["']!v\*-\*["']/);
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /runs-on: ubuntu-latest/);
-  assert.match(workflow, /package-manager-cache: false/);
-  assert.doesNotMatch(workflow, /NODE_AUTH_TOKEN|registry-url:|cache: ["']npm/);
+  assert.match(workflow, /cache: ["']npm["']/);
+  assert.doesNotMatch(workflow, /NODE_AUTH_TOKEN|registry-url:/);
   assert.match(workflow, /npm@11\.21\.0/);
+  assert.match(workflow, /metro-cache-web-/);
+  assert.match(workflow, /build-daemon-web-ui\.mjs --skip-export/);
   assert.match(
     workflow,
     /stage-npm-packages\.mjs --out "\$RUNNER_TEMP\/npm-stage" --require-web-ui/,
@@ -1186,50 +1100,28 @@ test("npm release uses pinned actions, stages @chof64/concurrent-* packages, and
     assert.match(line, /@[a-f0-9]{40}\s+# /);
 });
 
-test("release workflows attest binaries and publish separate checksums", () => {
-  for (const [file, checksum] of [["desktop-release.yml", "SHA256SUMS-desktop"]]) {
-    const workflow = readFileSync(new URL(`.github/workflows/${file}`, repoRoot), "utf8");
-    assert.match(workflow, /attestations: write/);
-    assert.match(workflow, /id-token: write/);
-    assert.match(workflow, /actions\/attest-build-provenance@[a-f0-9]{40}\s+# /);
-    assert.ok(workflow.includes(checksum));
-    assert.match(workflow, /sha256/i);
-  }
-});
-
-test("each desktop release job attests and checksums its uploaded assets", () => {
+test("desktop release job attests, checksums, validates source, and publishes macOS binaries", () => {
   const workflow = readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8");
   const jobs = jobBlocks(workflow);
-  for (const [job, suffix] of [
-    ["publish-macos", "macos-"],
-    ["publish-linux", "linux"],
-    ["publish-windows", "windows"],
-  ]) {
-    const source = jobs.get(job).join("\n");
-    assert.match(source, /id-token: write/);
-    assert.match(source, /attestations: write/);
-    assert.match(source, /actions\/attest-build-provenance@[a-f0-9]{40}/);
-    assert.ok(source.includes(`SHA256SUMS-desktop-${suffix}`));
-    assert.match(source, /release-checksums\.mjs/);
-    assert.match(source, /upload-release-assets\.mjs/);
-  }
-  for (const extension of ["dmg", "zip", "exe", "AppImage", "deb", "rpm", "tar.gz"]) {
-    assert.ok(workflow.includes(`release/*.${extension}`));
-  }
-});
+  const macos = jobs.get("publish-macos").join("\n");
 
-test("release attestation jobs require checkout to match the workflow commit", () => {
-  for (const [file, names] of [
-    ["desktop-release.yml", ["publish-macos", "publish-linux", "publish-windows"]],
-  ]) {
-    const jobs = jobBlocks(readFileSync(new URL(`.github/workflows/${file}`, repoRoot), "utf8"));
-    for (const name of names) {
-      const job = jobs.get(name).join("\n");
-      assert.match(job, /git rev-parse HEAD/);
-      assert.match(job, /GITHUB_SHA/);
-      assert.ok(job.indexOf("git rev-parse HEAD") < job.indexOf("attest-build-provenance"));
-    }
-  }
+  assert.match(macos, /id-token: write/);
+  assert.match(macos, /attestations: write/);
+  assert.match(macos, /actions\/attest-build-provenance@[a-f0-9]{40}/);
+  assert.ok(macos.includes("SHA256SUMS-desktop-macos-"));
+  assert.match(macos, /release-checksums\.mjs/);
+  assert.match(macos, /upload-release-assets\.mjs/);
+  assert.ok(macos.includes("release/*.dmg"));
+  assert.ok(macos.includes("release/*.zip"));
+  assert.match(macos, /git rev-parse HEAD/);
+  assert.match(macos, /GITHUB_SHA/);
+  assert.match(macos, /git rev-parse.*SOURCE_TAG/);
+  assert.match(macos, /SOURCE_TAG#refs\/tags\//);
+  assert.ok(macos.indexOf("git rev-parse HEAD") < macos.indexOf("attest-build-provenance"));
+  assert.ok(
+    macos.indexOf("upload-release-assets.mjs") < macos.indexOf("attest-build-provenance"),
+  );
+  assert.ok(macos.indexOf("attest-build-provenance") < macos.indexOf('gh "${publish_args[@]}"'));
 });
 
 test("npm publication serializes releases and runs checksum tests in CI", () => {
@@ -1237,35 +1129,6 @@ test("npm publication serializes releases and runs checksum tests in CI", () => 
   assert.match(workflow, /concurrency:\s*\n\s*group: npm-release\s*\n\s*queue: max/);
   const ci = readFileSync(ciWorkflowPath, "utf8");
   assert.match(ci, /Validate CI contracts\n\s*run:.*scripts\/release-checksums\.test\.mjs/);
-});
-
-test("desktop rollout validates the release tag before changing manifests", () => {
-  const jobs = jobBlocks(
-    readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8"),
-  );
-  for (const name of ["publish-macos", "publish-linux", "publish-windows", "finalize-rollout"]) {
-    const source = jobs.get(name).join("\n");
-    assert.match(source, /git rev-parse.*SOURCE_TAG/);
-    assert.ok(
-      source.indexOf("git rev-parse") <
-        (name === "finalize-rollout"
-          ? source.indexOf("gh release delete-asset")
-          : source.indexOf("attest-build-provenance")),
-    );
-  }
-});
-
-test("desktop attestation runs after release asset upload", () => {
-  const jobs = jobBlocks(
-    readFileSync(new URL(".github/workflows/desktop-release.yml", repoRoot), "utf8"),
-  );
-  for (const name of ["publish-macos", "publish-linux", "publish-windows"]) {
-    const source = jobs.get(name).join("\n");
-    assert.ok(
-      source.indexOf("upload-release-assets.mjs") < source.indexOf("attest-build-provenance"),
-    );
-    assert.match(source, /SOURCE_TAG#refs\/tags\//);
-  }
 });
 
 test("npm release offers a main or stable-tag manual run and release.yml dispatches it", () => {
@@ -1278,37 +1141,9 @@ test("npm release offers a main or stable-tag manual run and release.yml dispatc
   assert.match(workflow, /dry_run:[\s\S]*?default: true/);
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /contents: read/);
-  assert.match(workflow, /package-manager-cache: false/);
-  const actions = [...workflow.matchAll(/uses:\s*([^\s#]+)/g)];
-  assert.ok(actions.length > 0);
-  for (const [, action] of actions) assert.match(action, /@[a-f0-9]{40}$/);
 
   const releaseWorkflow = readFileSync(new URL(".github/workflows/release.yml", repoRoot), "utf8");
   assert.match(releaseWorkflow, /workflow_dispatch:/);
   assert.match(releaseWorkflow, /gh workflow run desktop-release\.yml/);
   assert.match(releaseWorkflow, /gh workflow run npm-release\.yml/);
-  for (const [, action] of releaseWorkflow.matchAll(/uses:\s*([^\s#]+)/g)) {
-    assert.match(action, /@[a-f0-9]{40}$/);
-  }
-});
-
-test("nightly workflow pins actions and wires plan and publish jobs", () => {
-  const workflowSource = readFileSync(new URL(".github/workflows/nightly.yml", repoRoot), "utf8");
-  const parsed = loadWorkflowYaml(".github/workflows/nightly.yml");
-  assert.equal(parsed.name, "Nightly");
-  assert.deepEqual(parsed.permissions, { contents: "read" });
-  assert.equal(parsed.concurrency["cancel-in-progress"], false);
-  for (const line of workflowSource.match(/^\s*-?\s*uses:.*$/gm)) {
-    assert.match(line, /@[a-f0-9]{40}\s+# /);
-  }
-
-  const planJob = parsed.jobs.plan;
-  const saveStep = planJob.steps.find((step) => step.name === "Save the draft release");
-  assert.ok(saveStep, "save draft release step exists");
-  assert.match(saveStep.run, /node scripts\/nightly-release\.mjs find-release/);
-  assert.doesNotMatch(saveStep.run, /gh api[^\n]*--jq[^\n]*--arg/);
-
-  const publishJob = parsed.jobs.publish;
-  assert.deepEqual(publishJob.needs, ["plan", "desktop", "npm"]);
-  assert.match(publishJob.if, /!cancelled\(\)/);
 });

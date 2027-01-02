@@ -1,15 +1,13 @@
 // Modified in 2026-2027 for Concurrent (@chof64/concurrent)
-// Replays the GitHub events a Nightly produces through every GitHub Actions
-// workflow trigger, and checks the same filters still start a Stable
-// release. Workflows are parsed with Ruby's Psych, so CI runs this without
-// `npm ci`, next to the other release contract tests.
+// Replays GitHub events through every GitHub Actions workflow trigger to verify
+// stable tags start the intended release workflows and prerelease tags do not.
+// Workflows are parsed with Ruby's Psych (falling back to Bun locally), so CI
+// runs this without `npm ci`, next to the other release contract tests.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
-
-import { nightlyReleaseTag } from "./nightly-release.mjs";
 
 const repoRoot = new URL("../", import.meta.url);
 const WORKFLOW_DIRECTORIES = [".github/workflows"];
@@ -20,8 +18,9 @@ function loadWorkflows() {
       .filter((name) => name.endsWith(".yml"))
       .map((name) => `${directory}/${name}`),
   );
-  const parsed = JSON.parse(
-    execFileSync(
+  let output;
+  try {
+    output = execFileSync(
       "ruby",
       [
         "-ryaml",
@@ -31,9 +30,20 @@ function loadWorkflows() {
         ...paths,
       ],
       { cwd: repoRoot, encoding: "utf8" },
-    ),
-  );
-  return new Map(Object.entries(parsed));
+    );
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+    output = execFileSync(
+      "bun",
+      [
+        "-e",
+        'const fs = require("node:fs"); console.log(JSON.stringify(Object.fromEntries(process.argv.slice(1).map((p) => [p, Bun.YAML.parse(fs.readFileSync(p, "utf8"))]))));',
+        ...paths,
+      ],
+      { cwd: repoRoot, encoding: "utf8" },
+    );
+  }
+  return new Map(Object.entries(JSON.parse(output)));
 }
 
 const workflows = loadWorkflows();
@@ -143,134 +153,12 @@ function runningJobs(path, context) {
     .map(([name]) => name);
 }
 
-const NIGHTLY_VERSION = "0.21.8-nightly.20261218.1";
-const NIGHTLY_TAG = nightlyReleaseTag(NIGHTLY_VERSION);
 const ACTIVE_TAG_PUBLISHERS = [
   ".github/workflows/desktop-release.yml",
   ".github/workflows/npm-release.yml",
 ];
 
-test("a per-Nightly v<version> tag starts zero tag-triggered workflows across GitHub Actions", () => {
-  assert.equal(NIGHTLY_TAG, `v${NIGHTLY_VERSION}`);
-  assert.deepEqual(startedWorkflows({ name: "push", tag: NIGHTLY_TAG }), []);
-});
-
-test("publishing or editing a Nightly prerelease deploys nothing", () => {
-  const release = { tag_name: NIGHTLY_TAG, prerelease: true, draft: false };
-  for (const action of ["created", "published", "prereleased", "edited", "released"]) {
-    const started = startedWorkflows({ name: "release", action });
-    for (const path of started) {
-      const jobs = runningJobs(path, {
-        github: { event_name: "release", event: { action, release } },
-      });
-      assert.deepEqual(jobs, [], `${path} runs ${jobs} on a ${action} Nightly prerelease`);
-    }
-  }
-});
-
-test("only the Nightly workflow runs on a schedule, and it stays off until enabled", () => {
-  assert.deepEqual(startedWorkflows({ name: "schedule" }), [".github/workflows/nightly.yml"]);
-  assert.deepEqual(triggersOf(workflows.get(".github/workflows/nightly.yml")).schedule, [
-    { cron: "0 22 * * *" },
-  ]);
-  const github = { event_name: "schedule", ref: "refs/heads/main" };
-  assert.deepEqual(
-    runningJobs(".github/workflows/nightly.yml", { github }).includes("plan"),
-    false,
-  );
-  assert.ok(
-    runningJobs(".github/workflows/nightly.yml", {
-      github,
-      vars: { NIGHTLY_PUBLISH: "true" },
-    }).includes("plan"),
-  );
-  assert.deepEqual(
-    runningJobs(".github/workflows/nightly.yml", {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/feature" },
-    }).includes("plan"),
-    false,
-    "a dispatch from another branch never plans a Nightly",
-  );
-});
-
-test("a manual Nightly defaults dry_run to false", () => {
-  const { inputs } = triggersOf(workflows.get(".github/workflows/nightly.yml")).workflow_dispatch;
-  assert.equal(inputs.dry_run.default, false);
-});
-
-test("Nightly runs desktop and npm lanes in parallel", () => {
-  const github = { event_name: "workflow_dispatch", ref: "refs/heads/main" };
-  const jobsFor = (platforms, publish = "true") =>
-    runningJobs(".github/workflows/nightly.yml", {
-      github,
-      needs: { plan: { outputs: { action: "build", publish, platforms } } },
-    }).filter((job) => job !== "plan");
-
-  assert.deepEqual(jobsFor("macos windows linux npm"), ["desktop", "npm", "publish"]);
-  assert.deepEqual(jobsFor("windows"), ["desktop", "publish"]);
-  assert.deepEqual(jobsFor("npm"), ["npm", "publish"]);
-  // dry_run sets publish=false, skipping every build and publish job.
-  assert.deepEqual(jobsFor("macos windows linux npm", "false"), []);
-
-  // Quiet day (action=skip) runs no build or publish jobs.
-  assert.deepEqual(
-    runningJobs(".github/workflows/nightly.yml", {
-      github,
-      needs: { plan: { outputs: { action: "skip", publish: "true", platforms: "" } } },
-    }).filter((job) => job !== "plan"),
-    [],
-  );
-});
-
-test("Nightly publishes through nightly-publish.mjs without git pushes or workflow_run chaining", () => {
-  const source = readFileSync(new URL(".github/workflows/nightly.yml", repoRoot), "utf8");
-  assert.doesNotMatch(source, /git (push|tag)\b/);
-  assert.doesNotMatch(source, /0\.0\.0-nightly|workflow_run/);
-  assert.match(source, /node scripts\/nightly-publish\.mjs[\s\S]*--version "\$VERSION"/);
-  const dispatched = [...source.matchAll(/run-workflow-and-wait\.sh ([\w.-]+)/g)].map(
-    (match) => match[1],
-  );
-  assert.deepEqual(dispatched.sort(), ["desktop-release.yml", "npm-release.yml"]);
-});
-
-test("a Nightly desktop dispatch builds every platform without creating or finalizing a release", () => {
-  const path = ".github/workflows/desktop-release.yml";
-  const inputs = {
-    tag: NIGHTLY_TAG,
-    checkout_ref: "0123456789abcdef0123456789abcdef01234567",
-    publish: "false",
-    platform: "all",
-    rollout_hours: "18",
-    nightly_version: NIGHTLY_VERSION,
-  };
-  const github = {
-    event_name: "workflow_dispatch",
-    ref: "refs/heads/main",
-    ref_name: "main",
-    event: { inputs },
-  };
-  const needs = { "create-release": { result: "skipped" } };
-  assert.deepEqual(
-    startedWorkflows({ name: "workflow_dispatch", workflow: "desktop-release.yml" }),
-    [path],
-  );
-  assert.deepEqual(runningJobs(path, { github, inputs, needs }), [
-    "publish-macos",
-    "publish-linux",
-    "publish-windows",
-  ]);
-  // Dispatching with publish=true still never creates or finalizes a GitHub release for a Nightly.
-  const publishInputs = { ...inputs, publish: "true" };
-  const publishGithub = { ...github, event: { inputs: publishInputs } };
-  assert.deepEqual(
-    runningJobs(path, { github: publishGithub, inputs: publishInputs, needs }).filter(
-      (job) => job === "create-release" || job === "finalize-rollout",
-    ),
-    [],
-  );
-});
-
-test("a Stable tag starts only the enabled macOS and npm release workflows", () => {
+test("a Stable tag starts only the macOS desktop and npm release workflows", () => {
   const tag = "v0.21.4";
   assert.deepEqual(startedWorkflows({ name: "push", tag }), ACTIVE_TAG_PUBLISHERS);
 
@@ -282,21 +170,12 @@ test("a Stable tag starts only the enabled macOS and npm release workflows", () 
       needs: {
         "create-release": { result: "success" },
         "publish-macos": { result: "success" },
-        "publish-linux": { result: "skipped" },
-        "publish-windows": { result: "skipped" },
-        "finalize-rollout": { result: "success" },
       },
     }),
-    ["create-release", "publish-macos", "finalize-rollout", "update-homebrew-cask"],
+    ["create-release", "publish-macos", "update-homebrew-cask"],
   );
 
-  // Unused release workflows stay manual-only (workflow_dispatch) until re-enabled.
-  for (const workflow of [
-    "deploy-app.yml",
-    "deploy-website.yml",
-    "docker.yml",
-    "release-notes-sync.yml",
-  ]) {
+  for (const workflow of ["docker.yml", "release.yml"]) {
     assert.deepEqual(startedWorkflows({ name: "workflow_dispatch", workflow }), [
       `.github/workflows/${workflow}`,
     ]);
@@ -304,8 +183,7 @@ test("a Stable tag starts only the enabled macOS and npm release workflows", () 
   assert.deepEqual(startedWorkflows({ name: "release", action: "published" }), []);
 });
 
-test("a Beta tag launches no desktop or npm workflows", () => {
-  const tag = "v0.21.4-beta.1";
-  const started = startedWorkflows({ name: "push", tag });
-  assert.deepEqual(started, []);
+test("prerelease tags launch no desktop or npm workflows", () => {
+  assert.deepEqual(startedWorkflows({ name: "push", tag: "v0.21.4-beta.1" }), []);
+  assert.deepEqual(startedWorkflows({ name: "push", tag: "v0.21.8-nightly.20261218.1" }), []);
 });
