@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 // The Nightly release record and the decisions the Nightly workflow makes from
 // it. Each Nightly publishes to its own `v<version>` GitHub prerelease carrying
-// Electron desktop, Android APK, and `nightly.json`.
+// Electron desktop and `nightly.json`.
 // The workflow only moves files; this module decides versions, notes, retry
 // targets, and release pruning.
 import { execFileSync } from "node:child_process";
@@ -24,17 +24,12 @@ export const RELEASES_JQ_FILTER =
   "[.[] | {id, tag_name, draft, prerelease, html_url, assets: [.assets[] | {name, state}]}]";
 export const REQUIRED_DESKTOP_PLATFORMS = ["macos", "windows", "linux"];
 export const CORE_NIGHTLY_PLATFORMS = ["macos", "windows", "linux", "npm"];
-export const MOBILE_NIGHTLY_PLATFORMS = ["android", "ios"];
-export const NIGHTLY_PLATFORMS = [...CORE_NIGHTLY_PLATFORMS, ...MOBILE_NIGHTLY_PLATFORMS];
+export const NIGHTLY_PLATFORMS = [...CORE_NIGHTLY_PLATFORMS];
 export const DESKTOP_PLATFORM_ARTIFACTS = {
   macos: ["desktop-macos-arm64", "desktop-macos-x64"],
   windows: ["desktop-windows"],
   linux: ["desktop-linux"],
 };
-export const ANDROID_PLATFORM_ARTIFACTS = {
-  android: ["android-nightly-apk"],
-};
-export const TESTFLIGHT_CHANGELOG_MAX_LENGTH = 4000;
 
 const STATE_SCHEMA_VERSION = 1;
 const PULL_REQUEST_SUBJECT = /^(?<title>.+?) \(#(?<number>\d+)\)$/;
@@ -219,9 +214,7 @@ export function planNightly({ state, git, source, stable, now, existingTags = []
 
 /**
  * Rebuilds a recorded Nightly from its recorded commit, for the platforms that
- * are neither published nor already staged on its draft release. Pending
- * platforms (e.g. TestFlight builds awaiting Apple review) count as zero
- * exposure and remain eligible on retry.
+ * are neither published nor already staged on its draft release.
  */
 export function retryNightly(state, version, { existingReleaseTags } = {}) {
   const entry = findNightly(state, version);
@@ -293,27 +286,6 @@ export function findReusableDesktopRun({ version, platforms, listRuns, listRunAr
   });
 }
 
-/**
- * Finds the newest `android-apk-release.yml` run for `version` that still has
- * a non-expired `android-nightly-apk` artifact.
- */
-export function findReusableAndroidRun({
-  version,
-  platforms = ["android"],
-  listRuns,
-  listRunArtifacts,
-}) {
-  const requiredArtifacts = platforms
-    .filter((platform) => platform in ANDROID_PLATFORM_ARTIFACTS)
-    .flatMap((platform) => ANDROID_PLATFORM_ARTIFACTS[platform]);
-  return findReusableRun({
-    expectedTitle: `Android Nightly ${version}`,
-    requiredArtifacts,
-    listRuns,
-    listRunArtifacts,
-  });
-}
-
 // ---------------------------------------------------------------------------
 // Platform availability
 // ---------------------------------------------------------------------------
@@ -324,21 +296,9 @@ export function platformHead(state, platform) {
   return state.nightlies.find((nightly) => nightly.platforms[platform]) ?? null;
 }
 
-function omitPendingPlatform(nightly, platform) {
-  if (!nightly.pendingPlatforms || !(platform in nightly.pendingPlatforms)) {
-    return nightly;
-  }
-  const { [platform]: _removed, ...remaining } = nightly.pendingPlatforms;
-  if (Object.keys(remaining).length === 0) {
-    const { pendingPlatforms: _dropped, ...withoutPending } = nightly;
-    return withoutPending;
-  }
-  return { ...nightly, pendingPlatforms: remaining };
-}
-
 /**
  * Records that `version` became available on `platform` and says whether it is
- * the newest build on that platform. Clears any matching `pendingPlatforms` entry.
+ * the newest build on that platform.
  */
 export function recordAvailability(state, { version, platform, at, metadata = null }) {
   assertPlatform(platform);
@@ -350,12 +310,11 @@ export function recordAvailability(state, { version, platform, at, metadata = nu
     if (nightly !== entry) {
       return nightly;
     }
-    const cleaned = omitPendingPlatform(nightly, platform);
     return {
-      ...cleaned,
+      ...nightly,
       platforms: {
-        ...cleaned.platforms,
-        [platform]: cleaned.platforms[platform] ?? record,
+        ...nightly.platforms,
+        [platform]: nightly.platforms[platform] ?? record,
       },
     };
   });
@@ -412,232 +371,9 @@ export function markReleasePublished(state, { version, at, platforms }) {
   return { state: { ...state, nightlies } };
 }
 
-/**
- * Records a submitted-but-not-yet-available platform (e.g. TestFlight build
- * awaiting Beta App Review). Pending entries count as zero exposure everywhere
- * (`isPublished`, `platformHead`, `retryNightly`, website).
- */
-export function recordPendingPlatform(state, { version, platform, details }) {
-  assertPlatform(platform);
-  const entry = findNightly(state, version);
-  if (entry.platforms[platform]) {
-    return { state };
-  }
-  const nightlies = state.nightlies.map((nightly) =>
-    nightly === entry
-      ? {
-          ...nightly,
-          pendingPlatforms: {
-            ...nightly.pendingPlatforms,
-            [platform]: details,
-          },
-        }
-      : nightly,
-  );
-  return { state: { ...state, nightlies } };
-}
-
-/** Whether any recorded Nightly has a pending iOS TestFlight build awaiting approval backfill. */
-export function hasPendingIosBuilds(state) {
-  return state.nightlies.some((nightly) =>
-    Boolean(nightly.pendingPlatforms?.ios && !nightly.platforms.ios),
-  );
-}
-
-/**
- * Reconciles recorded `pendingPlatforms.ios` entries against App Store Connect:
- * promotes build numbers in `approvedBuilds` into `platforms.ios` and clears
- * rejected/expired build numbers in `terminalBuilds` so stale pending entries
- * do not trigger endless quiet-day checks.
- */
-export function backfillApprovedIosBuilds(state, { approvedBuilds, terminalBuilds = [], at }) {
-  const approvedSet = new Set(
-    (approvedBuilds ?? []).map((value) => String(value).trim()).filter(Boolean),
-  );
-  const terminalSet = new Set(
-    (terminalBuilds ?? []).map((value) => String(value).trim()).filter(Boolean),
-  );
-  if (approvedSet.size === 0 && terminalSet.size === 0) {
-    return { state, backfilledVersions: [], clearedVersions: [] };
-  }
-
-  let current = state;
-  const backfilledVersions = [];
-  const clearedVersions = [];
-  for (const nightly of state.nightlies) {
-    const pending = nightly.pendingPlatforms?.ios;
-    if (!pending || nightly.platforms.ios) {
-      continue;
-    }
-    const buildNumber = String(pending.buildNumber);
-    if (approvedSet.has(buildNumber)) {
-      current = recordAvailability(current, {
-        version: nightly.version,
-        platform: "ios",
-        at,
-        metadata: {
-          appVersion: pending.appVersion,
-          buildNumber,
-        },
-      }).state;
-      backfilledVersions.push(nightly.version);
-    } else if (terminalSet.has(buildNumber)) {
-      current = {
-        ...current,
-        nightlies: current.nightlies.map((candidate) =>
-          candidate.version === nightly.version ? omitPendingPlatform(candidate, "ios") : candidate,
-        ),
-      };
-      clearedVersions.push(nightly.version);
-    }
-  }
-  return { state: current, backfilledVersions, clearedVersions };
-}
-
-function parseJsonOrNull(text) {
-  if (typeof text !== "string" || !text.trim()) {
-    return null;
-  }
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
-
-function collectUniqueBuildNumbers(results, field) {
-  const values = new Set();
-  for (const source of results) {
-    for (const build of source?.[field] ?? []) {
-      const text = String(build).trim();
-      if (text) {
-        values.add(text);
-      }
-    }
-  }
-  return [...values];
-}
-
-function toBuildStatusResult(result, approvedBuilds, terminalBuilds) {
-  if (!result?.build_number) {
-    return null;
-  }
-  if (result.status !== "available" && result.status !== "pending_review") {
-    return null;
-  }
-  return {
-    status: result.status,
-    appVersion: result.app_version || "0.999.0",
-    buildNumber: String(result.build_number),
-    approvedBuilds,
-    ...(terminalBuilds.length > 0 ? { terminalBuilds } : {}),
-  };
-}
-
-function isSkippedPendingReviewCheck(checkResult) {
-  if (!checkResult) {
-    return false;
-  }
-  if (checkResult.status === "skipped_pending_review") {
-    return true;
-  }
-  return checkResult.status === undefined && checkResult.should_build === false;
-}
-
-function isReadyCheck(checkResult) {
-  return checkResult?.status === "ready" || checkResult?.status === "ready_to_distribute";
-}
-
-/**
- * Extracts structured iOS Nightly workflow status and approved/terminal build
- * backfill lists from `eas workflow:run nightly-ios.yml --non-interactive --wait --json`.
- */
-export function parseEasIosWorkflowResult(rawOutput) {
-  const parsed = parseJsonOrNull(String(rawOutput ?? ""));
-  if (!parsed) {
-    return { status: "failed", approvedBuilds: [] };
-  }
-
-  const jobs = Array.isArray(parsed.jobs) ? parsed.jobs : [];
-  const jobResult = (key) =>
-    parseJsonOrNull(jobs.find((job) => job?.key === key)?.outputs?.result_json);
-  const checkResult = jobResult("check_review");
-  const verifyResult = jobResult("verify_beta_state");
-  const approvedBuilds = collectUniqueBuildNumbers([checkResult, verifyResult], "approved_builds");
-  const terminalBuilds = collectUniqueBuildNumbers([checkResult, verifyResult], "terminal_builds");
-  const extra = terminalBuilds.length > 0 ? { terminalBuilds } : {};
-
-  const direct =
-    toBuildStatusResult(verifyResult, approvedBuilds, terminalBuilds) ??
-    toBuildStatusResult(checkResult, approvedBuilds, terminalBuilds);
-  if (direct) {
-    return direct;
-  }
-
-  if (isSkippedPendingReviewCheck(checkResult)) {
-    return {
-      status: "skipped_pending_review",
-      appVersion: checkResult.app_version || "0.999.0",
-      approvedBuilds,
-      ...extra,
-    };
-  }
-
-  const anyJobFailed = jobs.some((job) => job?.status === "FAILURE" || job?.status === "CANCELED");
-  if (isReadyCheck(checkResult) && !anyJobFailed) {
-    return {
-      status: "checked",
-      appVersion: checkResult.app_version || "0.999.0",
-      approvedBuilds,
-      ...extra,
-    };
-  }
-
-  return { status: "failed", approvedBuilds, ...extra };
-}
-
 // ---------------------------------------------------------------------------
-// Release body & TestFlight changelog
+// Release body
 // ---------------------------------------------------------------------------
-
-const TESTFLIGHT_JOIN_URL = "https://testflight.apple.com/join/Y5HpSQjJ";
-
-/**
- * Deterministic plain-text TestFlight "What to Test" changelog for a planned
- * Nightly, capped to `maxLength` (Apple's 4,000-character limit) and starting
- * with `Nightly <version> (<short-sha>)`.
- */
-export function renderTestFlightChangelog(
-  state,
-  { version, maxLength = TESTFLIGHT_CHANGELOG_MAX_LENGTH },
-) {
-  const entry = findNightly(state, version);
-  const shortSha = entry.commit.slice(0, 7);
-  const formatPlainPullRequests = (pullRequests) =>
-    pullRequests.length === 0
-      ? "No pull requests."
-      : pullRequests.map((pr) => `- ${pr.title} (#${pr.number})`).join("\n");
-
-  const lines = [`Nightly ${entry.version} (${shortSha})`];
-  if (entry.notes.sinceNightly !== null && entry.previous) {
-    lines.push(
-      "",
-      `Since last Nightly (${entry.previous.version}):`,
-      formatPlainPullRequests(entry.notes.sinceNightly),
-    );
-  }
-  lines.push(
-    "",
-    `Since Stable (${entry.stable.version}):`,
-    formatPlainPullRequests(entry.notes.sinceStable),
-  );
-
-  const text = lines.join("\n");
-  if (text.length <= maxLength) {
-    return text;
-  }
-  return `${text.slice(0, Math.max(0, maxLength - 3)).trimEnd()}...`;
-}
 
 function formatPullRequest(pullRequest, repository) {
   const link = `[#${pullRequest.number}](https://github.com/${repository}/pull/${pullRequest.number})`;
@@ -683,10 +419,9 @@ export function renderNightlyNotes(state, { repository, version }) {
     "",
     "## Downloads",
     "",
-    "Desktop installers and the Android APK are in **Assets** below.",
+    "Desktop installers are in **Assets** below.",
     "",
-    `- **iOS:** [TestFlight](${TESTFLIGHT_JOIN_URL})`,
-    "- **CLI:** `npm install -g @getpaseo/cli@nightly`",
+    "- **CLI:** `npm install -g @chof64/concurrent-cli@nightly`",
   ];
 
   lines.push("", "## Changes");
@@ -855,13 +590,13 @@ export function findReleaseByTag(releases, tag) {
   return releases.find((release) => release.draft === true && release.tag_name === tag) ?? null;
 }
 
-const GITHUB_HOSTED_PLATFORMS = new Set([...REQUIRED_DESKTOP_PLATFORMS, "android"]);
+const GITHUB_HOSTED_PLATFORMS = new Set(REQUIRED_DESKTOP_PLATFORMS);
 
 /**
  * Reconciles `nightly.json` against live GitHub release draft status so a
  * failed draft promotion can never leave an unpublished draft marked published
  * or expose draft GitHub-hosted assets as tester-available (preserving
- * independent npm and iOS availability).
+ * independent npm availability).
  * Accepts either release objects (`{ draft, tag_name }`) or draft tag strings.
  */
 export function reconcileDraftReleases(state, releasesOrDraftTags) {
@@ -971,15 +706,11 @@ function runPlanCommand(options) {
   });
   writeFileSync(statePath, serializeNightlyState(plan.state));
   if (plan.action === "skip") {
-    const outputs = {
+    writeOutputs({
       action: "skip",
       reason: plan.reason,
       target_version: plan.targetVersion ?? "",
-    };
-    if (hasPendingIosBuilds(plan.state)) {
-      outputs.has_pending_ios = "true";
-    }
-    writeOutputs(outputs);
+    });
     return;
   }
   writeOutputs({
@@ -1029,25 +760,6 @@ const CLI_COMMANDS = {
     if (runId !== null) {
       process.stdout.write(`${runId}\n`);
     }
-  },
-  "find-android-run": (options) => {
-    const runId = findReusableAndroidRun({
-      version: requireOption(options, "version"),
-      ...createGhRunLookup(requireOption(options, "repository"), "android-apk-release.yml"),
-    });
-    if (runId !== null) {
-      process.stdout.write(`${runId}\n`);
-    }
-  },
-  "testflight-changelog": (options) => {
-    const text = renderTestFlightChangelog(readState(requireOption(options, "state")), {
-      version: requireOption(options, "version"),
-    });
-    process.stdout.write(`${text}\n`);
-  },
-  "parse-ios-result": (options) => {
-    const raw = readFileSync(requireOption(options, "file"), "utf8");
-    process.stdout.write(`${JSON.stringify(parseEasIosWorkflowResult(raw))}\n`);
   },
   notes: (options) => {
     process.stdout.write(

@@ -107,7 +107,6 @@
   "ignoreBinaries": [
     "expo-module",
     "xed",
-    "eas",
     "playwright",
     "wrangler",
     "powershell",

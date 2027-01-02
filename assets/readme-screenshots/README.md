@@ -1,3 +1,5 @@
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
 # README screenshots
 
 The images in the repository README and `packages/website/public/hero-mockup.png`, the picture on the website's comparison pages, made from captures of the Mac app and the iOS app. The demo tells the story of the paseo.sh homepage: the homepage is ready to ship, and an agent starts three more agents on two machines.
@@ -26,7 +28,7 @@ Use the default theme. System resolves to Pure Black on a dark device. If the Ma
    npx tsx assets/readme-screenshots/demo/stage.mts
    ```
 
-   It starts three daemons on ports 7801 to 7803 and the website's dev server on port 3000. The projects are local clones, and pull requests and usage are sample data. The hosts and scripted agents come from [store screenshots](../store-screenshots/README.md).
+   It starts three daemons on ports 7801 to 7803 and the website's dev server on port 3000. The projects are local clones, and pull requests and usage are sample data. The staged host and scripted agent helpers live alongside `stage.mts` in `assets/readme-screenshots/demo/`.
 
 2. Open a packaged Mac app with its own `--user-data-dir` and a `--remote-debugging-port`. Turn off its built-in daemon and add the three hosts. Group the sidebar by status and open "Paseo homepage".
 
@@ -34,7 +36,7 @@ Use the default theme. System resolves to Pure Black on a dark device. If the Ma
    - **Terminals on a 1x display** draw at double size, because xterm reads the display's real pixel size. Before the page loads, make `ResizeObserver.observe` throw for the `device-pixel-content-box` option, and xterm falls back to the emulated scale.
    - **The browser pane** is a separate page, and the window capture leaves it black. Capture that page at device scale 2 and paste it into the window capture at the pane's position.
 
-4. Capture the phone with the dev client, as described in [store screenshots](../store-screenshots/README.md#recapture), at `--pixel-density 3`. Run Metro in development mode, because the dev client's Tools button and error toasts can be dismissed there.
+4. Capture the compact mobile viewport if refreshing `iphone.png`.
 
 5. Capture the Mac terminals before the phone terminal. A terminal takes the size of the client that opened it last, so run its commands again after you switch. Vitest prints the checkout path at the top of a run; use `--reporter=verbose` on the phone so the path scrolls off.
 

@@ -1,10 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { getFdroidVersionCodes as defaultGetFdroidVersionCodes } from "../packages/app/native-release-version.js";
 import { parseChangelogEntries } from "./changelog-utils.mjs";
 import { isMainModule } from "./is-main-module.mjs";
 import {
@@ -189,12 +188,11 @@ export function reconcileRelease(options, deps = {}) {
   const readRefFile =
     deps.readRefFile ?? ((target, filePath) => defaultReadRefFile(target, filePath, cwd));
   const runNpm = deps.runNpm ?? ((args) => defaultRunNpm(args, cwd));
-  const getFdroidVersionCodes = deps.getFdroidVersionCodes ?? defaultGetFdroidVersionCodes;
 
   verifyRef(ref);
 
   const version = tag ? tag.slice(1) : JSON.parse(readRefFile(ref, "package.json")).version;
-  const parsed = parseReleaseVersion(version);
+  parseReleaseVersion(version);
 
   for (const changelogFile of ["CHANGELOG.md"]) {
     const targetPath = path.join(cwd, changelogFile);
@@ -202,25 +200,6 @@ export function reconcileRelease(options, deps = {}) {
     const refContent = readRefFile(ref, changelogFile);
     const merged = mergeChangelogEntry(mainContent, refContent, version);
     writeFileSync(targetPath, merged);
-  }
-
-  const fdroidFiles = [];
-  if (!parsed.isPrerelease) {
-    for (const { versionCode } of getFdroidVersionCodes(version)) {
-      const relativePath = path.join(
-        "fastlane",
-        "metadata",
-        "android",
-        "en-US",
-        "changelogs",
-        `${versionCode}.txt`,
-      );
-      const content = readRefFile(ref, relativePath.replaceAll("\\", "/"));
-      const destination = path.join(cwd, relativePath);
-      mkdirSync(path.dirname(destination), { recursive: true });
-      writeFileSync(destination, content);
-      fdroidFiles.push(relativePath);
-    }
   }
 
   const rootPackagePath = path.join(cwd, "package.json");
@@ -247,7 +226,7 @@ export function reconcileRelease(options, deps = {}) {
     console.log(`Kept main version at ${currentMainVersion} (newer than or equal to ${version}).`);
   }
 
-  return { ref, version, versionUpdated, fdroidFiles };
+  return { ref, version, versionUpdated };
 }
 
 if (isMainModule(import.meta.url)) {

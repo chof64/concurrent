@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 // Stages the demo hosts the README screenshots come from.
 //
 //   npx tsx assets/readme-screenshots/demo/stage.mts
@@ -12,8 +12,8 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
-import { startDemoHost } from "../../store-screenshots/demo/demo-host.mjs";
-import type { ScriptStep } from "../../store-screenshots/demo/scripted-agents.mjs";
+import { startDemoHost } from "./demo-host.mjs";
+import type { ScriptStep } from "./scripted-agents.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");

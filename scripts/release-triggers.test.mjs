@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-// Replays the GitHub events a Nightly produces through every GitHub Actions and
-// EAS workflow trigger, and checks the same filters still start a Stable
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
+// Replays the GitHub events a Nightly produces through every GitHub Actions
+// workflow trigger, and checks the same filters still start a Stable
 // release. Workflows are parsed with Ruby's Psych, so CI runs this without
 // `npm ci`, next to the other release contract tests.
 import assert from "node:assert/strict";
@@ -12,7 +12,7 @@ import { runInNewContext } from "node:vm";
 import { nightlyReleaseTag } from "./nightly-release.mjs";
 
 const repoRoot = new URL("../", import.meta.url);
-const WORKFLOW_DIRECTORIES = [".github/workflows", "packages/app/.eas/workflows"];
+const WORKFLOW_DIRECTORIES = [".github/workflows"];
 
 function loadWorkflows() {
   const paths = WORKFLOW_DIRECTORIES.flatMap((directory) =>
@@ -148,10 +148,9 @@ const NIGHTLY_TAG = nightlyReleaseTag(NIGHTLY_VERSION);
 const ACTIVE_TAG_PUBLISHERS = [
   ".github/workflows/desktop-release.yml",
   ".github/workflows/npm-release.yml",
-  "packages/app/.eas/workflows/release-mobile.yml",
 ];
 
-test("a per-Nightly v<version> tag starts zero tag-triggered workflows across GitHub Actions and EAS", () => {
+test("a per-Nightly v<version> tag starts zero tag-triggered workflows across GitHub Actions", () => {
   assert.equal(NIGHTLY_TAG, `v${NIGHTLY_VERSION}`);
   assert.deepEqual(startedWorkflows({ name: "push", tag: NIGHTLY_TAG }), []);
 });
@@ -199,7 +198,7 @@ test("a manual Nightly defaults dry_run to false", () => {
   assert.equal(inputs.dry_run.default, false);
 });
 
-test("Nightly runs desktop, npm, and mobile lanes in parallel", () => {
+test("Nightly runs desktop and npm lanes in parallel", () => {
   const github = { event_name: "workflow_dispatch", ref: "refs/heads/main" };
   const jobsFor = (platforms, publish = "true") =>
     runningJobs(".github/workflows/nightly.yml", {
@@ -207,39 +206,20 @@ test("Nightly runs desktop, npm, and mobile lanes in parallel", () => {
       needs: { plan: { outputs: { action: "build", publish, platforms } } },
     }).filter((job) => job !== "plan");
 
-  assert.deepEqual(jobsFor("macos windows linux npm android ios"), [
-    "desktop",
-    "npm",
-    "android",
-    "ios",
-    "publish",
-  ]);
   assert.deepEqual(jobsFor("macos windows linux npm"), ["desktop", "npm", "publish"]);
   assert.deepEqual(jobsFor("windows"), ["desktop", "publish"]);
   assert.deepEqual(jobsFor("npm"), ["npm", "publish"]);
-  assert.deepEqual(jobsFor("android"), ["android", "publish"]);
-  assert.deepEqual(jobsFor("ios"), ["ios", "publish"]);
   // dry_run sets publish=false, skipping every build and publish job.
-  assert.deepEqual(jobsFor("macos windows linux npm android ios", "false"), []);
+  assert.deepEqual(jobsFor("macos windows linux npm", "false"), []);
 
-  // Quiet day (action=skip) still runs iOS approval check + publish when a pending iOS build exists.
-  const skipJobs = (hasPendingIos, publish = "true") =>
+  // Quiet day (action=skip) runs no build or publish jobs.
+  assert.deepEqual(
     runningJobs(".github/workflows/nightly.yml", {
       github,
-      needs: {
-        plan: {
-          outputs: {
-            action: "skip",
-            publish,
-            platforms: "",
-            ...(hasPendingIos ? { has_pending_ios: "true" } : {}),
-          },
-        },
-      },
-    }).filter((job) => job !== "plan");
-  assert.deepEqual(skipJobs(false), []);
-  assert.deepEqual(skipJobs(true), ["ios", "publish"]);
-  assert.deepEqual(skipJobs(true, "false"), []);
+      needs: { plan: { outputs: { action: "skip", publish: "true", platforms: "" } } },
+    }).filter((job) => job !== "plan"),
+    [],
+  );
 });
 
 test("Nightly publishes through nightly-publish.mjs without git pushes or workflow_run chaining", () => {
@@ -250,133 +230,7 @@ test("Nightly publishes through nightly-publish.mjs without git pushes or workfl
   const dispatched = [...source.matchAll(/run-workflow-and-wait\.sh ([\w.-]+)/g)].map(
     (match) => match[1],
   );
-  assert.deepEqual(dispatched.sort(), [
-    "android-apk-release.yml",
-    "desktop-release.yml",
-    "npm-release.yml",
-  ]);
-  // ios job installs node_modules before invoking `eas workflow:run` (which loads app.config.js locally).
-  const iosJobSource = source.slice(source.indexOf("\n  ios:\n"), source.indexOf("\n  publish:\n"));
-  assert.match(iosJobSource, /scripts\/npm-retry\.mjs ci --ignore-scripts/);
-  assert.ok(
-    iosJobSource.indexOf("scripts/npm-retry.mjs ci --ignore-scripts") <
-      iosJobSource.indexOf("npx eas workflow:run"),
-  );
-});
-
-test("nightly-ios.yml is workflow_dispatch-only and distributes to the Concurrent Beta TestFlight group", () => {
-  const path = "packages/app/.eas/workflows/nightly-ios.yml";
-  const workflow = workflows.get(path);
-  assert.deepEqual(Object.keys(triggersOf(workflow)), ["workflow_dispatch"]);
-  assert.deepEqual(workflow.jobs.distribute_ios.params.external_groups, ["Concurrent Beta"]);
-  assert.equal(workflow.jobs.distribute_ios.params.wait_processing_timeout_seconds, 3600);
-  for (const tag of ["v0.21.4", "v0.21.4-beta.1", NIGHTLY_TAG]) {
-    assert.ok(!startedWorkflows({ name: "push", tag }).includes(path), tag);
-  }
-  assert.deepEqual(startedWorkflows({ name: "workflow_dispatch", workflow: "nightly-ios.yml" }), [
-    path,
-  ]);
-
-  // Fresh build path runs build_ios -> distribute_ios -> verify_beta_state (skipping distribute_existing_ios).
-  const freshCheck = { status: "ready", target_build_number: "2026121801" };
-  assert.deepEqual(
-    runningJobs(path, {
-      inputs: { check_only: false },
-      needs: { check_review: { outputs: freshCheck } },
-      after: {
-        check_review: { status: "success", outputs: freshCheck },
-        build_ios: { status: "success", outputs: { app_build_version: "2026121801" } },
-        distribute_ios: { status: "success", outputs: {} },
-        distribute_existing_ios: { status: "skipped", outputs: {} },
-      },
-    }),
-    ["check_review", "build_ios", "distribute_ios", "verify_beta_state"],
-  );
-
-  // Idempotent retry when build already exists on ASC skips build_ios/distribute_ios and runs distribute_existing_ios -> verify_beta_state.
-  const resumeCheck = {
-    status: "ready_to_distribute",
-    target_build_number: "2026121801",
-  };
-  assert.deepEqual(
-    runningJobs(path, {
-      inputs: { check_only: false },
-      needs: { check_review: { outputs: resumeCheck } },
-      after: {
-        check_review: { status: "success", outputs: resumeCheck },
-        build_ios: { status: "skipped", outputs: {} },
-        distribute_ios: { status: "skipped", outputs: {} },
-        distribute_existing_ios: { status: "success", outputs: {} },
-      },
-    }),
-    ["check_review", "distribute_existing_ios", "verify_beta_state"],
-  );
-
-  // Failed distribution never runs verify_beta_state.
-  assert.deepEqual(
-    runningJobs(path, {
-      inputs: { check_only: false },
-      needs: { check_review: { outputs: resumeCheck } },
-      after: {
-        check_review: { status: "success", outputs: resumeCheck },
-        build_ios: { status: "skipped", outputs: {} },
-        distribute_ios: { status: "skipped", outputs: {} },
-        distribute_existing_ios: { status: "failure", outputs: {} },
-      },
-    }),
-    ["check_review", "distribute_existing_ios"],
-  );
-
-  // check_only runs only check_review even if check_review reports ready_to_distribute.
-  assert.deepEqual(
-    runningJobs(path, {
-      inputs: { check_only: true },
-      needs: { check_review: { outputs: resumeCheck } },
-      after: {
-        check_review: { status: "success", outputs: resumeCheck },
-        build_ios: { status: "skipped", outputs: {} },
-        distribute_ios: { status: "skipped", outputs: {} },
-        distribute_existing_ios: { status: "skipped", outputs: {} },
-      },
-    }),
-    ["check_review"],
-  );
-});
-
-test("a Nightly Android APK dispatch skips ensure-release and builds only the APK artifact", () => {
-  const path = ".github/workflows/android-apk-release.yml";
-  const inputs = {
-    tag: NIGHTLY_TAG,
-    checkout_ref: "0123456789abcdef0123456789abcdef01234567",
-    nightly_version: NIGHTLY_VERSION,
-  };
-  const github = {
-    event_name: "workflow_dispatch",
-    ref: "refs/heads/main",
-    ref_name: "main",
-    event: { inputs },
-  };
-  const needs = { "ensure-release": { result: "skipped" } };
-  assert.deepEqual(
-    startedWorkflows({ name: "workflow_dispatch", workflow: "android-apk-release.yml" }),
-    [path],
-  );
-  assert.deepEqual(runningJobs(path, { github, inputs, needs }), ["publish-android-apk"]);
-
-  // Tag-triggered Stable Android APK still runs both ensure-release and publish-android-apk.
-  const stableGithub = {
-    event_name: "push",
-    ref: "refs/tags/v0.21.4",
-    ref_name: "v0.21.4",
-    event: {},
-  };
-  assert.deepEqual(
-    runningJobs(path, {
-      github: stableGithub,
-      needs: { "ensure-release": { result: "success" } },
-    }),
-    ["ensure-release", "publish-android-apk"],
-  );
+  assert.deepEqual(dispatched.sort(), ["desktop-release.yml", "npm-release.yml"]);
 });
 
 test("a Nightly desktop dispatch builds every platform without creating or finalizing a release", () => {
@@ -438,7 +292,6 @@ test("a Stable tag starts only the enabled macOS and npm release workflows", () 
 
   // Unused release workflows stay manual-only (workflow_dispatch) until re-enabled.
   for (const workflow of [
-    "android-apk-release.yml",
     "deploy-app.yml",
     "deploy-website.yml",
     "docker.yml",
@@ -451,8 +304,7 @@ test("a Stable tag starts only the enabled macOS and npm release workflows", () 
   assert.deepEqual(startedWorkflows({ name: "release", action: "published" }), []);
 });
 
-test("release-ios-beta.yml is retired and a Beta tag launches no desktop, npm, or EAS workflows", () => {
-  assert.equal(workflows.has("packages/app/.eas/workflows/release-ios-beta.yml"), false);
+test("a Beta tag launches no desktop or npm workflows", () => {
   const tag = "v0.21.4-beta.1";
   const started = startedWorkflows({ name: "push", tag });
   assert.deepEqual(started, []);

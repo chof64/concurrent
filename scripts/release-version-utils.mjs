@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 const versionPattern =
   /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:-(?<prerelease>[0-9A-Za-z.-]+))?$/;
 const sourceTagPattern =
-  /^(?:(?:desktop(?:-(?:windows|linux|macos))?|android)-)?v(?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
+  /^(?:desktop(?:-(?:windows|linux|macos))?-)?v(?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
 
 function assertInteger(value, label) {
   if (!Number.isInteger(value) || value < 0) {
@@ -157,7 +158,7 @@ export function normalizeReleaseTag(rawTag) {
   const match = trimmed.match(sourceTagPattern);
   if (!match?.groups?.version) {
     throw new Error(
-      `Unsupported release tag "${rawTag}". Expected vX.Y.Z, vX.Y.Z-beta.N, desktop-v..., or android-v...`,
+      `Unsupported release tag "${rawTag}". Expected vX.Y.Z, vX.Y.Z-beta.N, or desktop-v...`,
     );
   }
   return `v${match.groups.version}`;
@@ -207,7 +208,7 @@ export function isNightlyReleaseTag(tag) {
 }
 
 /**
- * Release metadata for a desktop or Android build of a Nightly, in the exact
+ * Release metadata for a desktop build of a Nightly, in the exact
  * shape `getReleaseInfoFromSourceTag` gives a tagged release. Each Nightly
  * publishes to its own `v<version>` GitHub prerelease on the `nightly` channel.
  */
