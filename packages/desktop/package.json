@@ -1,6 +1,6 @@
 {
   "name": "@chof64/concurrent-desktop",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Concurrent desktop app (Electron wrapper)",
   "homepage": "https://github.com/chof64/concurrent#readme",
