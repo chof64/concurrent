@@ -48,7 +48,6 @@ const STANDARD_MARK_SCALE = (STANDARD_MARK_INK_ON_TILE * TILE) / MARK_INK;
 
 // Small optical size (<= 32px desktop slots and 48px/16px favicons): fills the full 528/700
 // canonical footprint (~75.4%) so the 3x3 dots and gaps remain distinct at small pixel sizes.
-const SMALL_MARK_INK_ON_TILE = MARK_INK / TILE;
 const SMALL_MARK_SCALE = 1;
 
 // Android adaptive icons use a 108dp canvas with a 72dp visible viewport and a 66dp circular safe

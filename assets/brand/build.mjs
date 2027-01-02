@@ -12,7 +12,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import opentype from "opentype.js";
+import { parse } from "opentype.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const marksDir = path.join(root, "marks");
@@ -161,7 +161,7 @@ function build() {
   mkdirSync(lockupsDir, { recursive: true });
 
   const fontBytes = readFileSync(fontPath);
-  const font = opentype.parse(
+  const font = parse(
     fontBytes.buffer.slice(fontBytes.byteOffset, fontBytes.byteOffset + fontBytes.byteLength),
   );
 
