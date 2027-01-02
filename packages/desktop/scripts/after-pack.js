@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
