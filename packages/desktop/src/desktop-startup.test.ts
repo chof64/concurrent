@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -151,7 +152,7 @@ describe("desktop startup", () => {
     const forbidden = [...graph.inputs, ...graph.externals]
       .map((entry) => entry.replaceAll("\\", "/"))
       .filter((input) =>
-        /(?:^zod(?:\/|$)|node_modules\/zod\/|node_modules\/electron-updater\/|persisted-config\.[jt]s$|packages\/server\/(?:dist|src)\/server\/daemon-instance\.[jt]s$|daemon-control\.[jt]s$|@getpaseo\/server\/daemon-control|packages\/client\/|@getpaseo\/client\/|packages\/protocol\/.*\/messages\.[jt]s$|tunnel-transport\.[jt]s$)/.test(
+        /(?:^zod(?:\/|$)|node_modules\/zod\/|node_modules\/electron-updater\/|persisted-config\.[jt]s$|packages\/server\/(?:dist|src)\/server\/daemon-instance\.[jt]s$|daemon-control\.[jt]s$|@chof64\/concurrent-server\/daemon-control|packages\/client\/|@chof64\/concurrent-client\/|packages\/protocol\/.*\/messages\.[jt]s$|tunnel-transport\.[jt]s$)/.test(
           input,
         ),
       );

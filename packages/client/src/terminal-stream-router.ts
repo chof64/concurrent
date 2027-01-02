@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   TerminalStreamOpcode,
   parseTerminalReplayMetadata,
   type TerminalStreamFrame,
-} from "@getpaseo/protocol/binary-frames/terminal-wire";
+} from "@chof64/concurrent-protocol/binary-frames/terminal-wire";
 
 export type TerminalReplayEvent =
   | { type: "begin"; rows?: number; cols?: number; retainedHistoryLines?: number }

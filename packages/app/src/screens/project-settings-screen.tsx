@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -15,8 +15,8 @@ import type {
   PaseoConfigRaw,
   PaseoConfigRevision,
   ProjectConfigRpcError,
-} from "@getpaseo/protocol/messages";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

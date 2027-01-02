@@ -1,5 +1,6 @@
-import { DaemonRpcError } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonRpcError } from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { isLoopbackEndpoint } from "@/hosts/connection-display";
 import type { HostConnection } from "@/types/host-connection";
 import { isDaemonConnectionLostError } from "@/utils/daemon-connection-error";

@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { resolveAgentAttentionTitle } from "@getpaseo/protocol/agent-attention-notification";
-import type { NotificationKind } from "@getpaseo/protocol/notification-preferences";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { resolveAgentAttentionTitle } from "@chof64/concurrent-protocol/agent-attention-notification";
+import type { NotificationKind } from "@chof64/concurrent-protocol/notification-preferences";
 
 import { terminalAttentionTitle } from "../terminal-attention.js";
 import type { PushPayload } from "./push-service.js";

@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import * as fs from "node:fs/promises";
 import { setImmediate } from "node:timers/promises";
 import path from "node:path";
-import { parseLocalImagePath } from "@getpaseo/protocol/path-utils";
+import { parseLocalImagePath } from "@chof64/concurrent-protocol/path-utils";
 
 import {
   PROVIDER_IMAGE_FILE_NAME,

@@ -1,4 +1,5 @@
-import type { WorkspaceRecoveryState as AuthoritativeWorkspaceRecoveryState } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceRecoveryState as AuthoritativeWorkspaceRecoveryState } from "@chof64/concurrent-protocol/messages";
 
 type AuthoritativeRecoverableWorkspace = Extract<
   AuthoritativeWorkspaceRecoveryState,

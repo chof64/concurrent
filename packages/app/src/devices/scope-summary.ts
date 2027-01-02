@@ -1,4 +1,5 @@
-import { DAEMON_PERMISSIONS, type DaemonPermission } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DAEMON_PERMISSIONS, type DaemonPermission } from "@chof64/concurrent-protocol/messages";
 
 const READ_ONLY_PERMISSIONS: ReadonlySet<DaemonPermission> = new Set([
   "daemon.read",

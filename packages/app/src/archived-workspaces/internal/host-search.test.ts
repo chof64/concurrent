@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import type {
   FetchAgentHistoryEntry,
   FetchAgentHistoryOptions,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { inferFromHistory } from "./host-search";
 
 /** An archived agent as a host that cannot list its archive reports it. */

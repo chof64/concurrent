@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { i18n } from "@/i18n/i18next";
 import React, { act } from "react";
 import type { Root } from "react-dom/client";
@@ -5,8 +6,8 @@ import { createRegistriesRoot } from "@/core-actions/testing";
 import { View } from "react-native";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
+import type { TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
 import type { WorkspaceScriptActions } from "./use-workspace-script-actions";
 import { WorkspaceScriptsButton } from "./workspace-scripts-button";
 

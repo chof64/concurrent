@@ -1,17 +1,17 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command, Option } from "commander";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { startDaemonInstance, resolvePaseoHome } from "@getpaseo/server/daemon-control";
-import { sourceLoaderExecArgv } from "@getpaseo/server/source-loader";
+import { startDaemonInstance, resolvePaseoHome } from "@chof64/concurrent-server/daemon-control";
+import { sourceLoaderExecArgv } from "@chof64/concurrent-server/source-loader";
 const require = createRequire(import.meta.url);
 function resolveServerRunnerFromDir(currentDir: string): string | null {
   const packageJsonPath = path.join(currentDir, "package.json");
   if (!existsSync(packageJsonPath)) return null;
   try {
     const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8")) as { name?: string };
-    if (packageJson.name !== "@getpaseo/server") return null;
+    if (packageJson.name !== "@chof64/concurrent-server") return null;
     const distRunner = path.join(currentDir, "dist", "scripts", "supervisor-entrypoint.js");
     if (existsSync(distRunner)) {
       return distRunner;
@@ -23,7 +23,7 @@ function resolveServerRunnerFromDir(currentDir: string): string | null {
 }
 
 function resolveDaemonRunnerEntry(): string {
-  const serverExportPath = require.resolve("@getpaseo/server");
+  const serverExportPath = require.resolve("@chof64/concurrent-server");
   let currentDir = path.dirname(serverExportPath);
 
   while (true) {
@@ -39,7 +39,7 @@ function resolveDaemonRunnerEntry(): string {
     currentDir = parentDir;
   }
 
-  throw new Error("Unable to resolve @getpaseo/server package root for daemon runner");
+  throw new Error("Unable to resolve @chof64/concurrent-server package root for daemon runner");
 }
 
 export async function launchLocalDaemon(options: {

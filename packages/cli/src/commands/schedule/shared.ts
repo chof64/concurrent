@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseSafeInteger } from "../../utils/integer.js";
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 import { connectToDaemon, getDaemonHost } from "../../utils/client.js";
@@ -16,7 +16,7 @@ import type {
 import { parseDuration } from "../../utils/duration.js";
 import { resolveCallerPath } from "../../utils/paths.js";
 import { parseModelOption, resolveProviderAndModel } from "../../utils/provider-model.js";
-import { everyMsToFiveFieldCron } from "@getpaseo/protocol/schedule/cadence";
+import { everyMsToFiveFieldCron } from "@chof64/concurrent-protocol/schedule/cadence";
 
 export interface ScheduleCommandOptions extends CommandOptions {
   host?: string;

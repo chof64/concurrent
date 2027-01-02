@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   isUncPathWithinRoot,
   parseLocalImagePath,
   parseUncPath,
   relativeUncPath,
-} from "@getpaseo/protocol/path-utils";
+} from "@chof64/concurrent-protocol/path-utils";
 import { localFileSourceToPath } from "@/attachments/utils";
 import { resolveFilePreviewReadTarget } from "@/file-explorer/preview-target";
 

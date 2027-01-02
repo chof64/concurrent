@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseGitRevParsePath } from "../../utils/git-rev-parse-path.js";
 import { readGitInputs } from "./inputs.js";
 import { Patches } from "./patches.js";
@@ -13,8 +14,8 @@ import {
 } from "../../utils/checkout-git.js";
 import { lstat, readFile, readlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { DiffEndpoint, DiffSubscribeRequest } from "@getpaseo/protocol/messages";
-import type { DiffEntry, DiffBody } from "@getpaseo/protocol/binary-frames/index";
+import type { DiffEndpoint, DiffSubscribeRequest } from "@chof64/concurrent-protocol/messages";
+import type { DiffEntry, DiffBody } from "@chof64/concurrent-protocol/binary-frames/index";
 import { runGitCommand, type GitCommandOptions } from "../../utils/run-git-command.js";
 import { parseDiff, highlightDiffWithFileContent } from "../utils/diff-highlighter.js";
 

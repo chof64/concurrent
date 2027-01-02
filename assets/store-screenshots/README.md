@@ -1,3 +1,5 @@
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
 # Store screenshots
 
 Five panels for the App Store and Google Play, in phone and tablet sets, made from native captures of the real app. Both sets tell the same story with the same copy; only the capture, the device frame and the callouts change.
@@ -57,7 +59,7 @@ Callout crops are in native capture pixels. To find them, overlay a 100 px grid 
 
 ## Recapture
 
-1. Build the workspace dependencies with `npm run build:server` and `npm run build --workspace=@getpaseo/expo-two-way-audio` before starting Metro. Stage the demo host. It runs an in-process daemon on port 7791 with scripted Claude Code and Codex clients, a local clone of this repository as the `paseo` project, real worktrees, and a terminal in the hero worktree:
+1. Build the workspace dependencies with `npm run build:server` and `npm run build --workspace=@chof64/concurrent-expo-two-way-audio` before starting Metro. Stage the demo host. It runs an in-process daemon on port 7791 with scripted Claude Code and Codex clients, a local clone of this repository as the `paseo` project, real worktrees, and a terminal in the hero worktree:
 
    ```sh
    npx tsx assets/store-screenshots/demo/stage.mts
@@ -68,7 +70,7 @@ Callout crops are in native capture pixels. To find them, overlay a 100 px grid 
 2. Start Metro against it on a free port. When the simulator runs on another Mac, forward Metro and the daemon to it. Other agents may already hold a Metro port; pick another one rather than stopping theirs.
 
    ```sh
-   EXPO_PUBLIC_LOCAL_DAEMON=127.0.0.1:7791 npm run start:expo --workspace=@getpaseo/app -- --port <port>
+   EXPO_PUBLIC_LOCAL_DAEMON=127.0.0.1:7791 npm run start:expo --workspace=@chof64/concurrent-app -- --port <port>
    ssh -o ExitOnForwardFailure=yes -R <port>:127.0.0.1:<port> -R 7791:127.0.0.1:7791 <mac-host>
    ```
 

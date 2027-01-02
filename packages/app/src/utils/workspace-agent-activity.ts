@@ -1,4 +1,5 @@
-import { getWorkspaceStateBucketPriority } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getWorkspaceStateBucketPriority } from "@chof64/concurrent-protocol/agent-state-bucket";
 import type { Agent, WorkspaceDescriptor } from "@/stores/session-store";
 import { isWorkspaceRootAgent } from "@/subagents/policies";
 import { deriveSidebarStateBucket } from "./sidebar-agent-state";

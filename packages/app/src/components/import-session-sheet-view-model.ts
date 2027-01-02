@@ -1,5 +1,6 @@
-import type { FetchRecentProviderSessionEntry } from "@getpaseo/client/internal/daemon-client";
-import type { AgentProvider } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FetchRecentProviderSessionEntry } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentProvider } from "@chof64/concurrent-protocol/agent-types";
 import { isWindowsPath, normalizeWorkspacePath } from "@/utils/workspace-identity";
 import { i18n } from "@/i18n/i18next";
 import { isSameWorkspacePath } from "@/utils/workspace-identity";

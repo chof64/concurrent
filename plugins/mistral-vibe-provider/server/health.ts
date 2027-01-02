@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createInterface } from "node:readline";
-import { execCommand, spawnProcess, terminateProcess } from "@getpaseo/plugin/server";
+import { execCommand, spawnProcess, terminateProcess } from "@chof64/concurrent-plugin/server";
 import type {
   ProviderError,
   ProviderInspection,
@@ -8,7 +9,7 @@ import type {
   ProviderLaunch,
   ProviderStatus,
   ProviderStatusRequest,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 export const VIBE_DOCS_URL = "https://paseo.sh/docs/providers/mistral-vibe";

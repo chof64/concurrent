@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { CheckoutPrStatusResponse } from "@getpaseo/protocol/messages";
+import type { CheckoutPrStatusResponse } from "@chof64/concurrent-protocol/messages";
 import { normalizeCheckoutPrStatusPayload } from "./pr-status";
 
 function payload(

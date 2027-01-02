@@ -1,4 +1,5 @@
-import type { ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ConnectionOffer } from "@chof64/concurrent-protocol/connection-offer";
 import {
   findReplacedRelayKey,
   hostHasConnection,

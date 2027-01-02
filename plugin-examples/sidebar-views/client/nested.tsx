@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ScrollView, View } from "react-native";
 import {
   useProjects,
@@ -8,7 +9,7 @@ import {
   type WorkspaceRef,
   type ProjectRef,
   type PluginSidebarViewProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { AgentRow, ProjectHeading, WorkspaceRow } from "./rows";
 const indent = { paddingLeft: 12 };
 function AgentTree({ reference, view }: { reference: AgentRef; view: PluginSidebarViewProps }) {

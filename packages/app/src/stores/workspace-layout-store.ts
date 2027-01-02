@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { create } from "zustand";
 import { persist, type StateStorage } from "zustand/middleware";
 import type { z } from "zod";
 import { WorkspaceLayoutPersistedStateSchema } from "./workspace-layout-storage";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { WorkspaceTab, WorkspaceTabTarget } from "@/workspace-tabs/model";
 import {
   allocateWorkspaceTabId,

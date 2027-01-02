@@ -1,5 +1,6 @@
-import type { PluginTimelineItemProps } from "@getpaseo/plugin/client";
-import { StreamedText } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTimelineItemProps } from "@chof64/concurrent-plugin/client";
+import { StreamedText } from "@chof64/concurrent-plugin/client/ui";
 import { useMemo } from "react";
 import { z } from "zod";
 

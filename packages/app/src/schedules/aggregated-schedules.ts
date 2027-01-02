@@ -1,5 +1,6 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import type { HostRuntimeConnectionStatus } from "@/runtime/host-runtime";
 
 export const schedulesQueryBaseKey = ["schedules"] as const;

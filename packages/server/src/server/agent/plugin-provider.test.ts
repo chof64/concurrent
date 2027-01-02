@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   chmod,
   mkdir as makeDir,
@@ -17,7 +17,7 @@ import { createIdleRuntimeCleanup } from "./idle-runtime-cleanup/index.js";
 import { relative } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runAcpProvider, type AcpStreamMessage } from "@getpaseo/plugin/server/acp";
+import { runAcpProvider, type AcpStreamMessage } from "@chof64/concurrent-plugin/server/acp";
 import type {
   ProviderCapability,
   ProviderConnection,
@@ -26,9 +26,9 @@ import type {
   ProviderInput,
   ProviderRegistration,
   ProviderStatus,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { sendPreparedPromptToAgent, startAgentRun } from "./agent-prompt.js";
-import type { ToolPolicy } from "@getpaseo/protocol/agent-types";
+import type { ToolPolicy } from "@chof64/concurrent-protocol/agent-types";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { describe, expect, test, vi } from "vitest";
 import { createTestLogger } from "../../test-utils/test-logger.js";
@@ -43,7 +43,7 @@ import { buildProviderRegistry } from "./provider-registry.js";
 import { openProviderInstanceTestDatabase } from "../test-utils/provider-instance.js";
 import { createProviderInstanceStorage } from "./provider-instances/index.js";
 import { createTempDirSync } from "../../test-utils/temp-dir.js";
-import { ProviderOverrideSchema } from "@getpaseo/protocol/provider-config";
+import { ProviderOverrideSchema } from "@chof64/concurrent-protocol/provider-config";
 import { PluginAgentClientRegistry } from "./plugin-provider.js";
 import { runProviderRefreshWithDeadline } from "./provider-refresh-deadline.js";
 import {

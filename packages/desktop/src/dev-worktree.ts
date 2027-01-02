@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { INJECTED_GIT_CONFIG_ARGS } from "@getpaseo/server/git-launch-args";
+import { INJECTED_GIT_CONFIG_ARGS } from "@chof64/concurrent-server/git-launch-args";
 
 type RunGit = (args: string[], cwd?: string) => string;
 

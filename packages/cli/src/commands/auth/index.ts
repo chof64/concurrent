@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client";
 import { Command } from "commander";
 import { isCancel, select } from "@clack/prompts";
 import { createReadStream } from "node:fs";
-import type { AuthSource } from "@getpaseo/protocol/messages";
+import type { AuthSource } from "@chof64/concurrent-protocol/messages";
 import {
   withOutput,
   type CommandOptions,

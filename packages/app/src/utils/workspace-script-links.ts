@@ -1,5 +1,6 @@
-import { parseHostPort } from "@getpaseo/protocol/daemon-endpoints";
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseHostPort } from "@chof64/concurrent-protocol/daemon-endpoints";
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
 import type { ActiveConnection } from "@/runtime/host-runtime";
 
 export interface WorkspaceScriptLinkTarget {

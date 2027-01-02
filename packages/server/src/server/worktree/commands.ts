@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { basename } from "node:path";
 
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 import { isPaseoOwnedWorktreeCwd } from "../../utils/worktree.js";
 import {

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import { useRouter, type Href } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import Settings from "lucide-react-native/icons/settings";
 import { StyleSheet } from "react-native-unistyles";
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
-import { parseHelloRejectedAction } from "@getpaseo/protocol/access";
+import type { DaemonHelloRejection } from "@chof64/concurrent-client/internal/daemon-client";
+import { parseHelloRejectedAction } from "@chof64/concurrent-protocol/access";
 import { Alert as InlineAlert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { getIsElectron, isWeb } from "@/constants/platform";

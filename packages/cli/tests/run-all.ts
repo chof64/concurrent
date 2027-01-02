@@ -1,5 +1,5 @@
 #!/usr/bin/env npx zx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 /**
  * Test runner for Paseo CLI E2E tests
@@ -105,7 +105,7 @@ async function writeJsonSummary({
     JSON.stringify(
       {
         suite: "cli-local",
-        command: "npm run test:local --workspace=@getpaseo/cli",
+        command: "npm run test:local --workspace=@chof64/concurrent-cli",
         counts: {
           passed,
           failed,

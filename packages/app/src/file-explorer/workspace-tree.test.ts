@@ -1,4 +1,5 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useFileFilterStore } from "@/file-explorer/filter/internal/store";
 import { selectRevealedExplorerPath, useExplorerRevealStore } from "@/file-explorer/reveal-request";

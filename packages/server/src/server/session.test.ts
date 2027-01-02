@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createFixedRelayControl } from "./test-utils/relay-control.js";
 import { createTerminalManager } from "../terminal/terminal-manager.js";
 import {
@@ -30,16 +30,19 @@ import {
   assertPullRequestAutoMergeDisableReady,
   assertPullRequestAutoMergeEnableReady,
 } from "../services/github-service.js";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { ProjectIconStore } from "../utils/project-custom-icon.js";
-import type { UsageReportEntry, WorkspaceDescriptorPayload } from "@getpaseo/protocol/messages";
+import type {
+  UsageReportEntry,
+  WorkspaceDescriptorPayload,
+} from "@chof64/concurrent-protocol/messages";
 import {
   decodeFileTransferFrame,
   encodeFileTransferFrame,
   FileTransferOpcode,
   type FileTransferFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import { Session } from "./session.js";
 import { createAgentQueueBackend, type AgentQueueBackend } from "./session/agent-queue-source.js";
 import {
@@ -68,7 +71,7 @@ import {
 } from "./workspace-registry.js";
 import { deriveProjectKey } from "./project-key.js";
 import type { SessionOptions } from "./session.js";
-import { SessionOutboundMessageSchema } from "@getpaseo/protocol/messages";
+import { SessionOutboundMessageSchema } from "@chof64/concurrent-protocol/messages";
 import type { SessionInboundMessage, SessionOutboundMessage } from "./messages.js";
 import {
   asSessionInternals as asSessionInternalsHelper,

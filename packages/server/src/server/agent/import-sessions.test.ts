@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { randomUUID } from "node:crypto";
@@ -15,8 +16,8 @@ import { createTestEnsureAgentInitialized } from "./test-utils/agent-loading.js"
 import { ProviderSnapshotManager } from "./provider-snapshot-manager.js";
 import { createStoredAgentTimeline } from "./timeline/index.js";
 import { openTestTimelineDatabase, readAllAgentTimelineItems } from "./timeline/testing.js";
-import type { FetchRecentProviderSessionsRequestMessage } from "@getpaseo/protocol/messages";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import type { FetchRecentProviderSessionsRequestMessage } from "@chof64/concurrent-protocol/messages";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 import type {
   AgentClient,
   AgentPersistenceHandle,

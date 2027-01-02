@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { shortenHomePath } from "../../utils/paths.js";
 import { connectToDaemon } from "../../utils/client.js";
 import {

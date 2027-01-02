@@ -1,6 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { PaseoConfigRawSchema, PaseoConfigSchema } from "@getpaseo/protocol/paseo-config-schema";
+import {
+  PaseoConfigRawSchema,
+  PaseoConfigSchema,
+} from "@chof64/concurrent-protocol/paseo-config-schema";
 
 describe("concurrent config schema", () => {
   it("parses an empty config without metadata generation", () => {

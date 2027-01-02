@@ -1,9 +1,11 @@
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
 # Paseo Client SDK Examples
 
 These examples use only the public SDK root:
 
 ```ts
-import { createPaseoClient, type PaseoClient } from "@getpaseo/client";
+import { createPaseoClient, type PaseoClient } from "@chof64/concurrent-client";
 ```
 
 Each example takes the daemon WebSocket URL as an argument. In worktree dev, read it

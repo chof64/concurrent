@@ -1,14 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import type {
   AgentProfile,
   AgentSkillsStatus,
   MutableDaemonConfig,
   MutableDaemonConfigPatch,
   TailscaleStatus,
-} from "@getpaseo/protocol/messages";
-import type { LocalSpeechModel } from "@getpaseo/protocol/speech/rpc-schemas";
+} from "@chof64/concurrent-protocol/messages";
+import type { LocalSpeechModel } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 import { AgentProfilesListAndItem } from "@/agent-profiles/settings/agent-profiles-section";
 import { SettingsCard } from "@/components/settings";
 import { PairDeviceSection } from "@/devices/pair-device-section";

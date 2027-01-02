@@ -1,4 +1,5 @@
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 
 /** `/aside <message>` asks a child agent, whose chat opens as a tab in the Explorer. */
 export function addAsideCommand(client: PluginClientContext) {

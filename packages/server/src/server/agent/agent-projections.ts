@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isSameOrDescendantPath } from "../path-utils.js";
 import { compareUtf8Binary } from "../pagination/sortable-pager.js";
 import type {
@@ -20,10 +21,10 @@ import type {
   AgentUsage,
   ImportableProviderSession,
 } from "./agent-sdk-types.js";
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import type { AgentManager, AttentionState, ManagedAgent } from "./agent-manager.js";
 import type { ProviderSnapshotManager } from "./provider-snapshot-manager.js";
-import { featuresFromControls } from "@getpaseo/protocol/option-controls";
+import { featuresFromControls } from "@chof64/concurrent-protocol/option-controls";
 import type { JsonValue } from "../json-utils.js";
 import {
   isStoredAgentProviderAvailable,

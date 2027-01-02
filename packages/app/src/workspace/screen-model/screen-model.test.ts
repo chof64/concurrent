@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import {
   collectAllPanes,
@@ -27,7 +28,7 @@ import {
   type TerminalCreationRequest,
   type WorkspaceScreenModel,
 } from "@/workspace/screen-model";
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
+import type { TerminalProfile } from "@chof64/concurrent-protocol/messages";
 import { DEFAULT_OPEN_IN_SIDE_PANE_PREFERENCES } from "@/hooks/use-settings/storage";
 
 function createMemoryStorage() {

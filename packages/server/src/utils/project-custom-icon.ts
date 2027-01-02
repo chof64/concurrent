@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { ProjectIconSource } from "@getpaseo/protocol/messages";
+import type { ProjectIconSource } from "@chof64/concurrent-protocol/messages";
 
 import { writeFileAtomic } from "../server/atomic-file.js";
 import { DaemonStateGuard } from "../server/daemon-state-guard.js";

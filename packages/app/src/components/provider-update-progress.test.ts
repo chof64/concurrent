@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { ProviderInstallationUpdateProgress } from "@getpaseo/protocol/messages";
+import type { ProviderInstallationUpdateProgress } from "@chof64/concurrent-protocol/messages";
 import { applyProviderUpdateProgress } from "./provider-update-progress";
 
 const running = {

@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
 import {
   normalizeNotificationPreferences,
   shouldDeliverNotification,
   type NotificationKind,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@chof64/concurrent-protocol/notification-preferences";
 
 import { PushService, type PushPayload } from "./push-service.js";
 import { redactPushPayload } from "./redact.js";

@@ -1,8 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { DaemonClient, FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
+import type {
+  DaemonClient,
+  FetchAgentsEntry,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
+import type { AgentPermissionRequest } from "@chof64/concurrent-protocol/agent-types";
 import { useSessionStore } from "@/stores/session-store";
 import { createUserMessage } from "@/types/stream";
 import { AgentDirectoryReplica } from "@/runtime/directory-sync/agent-replica";

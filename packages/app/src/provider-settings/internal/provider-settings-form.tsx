@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ProviderConfigField,
   ProviderInstanceSettingsSnapshot,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import {
   useCallback,
   useEffect,

@@ -1,6 +1,7 @@
-import type { PluginAccount, PluginCallOrigin } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginAccount, PluginCallOrigin } from "@chof64/concurrent-plugin/server";
 import type { SessionOutboundMessage } from "../messages.js";
-import { DAEMON_PERMISSIONS, type DaemonPermission } from "@getpaseo/protocol/messages";
+import { DAEMON_PERMISSIONS, type DaemonPermission } from "@chof64/concurrent-protocol/messages";
 import {
   type InboundOperationMessage,
   type PermissionRequirement,

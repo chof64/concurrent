@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   collectScriptTerminalIds,
@@ -6,7 +7,7 @@ import {
   upsertCreatedTerminalPayload,
   type ListTerminalsPayload,
 } from "@/screens/workspace/terminals/state";
-import type { CreateTerminalResponse } from "@getpaseo/protocol/messages";
+import type { CreateTerminalResponse } from "@chof64/concurrent-protocol/messages";
 
 function listedTerminal(id: string): ListTerminalsPayload["terminals"][number] {
   return { id, name: id, title: id };

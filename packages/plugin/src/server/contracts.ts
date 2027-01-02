@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { PaseoApi } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoApi } from "@chof64/concurrent-client";
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
 import type { PluginRpcContract, PluginSubscriptionContract, PluginWireInput } from "../rpc.js";
 import type { PluginCleanup } from "../contracts.js";
@@ -74,7 +74,7 @@ export interface PluginServerContext extends PluginLifecycleRegistration {
    */
   readonly paseo: PaseoApi;
   registerAuthenticationSource<
-    T extends import("@getpaseo/protocol/agent-types").JsonValue = never,
+    T extends import("@chof64/concurrent-protocol/agent-types").JsonValue = never,
   >(
     source: import("./authentication.js").AuthenticationSource<T>,
   ): { changed(): void };

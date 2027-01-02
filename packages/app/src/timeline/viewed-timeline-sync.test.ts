@@ -1,9 +1,15 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test, vi } from "vitest";
 import { createManualAfterPaintScheduler } from "@/test/after-paint";
-import { DaemonClient, type DaemonTransport } from "@getpaseo/client/internal/daemon-client";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import {
+  DaemonClient,
+  type DaemonTransport,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  SessionInboundMessage,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import {
   planTimelineTailFetch,
   type ProjectedTimelineForwardFetchPlan,

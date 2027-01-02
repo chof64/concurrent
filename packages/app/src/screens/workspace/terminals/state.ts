@@ -1,4 +1,8 @@
-import type { CreateTerminalResponse, ListTerminalsResponse } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  CreateTerminalResponse,
+  ListTerminalsResponse,
+} from "@chof64/concurrent-protocol/messages";
 import { upsertTerminalListEntry } from "@/utils/terminal-list";
 
 export const TERMINALS_QUERY_STALE_TIME = 5_000;

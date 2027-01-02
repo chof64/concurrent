@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -306,14 +306,14 @@ test("focused contracts stay inside existing required checks", () => {
   assert.doesNotMatch(changes, /Install dependencies|npm run build/);
 
   assert.match(server, /test:hub-cli-contract/);
-  assert.match(server, /npm run test --workspace=@getpaseo\/server/);
+  assert.match(server, /npm run test --workspace=@chof64\/concurrent-server/);
   assert.ok(!jobs.has("hub-cli-contract"));
 
   assert.match(desktop, /CONCURRENT_WEB_PLATFORM=electron npx expo export --platform web/);
   assert.match(desktop, /E2E_WEB_DIST_DIR: packages\/app\/dist/);
   assert.match(desktop, /test:e2e:renderer/);
   assert.match(desktop, /test:e2e:browser-tabs/);
-  assert.match(desktop, /npm run test --workspace=@getpaseo\/desktop/);
+  assert.match(desktop, /npm run test --workspace=@chof64\/concurrent-desktop/);
   assert.ok(!jobs.has("desktop-browser-bridge"));
   assert.ok(!jobs.has("playwright-desktop"));
 });
@@ -322,7 +322,7 @@ test("ordinary CI keeps app tests without prebuilding Android modules", () => {
   const source = readFileSync(ciWorkflowPath, "utf8");
   const app = jobBlocks(source).get("app-tests").join("\n");
   assert.match(app, /npm run build:app-deps/);
-  assert.match(app, /npm run test --workspace=@getpaseo\/app/);
+  assert.match(app, /npm run test --workspace=@chof64\/concurrent-app/);
   assert.doesNotMatch(source, /test:android|expo prebuild|gradlew|actions\/setup-java/);
 });
 
@@ -678,7 +678,7 @@ test("website tests run in their own website-gated job without blocking typechec
   assert.match(website, /run: npm run build:protocol$/m);
   assert.match(website, /run: npx vitest run packages\/website\/src --bail=1$/m);
   assert.match(website, /run: npx playwright install chromium$/m);
-  assert.match(website, /run: npm run test:e2e --workspace=@getpaseo\/website$/m);
+  assert.match(website, /run: npm run test:e2e --workspace=@chof64\/concurrent-website$/m);
   assert.match(website, /name: website-playwright-results/);
 });
 
@@ -714,7 +714,7 @@ test("eight Playwright shards share three-worker coverage", () => {
   const weights = /PWTEST_SHARD_WEIGHTS: "([\d:]+)"/.exec(shared)[1].split(":").map(Number);
   assert.equal(weights.length, 8);
   assert.ok(weights.every((weight) => weight > 0));
-  assert.match(shared, /npm run test:e2e --workspace=@getpaseo\/app -- --shard=/);
+  assert.match(shared, /npm run test:e2e --workspace=@chof64\/concurrent-app -- --shard=/);
 
   // No Playwright-only result job. The ruleset names the shards directly; `required`
   // covers them but is not required. A fan-in job needs its own runner, and under
@@ -733,17 +733,17 @@ test("quality preserves commands and routes each domain independently after fail
       "npm run lint",
       "node --test scripts/oxlint/paseo-plugin.test.mjs",
     ],
-    relay: ["npm run build:relay", "npm run test --workspace=@getpaseo/relay"],
+    relay: ["npm run build:relay", "npm run test --workspace=@chof64/concurrent-relay"],
     sdk: [
       "npm run build:relay && npm run build:client",
       "npm run build:plugin",
-      "npm run test --workspace=@getpaseo/plugin",
-      "npm run test --workspace=@getpaseo/protocol",
-      "npm run test --workspace=@getpaseo/client",
-      "npm run test --workspace=@getpaseo/highlight",
+      "npm run test --workspace=@chof64/concurrent-plugin",
+      "npm run test --workspace=@chof64/concurrent-protocol",
+      "npm run test --workspace=@chof64/concurrent-client",
+      "npm run test --workspace=@chof64/concurrent-highlight",
       "npm run build:workflows",
-      "npm run test --workspace=@getpaseo/workflows",
-      "npm run typecheck:examples --workspace=@getpaseo/client",
+      "npm run test --workspace=@chof64/concurrent-workflows",
+      "npm run typecheck:examples --workspace=@chof64/concurrent-client",
     ],
   };
   const checks = [...quality.matchAll(/        if: \$\{\{ (.+) \}\}\n        run: (.+)/g)];
@@ -785,7 +785,7 @@ test("quality preserves commands and routes each domain independently after fail
 test("plugin SDK tests run on real Windows", () => {
   const sdk = jobBlocks(readFileSync(ciWorkflowPath, "utf8")).get("sdk-tests-windows").join("\n");
   assert.match(sdk, /^    runs-on: windows-latest$/m);
-  assert.match(sdk, /run: npm run test --workspace=@getpaseo\/plugin$/m);
+  assert.match(sdk, /run: npm run test --workspace=@chof64\/concurrent-plugin$/m);
   assert.doesNotMatch(sdk, /continue-on-error/);
 });
 
@@ -795,12 +795,15 @@ test("Windows units and integration run independently with complete routed cover
   const ubuntu = jobs.get("server-tests-ubuntu").join("\n");
   const windows = jobs.get("server-tests-windows").join("\n");
   const integration = jobs.get("server-integration-windows").join("\n");
-  assert.match(ubuntu, /run: npm run test --workspace=@getpaseo\/server/);
-  assert.match(windows, /run: npm run test:unit --workspace=@getpaseo\/server -- --shard=2\/2/);
+  assert.match(ubuntu, /run: npm run test --workspace=@chof64\/concurrent-server/);
+  assert.match(
+    windows,
+    /run: npm run test:unit --workspace=@chof64\/concurrent-server -- --shard=2\/2/,
+  );
   assert.doesNotMatch(windows, /run: npm run test(?: |:integration)/);
   assert.match(
     integration,
-    /run: npm run test:unit --workspace=@getpaseo\/server -- --shard=1\/2$/m,
+    /run: npm run test:unit --workspace=@chof64\/concurrent-server -- --shard=1\/2$/m,
   );
   assert.doesNotMatch(integration, /server_plugin_tests|server_hub_contract/);
   for (const job of [windows, integration]) {
@@ -824,8 +827,8 @@ test("Windows units and integration run independently with complete routed cover
   assert.doesNotMatch(windows, /--exclude/);
   assert.match(windows, /- \*server_plugin_tests/);
   assert.match(windows, /- \*server_hub_contract/);
-  assert.match(ubuntu, /run: npm run test --workspace=@getpaseo\/builtin-plugins/);
-  assert.match(ubuntu, /run: npm run test:hub-cli-contract --workspace=@getpaseo\/server/);
+  assert.match(ubuntu, /run: npm run test --workspace=@chof64\/concurrent-builtin-plugins/);
+  assert.match(ubuntu, /run: npm run test:hub-cli-contract --workspace=@chof64\/concurrent-server/);
 
   const scripts = JSON.parse(
     readFileSync(new URL("packages/server/package.json", repoRoot), "utf8"),
@@ -857,10 +860,13 @@ test("Windows units and integration run independently with complete routed cover
   );
   assert.deepEqual(
     windowsSteps.map((step) => step.run).filter((run) => run?.includes("test:integration")),
-    [windowsRun, "npm run test:integration:named:windows --workspace=@getpaseo/server"],
+    [windowsRun, "npm run test:integration:named:windows --workspace=@chof64/concurrent-server"],
   );
   const [windowsCommand, ...exclusions] = windowsRun.split(" --exclude ");
-  assert.equal(windowsCommand, "npm run test:integration:files --workspace=@getpaseo/server --");
+  assert.equal(
+    windowsCommand,
+    "npm run test:integration:files --workspace=@chof64/concurrent-server --",
+  );
   assert.ok(exclusions.length > 0);
   const listed = new Set(files.split(" ").filter((arg) => arg.endsWith(".test.ts")));
   for (const exclusion of exclusions) {

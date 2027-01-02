@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { createHostClient } from "@getpaseo/client/node";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createHostClient } from "@chof64/concurrent-client/node";
 import { expect } from "@playwright/test";
 import {
   addDirectHostFromSettings,

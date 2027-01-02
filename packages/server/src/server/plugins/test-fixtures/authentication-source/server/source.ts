@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import { AuthenticationError } from "@getpaseo/plugin/server/authentication";
-import type { PluginServerContext, AuthenticationSource } from "@getpaseo/plugin/server";
+import { AuthenticationError } from "@chof64/concurrent-plugin/server/authentication";
+import type { PluginServerContext, AuthenticationSource } from "@chof64/concurrent-plugin/server";
 import { control } from "../shared/control.js";
 export function registerSource(server: PluginServerContext) {
   let browserUrl = "https://example.com/SECRET_CHALLENGE";

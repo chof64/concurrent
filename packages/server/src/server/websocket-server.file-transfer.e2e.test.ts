@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,7 +7,7 @@ import { WebSocket, type RawData } from "ws";
 import {
   decodeFileTransferFrame,
   FileTransferOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/index.js";
 import { WSOutboundMessageSchema, type WSOutboundMessage } from "./messages.js";
 
@@ -172,8 +173,8 @@ function sendAndWait(
 }
 
 test("an awaited timeline framing overflow closes the actual daemon socket", async () => {
-  const { createHostClient } = await import("@getpaseo/client/node");
-  const { createPaseoApi } = await import("@getpaseo/client");
+  const { createHostClient } = await import("@chof64/concurrent-client/node");
+  const { createPaseoApi } = await import("@chof64/concurrent-client");
   const { default: pino } = await import("pino");
   const { Writable } = await import("node:stream");
   const messages: string[] = [];

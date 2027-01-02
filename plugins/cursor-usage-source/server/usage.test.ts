@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -11,7 +12,7 @@ import {
   type CursorKeychainReader,
   type SecurityCommandRunner,
 } from "./usage.js";
-import type { UsageReport } from "@getpaseo/plugin/server/usage";
+import type { UsageReport } from "@chof64/concurrent-plugin/server/usage";
 
 // Discovery reads the macOS Keychain on darwin; tests pass this fake unless testing Keychain.
 const noKeychain: CursorKeychainReader = async () => null;

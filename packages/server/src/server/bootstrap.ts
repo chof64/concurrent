@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createRealpathAwarePathMatcher } from "../utils/path.js";
 import { unarchiveWorkspaceAgents } from "./workspace-archive-service.js";
 import { createRestartRecovery, createResumeDispatch } from "./agent/restart-recovery/index.js";
@@ -22,8 +22,8 @@ import {
   connectWorkspaceGitToRuntimeStore,
   createWorkspaceRuntimeStore,
 } from "./workspace-runtime-store/index.js";
-import type { PluginRegistries } from "@getpaseo/protocol/plugin-registry";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import type { PluginRegistries } from "@chof64/concurrent-protocol/plugin-registry";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import {
   authenticateAndResolve,
   runAccessAdmission,
@@ -209,7 +209,7 @@ import type {
   FirstAgentContext,
   PluginSource,
   TerminalProfile,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type {
   AgentProviderRuntimeSettingsMap,
   ProviderOverride,

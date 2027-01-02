@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   ForgeSearchItemSchema,
   GitHubSearchItemSchema,
@@ -6,7 +7,7 @@ import {
   ForgeSearchKind,
   type ForgeSearchResponse,
   type GitHubSearchResponse,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { i18n } from "@/i18n/i18next";
 import { useHostQuery } from "@/data/host-query";
 import { parseForgeAuthState } from "@/git/forge";

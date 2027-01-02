@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -26,7 +26,7 @@ async function writePlugin(root: string, id: string, serverSource: string): Prom
 }
 
 const HEALTHY_RPC_PLUGIN = `
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const pingRpc = defineRpc({ name: "ping", input: z.object({}), output: z.object({ ok: z.boolean(), pid: z.number() }) });

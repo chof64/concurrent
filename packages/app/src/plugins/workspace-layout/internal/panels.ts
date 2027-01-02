@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** Between a plugin's `panelId` and params and the targets the workspace holds. */
 import type {
   PluginPanelLocation,
   PluginPanelTarget,
   PluginPanelTargetParams,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import {
   findPublicPanel,
   panelPublicReference,

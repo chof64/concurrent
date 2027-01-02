@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmodSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CheckoutFetchState, CheckoutStatusResponse } from "@getpaseo/protocol/messages";
+import type {
+  CheckoutFetchState,
+  CheckoutStatusResponse,
+} from "@chof64/concurrent-protocol/messages";
 import pino from "pino";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { commit, commitAndPush, createRemoteWithClones, git } from "../test-utils/git-clones.js";

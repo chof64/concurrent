@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 
-import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
+import type { ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
 import { hasMeaningfulToolCallDetail, isPendingToolCallDetail } from "./tool-call-detail-state";
 
 describe("tool-call detail state", () => {

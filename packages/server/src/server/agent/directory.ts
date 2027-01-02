@@ -1,9 +1,15 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
-import { getAgentStatusPriority } from "@getpaseo/protocol/agent-state-bucket";
-import { getParentAgentIdFromLabels, isDelegatedAgent } from "@getpaseo/protocol/agent-labels";
+import { getAgentStatusPriority } from "@chof64/concurrent-protocol/agent-state-bucket";
+import {
+  getParentAgentIdFromLabels,
+  isDelegatedAgent,
+} from "@chof64/concurrent-protocol/agent-labels";
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { textFieldsMatchClass, type MatchClass } from "@getpaseo/protocol/search/text-match";
+import {
+  textFieldsMatchClass,
+  type MatchClass,
+} from "@chof64/concurrent-protocol/search/text-match";
 import { prepareAgentHistoryQuery } from "../agent-history-search.js";
 import type { AgentSnapshotPayload, ProjectPlacementPayload } from "../messages.js";
 import { CursorError, type DecodedCursor } from "../pagination/cursor.js";

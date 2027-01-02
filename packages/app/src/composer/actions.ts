@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { SelectedFile } from "@/attachments/selected-file";
 import {
   type ImageSendClient,
@@ -6,7 +7,7 @@ import {
   withRetainedAttachments,
 } from "@/attachments/service";
 import { assertUploadSize, getUploadMaxBytes } from "@/attachments/upload-limit";
-import type { AgentProvider } from "@getpaseo/protocol/agent-types";
+import type { AgentProvider } from "@chof64/concurrent-protocol/agent-types";
 import { optimisticEnqueueAgentMessage } from "@/agent-queue";
 import type { SyncClient } from "@/sync";
 import type {
@@ -16,8 +17,8 @@ import type {
   AgentSnapshotPayload,
   ForgeSearchItem,
   UploadedFileAttachment,
-} from "@getpaseo/protocol/messages";
-import { AgentProviderSwitchError } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import { AgentProviderSwitchError } from "@chof64/concurrent-client/internal/daemon-client";
 import type { StagedProviderSwitch } from "@/composer/provider-switch";
 import type {
   AttachmentMetadata,

@@ -1,8 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "vitest";
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import type {
+  AgentSnapshotPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 
 import { createTempDirSync } from "../../test-utils/temp-dir.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";

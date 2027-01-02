@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 import {
   PluginAttachmentItemSchema,
   type PluginAttachmentItem,
   type PluginSerializableIcon,
-} from "@getpaseo/plugin";
+} from "@chof64/concurrent-plugin";
 import type { UserComposerAttachment } from "@/attachments/types";
 
 export const PluginResourceComposerAttachmentSchema = z.object({

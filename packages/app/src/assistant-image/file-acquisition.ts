@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ConditionalFileReadResult,
   FileReadResult,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { retainAttachmentForGarbageCollection } from "@/attachments/gc-retention";
 import { findExistingAttachment } from "@/attachments/service";
 import type { AttachmentMetadata, FindAttachmentInput } from "@/attachments/types";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act, useCallback, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -7,8 +8,11 @@ import { I18nextProvider } from "react-i18next";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
 import { expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { MutableDaemonConfig, ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  MutableDaemonConfig,
+  ServerInfoStatusPayload,
+} from "@chof64/concurrent-protocol/messages";
 import { ActionRegistryProvider, createActionRegistry, createActionScopeStore } from "@/actions";
 import { ToastProvider } from "@/contexts/toast-context";
 import { daemonConfigQueryKey } from "@/data/daemon-config";

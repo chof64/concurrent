@@ -1,7 +1,8 @@
-import type { WorkspaceLabelDefinition } from "@getpaseo/protocol/workspace-labels";
-import { workspaceLabelKey } from "@getpaseo/protocol/workspace-labels";
-import type { WorkspaceLabelListPayload } from "@getpaseo/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceLabelDefinition } from "@chof64/concurrent-protocol/workspace-labels";
+import { workspaceLabelKey } from "@chof64/concurrent-protocol/workspace-labels";
+import type { WorkspaceLabelListPayload } from "@chof64/concurrent-client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 type WorkspaceLabelUpdate = Extract<SessionOutboundMessage, { type: "workspace.label.update" }>;
 

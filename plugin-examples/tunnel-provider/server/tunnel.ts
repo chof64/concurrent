@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   execCommand,
   spawnProcess,
   terminateProcess,
   type TunnelProviderRegistration,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 
 const URL_PATTERN = /https:\/\/[a-z0-9.-]+/i;
 

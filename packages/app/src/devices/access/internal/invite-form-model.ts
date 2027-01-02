@@ -1,11 +1,12 @@
-import type { AccessAccountsSnapshot } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessAccountsSnapshot } from "@chof64/concurrent-client";
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessInvitationRequest,
   type AccessInvitationSummary,
   type AccessPermissionPreset,
-} from "@getpaseo/protocol/access";
-import { composeInviteLinks, type DirectEndpoint } from "@getpaseo/protocol/invite-links";
+} from "@chof64/concurrent-protocol/access";
+import { composeInviteLinks, type DirectEndpoint } from "@chof64/concurrent-protocol/invite-links";
 import {
   followInvite,
   UNLISTED_INVITE,

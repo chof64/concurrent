@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import { buildAgentProfileRosterSummary } from "./profile-summary";
 
 const formatFeatureCount = (count: number) => `${count} option${count === 1 ? "" : "s"}`;

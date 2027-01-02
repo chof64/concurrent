@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Shell environment resolution adapted from VS Code
 // https://github.com/microsoft/vscode/blob/main/src/vs/platform/shell/node/shellEnv.ts
 // Licensed under the MIT License.
@@ -7,8 +7,8 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { userInfo } from "node:os";
 import { basename } from "node:path";
-import { stripLinuxDesktopRuntimeEnv } from "@getpaseo/server/process";
-import { readProductEnv } from "@getpaseo/server/daemon-files";
+import { stripLinuxDesktopRuntimeEnv } from "@chof64/concurrent-server/process";
+import { readProductEnv } from "@chof64/concurrent-server/daemon-files";
 import defaultLog from "electron-log/main";
 
 const DEFAULT_RESOLVE_TIMEOUT_MS = 30_000;

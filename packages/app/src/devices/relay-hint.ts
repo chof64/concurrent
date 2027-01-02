@@ -1,4 +1,5 @@
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import type { TFunction } from "i18next";
 import type { SettingsRowHintStatus } from "@/components/settings";
 

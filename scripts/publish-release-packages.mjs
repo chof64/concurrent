@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -11,13 +11,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
 export const PUBLISH_WORKSPACES = [
-  "@getpaseo/highlight",
-  "@getpaseo/relay",
-  "@getpaseo/protocol",
-  "@getpaseo/client",
-  "@getpaseo/plugin",
-  "@getpaseo/server",
-  "@getpaseo/cli",
+  "@chof64/concurrent-highlight",
+  "@chof64/concurrent-relay",
+  "@chof64/concurrent-protocol",
+  "@chof64/concurrent-client",
+  "@chof64/concurrent-plugin",
+  "@chof64/concurrent-server",
+  "@chof64/concurrent-cli",
 ];
 
 const PUBLISH_ATTEMPTS = 4;
@@ -274,7 +274,7 @@ function loadPublishTargets(fromDir) {
   if (!fromDir) {
     return {
       version: null,
-      targets: PUBLISH_WORKSPACES.map((name) => ({ name, internal: name, dir: null })),
+      targets: PUBLISH_WORKSPACES.map((name) => ({ name, dir: null })),
     };
   }
   const resolvedDir = path.resolve(fromDir);
@@ -283,7 +283,6 @@ function loadPublishTargets(fromDir) {
     version: manifest.version,
     targets: manifest.packages.map((entry) => ({
       name: entry.name,
-      internal: entry.internal,
       dir: path.join(resolvedDir, entry.dir),
     })),
   };
@@ -319,7 +318,7 @@ function validateCanary(suffix, target) {
   ) {
     throw new Error("Invalid canary suffix.");
   }
-  if (target !== "all" && target !== "@getpaseo/highlight") {
+  if (target !== "all" && target !== "@chof64/concurrent-highlight") {
     throw new Error("Invalid canary package target.");
   }
 }
@@ -363,7 +362,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
   const selected =
     options.package === "all"
       ? targets
-      : targets.filter((target) => target.internal === options.package);
+      : targets.filter((target) => target.name === options.package);
   for (const target of selected) {
     await publishOnePackage(
       target.dir ? target : target.name,

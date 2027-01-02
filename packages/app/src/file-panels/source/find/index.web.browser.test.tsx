@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
-import { darkHighlightColors } from "@getpaseo/highlight/themes";
+import { darkHighlightColors } from "@chof64/concurrent-highlight/themes";
 import { render } from "@testing-library/react";
 import { createInstance } from "i18next";
 import { I18nextProvider, initReactI18next } from "react-i18next";

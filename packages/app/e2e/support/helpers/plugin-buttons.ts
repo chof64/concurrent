@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -30,9 +31,9 @@ const COMPACT = { width: 390, height: 844 };
 function clientSource(workspaceId: string, agentId: string): string {
   return `import React from "react";
 import { Text, View, Pressable } from "react-native";
-import { useWorkspace, useRpc, usePaseo } from "@getpaseo/plugin/client";
+import { useWorkspace, useRpc, usePaseo } from "@chof64/concurrent-plugin/client";
 import { useQuery } from "@tanstack/react-query";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { summary } from "./shared/rpc";
 
 function DeploymentsScreen({ theme }) {
@@ -156,7 +157,7 @@ async function installShowcase(workspaceId: string, agentId: string) {
   await writeFile(path.join(directory, "index.client.tsx"), clientSource(workspaceId, agentId));
   await writeFile(
     path.join(directory, "shared/rpc.ts"),
-    `import { defineRpc } from "@getpaseo/plugin"; import { z } from "zod"; export const summary = defineRpc({ name: "summary", input: z.object({}), output: z.object({ message: z.string() }) });`,
+    `import { defineRpc } from "@chof64/concurrent-plugin"; import { z } from "zod"; export const summary = defineRpc({ name: "summary", input: z.object({}), output: z.object({ message: z.string() }) });`,
   );
   await writeFile(
     path.join(directory, "index.server.ts"),

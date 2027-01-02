@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** The layout as a plugin reads it, and when to read it again. */
 import type {
   PluginLayoutTab,
   PluginPane,
   PluginWorkspaceLayoutState,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import {
   getWorkspacePanelAttributes,
   subscribeAllPanelInstanceAttributes,

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { rm, mkdir, lstat, rmdir } from "node:fs/promises";
 import path from "node:path";
-import { PROVIDER_ID_PATTERN } from "@getpaseo/protocol/provider-config";
+import { PROVIDER_ID_PATTERN } from "@chof64/concurrent-protocol/provider-config";
 import { ensurePrivateDirectoryAsync } from "../../../private-files.js";
 
 export interface InstanceDirectories {

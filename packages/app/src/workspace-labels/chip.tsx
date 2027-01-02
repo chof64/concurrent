@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ReactElement } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import {
   type WorkspaceLabelColor,
   type WorkspaceLabelDefinition,
-} from "@getpaseo/protocol/workspace-labels";
+} from "@chof64/concurrent-protocol/workspace-labels";
 import { identityForeground, identityTint } from "@/styles/identity-colors";
 import { SPACING } from "@/styles/theme";
 

@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { WebSocket } from "ws";
-import { createPaseoApi, DaemonRpcError } from "@getpaseo/client";
-import { ArchivedWorkspaceHead } from "@getpaseo/protocol/sync/resources";
+import { createPaseoApi, DaemonRpcError } from "@chof64/concurrent-client";
+import { ArchivedWorkspaceHead } from "@chof64/concurrent-protocol/sync/resources";
 import { expect, test } from "vitest";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { hashDaemonPassword } from "../auth.js";
@@ -53,8 +54,8 @@ test("daemon-enforced SessionScope isolates projects, workspaces, agents, termin
   const authDir = await writeTestPlugin(
     "scope-auth",
     VERSION,
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const deniedEvents: Array<{ operation: string; requirementKind: string; reason: string }> = [];
@@ -157,7 +158,7 @@ export default function contribute(server: PluginServerContext) {
   const narrowDir = await writeTestPlugin(
     "z-scope-narrow",
     VERSION,
-    `import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 export default function contribute(server: PluginServerContext) {
   server.addHook("access.admit.before", async ({ request }) => {
     if (request.sessionMetadata?.user === "alice") {

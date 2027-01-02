@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rename, rm, symlink, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
 import { afterEach, describe, expect, test } from "vitest";
 import { isPlatform } from "../../test-utils/platform.js";
 import { FileObserver, type FileObserverDependencies } from "./observer.js";

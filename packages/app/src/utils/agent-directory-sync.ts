@@ -1,8 +1,9 @@
-import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FetchAgentsEntry } from "@chof64/concurrent-client/internal/daemon-client";
 import type { Agent } from "@/stores/session-store";
 import { derivePendingPermissionKey, normalizeAgentSnapshot } from "@/utils/agent-snapshots";
 import { resolveProjectPlacement } from "@/utils/project-placement";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 type AgentDirectoryFetchEntry = FetchAgentsEntry;
 export type AgentDirectoryDelta = Extract<

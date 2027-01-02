@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useHostQuery } from "@/data/host-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -5,8 +6,8 @@ import { useHostRuntimeClient, useHostRuntimeIsConnected } from "@/runtime/host-
 import type {
   CheckoutPrStatusResponse,
   PullRequestTimelineResponse,
-} from "@getpaseo/protocol/messages";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { useCheckoutPrStatusQuery } from "@/git/use-pr-status-query";
 import type { Forge } from "@/git/forge";
 import { readPullRequestNumber } from "@/git/pr-hint";

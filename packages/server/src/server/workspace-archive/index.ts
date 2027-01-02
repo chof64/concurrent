@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 import { createRealpathAwarePathMatcher } from "../../utils/path.js";
 import { runWithGitCommandPriority } from "../../utils/run-git-command.js";

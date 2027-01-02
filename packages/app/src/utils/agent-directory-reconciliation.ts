@@ -1,4 +1,5 @@
-import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FetchAgentsEntry } from "@chof64/concurrent-client/internal/daemon-client";
 import type { AgentDirectoryDelta } from "./agent-directory-sync";
 import { acceptAgentDirectoryUpdate } from "./agent-directory-update-policy";
 import { resolveProjectPlacement } from "./project-placement";

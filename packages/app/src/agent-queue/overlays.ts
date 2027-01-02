@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AgentQueueCollection,
   type CollectionState,
   type PaseoAgentQueueItem,
   type SyncOptimisticHandle,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import type { SyncClient } from "@/sync";
 
 type QueueCollectionState = CollectionState<PaseoAgentQueueItem, { held: boolean }>;

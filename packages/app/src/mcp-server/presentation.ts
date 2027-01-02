@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   matchMcpServerPermissionPreset,
   type DaemonPermission,
   type McpServerCredential,
   type McpServerPermissionPreset,
   type McpServerStatus,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 export type McpUrlKind = "public" | "tunnel" | "network" | "local";
 

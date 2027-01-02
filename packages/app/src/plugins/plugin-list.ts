@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { QueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import { useHostQueries, useHostQuery, type HostQueriesInput } from "@/data/host-query";
 import { useHostFeature, useHostFeatureMap } from "@/runtime/host-features";
 import { useHosts } from "@/runtime/host-runtime";

@@ -1,3 +1,4 @@
+/* Modified in 2027 for Concurrent (@chof64/concurrent) */
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/plus-jakarta-sans";
@@ -960,7 +961,7 @@
   --color-mock-diff-remove-fg: #ef4444;
 
   /* The one darkHighlightColors role the --color-syn-* block below is missing.
-     @getpaseo/highlight src/colors.ts, `class`. */
+     @chof64/concurrent-highlight src/colors.ts, `class`. */
   --color-mock-syn-class: #ffa657;
 
   /* Terminal ANSI — darkTerminalAnsi, theme.ts:358-373 */

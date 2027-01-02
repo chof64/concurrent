@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   toneFromUsedPct,
@@ -5,7 +6,7 @@ import {
   windowFromUsedPct,
   type UsageReport,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 
 // The endpoint the Console's own Go page reads. It is not publicly documented.
 const STATUS_URL = "https://opencode.ai/console/api/go/status";

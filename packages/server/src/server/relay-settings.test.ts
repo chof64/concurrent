@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
+import { DEFAULT_RELAY_ENDPOINT } from "@chof64/concurrent-protocol/relay-endpoints";
 import {
   applyRelaySettingsChange,
   assertRelayChangeUnlocked,

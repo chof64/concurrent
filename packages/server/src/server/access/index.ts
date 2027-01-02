@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomBytes as nodeCryptoRandomBytes } from "node:crypto";
 import type { Logger } from "pino";
 import type {
@@ -15,9 +16,9 @@ import type {
   KnownHelloRejectedReason,
   WSHelloMessage,
   AccessAccountUpdateRequest,
-} from "@getpaseo/protocol/messages";
-import type { HelloRejectedAction } from "@getpaseo/protocol/access";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-protocol/messages";
+import type { HelloRejectedAction } from "@chof64/concurrent-protocol/access";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { DaemonPasswordStore } from "../auth/daemon-password-store.js";
 import {
   assertPermissionsWithinCeiling,
@@ -33,7 +34,7 @@ import {
   isValidEd25519PublicKeyB64,
   verifyEd25519DeviceSignature,
 } from "./internal/crypto.js";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { AccessError, type AccessDenialRequirement } from "./internal/errors.js";
 import { accessSchema } from "./internal/schema.js";
 import { loginStandingOf } from "./login-standing.js";

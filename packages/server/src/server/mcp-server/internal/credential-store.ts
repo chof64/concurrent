@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { Logger } from "pino";
 import { z } from "zod";
@@ -7,7 +8,7 @@ import {
   type DaemonPermission,
   type McpServerAuthKind,
   type McpServerCredential,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonDatabase } from "../../database/index.js";
 
 const TOKEN_PREFIX = "pmcp";

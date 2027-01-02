@@ -1,4 +1,5 @@
-import { continuesAssistantReply } from "@getpaseo/protocol/timeline-turn";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { continuesAssistantReply } from "@chof64/concurrent-protocol/timeline-turn";
 import type { AgentTimelineItem } from "./agent-sdk-types.js";
 import type { AgentTimelineRow } from "./agent-timeline-store-types.js";
 

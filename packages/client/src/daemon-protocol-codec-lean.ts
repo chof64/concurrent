@@ -1,15 +1,16 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentSnapshotPayload,
   DaemonUpdateResponse,
   ServerInfoStatusPayload,
   SessionInboundMessage,
   WSOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   applyAgentSnapshotDefaults,
   applySessionInboundDefaults,
   applySessionOutboundDefaults,
-} from "@getpaseo/protocol/validation/message-defaults";
+} from "@chof64/concurrent-protocol/validation/message-defaults";
 import type {
   AgentCreateFailedStatusPayload,
   AgentCreatedStatusPayload,

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getComponentMountKey, usePanelTab } from "@/panels/panel-instance-attributes";
 import type {
   PluginAgentPanelProps,
   PluginHostProps,
   PluginPanelTargetParams,
   PluginWorkspacePanelProps,
-} from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+} from "@chof64/concurrent-plugin/client";
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import { useMemo } from "react";
 import { Text, View } from "react-native";

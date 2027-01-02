@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createTempDir, removeTempDir } from "../test-utils/temp-dir.js";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -7,15 +8,15 @@ import {
   createPaseoClient,
   DaemonRpcError,
   type PaseoClientConfig,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import {
   DaemonClient,
   DaemonConnectionError,
   DaemonHelloRejectedError,
-} from "@getpaseo/client/internal/daemon-client";
-import { createFileDeviceKeyStore } from "@getpaseo/client/node";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import { createFileDeviceKeyStore } from "@chof64/concurrent-client/node";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/access";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { hashDaemonPassword } from "./auth.js";
 import { DaemonClient as LocalSocketClient } from "./test-utils/daemon-client.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";

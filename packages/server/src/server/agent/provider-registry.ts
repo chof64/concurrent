@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
-import { normalizeAgentModelCatalog, type ProviderOptions } from "@getpaseo/protocol/agent-types";
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
+import {
+  normalizeAgentModelCatalog,
+  type ProviderOptions,
+} from "@chof64/concurrent-protocol/agent-types";
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
 
 import type {
   AgentClient,
@@ -72,7 +76,7 @@ import {
   DEV_AGENT_PROVIDER_DEFINITIONS,
   getAgentProviderDefinition,
   type AgentProviderDefinition,
-} from "@getpaseo/protocol/provider-manifest";
+} from "@chof64/concurrent-protocol/provider-manifest";
 
 function isNonEmptyStringArray(value: string[]): value is [string, ...string[]] {
   return value.length > 0;

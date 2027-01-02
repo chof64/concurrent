@@ -1,7 +1,7 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { defaultHostAppearance } from "@/hosts/appearance";
-import { parseHostTarget } from "@getpaseo/protocol/host-target";
+import { parseHostTarget } from "@chof64/concurrent-protocol/host-target";
 import {
   createRemoteSshHostConnection,
   hostConnectionUri,

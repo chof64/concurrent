@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Adapted from kiawin/paseo-openrouter-usage. See LICENSE.
 import {
   balanceToneFromRemaining,
@@ -6,7 +7,7 @@ import {
   type UsageBalance,
   type UsageReport,
   type UsageScope,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import { z } from "zod";
 
 const meters = {

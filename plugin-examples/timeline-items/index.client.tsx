@@ -1,4 +1,5 @@
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { PiTaskList } from "./client/pi-tasks";
 import { piTaskListSchema } from "./shared/pi-tasks";
 import { transformPiTodoToolCall } from "./client/transform-pi-tasks";

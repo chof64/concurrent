@@ -1,7 +1,11 @@
-import type { DiffState, OwnedSubscription, SubscriptionObserver } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DiffState, OwnedSubscription, SubscriptionObserver } from "@chof64/concurrent-client";
 import { QueryClient, QueryObserver, skipToken } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
-import type { MutableDaemonConfig, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type {
+  MutableDaemonConfig,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import { deriveCheckoutDiffResult, type CheckoutDiffSnapshot } from "@/git/diff-snapshot";
 import { shareCheckoutDiff } from "@/git/diff-sharing";
 import { checkoutDiffQueryKey } from "@/git/query-keys";

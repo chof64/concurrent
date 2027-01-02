@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, rename } from "node:fs/promises";
 import path from "node:path";
 import pino from "pino";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@chof64/concurrent-protocol/notification-preferences";
 import { createTempDir, removeTempDir } from "../../test-utils/temp-dir.js";
 import { hashDaemonPassword } from "../auth.js";
 import { resolveDaemonVersion } from "../daemon-version.js";
@@ -57,8 +58,8 @@ async function startSharedHost(): Promise<SharedHost> {
   const pluginDir = await writeTestPlugin(
     "team",
     VERSION,
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginNotificationSendInput, PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginNotificationSendInput, PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const notify = defineRpc({

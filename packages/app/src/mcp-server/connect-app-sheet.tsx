@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
-import type { McpServerStatus } from "@getpaseo/protocol/messages";
+import type { McpServerStatus } from "@chof64/concurrent-protocol/messages";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { SettingsCard, SettingsDetailRow } from "@/components/settings";
 import { Alert as InlineAlert } from "@/components/ui/alert";

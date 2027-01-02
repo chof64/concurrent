@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isTurnBoundary } from "./turn-membership";
 import type { ChatDisplay } from "@/hooks/use-settings";
 import type { TimelineItemTransform } from "@/plugins/timeline/model";
@@ -9,8 +10,8 @@ import {
   type ToolCallDetailLevel,
   type ToolCallDetailProjection,
 } from "@/tool-calls/detail-level/projection";
-import type { AgentMessage } from "@getpaseo/protocol/agent-message";
-import { legacyAgentNotificationToolCall } from "@getpaseo/protocol/paseo-tool-presentation/index";
+import type { AgentMessage } from "@chof64/concurrent-protocol/agent-message";
+import { legacyAgentNotificationToolCall } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
 import {
   finalizeActiveThoughts,
   getIncomingAgentMessage,

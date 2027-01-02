@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
-import type { UsageProblem } from "@getpaseo/protocol/messages";
+import type { UsageProblem } from "@chof64/concurrent-protocol/messages";
 import { i18n } from "@/i18n/i18next";
 import { formatAgo } from "./format";
 

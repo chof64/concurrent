@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { watch } from "node:fs";
-import type { SubscriptionInput } from "@getpaseo/plugin";
-import { execCommand } from "@getpaseo/plugin/server";
+import type { SubscriptionInput } from "@chof64/concurrent-plugin";
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import type { ChangedFile, diffWatch } from "../shared/diff";
 
 const SETTLE_MS = 150;

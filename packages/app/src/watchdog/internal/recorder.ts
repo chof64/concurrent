@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createSwitchDiagnostics } from "./workspace-switch";
 import { pairClocks } from "./clock";
-import type { DaemonClientTrace } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClientTrace } from "@chof64/concurrent-client/internal/daemon-client";
 
 type Fields = Record<string, string>;
 interface RenderSample {

@@ -1,4 +1,8 @@
-import type { AgentModelDefinition, ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  AgentModelDefinition,
+  ProviderSnapshotEntry,
+} from "@chof64/concurrent-protocol/agent-types";
 
 export function resolveProviderSnapshotEntry(
   entries: readonly ProviderSnapshotEntry[] | null | undefined,

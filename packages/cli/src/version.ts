@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createRequire } from "node:module";
 
 declare const __CONCURRENT_CLI_VERSION__: string | undefined;
@@ -16,5 +16,5 @@ export function resolveCliVersion(): string {
   if (typeof packageJson.version === "string" && packageJson.version.trim().length > 0) {
     return packageJson.version.trim();
   }
-  throw new Error("Unable to resolve @getpaseo/cli version from package.json.");
+  throw new Error("Unable to resolve @chof64/concurrent-cli version from package.json.");
 }

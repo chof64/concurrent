@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AgentQueueCollection,
   formatSyncPartitionKey,
   LiveHeartbeatCollection,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import { expect, type Page } from "@playwright/test";
 
 const DATABASE_NAME = "paseo-replica-row-store";

@@ -1,5 +1,9 @@
-import type { QueuedAgentMessagePayload, QueuedMessageSender } from "@getpaseo/protocol/messages";
-import { AgentQueueCollection } from "@getpaseo/protocol/sync/resources";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  QueuedAgentMessagePayload,
+  QueuedMessageSender,
+} from "@chof64/concurrent-protocol/messages";
+import { AgentQueueCollection } from "@chof64/concurrent-protocol/sync/resources";
 import type {
   AgentMessageDelivery,
   PersistedQueuedMessage,

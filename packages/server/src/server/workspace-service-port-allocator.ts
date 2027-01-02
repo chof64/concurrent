@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import net from "node:net";
 import { execCommand } from "../utils/spawn.js";
 import { applyLaunchWrap } from "../utils/launch-wrap.js";
@@ -6,7 +6,7 @@ import {
   prepareLifecycleCommand,
   type PrepareWorktreeLifecycleCommand,
 } from "../utils/worktree.js";
-import type { PaseoServicePortAllocation } from "@getpaseo/protocol/paseo-config-schema";
+import type { PaseoServicePortAllocation } from "@chof64/concurrent-protocol/paseo-config-schema";
 
 const PORT_SCRIPT_TIMEOUT_MS = 10_000;
 const PORT_SCRIPT_MAX_OUTPUT_BYTES = 1024;

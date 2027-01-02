@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 import type { MeasuredWidthReader } from "@/hooks/use-measured-width";
 import { getAgentAttachmentPillContent } from "@/attachments/attachment-pill-content";
 import { getSentWorkspaceFileSubtitle } from "@/attachments/workspace-file";

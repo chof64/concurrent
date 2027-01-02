@@ -1,5 +1,6 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import {
   getAgentStreamEventTurnId,
   isTurnTerminalEvent,

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { describe, expect, it } from "vitest";
-import type { AgentProviderNotice } from "@getpaseo/protocol/agent-types";
+import type { AgentProviderNotice } from "@chof64/concurrent-protocol/agent-types";
 import {
   applyAgentChanges,
   runUpdateCommand,

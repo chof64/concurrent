@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { expect, type Dialog, type Page } from "@playwright/test";
-import type { DaemonClient as InternalDaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentSkillSelection } from "@getpaseo/protocol/messages";
+import type { DaemonClient as InternalDaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentSkillSelection } from "@chof64/concurrent-protocol/messages";
 import { buildNewWorkspaceRoute } from "@/utils/host-routes";
 import { gotoAppShell, openSettings } from "./app";
 import { connectDaemonClient } from "./daemon-client-loader";

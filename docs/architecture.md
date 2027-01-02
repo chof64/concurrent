@@ -1,4 +1,4 @@
-<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
 
 # Architecture
 
@@ -6,7 +6,7 @@ Cross-package invariants for Paseo's daemon, protocol, client, app, CLI, relay, 
 
 ## Package boundaries
 
-- **Server subpath imports:** Desktop and CLI must import `@getpaseo/server/daemon-control`, `/configuration`, or `/process`, never the root export. The root export loads daemon bootstrap and wire schemas eagerly. Shared configuration schemas belong in protocol leaf modules.
+- **Server subpath imports:** Desktop and CLI must import `@chof64/concurrent-server/daemon-control`, `/configuration`, or `/process`, never the root export. The root export loads daemon bootstrap and wire schemas eagerly. Shared configuration schemas belong in protocol leaf modules.
 - **Terminal worker:** PTYs run in a detached worker process that survives daemon restarts, crashes, and upgrades. See [terminal.md](terminal.md).
 - **Project Git observer vs checkout watcher:** The daemon keeps one global non-recursive watch on each active project root's `.git` entry (including empty projects, with no clients connected). It is deliberately separate from the recursive working-tree watcher, which intentionally drops non-Git directories.
 - **Workspace git and forge runtime store:** In-memory and keyed by directory. Refcounted watches control refresh only; session cleanup and archive retain snapshots. Only removing the final active workspace for a directory clears it.

@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { PluginAgentTools } from "./agent-tools.js";
 import { createAuthenticationWorker } from "../authentication/worker.js";
 import { PluginHookHandlers } from "./lifecycle/index.js";
 import { evaluateBundle } from "./bundle-evaluator.js";
-import { safeParseSkippingUnknownVariants } from "@getpaseo/protocol/validation/unknown-variants";
+import { safeParseSkippingUnknownVariants } from "@chof64/concurrent-protocol/validation/unknown-variants";
 import {
   buildContractPermissionsCatalog,
   PluginProcessRequestSchema,
@@ -12,13 +13,13 @@ import {
   type PluginProcessRequest,
   type PluginTunnelProviderMetadata,
 } from "./plugin-process-protocol.js";
-import type { UsageSourceRegistration } from "@getpaseo/plugin/server/usage";
+import type { UsageSourceRegistration } from "@chof64/concurrent-plugin/server/usage";
 import type {
   SettingsDefinition,
   PluginRpcContract,
   PluginSubscriptionContract,
-} from "@getpaseo/plugin";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-plugin";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import type {
   AccessAuthenticatorRegistration,
   PluginHandlerContext,
@@ -32,19 +33,19 @@ import type {
   PluginWorktreeRestoreRequest,
   TunnelProviderRegistration,
   WorktreeManagerRegistration,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import { toDaemonCaller } from "../authorization/index.js";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
-import { assertPluginWireValue } from "@getpaseo/protocol/binary-frames/index";
+import { assertPluginWireValue } from "@chof64/concurrent-protocol/binary-frames/index";
 import {
   PluginSubscriptionHandlers,
   type PluginSubscriptionHandler,
 } from "./subscription-handlers.js";
 import { fileURLToPath } from "node:url";
 import type { ZodType } from "zod";
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
-import { ProviderConfigFieldSchema } from "@getpaseo/protocol/provider-config";
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
+import { ProviderConfigFieldSchema } from "@chof64/concurrent-protocol/provider-config";
 import {
   buildInstanceContext,
   type WorkerContextResult,
@@ -62,9 +63,12 @@ import {
   ProviderUpdateCheckSchema,
   ProviderUpdateReportSchema,
   ProviderUpdateResultSchema,
-} from "@getpaseo/plugin/server/provider";
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { DaemonClient, SDK_CLIENT_CAPABILITIES } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-plugin/server/provider";
+import { createPaseoApi, type PaseoApi } from "@chof64/concurrent-client";
+import {
+  DaemonClient,
+  SDK_CLIENT_CAPABILITIES,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { createPluginDaemonTransportFactory } from "./daemon-transport.js";
 import { createPluginClientId } from "./plugin-session-identity.js";
 

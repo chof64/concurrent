@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   describeCron,

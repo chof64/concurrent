@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMutation } from "@tanstack/react-query";
 import {
   type PluginClientContext,
@@ -5,10 +6,10 @@ import {
   type PluginWorkspacePanelProps,
   useRpc,
   useWorkspace,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useCallback, useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ExternalLink, Markdown } from "@getpaseo/plugin/client/ui";
+import { ExternalLink, Markdown } from "@chof64/concurrent-plugin/client/ui";
 import { incrementRpc } from "../shared/increment";
 
 export function contributeClient(client: PluginClientContext) {

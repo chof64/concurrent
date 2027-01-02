@@ -1,5 +1,6 @@
-import { classifyOpenAiBaseUrl } from "@getpaseo/protocol/speech/openai-endpoint";
-import type { SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { classifyOpenAiBaseUrl } from "@chof64/concurrent-protocol/speech/openai-endpoint";
+import type { SpeechSettingsPatch } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 import {
   SPEECH_SITE_KIND,
   buildSpeechSitePatch,

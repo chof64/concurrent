@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createContext, useContext } from "react";
-import type { JsonValue, ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { JsonValue, ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import type { UserComposerAttachment } from "@/attachments/types";
 
 /** Everything a plugin can read of a composer. A new object whenever any of it changes. */

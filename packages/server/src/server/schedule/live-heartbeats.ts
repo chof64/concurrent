@@ -1,5 +1,6 @@
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import { LiveHeartbeatCollection } from "@getpaseo/protocol/sync/resources";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
+import { LiveHeartbeatCollection } from "@chof64/concurrent-protocol/sync/resources";
 import { createMemoryCollectionBackend, type MemoryCollectionBackend } from "../sync/index.js";
 import type { ScheduleService } from "./service.js";
 

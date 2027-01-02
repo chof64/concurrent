@@ -1,11 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { PluginAccessAdmitDecision, PluginAccessAdmitRequest } from "@getpaseo/plugin/server";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/access";
+import type {
+  PluginAccessAdmitDecision,
+  PluginAccessAdmitRequest,
+} from "@chof64/concurrent-plugin/server";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/access";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@chof64/concurrent-protocol/notification-preferences";
 import pino from "pino";
 import { beforeEach, describe, expect, test } from "vitest";
 import type { AccessService } from "../access/index.js";

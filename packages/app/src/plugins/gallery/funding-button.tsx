@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import Heart from "lucide-react-native/icons/heart";
 import type { TFunction } from "i18next";
 import { useCallback, useMemo } from "react";
@@ -7,7 +8,7 @@ import {
   KNOWN_PLUGIN_FUNDING_PLATFORMS,
   type KnownPluginFundingPlatform,
   type ResolvedPluginFundingLink,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { Button } from "@/components/ui/button";
 import type { Theme } from "@/styles/theme";
 import { inlineUnistylesStyle } from "@/styles/unistyles-inline-style";

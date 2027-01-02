@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z, type ZodType } from "zod";
-import { defineSettings, settingsRpc, type SettingsDefinition } from "@getpaseo/plugin";
-import type { PluginSettings, PluginSettingsState } from "@getpaseo/plugin/server";
+import { defineSettings, settingsRpc, type SettingsDefinition } from "@chof64/concurrent-plugin";
+import type { PluginSettings, PluginSettingsState } from "@chof64/concurrent-plugin/server";
 
 const envelopeSchema = z.object({ version: z.number().int().positive(), values: z.json() });
 function message(error: unknown): string {

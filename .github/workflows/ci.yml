@@ -107,7 +107,7 @@ jobs:
 
       - name: Run relay tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.relay != 'false') }}
-        run: npm run test --workspace=@getpaseo/relay
+        run: npm run test --workspace=@chof64/concurrent-relay
 
       - name: Build client dependencies
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
@@ -119,19 +119,19 @@ jobs:
 
       - name: Run plugin SDK tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/plugin
+        run: npm run test --workspace=@chof64/concurrent-plugin
 
       - name: Run protocol tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/protocol
+        run: npm run test --workspace=@chof64/concurrent-protocol
 
       - name: Run client tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/client
+        run: npm run test --workspace=@chof64/concurrent-client
 
       - name: Run highlight tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/highlight
+        run: npm run test --workspace=@chof64/concurrent-highlight
 
       - name: Build workflows package
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
@@ -139,11 +139,11 @@ jobs:
 
       - name: Run workflows tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/workflows
+        run: npm run test --workspace=@chof64/concurrent-workflows
 
       - name: Typecheck client examples
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run typecheck:examples --workspace=@getpaseo/client
+        run: npm run typecheck:examples --workspace=@chof64/concurrent-client
 
   # Plugin process launches and launch wraps quote for cmd.exe, which only real Windows checks.
   # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
@@ -202,13 +202,13 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: node scripts/npm-retry.mjs ci --include-workspace-root --workspace=@getpaseo/plugin
+        run: node scripts/npm-retry.mjs ci --include-workspace-root --workspace=@chof64/concurrent-plugin
 
       - name: Build plugin SDK
         run: npm run build:client && npm run build:plugin
 
       - name: Run plugin SDK tests
-        run: npm run test --workspace=@getpaseo/plugin
+        run: npm run test --workspace=@chof64/concurrent-plugin
 
   typecheck:
     name: typecheck
@@ -243,9 +243,9 @@ jobs:
 
       - name: Verify public package contents
         run: |
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/protocol
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/client
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/server
+          npm pack --dry-run --ignore-scripts --workspace=@chof64/concurrent-protocol
+          npm pack --dry-run --ignore-scripts --workspace=@chof64/concurrent-client
+          npm pack --dry-run --ignore-scripts --workspace=@chof64/concurrent-server
 
   # The locked Playwright installers do not support ubuntu-latest's Ubuntu 26.04.
   # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WEBSITE=true to re-enable.
@@ -275,7 +275,7 @@ jobs:
         run: npx playwright install chromium
 
       - name: Run website E2E tests
-        run: npm run test:e2e --workspace=@getpaseo/website
+        run: npm run test:e2e --workspace=@chof64/concurrent-website
 
       - name: Upload website test artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -321,7 +321,7 @@ jobs:
         name: Install dependencies
         run: >-
           node scripts/npm-retry.mjs ci --include-workspace-root
-          --workspace=@getpaseo/server --workspace=@getpaseo/cli --workspace=@getpaseo/builtin-plugins
+          --workspace=@chof64/concurrent-server --workspace=@chof64/concurrent-cli --workspace=@chof64/concurrent-builtin-plugins
 
       - &server_agent_clis
         name: Install agent CLIs for provider tests
@@ -334,19 +334,19 @@ jobs:
 
       - name: Run server tests
         if: ${{ needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' }}
-        run: npm run test --workspace=@getpaseo/server
+        run: npm run test --workspace=@chof64/concurrent-server
         env: &server_test_env
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - &server_plugin_tests
         name: Run built-in plugin tests
         if: ${{ needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' }}
-        run: npm run test --workspace=@getpaseo/builtin-plugins
+        run: npm run test --workspace=@chof64/concurrent-builtin-plugins
 
       - &server_hub_contract
         name: Run Hub CLI/daemon contract
         if: ${{ needs.changes.outputs.full == 'false' && needs.changes.outputs.server == 'false' && needs.changes.outputs.hub != 'false' }}
-        run: npm run test:hub-cli-contract --workspace=@getpaseo/server
+        run: npm run test:hub-cli-contract --workspace=@chof64/concurrent-server
 
   # Disabled by default while focusing on macOS + npm; set repo variable CI_ENABLE_WINDOWS=true to re-enable.
   server-tests-windows:
@@ -366,7 +366,7 @@ jobs:
 
       - name: Run server unit tests (shard 2/2)
         if: ${{ needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' }}
-        run: npm run test:unit --workspace=@getpaseo/server -- --shard=2/2
+        run: npm run test:unit --workspace=@chof64/concurrent-server -- --shard=2/2
         env: *server_test_env
 
       - *server_plugin_tests
@@ -391,7 +391,7 @@ jobs:
       - *server_build
 
       - name: Run server unit tests (shard 1/2)
-        run: npm run test:unit --workspace=@getpaseo/server -- --shard=1/2
+        run: npm run test:unit --workspace=@chof64/concurrent-server -- --shard=1/2
         env: *server_test_env
 
       # Windows runs every file in `test:integration:files` except those excluded here. Ubuntu runs
@@ -399,7 +399,7 @@ jobs:
       # differs by OS. See docs/testing.md.
       - name: Run server integration tests
         run: >-
-          npm run test:integration:files --workspace=@getpaseo/server --
+          npm run test:integration:files --workspace=@chof64/concurrent-server --
           --exclude "src/server/connected-hosts/hosts.e2e.test.ts"
           --exclude "src/server/plugins/plugin-subscriptions.e2e.test.ts"
           --exclude "src/server/plugins/closed-provider-session.e2e.test.ts"
@@ -417,7 +417,7 @@ jobs:
       # From `test:integration:named`, Windows runs only the Git worktree merges and the OpenCode
       # bridge, which use Windows paths and the Windows OpenCode binary.
       - name: Run server integration tests selected by name
-        run: npm run test:integration:named:windows --workspace=@getpaseo/server
+        run: npm run test:integration:named:windows --workspace=@chof64/concurrent-server
         env: *server_test_env
 
   # Keep this job scoped to regressions reported on macOS.
@@ -441,7 +441,7 @@ jobs:
 
       - name: Run macOS regression tests
         run: |
-          npm run test:unit --workspace=@getpaseo/server -- \
+          npm run test:unit --workspace=@chof64/concurrent-server -- \
             src/server/file-observer \
             src/server/workspace-reconciliation-observation.test.ts \
             src/utils/checkout-git-identity.test.ts \
@@ -459,7 +459,7 @@ jobs:
 
       - name: Verify plugin compiler children are reaped
         run: |
-          npm run test:unit --workspace=@getpaseo/server -- \
+          npm run test:unit --workspace=@chof64/concurrent-server -- \
             src/server/plugins/index.posix.test.ts \
             -t "reaps compiler children" --bail=1
 
@@ -487,7 +487,7 @@ jobs:
         run: npm run build:server
 
       - name: Run desktop tests
-        run: npm run test --workspace=@getpaseo/desktop
+        run: npm run test --workspace=@chof64/concurrent-desktop
 
       - name: Install virtual display
         if: ${{ runner.os == 'Linux' }}
@@ -510,7 +510,7 @@ jobs:
       - name: Export Electron web app
         if: ${{ runner.os == 'Linux' }}
         run: |
-          npm run build --workspace=@getpaseo/expo-two-way-audio
+          npm run build --workspace=@chof64/concurrent-expo-two-way-audio
           cd packages/app && CONCURRENT_WEB_PLATFORM=electron npx expo export --platform web
 
       - name: Verify Windows daemon process control
@@ -519,7 +519,7 @@ jobs:
 
       - name: Run desktop lifecycle E2E (Linux)
         if: ${{ runner.os == 'Linux' }}
-        run: xvfb-run -a --server-args="-screen 0 1280x800x24" npm run test:e2e:lifecycle --workspace=@getpaseo/desktop
+        run: xvfb-run -a --server-args="-screen 0 1280x800x24" npm run test:e2e:lifecycle --workspace=@chof64/concurrent-desktop
         env:
           CONCURRENT_DESKTOP_LIFECYCLE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-lifecycle
 
@@ -534,18 +534,18 @@ jobs:
 
       - name: Run desktop lifecycle E2E (Windows)
         if: ${{ runner.os == 'Windows' }}
-        run: npm run test:e2e:lifecycle --workspace=@getpaseo/desktop
+        run: npm run test:e2e:lifecycle --workspace=@chof64/concurrent-desktop
 
       - name: Run desktop renderer E2E
         if: ${{ runner.os == 'Linux' }}
-        run: npm run test:e2e:renderer --workspace=@getpaseo/desktop
+        run: npm run test:e2e:renderer --workspace=@chof64/concurrent-desktop
         env:
           E2E_WORKERS: "3"
           E2E_WEB_DIST_DIR: packages/app/dist
 
       - name: Run desktop browser E2E
         if: ${{ runner.os == 'Linux' }}
-        run: npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
+        run: npm run test:e2e:browser-tabs --workspace=@chof64/concurrent-desktop
         env:
           E2E_WEB_DIST_DIR: packages/app/dist
           CONCURRENT_DESKTOP_BROWSER_E2E_ARTIFACT_DIR: ${{ runner.temp }}/desktop-browser-e2e
@@ -594,7 +594,7 @@ jobs:
         run: npm run build:app-deps
 
       - name: Run app unit tests
-        run: npm run test --workspace=@getpaseo/app
+        run: npm run test --workspace=@chof64/concurrent-app
 
       # The highlighter needs the tree-sitter grammars that `npm ci` downloads.
       - name: Test the native markdown C++
@@ -651,7 +651,7 @@ jobs:
       - name: Build server and static web export
         run: |
           npx concurrently --kill-others-on-fail --names server,web \
-            "npm run build --workspace=@getpaseo/server && npm run build --workspace=@getpaseo/cli" \
+            "npm run build --workspace=@chof64/concurrent-server && npm run build --workspace=@chof64/concurrent-cli" \
             "cd packages/app && CONCURRENT_WEB_PROFILING=1 npx expo export --platform web"
 
       - name: Package E2E build outputs
@@ -734,7 +734,7 @@ jobs:
         run: node scripts/npm-retry.mjs install -g @anthropic-ai/claude-code @openai/codex@0.105.0 opencode-ai
 
       - name: Run Playwright E2E tests
-        run: npm run test:e2e --workspace=@getpaseo/app -- --shard=${{ env.PLAYWRIGHT_SHARD }}
+        run: npm run test:e2e --workspace=@chof64/concurrent-app -- --shard=${{ env.PLAYWRIGHT_SHARD }}
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/node-compile-cache
           E2E_WORKERS: "3"
@@ -848,7 +848,7 @@ jobs:
 
       # The local runner builds its dependencies and shards its own E2E files.
       - name: Run CLI E2E tests
-        run: npm run test:local --workspace=@getpaseo/cli
+        run: npm run test:local --workspace=@chof64/concurrent-cli
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/node-compile-cache
 
@@ -856,7 +856,7 @@ jobs:
       # (shorter than shard 2/3's E2E load), after its runner has built the server stack.
       - name: Run CLI source tests
         if: ${{ env.CONCURRENT_CLI_TEST_SHARD == '1' }}
-        run: npm run test:unit --workspace=@getpaseo/cli
+        run: npm run test:unit --workspace=@chof64/concurrent-cli
 
       # The dependency watchers write build outputs, so run them after the parallel CLI tests.
       - name: Run dev watch shutdown regression

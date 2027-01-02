@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
-import { createPaseoApi } from "@getpaseo/client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { expect, test } from "vitest";
 
 import { createTestLogger } from "../../test-utils/test-logger.js";

@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import { i18n } from "@/i18n/i18next";
 import { describeRelay } from "./relay-hint";

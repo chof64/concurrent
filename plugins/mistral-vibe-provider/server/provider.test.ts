@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { runAcpProvider } from "@getpaseo/plugin/server/acp";
-import type { ProviderEvent, ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import { runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderEvent, ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMistralVibeProvider } from "./provider.js";
 

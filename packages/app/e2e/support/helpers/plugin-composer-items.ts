@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -65,8 +66,8 @@ export async function withComposerControlsExample(
 
 const ONE_TOGGLE_PLUGIN_ID = "composer-toggle-and-watcher-e2e";
 const ONE_TOGGLE_NAME = "Sandbox flag";
-const ONE_TOGGLE_PLUGIN_SOURCE = `import { useComposer } from "@getpaseo/plugin/client";
-import { Toggle } from "@getpaseo/plugin/client/ui";
+const ONE_TOGGLE_PLUGIN_SOURCE = `import { useComposer } from "@chof64/concurrent-plugin/client";
+import { Toggle } from "@chof64/concurrent-plugin/client/ui";
 import { useState } from "react";
 
 function PromptWatcher() {
@@ -93,7 +94,7 @@ export default function contribute(client) {
 }`;
 
 const PICKER_NAME = "Review state";
-const PICKER_PLUGIN_SOURCE = `import { Select } from "@getpaseo/plugin/client/ui";
+const PICKER_PLUGIN_SOURCE = `import { Select } from "@chof64/concurrent-plugin/client/ui";
 import { useState } from "react";
 
 const OPTIONS = [

@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { realpath } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { stat } from "node:fs/promises";
 import { promisify } from "node:util";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
 import pLimit from "p-limit";
-import type { ProjectCheckoutLitePayload } from "@getpaseo/protocol/messages";
+import type { ProjectCheckoutLitePayload } from "@chof64/concurrent-protocol/messages";
 import type pino from "pino";
 import type {
   ProjectRegistry,

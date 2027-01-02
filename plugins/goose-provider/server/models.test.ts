@@ -1,8 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AcpConfigureContext, AcpRequest } from "@getpaseo/plugin/server/acp";
-import type { ProviderCatalog, ProviderConfigState } from "@getpaseo/plugin/server/provider";
+import type { AcpConfigureContext, AcpRequest } from "@chof64/concurrent-plugin/server/acp";
+import type {
+  ProviderCatalog,
+  ProviderConfigState,
+} from "@chof64/concurrent-plugin/server/provider";
 import { describe, expect, it } from "vitest";
 import { gooseModels } from "./models.js";
 import { createGooseProvider } from "./provider.js";

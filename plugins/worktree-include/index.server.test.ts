@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { PluginHookPayload, PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginHookPayload, PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import contribute from "./index.server.js";
 

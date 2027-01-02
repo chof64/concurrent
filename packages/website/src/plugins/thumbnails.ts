@@ -1,4 +1,5 @@
-import { pluginHasMediaUrl, pluginMediaKind } from "@getpaseo/protocol/plugin-registry";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { pluginHasMediaUrl, pluginMediaKind } from "@chof64/concurrent-protocol/plugin-registry";
 import type { Plugin } from "./registry";
 
 // The single-column grid reaches 591px just below sm (640px minus 48px padding).

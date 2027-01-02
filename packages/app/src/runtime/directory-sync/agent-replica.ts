@@ -1,5 +1,6 @@
-import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FetchAgentsEntry } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import {
   derivePendingPermissionKey,

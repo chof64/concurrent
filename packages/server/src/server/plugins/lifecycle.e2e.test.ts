@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import {
   chmod,
@@ -15,14 +15,14 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, onTestFinished, test } from "vitest";
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 import { createGitFixture } from "../../test-utils/git-fixture.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createLaunchRecorder, readJsonLines } from "../test-utils/launch-recorder.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { BuiltinPluginLoader } from "./builtin/index.js";
-import { createPaseoApi } from "@getpaseo/client";
+import { createPaseoApi } from "@chof64/concurrent-client";
 import { readStoredWorkspaces } from "../test-utils/workspace-registry.js";
 
 test("a plugin transforms workspace creation once across receipt replays and observes its committed lifecycle", async () => {
@@ -1067,7 +1067,7 @@ import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "session.persistence", "request.cancel"];
 const HANGING_CATALOG = ${JSON.stringify(options.hangingCatalog ?? null)};

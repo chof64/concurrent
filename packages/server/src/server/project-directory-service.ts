@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, rmdir, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep, win32 } from "node:path";
-import type { ProjectCreateDirectoryErrorCode } from "@getpaseo/protocol/messages";
+import type { ProjectCreateDirectoryErrorCode } from "@chof64/concurrent-protocol/messages";
 import { expandTilde } from "../utils/path.js";
 import type { PersistedProjectRecord } from "./workspace-registry.js";
 

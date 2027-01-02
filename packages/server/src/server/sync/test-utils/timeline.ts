@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import {
   defineSyncStream,
   type SyncCursor,
   type SyncPageRequest,
   type SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import type { SyncBackend, SyncLiveFrame, SyncReadResult } from "../handler.js";
 
 // A chat-timeline-shaped stream for proving the sync primitive: an append log of rows that page

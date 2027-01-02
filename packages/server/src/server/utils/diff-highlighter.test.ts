@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -5,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { setImmediate } from "node:timers/promises";
 import { measureMainThreadWork } from "../../test-utils/main-thread-work.js";
 import { SessionDelivery } from "../session/owned-subscriptions/index.js";
-import { highlightCode, highlightCodeWithBudget } from "@getpaseo/highlight";
+import { highlightCode, highlightCodeWithBudget } from "@chof64/concurrent-highlight";
 import {
   parseDiff,
   reconstructNewFile,

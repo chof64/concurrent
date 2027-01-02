@@ -1,4 +1,5 @@
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import type { AgentStreamEvent } from "../agent-sdk-types.js";
 import { createHostObservationResolver, createToolHosts } from "../host-operations/index.js";
 import { projectTestStoredAgent } from "./agent-projector.js";

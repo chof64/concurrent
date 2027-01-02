@@ -1,4 +1,5 @@
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { MediaPanel } from "./client/media-panel";
 
 export default function contribute(client: PluginClientContext) {

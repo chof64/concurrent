@@ -1,6 +1,7 @@
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { ProviderConfigField } from "@getpaseo/protocol/provider-config";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { ProviderConfigField } from "@chof64/concurrent-protocol/provider-config";
 
 /** The instance cannot launch until the user fixes its configuration. */
 export class ProviderInstanceConfigurationError extends Error {

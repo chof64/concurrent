@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";
 
 export interface WorkspaceTabDescriptor {
@@ -5,5 +6,5 @@ export interface WorkspaceTabDescriptor {
   tabId: string;
   kind: WorkspaceTabTarget["kind"];
   target: WorkspaceTabTarget;
-  state?: import("@getpaseo/protocol/agent-types").JsonValue;
+  state?: import("@chof64/concurrent-protocol/agent-types").JsonValue;
 }

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export {
   closable,
   observationResource,
@@ -17,8 +18,11 @@ import {
   type SessionInboundMessage,
   type SessionOutboundMessage,
   type ServerInfoStatusPayload,
-} from "@getpaseo/protocol/messages";
-import { CLIENT_CAPS, type ClientCapability } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-protocol/messages";
+import {
+  CLIENT_CAPS,
+  type ClientCapability,
+} from "@chof64/concurrent-protocol/client-capabilities";
 import type { DaemonProtocolCodec } from "../daemon-protocol-codec.js";
 
 export class ConnectionSubscriptions extends OwnedSubscriptions {

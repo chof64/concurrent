@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
+import { parseMcpToolName } from "@chof64/concurrent-protocol/mcp-tool-name";
 import type { McpToolIdentity } from "../../../../agent-sdk-types.js";
 import type { PiExtension, PiExtensionToolCall, PiExtensionToolMapping } from "../contract.js";
 

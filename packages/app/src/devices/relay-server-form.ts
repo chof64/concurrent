@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import {
   DEFAULT_RELAY_ENDPOINT,
   parseRelayAddress,
@@ -7,7 +7,7 @@ import {
   resolveRelayEndpoints,
   type RelayEndpoint,
   type RelayEndpointResult,
-} from "@getpaseo/protocol/relay-endpoints";
+} from "@chof64/concurrent-protocol/relay-endpoints";
 import type { RelayChange } from "./use-relay-status";
 
 export type RelayServerChoice = "default" | "custom";

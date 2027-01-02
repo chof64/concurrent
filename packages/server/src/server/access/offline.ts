@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
 import pino from "pino";
@@ -8,7 +8,7 @@ import type {
   AccessInvitationRequest,
   AccessInvitationSummary,
   AccessPolicy,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { OWNER_PERMISSIONS } from "../authorization/index.js";
 import { openDaemonDatabase } from "../database/index.js";
 import { exists } from "../file-backup.js";

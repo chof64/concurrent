@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test, vi } from "vitest";
 import { z } from "zod";
 import { AuthenticationService } from "./index.js";
@@ -583,7 +584,7 @@ test("a failure reported after an acknowledged save wins over success and announ
 });
 
 test("registerSource supports login-only in-process sources, isLocalClient, and unavailable acquire", async () => {
-  const { AuthenticationError } = await import("@getpaseo/plugin/server/authentication");
+  const { AuthenticationError } = await import("@chof64/concurrent-plugin/server/authentication");
   const host = new AuthenticationService();
   let signedIn = false;
   let seenLocal: boolean | undefined;

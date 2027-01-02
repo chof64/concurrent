@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AgentMode } from "@getpaseo/protocol/agent-types";
+import type { AgentMode } from "@chof64/concurrent-protocol/agent-types";
 import { isPlanningAgentMode, resolveNonPlanningModeId } from "./policy";
 
 describe("isPlanningAgentMode", () => {

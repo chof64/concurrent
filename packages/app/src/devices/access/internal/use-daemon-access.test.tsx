@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -5,7 +6,7 @@ import { type PropsWithChildren } from "react";
 import { QueryClient, QueryClientProvider, notifyManager } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, onTestFinished } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { createAppDeviceKeyStore } from "@/devices/device-key-store";
 import { HostRuntimeStore, HostRuntimeStoreProvider } from "@/runtime/host-runtime";
 import { connectReconnectingHost, createHeldRead } from "@/test/reconnecting-host";

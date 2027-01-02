@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import { normalizeHost } from "@getpaseo/protocol/git-remote";
-import { GITLAB_ACTIVE_PIPELINE_STATUS_SET } from "@getpaseo/protocol/gitlab-pipeline";
+import { normalizeHost } from "@chof64/concurrent-protocol/git-remote";
+import { GITLAB_ACTIVE_PIPELINE_STATUS_SET } from "@chof64/concurrent-protocol/gitlab-pipeline";
 import {
   ChangeRequestRateLimitError,
   createPerHostChangeRequestPoller,

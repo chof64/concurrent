@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AGENT_MODE_PERMISSION_TIERS,
   type AgentModePermissionTier,
   type JsonValue,
   type McpToolIdentity,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import { z, type ZodType } from "zod";
-import type { ProviderConfigField } from "@getpaseo/protocol/provider-config";
-import { safeParseSkippingUnknownVariants } from "@getpaseo/protocol/validation/unknown-variants";
+import type { ProviderConfigField } from "@chof64/concurrent-protocol/provider-config";
+import { safeParseSkippingUnknownVariants } from "@chof64/concurrent-protocol/validation/unknown-variants";
 
 export type { McpToolIdentity, ProviderConfigField };
 
@@ -1824,4 +1825,4 @@ export function parseProviderEvent(event: unknown): ProviderEvent | null {
 export {
   DirectoryFieldValueSchema,
   type DirectoryFieldValue,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";

@@ -1,4 +1,5 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { PluginLifecycle } from "./plugins/lifecycle/index.js";
 import type { PluginWorktreeManagerRuntime } from "./plugins/runtime.js";
 import { stat } from "node:fs/promises";
@@ -29,7 +30,7 @@ import {
 import type { WorktreeCreationIntent } from "./resolve-worktree-creation-intent.js";
 import { resolveFirstAgentPromptTitle } from "./agent/create-agent-title.js";
 import { buildAgentBranchNameSeed } from "./agent/prompt-attachments.js";
-import type { FirstAgentContext } from "@getpaseo/protocol/messages";
+import type { FirstAgentContext } from "@chof64/concurrent-protocol/messages";
 import { runWithGitCommandPriority } from "../utils/run-git-command.js";
 
 export interface FirstAgentSelection {

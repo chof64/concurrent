@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdtemp, writeFile, rm, readFile, lstat, utimes } from "node:fs/promises";
 import { join } from "node:path";
@@ -553,7 +554,7 @@ test.each(["worktree", "index", "rev"] as const)(
 
 test("highlighted BOM source content survives the production frame codec", async () => {
   const { encodeDiffFrame, decodeDiffFrame } =
-    await import("@getpaseo/protocol/binary-frames/index");
+    await import("@chof64/concurrent-protocol/binary-frames/index");
   const cwd = await mkdtemp(join(tmpdir(), "diff-bom-"));
   const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" });
   try {
@@ -624,7 +625,7 @@ test.skipIf(process.platform === "win32")(
   "highlighted symlink replacements use stored link text instead of target contents",
   async () => {
     const { encodeDiffFrame, decodeDiffFrame } =
-      await import("@getpaseo/protocol/binary-frames/index");
+      await import("@chof64/concurrent-protocol/binary-frames/index");
     const cwd = await mkdtemp(join(tmpdir(), "diff-highlighted-link-"));
     const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" });
     const { symlink, unlink } = await import("node:fs/promises");
@@ -661,7 +662,7 @@ test.skipIf(process.platform === "win32")(
 
 test("files removed between listing and highlighting retain their deletion patch", async () => {
   const { encodeDiffFrame, decodeDiffFrame } =
-    await import("@getpaseo/protocol/binary-frames/index");
+    await import("@chof64/concurrent-protocol/binary-frames/index");
   const cwd = await mkdtemp(join(tmpdir(), "diff-source-disappeared-"));
   const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" });
   try {

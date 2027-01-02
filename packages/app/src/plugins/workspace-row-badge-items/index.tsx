@@ -1,5 +1,6 @@
-import type { PluginTheme } from "@getpaseo/plugin";
-import type { PluginWorkspaceRowBadgeItemProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
+import type { PluginWorkspaceRowBadgeItemProps } from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { withUnistyles } from "react-native-unistyles";
 import { useAppSettings } from "@/hooks/use-settings";

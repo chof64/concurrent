@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isValidElement, useCallback, useMemo, type ReactNode } from "react";
 import type {
   PluginCodeBlockContext,
   PluginCodeBlockRendererContribution,
   PluginHostProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import {
   createSurfaceCodeFenceRegistry,
   FenceDrawing,

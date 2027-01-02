@@ -1,12 +1,13 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import { parentAddressLabels } from "@chof64/concurrent-protocol/agent-labels";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import type {
   AgentActiveTurnBehavior,
   AgentSnapshotPayload,
   DaemonPermission,
-} from "@getpaseo/protocol/messages";
-import { resolveWorkspaceIsolation } from "@getpaseo/protocol/workspace-isolation";
+} from "@chof64/concurrent-protocol/messages";
+import { resolveWorkspaceIsolation } from "@chof64/concurrent-protocol/workspace-isolation";
 import { randomUUID } from "node:crypto";
 import { posix, win32 } from "node:path";
 import { z } from "zod";
@@ -15,9 +16,9 @@ import {
   DaemonConnectionError,
   type FetchAgentsEntry,
   type FetchWorkspacesEntry,
-} from "@getpaseo/client/internal/daemon-client";
-import type { DaemonTransportFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
-import type { HostDirectory } from "@getpaseo/protocol/hosts";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { DaemonTransportFactory } from "@chof64/concurrent-client/internal/daemon-client-transport-types";
+import type { HostDirectory } from "@chof64/concurrent-protocol/hosts";
 import type { ConnectedHosts } from "../../connected-hosts/index.js";
 import {
   CreateAgentSettingsInputSchema,

@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { queryClient as appQueryClient } from "@/data/query-client";
 import { createDeviceSettings } from "./device";
-import type { SettingsState } from "@getpaseo/plugin/client";
+import type { SettingsState } from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRpc } from "@getpaseo/plugin/client";
-import { type SettingsDefinition } from "@getpaseo/plugin";
-import { settingsRpc } from "@getpaseo/plugin";
+import { useRpc } from "@chof64/concurrent-plugin/client";
+import { type SettingsDefinition } from "@chof64/concurrent-plugin";
+import { settingsRpc } from "@chof64/concurrent-plugin";
 import { useLocalQuery } from "@/data/query";
 import { z, type ZodType } from "zod";
 import { pluginSettingsKey } from "./query";

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 import { WorkspaceArchiveBlockedError } from "@/workspace/workspace-archive";
 import { useSessionStore, type Agent, type WorkspaceDescriptor } from "@/stores/session-store";
 import type { ToastApi } from "@/components/toast-host";

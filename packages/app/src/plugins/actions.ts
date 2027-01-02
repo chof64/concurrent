@@ -1,14 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { pluginComposersSource } from "./composer-items/source";
 import { getPluginClientApi } from "./client-state/api";
-import { callPluginRpc } from "@getpaseo/plugin/client/host";
+import { callPluginRpc } from "@chof64/concurrent-plugin/client/host";
 import type {
   PluginAgentCommandContext,
   PluginCommandCapabilities,
   PluginPanelLocation,
   PluginScreenParams,
   PluginWorkspaceCommandContext,
-} from "@getpaseo/plugin/client";
-import type { PluginClientStateSource } from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client";
+import type { PluginClientStateSource } from "@chof64/concurrent-plugin/client/host";
 import { resolvePluginPanelOpenLocation } from "./workspace-panels/locations";
 import { buildPluginPanelTarget } from "./workspace-panels/resolution";
 import { parsePluginOpenScreenInput } from "./surface-contribution";

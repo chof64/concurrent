@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   PluginWorkspaceUnavailableError,
   type PluginPanelTarget,
   type PluginTabPlacement,
   type PluginWorkspaceLayout,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import type { NavigationContainerRefWithCurrent } from "expo-router/react-navigation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerWorkspaceRouteNavigationRef } from "@/navigation/workspace-route-navigation";

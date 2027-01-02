@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -5,7 +6,7 @@ import { StyleSheet } from "react-native-unistyles";
 import {
   MCP_SERVER_PERMISSION_PRESET_ORDER,
   type McpServerPermissionPreset,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form-field";
 import { SegmentedControl, type SegmentedControlOption } from "@/components/ui/segmented-control";

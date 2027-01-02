@@ -1,5 +1,6 @@
-import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const state = defineRpc({

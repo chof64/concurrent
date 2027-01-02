@@ -1,4 +1,8 @@
-import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  SessionInboundMessage,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 import { TunnelError, type TunnelManager } from "./manager.js";
 

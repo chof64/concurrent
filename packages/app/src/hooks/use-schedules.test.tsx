@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { selectAgentHeartbeats } from "@/schedules/agent-heartbeats";

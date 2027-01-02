@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, {
   act,
   useCallback,
@@ -10,8 +11,8 @@ import React, {
 import { createRoot, type Root } from "react-dom/client";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { Pressable, ScrollView, Text, View, type ViewStyle } from "react-native";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { QueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,8 +22,8 @@ import {
   type PluginComposerPillItemProps,
   type PluginComposerPillPopoverProps,
   type PluginPopoverProps,
-} from "@getpaseo/plugin/client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import type { ToastApi } from "@/components/toast-host";
 import { ToastApiProvider } from "@/contexts/toast-api-context";
 import { useSessionStore } from "@/stores/session-store";

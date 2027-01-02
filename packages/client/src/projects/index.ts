@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ProjectListRequestMessage,
   ProjectListResponseMessage,
   ProjectRemoveBlockedWorkspace,
   SessionOutboundMessage,
   WorkspaceProjectDescriptorPayload,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 // The core module, not `daemon-client.js`: that one carries the strict codec, which lean entry
 // points must not load.
 import { ProjectRemoveBlockedError, type DaemonClientCore } from "../daemon-client-core.js";

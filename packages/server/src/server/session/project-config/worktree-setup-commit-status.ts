@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import {
   PaseoConfigRawSchema,
   normalizeLifecycleCommands,
   type PaseoConfigRaw,
-} from "@getpaseo/protocol/paseo-config-schema";
+} from "@chof64/concurrent-protocol/paseo-config-schema";
 import {
   readValidatedHeadState,
   resolveGitDirsFromAncestors,

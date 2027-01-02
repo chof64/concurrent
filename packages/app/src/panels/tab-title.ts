@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getProviderSubagentDescriptor } from "@/subagents/provider-index";
-import type { ListTerminalsResponse } from "@getpaseo/protocol/messages";
+import type { ListTerminalsResponse } from "@chof64/concurrent-protocol/messages";
 import { queryClient } from "@/data/query-client";
 import { useBrowserStore } from "@/desktop/browser/store";
 import type { CheckoutPrStatusPayload } from "@/git/pr-status";

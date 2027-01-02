@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Platform } from "react-native";
 import { getElectronHost } from "@/desktop/electron/host";
 import type { BrowserKeyboardPolicy } from "@/keyboard";
 import type { IdentityColorName } from "@/styles/identity-colors";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
+import type { PaseoInternalLinkTarget } from "@chof64/concurrent-protocol/internal-link";
+import type {
+  SessionInboundMessage,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 
 type BrowserAutomationExecuteRequest = Extract<
   SessionOutboundMessage,

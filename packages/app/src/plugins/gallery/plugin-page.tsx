@@ -1,17 +1,18 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { router } from "expo-router";
 import Download from "lucide-react-native/icons/download";
 import { Fragment, useCallback, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Image, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import {
   pluginAuthorCount,
   pluginRevisions,
   selectRelatedPlugins,
   type PluginListing,
   type PluginListingDetail,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { AttachmentLightbox, type ImageLightboxSource } from "@/components/attachment-lightbox";
 import { useMarkdownParserReady } from "@/components/markdown/parser-ready";
 import { MarkdownRenderer } from "@/components/markdown/renderer";

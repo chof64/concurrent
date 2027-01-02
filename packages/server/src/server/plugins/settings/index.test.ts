@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, expect, test } from "vitest";
-import { defineSettings } from "@getpaseo/plugin";
-import type { PluginSettingsState } from "@getpaseo/plugin/server";
+import { defineSettings } from "@chof64/concurrent-plugin";
+import type { PluginSettingsState } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import { PluginSettingsStore } from "./index.js";
 

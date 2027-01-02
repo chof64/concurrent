@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { codexInstanceHooks } from "./providers/codex/instance-hooks.js";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { DirectoryFieldValueSchema } from "@getpaseo/plugin/server/provider";
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
+import { DirectoryFieldValueSchema } from "@chof64/concurrent-plugin/server/provider";
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
 
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";

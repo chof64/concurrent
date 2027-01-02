@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ChildProcess } from "node:child_process";
-import { setProcessSpawnBackend } from "@getpaseo/plugin/internal/process-backend";
+import { setProcessSpawnBackend } from "@chof64/concurrent-plugin/internal/process-backend";
 import {
   spawnProcess as spawnCli,
   execCommand as execCli,
   type SpawnProcessOptions as CliSpawnOptions,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import {
   invalidateExecutableCache,
   isExecutableLaunchFailure,
@@ -39,7 +40,7 @@ let activeLauncherLease: ActiveLauncherLease | null = null;
 
 /**
  * Acquires a ref-counted lease on the daemon's `ProcessLauncher` and binds it as
- * the process spawn backend for `@getpaseo/plugin/server` (no-op in direct mode).
+ * the process spawn backend for `@chof64/concurrent-plugin/server` (no-op in direct mode).
  *
  * When multiple daemons run concurrently in one Node process (such as multi-daemon
  * E2E tests), they share the active launcher instance and the first lease's

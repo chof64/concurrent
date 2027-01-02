@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, useContext, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { View } from "react-native";
@@ -10,7 +10,7 @@ import { UnistylesRuntime } from "react-native-unistyles";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { paintTestColors } from "../../../test-stubs/react-native-unistyles";
-import type { PluginMarkdownMatcherPressContext } from "@getpaseo/plugin/client";
+import type { PluginMarkdownMatcherPressContext } from "@chof64/concurrent-plugin/client";
 import { AgentStreamView } from "@/agent-stream/view";
 import { AssistantFileLinkResolverProvider } from "@/assistant-file-links";
 import { HostMarkdownMatchersContext } from "@/components/markdown/host-matchers";

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { constants, type Stats } from "node:fs";
 import { lstat, open, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -8,7 +8,7 @@ import { parseConfigText } from "../server/daemon-config-layout.js";
 import { withTimeout } from "./promise-timeout.js";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { randomUUID } from "node:crypto";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
 import {
   PaseoConfigRawSchema,
   PaseoConfigSchema,
@@ -16,13 +16,13 @@ import {
   type PaseoConfigRaw,
   type PaseoConfigRevision,
   type ProjectConfigRpcError,
-} from "@getpaseo/protocol/paseo-config-schema";
+} from "@chof64/concurrent-protocol/paseo-config-schema";
 export {
   PaseoConfigRevisionSchema,
   ProjectConfigRpcErrorSchema,
   type PaseoConfigRevision,
   type ProjectConfigRpcError,
-} from "@getpaseo/protocol/paseo-config-schema";
+} from "@chof64/concurrent-protocol/paseo-config-schema";
 
 export const CONCURRENT_CONFIG_FILE_NAME = "concurrent.json";
 // Configuration is deliberately small. Bound both IO and main-thread JSON/schema work.

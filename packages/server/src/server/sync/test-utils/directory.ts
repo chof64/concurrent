@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   defineSyncCollection,
   type SyncCollectionDelta,
   type SyncCollectionSnapshot,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import type { SyncReadResult } from "../handler.js";
 import {
   createMemoryCollectionBackend,

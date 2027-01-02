@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import {
   ACCESS_PERMISSION_PRESETS,
@@ -7,8 +7,8 @@ import {
   type AccessInvitationSummary,
   type AccessPermissionPreset,
   type AccessPolicy,
-} from "@getpaseo/protocol/access";
-import { composeInviteLinks, type InviteLinks } from "@getpaseo/protocol/invite-links";
+} from "@chof64/concurrent-protocol/access";
+import { composeInviteLinks, type InviteLinks } from "@chof64/concurrent-protocol/invite-links";
 import type {
   CommandError,
   CommandOptions,

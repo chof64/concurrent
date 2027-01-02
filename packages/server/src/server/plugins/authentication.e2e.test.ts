@@ -1,16 +1,16 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import pino from "pino";
 import { WebSocket } from "ws";
-import { createPaseoApi } from "@getpaseo/client";
-import type { AuthAttempt, ProviderSnapshotEntry } from "@getpaseo/protocol/messages";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import type { AuthAttempt, ProviderSnapshotEntry } from "@chof64/concurrent-protocol/messages";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import {
   DaemonClient as TransportClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 
 const sourcePath = fileURLToPath(new URL("./test-fixtures/authentication-source", import.meta.url));

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useTranslation } from "react-i18next";
 import { DISCORD_URL } from "~/community";
 import { PAGE_CONTAINER_CLASS, PAGE_INSET_CLASS, PAGE_RAIL_CLASS } from "~/components/page-frame";
@@ -104,7 +105,7 @@ export function SiteFooter({
         <div className="space-y-2">
           <ExternalLink href={appStoreUrl}>App Store</ExternalLink>
           <ExternalLink href={playStoreUrl}>Google Play</ExternalLink>
-          <ExternalLink href="https://github.com/getpaseo/paseo/releases">
+          <ExternalLink href="https://github.com/chof64/concurrent/releases">
             {t("footer.desktop")}
           </ExternalLink>
           <ExternalLink href={webAppUrl}>{t("footer.webApp")}</ExternalLink>

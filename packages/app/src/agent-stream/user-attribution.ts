@@ -1,4 +1,5 @@
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import {
   isUnreconciledLocalUserMessage,
   type ResolvedAuthor,

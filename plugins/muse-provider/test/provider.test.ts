@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { UsageSourceRegistry } from "../../../packages/server/src/server/plugins/usage-sources/index.js";
 import { Usage as MuseUsage } from "../server/usage.js";
@@ -15,9 +16,9 @@ import {
   type ProviderRegistration,
   type ProviderLaunch,
   type ProviderInput,
-} from "@getpaseo/plugin/server/provider";
-import type { UsageSourceRegistration } from "@getpaseo/plugin/server";
-import { execCommand } from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server/provider";
+import type { UsageSourceRegistration } from "@chof64/concurrent-plugin/server";
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import contribute from "../index.server.js";
 import { createMuseProvider } from "../server/provider.js";
 

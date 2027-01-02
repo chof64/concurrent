@@ -1,11 +1,14 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import type { z } from "zod";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import { BUILTIN_PROVIDER_IDS } from "@chof64/concurrent-protocol/provider-manifest";
 import { WebSocket } from "ws";
-import { SessionInboundMessageSchema, WSOutboundMessageSchema } from "@getpaseo/protocol/messages";
+import {
+  SessionInboundMessageSchema,
+  WSOutboundMessageSchema,
+} from "@chof64/concurrent-protocol/messages";
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -13,7 +16,10 @@ import { join } from "node:path";
 import { expect, test, vi } from "vitest";
 import pino from "pino";
 import photon from "@silvia-odwyer/photon-node";
-import type { CreationSnapshot, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type {
+  CreationSnapshot,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import type { AgentClient, AgentPromptInput, AgentTimelineItem } from "../agent/agent-sdk-types.js";
 import { MockLoadTestAgentClient } from "../agent/providers/mock-load-test-agent.js";
 import { readImageDimensions } from "../agent/image-dimensions.js";

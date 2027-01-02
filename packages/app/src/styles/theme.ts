@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Platform, type ViewStyle } from "react-native";
 import { isWeb } from "@/constants/platform";
-import { darkHighlightColors, lightHighlightColors } from "@getpaseo/highlight/themes";
+import { darkHighlightColors, lightHighlightColors } from "@chof64/concurrent-highlight/themes";
 import {
   deriveBorderLadder,
   derivePageSurfaceStates,

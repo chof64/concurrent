@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -6,7 +7,7 @@ import type {
   SessionOutboundMessage,
   TunnelExposure,
   TunnelProviderInfo,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { afterEach, describe, expect, test } from "vitest";
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { BuiltinPluginLoader } from "./builtin/index.js";
@@ -36,7 +37,7 @@ async function writeTunnelPlugin(options: {
   await writeFile(
     path.join(dir, "index.server.ts"),
     `import { appendFileSync } from "node:fs";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
 const markerFile = ${JSON.stringify(options.markerFile)};
 

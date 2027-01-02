@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AudioEngine, AudioEngineCallbacks, AudioEngineOptions } from "./audio-engine-types";
 
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
@@ -55,6 +56,6 @@ export function createAudioEngine(
   callbacks: AudioEngineCallbacks,
   options?: AudioEngineOptions,
 ): AudioEngine {
-  const native: typeof import("@getpaseo/expo-two-way-audio") = require("@getpaseo/expo-two-way-audio");
+  const native: typeof import("@chof64/concurrent-expo-two-way-audio") = require("@chof64/concurrent-expo-two-way-audio");
   return createNativeAudioEngine({ native, playEncodedAudio }, callbacks, options);
 }

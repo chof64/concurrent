@@ -1,4 +1,5 @@
-import type { AgentAttachment, QueuedProviderSwitch } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAttachment, QueuedProviderSwitch } from "@chof64/concurrent-protocol/messages";
 import type { DaemonDatabase, SchemaModule, WriteSql } from "../../../database/index.js";
 import type { AgentPromptSource } from "../envelope.js";
 import {

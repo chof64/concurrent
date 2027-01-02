@@ -1,4 +1,5 @@
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";

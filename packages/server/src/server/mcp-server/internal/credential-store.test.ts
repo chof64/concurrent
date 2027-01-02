@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
@@ -6,7 +6,7 @@ import path from "node:path";
 import pino from "pino";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { openDaemonDatabase, type DaemonDatabase } from "../../database/index.js";
-import type { McpServerAuthKind } from "@getpaseo/protocol/messages";
+import type { McpServerAuthKind } from "@chof64/concurrent-protocol/messages";
 import { CredentialLimitError, CredentialStore } from "./credential-store.js";
 import { mcpServerSchema } from "./schema.js";
 

@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { LegacyWorkspaces } from "./legacy-workspaces.js";
 import type {
   ServerInfoStatusPayload,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonProtocolCodec } from "../daemon-protocol-codec.js";
 
 export type ObservationRequest = { type: SessionInboundMessage["type"] } & Record<string, unknown>;

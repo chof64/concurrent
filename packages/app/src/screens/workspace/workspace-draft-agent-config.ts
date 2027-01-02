@@ -1,4 +1,5 @@
-import type { AgentSessionConfig } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSessionConfig } from "@chof64/concurrent-protocol/agent-types";
 
 export function buildWorkspaceDraftAgentConfig(input: {
   provider: AgentSessionConfig["provider"];

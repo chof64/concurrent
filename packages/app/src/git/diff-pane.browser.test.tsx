@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, useState } from "react";
 import { Dimensions } from "react-native";
 import { PortalProvider } from "@gorhom/portal";
@@ -5,7 +6,7 @@ import { createRegistriesRoot } from "@/core-actions/testing";
 import { ViewportProvider } from "@/shell-layout/viewport-provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { DiffDocument } from "@/git/diff-document";

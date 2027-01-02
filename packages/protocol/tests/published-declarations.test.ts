@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { createRequire } from "node:module";
 import {
@@ -63,8 +64,8 @@ function bareImportSpecifiers(declaration: string): string[] {
 
 beforeAll(async () => {
   scratch = await mkdtemp(join(tmpdir(), "paseo-protocol-dts-"));
-  // Mirrors `npm install @getpaseo/protocol` into a project that has zod but not zod-aot.
-  installedPackage = join(scratch, "consumer/node_modules/@getpaseo/protocol");
+  // Mirrors `npm install @chof64/concurrent-protocol` into a project that has zod but not zod-aot.
+  installedPackage = join(scratch, "consumer/node_modules/@chof64/concurrent-protocol");
   publishedDist = join(installedPackage, "dist");
   await mkdir(installedPackage, { recursive: true });
   await run(
@@ -99,7 +100,7 @@ afterAll(async () => {
   await rm(scratch, { recursive: true, force: true });
 });
 
-describe("published @getpaseo/protocol declarations", () => {
+describe("published @chof64/concurrent-protocol declarations", () => {
   it("import only runtime dependencies", async () => {
     const manifest = JSON.parse(await readFile(join(protocolRoot, "package.json"), "utf8"));
     const runtimeDependencies = new Set(Object.keys(manifest.dependencies));
@@ -122,10 +123,10 @@ describe("published @getpaseo/protocol declarations", () => {
     await writeFile(
       join(consumer, "index.ts"),
       [
-        'import { validateWSOutboundMessage } from "@getpaseo/protocol/validation/ws-outbound";',
-        'import type { WSOutboundMessage } from "@getpaseo/protocol/messages";',
+        'import { validateWSOutboundMessage } from "@chof64/concurrent-protocol/validation/ws-outbound";',
+        'import type { WSOutboundMessage } from "@chof64/concurrent-protocol/messages";',
         // The generated validators are exported (`./*`), so a consumer's compiler can reach them.
-        'import type * as GeneratedValidators from "@getpaseo/protocol/generated/validation/ws-outbound.aot";',
+        'import type * as GeneratedValidators from "@chof64/concurrent-protocol/generated/validation/ws-outbound.aot";',
         "export type Validated = ReturnType<typeof validateWSOutboundMessage>;",
         "export type Generated = typeof GeneratedValidators;",
         "export type Outbound = WSOutboundMessage;",

@@ -1,16 +1,17 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import {
   pluginFundingLinks,
   pluginSafeHttpsUrl,
   type PluginListing,
   type PluginListingDetail,
-} from "@getpaseo/protocol/plugin-registry";
-import { formatPluginInstallation } from "@getpaseo/protocol/plugin-source-reference";
+} from "@chof64/concurrent-protocol/plugin-registry";
+import { formatPluginInstallation } from "@chof64/concurrent-protocol/plugin-source-reference";
 import { SettingsCard } from "@/components/settings";
 import { ExternalLink } from "@/components/ui/external-link";
 import { FundingButton } from "./funding-button";

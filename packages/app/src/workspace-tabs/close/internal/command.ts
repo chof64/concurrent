@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { QueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { createStore } from "zustand/vanilla";
 import type { DismissToast } from "@/components/toast-host";
 import { getDesktopHost } from "@/desktop/host";

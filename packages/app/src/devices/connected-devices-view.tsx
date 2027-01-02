@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
 import type { TFunction } from "i18next";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
-import type { DaemonPermission } from "@getpaseo/protocol/messages";
-import type { HostDirectory, HostSummary } from "@getpaseo/protocol/hosts";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/messages";
+import type { HostDirectory, HostSummary } from "@chof64/concurrent-protocol/hosts";
 import {
   SettingsCard,
   SettingsCollapsibleRow,

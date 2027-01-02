@@ -1,4 +1,5 @@
-import { lightHighlightColors, type HighlightStyle } from "@getpaseo/highlight/themes";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { lightHighlightColors, type HighlightStyle } from "@chof64/concurrent-highlight/themes";
 import { describe, expect, it } from "vitest";
 import { appearanceStyleBoundaryKey } from "@/components/appearance-style-boundary";
 import { lightTheme } from "./theme";

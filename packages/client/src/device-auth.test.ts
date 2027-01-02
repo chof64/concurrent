@@ -1,8 +1,8 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { buildDeviceAuthTranscript, createMemoryDeviceKeyStore, createPaseoApi } from "./index.js";
 import { generateDeviceKeypair, type DeviceKeypair, type DeviceKeyStore } from "./device-auth.js";
 import {

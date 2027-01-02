@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 name: paseo-plugin
 description: Build and manage trusted Concurrent plugins. Use when the user asks to create, edit, install, reload, enable, disable, remove, publish, or troubleshoot a Concurrent plugin, or to add a plugin contribution such as a screen, sidebar item, sidebar view, workspace row badge, workspace, agent, or file panel, Command Center item, slash command, header button, composer pill, composer control, attachment source, New workspace field, settings screen, theme, timeline item, code block renderer, lifecycle hook, system prompt instructions, agent tools, MCP servers, agent provider, usage source, worktree manager, plugin RPC or subscription, or Concurrent SDK calls from plugin code.
 ---
@@ -34,7 +34,7 @@ If the docs and this skill disagree, follow the docs.
 
 A plugin usually combines several contributions. For example, a slash command calls an RPC, the RPC handler appends a timeline row, and a renderer draws the row.
 
-Build only on the registrations below. If no registration fits what the user wants, tell the user. Do not import Concurrent internals or `@getpaseo/plugin/client/host`.
+Build only on the registrations below. If no registration fits what the user wants, tell the user. Do not import Concurrent internals or `@chof64/concurrent-plugin/client/host`.
 
 ### Client contributions
 
@@ -66,7 +66,7 @@ Register these on `client` in `index.client.tsx`. Each returns a remover. `addHe
 
 Examples live in [`plugin-examples/`](https://github.com/getpaseo/paseo/tree/main/plugin-examples).
 
-The client context also has `paseo`, `rpc`, `subscribe`, `openScreen`, `workspaceLayout`, `sidebarView`, `openSettings`, `composers`, `playAudio`, and `i18n`. Import hooks such as `usePaseo`, `useRpc`, `useSubscription`, `useSettings`, `useWorkspace`, `useAgent`, `useTabState`, `useActionScope`, and `useActionHandler` from `@getpaseo/plugin/client`.
+The client context also has `paseo`, `rpc`, `subscribe`, `openScreen`, `workspaceLayout`, `sidebarView`, `openSettings`, `composers`, `playAudio`, and `i18n`. Import hooks such as `usePaseo`, `useRpc`, `useSubscription`, `useSettings`, `useWorkspace`, `useAgent`, `useTabState`, `useActionScope`, and `useActionHandler` from `@chof64/concurrent-plugin/client`.
 
 An action with no `run` does nothing until a mounted component handles it. Call `useActionScope(name)` in a screen, panel, or popover, and `useActionHandler(actionId, handler, { scope })` inside it. A binding with `scope` fires only while that scope is active, and the innermost active scope wins. Show the current keys with `<Shortcut action="id" />` from `/client/ui`. Set `requirements.app` to `">0.19.2"` when you use these.
 
@@ -85,7 +85,7 @@ Register these on `server` in `index.server.ts`.
 
 `server.notifications.send({ title, body, key, open, data })` notifies the user. The result's `status` is `sent`, `suppressed` (`reason: "focused"`, the user is already looking at the agent in `open`), `deduplicated`, or `rate_limited`. Handle `suppressed` where you return or switch on the result, including any Zod output schema that carries it. See Reference > Notifications and the `notifications` example.
 
-Server handlers and hooks receive `{ paseo }`. Call `paseo.agents.ref(id).timeline.append(item)` to put a plugin-owned row in an agent timeline. `@getpaseo/plugin/server` also exports `defineAgentTool`, `execCommand`, `spawnProcess`, and `terminateProcess`. Tools defined with `defineAgentTool` receive `{ agent, paseo, notifications, signal }` in `execute` (`AgentToolContext`).
+Server handlers and hooks receive `{ paseo }`. Call `paseo.agents.ref(id).timeline.append(item)` to put a plugin-owned row in an agent timeline. `@chof64/concurrent-plugin/server` also exports `defineAgentTool`, `execCommand`, `spawnProcess`, and `terminateProcess`. Tools defined with `defineAgentTool` receive `{ agent, paseo, notifications, signal }` in `execute` (`AgentToolContext`).
 
 Do not write `server.on` or `server.before`. They are deprecated aliases. When you edit a plugin that uses them, move each one to `addHook`. The Renamed hooks table in Hooks gives the new name for each old name.
 
@@ -145,7 +145,7 @@ Concurrent compiles each entry into its own bundle and rejects imports across th
 - Server code cannot import `client/`, React, or React Native.
 - `shared/` holds Zod contracts and plain values only.
 - Put every other code module in `client/`, `server/`, or `shared/`. A code module in the plugin root is a compile error.
-- Import shared helpers such as `defineRpc` from `@getpaseo/plugin`, client contexts and hooks from `/client`, Concurrent UI from `/client/ui`, and server contexts from `/server`.
+- Import shared helpers such as `defineRpc` from `@chof64/concurrent-plugin`, client contexts and hooks from `/client`, Concurrent UI from `/client/ui`, and server contexts from `/server`.
 
 These rules apply to type imports and to transitive imports too.
 
@@ -153,7 +153,7 @@ Each entry default-exports one function and returns cleanup:
 
 ```tsx
 // index.client.tsx
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 
 export default function contribute(client: PluginClientContext) {
   // Register client contributions here.
@@ -163,7 +163,7 @@ export default function contribute(client: PluginClientContext) {
 
 ```ts
 // index.server.ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
 export default function contribute(server: PluginServerContext) {
   // Register handlers, hooks, and providers here.
@@ -182,7 +182,7 @@ Client code runs on desktop, in browsers, and on iOS and Android. A component th
 - Do not add `"DOM"` to `tsconfig.json` or write `/// <reference lib="dom" />`. Put DOM code only in `client/web.ts`, gate each export on `Platform.OS === "web"`, and give native a fallback or a no-op.
 - Take every color from `theme.colors` and scale typography from `theme.fontSize` (`sm`, `base`, `lg`, `xl`, `"2xl"`, `"3xl"`, `"4xl"`, `content`, `code`) with numeric fallbacks such as `theme.fontSize?.base ?? 14` for older apps. Text without a color is black and cannot be read in dark themes. Use `foreground` for text, `foregroundMuted` for labels, and `surface0` for the root view. To pick a light or dark asset, read `theme.appearance`; older apps pass none.
 - Use `layout.compact` for padding and stacking. It is true on phones and narrow windows.
-- Set `icon` fields to a [Lucide](https://lucide.dev/icons/) name, an inline `{ svg }`, or a component. Use `<ProviderIcon />` and `<ProjectIcon />` from `@getpaseo/plugin/client/ui` for host provider or project icons. Do not import `lucide-react-native` or `react-native-svg`.
+- Set `icon` fields to a [Lucide](https://lucide.dev/icons/) name, an inline `{ svg }`, or a component. Use `<ProviderIcon />` and `<ProjectIcon />` from `@chof64/concurrent-plugin/client/ui` for host provider or project icons. Do not import `lucide-react-native` or `react-native-svg`.
 
 Before you report a plugin done, run this audit on `client/`. A hit outside `client/web.ts` is a bug.
 
@@ -193,7 +193,7 @@ rg -n "document\.|window\.|localStorage|navigator\.|<(div|span|p|a|button|input|
 Read and change data through the API that owns it:
 
 - Read cached workspace and agent state with `useWorkspace(id, selector)` and `useAgent(id, selector)`. Select only the fields you render. Do not add an RPC to find the active workspace or agent.
-- Agent snapshots also carry `lastUsage` (`null` until reported), `sessionMetrics`, and `pendingPermissions`, with their types exported from `@getpaseo/plugin`. Older apps omit all three, so read them with `?.` unless `requirements.app` excludes those apps.
+- Agent snapshots also carry `lastUsage` (`null` until reported), `sessionMetrics`, and `pendingPermissions`, with their types exported from `@chof64/concurrent-plugin`. Older apps omit all three, so read them with `?.` unless `requirements.app` excludes those apps.
 - Use `usePaseo()` for normal Concurrent operations on projects, workspaces, agents, terminals, providers, and daemon configuration. It is the plugin's one client for the selected host. Do not create another client, and release the subscriptions that you open.
 - To wake or message an agent without interrupting an active turn, call `paseo.agents.ref(agentId).send(message, { activeTurnBehavior: "queue" })`. Without `activeTurnBehavior`, non-agent callers such as plugins default to `"interrupt"`. Older hosts without non-agent queue support reject `{ activeTurnBehavior: "queue" }` even when the agent is idle.
 - Use a plugin RPC only for work that Concurrent does not do: vendor APIs, credentials, local files, and shell commands.
@@ -211,7 +211,7 @@ import {
   type PluginClientContext,
   type PluginWorkspacePanelProps,
   useWorkspace,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useEffect, useMemo } from "react";
 import { Text, View } from "react-native";
 
@@ -267,7 +267,10 @@ Pass optional `params` (a Zod schema for flat `string | number | undefined` valu
 
 ```tsx
 // client/pr-panel.tsx
-import type { PluginClientContext, PluginWorkspacePanelProps } from "@getpaseo/plugin/client";
+import type {
+  PluginClientContext,
+  PluginWorkspacePanelProps,
+} from "@chof64/concurrent-plugin/client";
 import { Text, View } from "react-native";
 import { z } from "zod";
 
@@ -310,8 +313,8 @@ import type {
   PluginClientContext,
   PluginScreenProps,
   PluginSidebarItemProps,
-} from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -349,7 +352,7 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Call `openPopover(Content)` from an item to open a popover instead of a screen. Popovers give your component a raw bounded canvas with no host scroll wrapper or outer padding (`minWidth: 280`, `maxWidth: 420`, `maxHeight: 440` on wide layouts; a bottom sheet capped at 80% height with host bottom safe-area clearance on compact layouts). Supply your own padding, and wrap scrollable bodies in `<ScrollView>` or `<FlatList>` from `@getpaseo/plugin/client/ui` (for example `<View style={{ flex: 1, minHeight: 0 }}><Header /><ScrollView style={{ flex: 1 }}>...</ScrollView><Footer /></View>`) so one layout works identically in desktop popovers and mobile bottom sheets. Screens (`PluginScreenProps`) also receive `openScreen({ screenId, params })` to navigate to another screen of the same plugin (check `typeof openScreen === "function"` or set `requirements.app` from Reference if older apps may run the plugin). Screens, panels, settings screens, sidebar items, composer pill items, chat footer items, timeline items, and popovers (including header button popovers) receive an optional `navigation` with `openAgent`, `openWorkspace`, and `openBrowser` (Electron only); hide the action when it is absent. Concurrent owns the route, the header, the host picker, and the error boundary of a screen.
+Call `openPopover(Content)` from an item to open a popover instead of a screen. Popovers give your component a raw bounded canvas with no host scroll wrapper or outer padding (`minWidth: 280`, `maxWidth: 420`, `maxHeight: 440` on wide layouts; a bottom sheet capped at 80% height with host bottom safe-area clearance on compact layouts). Supply your own padding, and wrap scrollable bodies in `<ScrollView>` or `<FlatList>` from `@chof64/concurrent-plugin/client/ui` (for example `<View style={{ flex: 1, minHeight: 0 }}><Header /><ScrollView style={{ flex: 1 }}>...</ScrollView><Footer /></View>`) so one layout works identically in desktop popovers and mobile bottom sheets. Screens (`PluginScreenProps`) also receive `openScreen({ screenId, params })` to navigate to another screen of the same plugin (check `typeof openScreen === "function"` or set `requirements.app` from Reference if older apps may run the plugin). Screens, panels, settings screens, sidebar items, composer pill items, chat footer items, timeline items, and popovers (including header button popovers) receive an optional `navigation` with `openAgent`, `openWorkspace`, and `openBrowser` (Electron only); hide the action when it is absent. Concurrent owns the route, the header, the host picker, and the error boundary of a screen.
 
 ### Add a composer control
 
@@ -357,8 +360,8 @@ A composer item renders in the composer of a running agent, of a draft agent, an
 
 ```tsx
 // index.client.tsx
-import { type PluginClientContext, useComposer } from "@getpaseo/plugin/client";
-import { Action, Toggle } from "@getpaseo/plugin/client/ui";
+import { type PluginClientContext, useComposer } from "@chof64/concurrent-plugin/client";
+import { Action, Toggle } from "@chof64/concurrent-plugin/client/ui";
 
 function ReviewFlag() {
   const composer = useComposer();
@@ -399,7 +402,7 @@ Concurrent places each control inline when the composer has room, and in the ove
 
 ### Add a composer pill
 
-`addComposerPillItem` mounts a component above the composer for each visible agent tab. Render `ComposerPill` from `@getpaseo/plugin/client/ui`, or return `null` when there is nothing to show. The popover that `openPopover` opens receives the pill's `workspaceId` and `agentId` as props (`PluginComposerPillPopoverProps`), so it needs no wrapper component to forward them. Older apps pass neither ID, so raise the app minimum to the release that adds them when the popover reads them (`requirements.app` if the manifest has it, otherwise `requirements.paseo`):
+`addComposerPillItem` mounts a component above the composer for each visible agent tab. Render `ComposerPill` from `@chof64/concurrent-plugin/client/ui`, or return `null` when there is nothing to show. The popover that `openPopover` opens receives the pill's `workspaceId` and `agentId` as props (`PluginComposerPillPopoverProps`), so it needs no wrapper component to forward them. Older apps pass neither ID, so raise the app minimum to the release that adds them when the popover reads them (`requirements.app` if the manifest has it, otherwise `requirements.paseo`):
 
 ```tsx
 // index.client.tsx
@@ -407,8 +410,8 @@ import type {
   PluginClientContext,
   PluginComposerPillItemProps,
   PluginComposerPillPopoverProps,
-} from "@getpaseo/plugin/client";
-import { ComposerPill } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { ComposerPill } from "@chof64/concurrent-plugin/client/ui";
 import { Text, View } from "react-native";
 
 function StatusPopover({ theme, agentId }: PluginComposerPillPopoverProps) {
@@ -441,7 +444,7 @@ import {
   type PluginChatFooterItemProps,
   type PluginClientContext,
   type PluginScreenProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { Pressable, Text, View } from "react-native";
 
 function DetailsScreen({ theme, params }: PluginScreenProps) {
@@ -487,7 +490,7 @@ export default function contribute(client: PluginClientContext) {
 
 ```ts
 // index.client.tsx
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 
 export default function contribute(client: PluginClientContext) {
   const stopView = client.addSidebarView({
@@ -521,7 +524,7 @@ Define one Zod contract in `shared/`, handle it in `index.server.ts`, and call i
 
 ```ts
 // shared/greeting.ts
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 export const greetingRpc = defineRpc({
@@ -534,7 +537,7 @@ export const greetingRpc = defineRpc({
 
 ```ts
 // server/greeting.ts
-import type { RpcInput } from "@getpaseo/plugin";
+import type { RpcInput } from "@chof64/concurrent-plugin";
 import type { greetingRpc } from "../shared/greeting";
 
 export async function createGreeting({ name }: RpcInput<typeof greetingRpc>) {
@@ -544,7 +547,7 @@ export async function createGreeting({ name }: RpcInput<typeof greetingRpc>) {
 
 ```ts
 // index.server.ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { createGreeting } from "./server/greeting";
 import { greetingRpc } from "./shared/greeting";
 
@@ -556,7 +559,7 @@ export default function contribute(server: PluginServerContext) {
 
 ```tsx
 // client/greeting.tsx
-import { type PluginScreenProps, useRpc } from "@getpaseo/plugin/client";
+import { type PluginScreenProps, useRpc } from "@chof64/concurrent-plugin/client";
 import { useMutation } from "@tanstack/react-query";
 import { Pressable, Text, View } from "react-native";
 import { greetingRpc } from "../shared/greeting";
@@ -593,7 +596,7 @@ Register an async handler with `server.addHook(name, handler)`. This plugin chec
 
 ```ts
 // index.server.ts
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
 export default function contribute(server: PluginServerContext) {
   server.addHook("agent.open.before", async ({ request }) => {
@@ -789,7 +792,7 @@ If it fails, find the symptom:
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A sidebar item is missing                                | The host, the `running` status, Settings > Sidebar, and whether the component throws. A `SidebarRow` with an unknown Lucide name throws.                         |
 | A sidebar view does not show                             | The user must select it in Settings > Sidebar. Installation does not select it.                                                                                  |
-| A client module is not available                         | Client bundles can import only `@getpaseo/plugin`, its `/client` and `/client/ui` entries, `react`, `react-native`, `@tanstack/react-query`, and `zod`.          |
+| A client module is not available                         | Client bundles can import only `@chof64/concurrent-plugin`, its `/client` and `/client/ui` entries, `react`, `react-native`, `@tanstack/react-query`, and `zod`. |
 | An RPC rejects                                           | The input or output failed its Zod schema, or the handler threw. Read `concurrent plugin logs <id>`.                                                             |
 | A hook fails an operation                                | The handler threw, returned invalid data, or ran longer than 30 seconds. Read `concurrent plugin logs <id>`.                                                     |
 | The UI shows old code                                    | The source changed without `concurrent plugin reload <id>`.                                                                                                      |

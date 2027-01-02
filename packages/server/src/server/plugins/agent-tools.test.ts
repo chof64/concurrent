@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   defineAgentTool,
   type PluginNotificationSendInput,
   type PluginNotifications,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import { PluginAgentTools, serializeAgentTool } from "./agent-tools.js";
 import { serializePaseoToolInputParameters } from "../agent/tools/paseo-tool-serialization.js";
 

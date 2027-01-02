@@ -1,4 +1,5 @@
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoAgentQueueItem } from "@chof64/concurrent-client";
 import { describe, expect, it } from "vitest";
 import { i18n } from "@/i18n/i18next";
 import { presentQueue } from "./view";

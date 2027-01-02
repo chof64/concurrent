@@ -1,4 +1,5 @@
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoAgentQueueItem } from "@chof64/concurrent-client";
 import type { TFunction } from "i18next";
 import type { AgentQueueSnapshot } from "@/agent-queue";
 

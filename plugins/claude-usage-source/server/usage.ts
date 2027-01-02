@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { piAuthPath, readHarness, type StoreLookup } from "./stores.js";
 import type { UsageInput } from "../shared/input.js";
 import {
@@ -24,7 +25,7 @@ import {
   type UsageReport,
   type UsageWindow,
   type UsageDetail,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 
 const ApiNumberSchema = z.coerce.number().finite();
 

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   useCallback,
   useMemo,
@@ -59,7 +60,10 @@ import {
   type SidebarGroupMode,
   type SidebarLabelFilter,
 } from "@/stores/sidebar-view-store";
-import { workspaceLabelKey, type WorkspaceLabelColor } from "@getpaseo/protocol/workspace-labels";
+import {
+  workspaceLabelKey,
+  type WorkspaceLabelColor,
+} from "@chof64/concurrent-protocol/workspace-labels";
 import type { WorkspaceTitleSource } from "@/hooks/use-settings";
 import {
   offeredSidebarSorts,

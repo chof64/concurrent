@@ -1,4 +1,5 @@
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 
 /**
  * Lists the sessions a directory holds, then imports one. Runs unchanged in a test and inside a

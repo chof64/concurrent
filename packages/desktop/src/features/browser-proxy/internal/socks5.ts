@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Duplex } from "node:stream";
-import { NetworkTunnelCloseReason } from "@getpaseo/protocol/network-tunnel";
+import { NetworkTunnelCloseReason } from "@chof64/concurrent-protocol/network-tunnel";
 
 const SOCKS5_VERSION = 0x05;
 const SOCKS5_AUTH_NONE = 0x00;

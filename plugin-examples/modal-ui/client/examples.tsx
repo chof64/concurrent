@@ -1,4 +1,5 @@
-import type { PluginSurfaceProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginSurfaceProps } from "@chof64/concurrent-plugin/client";
 import {
   Modal,
   ScrollView,
@@ -6,7 +7,7 @@ import {
   TextInput,
   copyText,
   useToast,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   Pressable,

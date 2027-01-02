@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
+import type { UsageReportEntry } from "@chof64/concurrent-protocol/messages";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { dragGripAboveTarget } from "./drag-reorder";
 import { chooseFromPhoneMore } from "./phone-sidebar";

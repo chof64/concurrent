@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
-import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import type { PluginClientContext, PluginSidebarItemProps } from "@chof64/concurrent-plugin/client";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { Agents } from "./client/agents";
 
 function AgentsItem({ currentScreen, openScreen }: PluginSidebarItemProps) {

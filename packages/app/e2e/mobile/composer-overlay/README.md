@@ -1,4 +1,4 @@
-<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
 
 # Late composer pill clearance
 
@@ -11,7 +11,7 @@ no provider calls are needed during the test.
 Prerequisites:
 
 - Build the server and app dependencies with `npm run build:server` and
-  `npm run build --workspace=@getpaseo/expo-two-way-audio`.
+  `npm run build --workspace=@chof64/concurrent-expo-two-way-audio`.
 - Run an isolated development daemon on a non-default port.
 - Run this checkout's Metro server and open the connected Android dev client
   with `agent-device`. The app must already know the isolated daemon.

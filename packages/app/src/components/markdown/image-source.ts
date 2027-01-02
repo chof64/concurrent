@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   isUncPathWithinRoot,
   parseUncPath,
   stripLocalImageQueryAndFragment,
-} from "@getpaseo/protocol/path-utils";
+} from "@chof64/concurrent-protocol/path-utils";
 import { normalizeLocalImagePath } from "@/utils/assistant-image-source";
 import { isAbsolutePath } from "@/utils/path";
 

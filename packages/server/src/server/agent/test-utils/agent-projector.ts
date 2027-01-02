@@ -1,4 +1,5 @@
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import type { AgentSnapshotPayload } from "../../messages.js";
 import { AgentProjector } from "../agent-projections.js";
 import type { AgentProvider } from "../agent-sdk-types.js";

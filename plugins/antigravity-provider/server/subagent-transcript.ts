@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { open, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -6,7 +7,7 @@ import type {
   ProviderLaunch,
   ProviderTimelineItem,
   ProviderToolCallDetail,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import type { JsonValue } from "./tool-calls.js";
 

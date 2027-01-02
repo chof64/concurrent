@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EditorState, type Transaction } from "@codemirror/state";
 import { toggleComment } from "@codemirror/commands";
-import { isLanguageSupported } from "@getpaseo/highlight";
+import { isLanguageSupported } from "@chof64/concurrent-highlight";
 import { getEditorExtensions, getLanguageForFile } from "./language/index.web";
 import { expect, test } from "vitest";
 
@@ -29,7 +30,7 @@ test.each([...EDITED_EXTENSIONS.map((extension) => `src/file.${extension}`), ...
   },
 );
 
-// The diff and read-only views highlight with `@getpaseo/highlight`, so it must cover whatever the
+// The diff and read-only views highlight with `@chof64/concurrent-highlight`, so it must cover whatever the
 // editor opens.
 test.each([...getEditorExtensions().map((extension) => `a.${extension}`), ...SPECIAL_FILES])(
   "highlights %s outside the editor too",

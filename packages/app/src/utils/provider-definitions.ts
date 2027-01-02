@@ -1,10 +1,11 @@
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import {
   type AgentModeColorTier,
   type AgentModeIcon,
   type AgentProviderDefinition,
   type AgentProviderModeDefinition,
-} from "@getpaseo/protocol/provider-manifest";
+} from "@chof64/concurrent-protocol/provider-manifest";
 
 function buildProviderModes(entry: ProviderSnapshotEntry): AgentProviderModeDefinition[] {
   const entryModes = entry.modes ?? [];

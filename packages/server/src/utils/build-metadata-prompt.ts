@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ProjectConfigStore } from "./paseo-config-file.js";
-import { type PaseoMetadataGeneration } from "@getpaseo/protocol/paseo-config-schema";
+import { type PaseoMetadataGeneration } from "@chof64/concurrent-protocol/paseo-config-schema";
 
 export type MetadataConfigKey = "title" | "branchName" | "commitMessage" | "pullRequest";
 

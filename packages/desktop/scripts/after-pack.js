@@ -34,7 +34,10 @@ function pruneChildrenExcept(parent, keep) {
 
 function pruneClaudeAgentSdk(nodeModules, platform, arch) {
   const keepName = RIPGREP_PLATFORM_DIR[platform]?.[arch];
-  const roots = [nodeModules, path.join(nodeModules, "@getpaseo", "server", "node_modules")];
+  const roots = [
+    nodeModules,
+    path.join(nodeModules, "@chof64", "concurrent-server", "node_modules"),
+  ];
 
   for (const root of roots) {
     const vendorRoot = path.join(root, "@anthropic-ai", "claude-agent-sdk", "vendor");

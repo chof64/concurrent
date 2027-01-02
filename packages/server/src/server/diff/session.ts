@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
-import { encodeDiffFrame } from "@getpaseo/protocol/binary-frames/index";
+import { encodeDiffFrame } from "@chof64/concurrent-protocol/binary-frames/index";
 import type {
   DiffSubscribeRequest,
   SessionOutboundMessage,
   DiffError,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { SessionDelivery, OwnedSubscription } from "../session/owned-subscriptions/index.js";
 import { DiffReadError } from "./git.js";
 import type { DiffSubscriptions, DiffSubscription } from "./index.js";

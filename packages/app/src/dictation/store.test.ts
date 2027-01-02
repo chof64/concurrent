@@ -1,4 +1,5 @@
-import { DictationStreamError } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DictationStreamError } from "@chof64/concurrent-client";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AudioCaptureStartError } from "@/audio";
 import { useDraftStore } from "@/stores/draft-store";

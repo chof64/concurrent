@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -33,7 +34,7 @@ describe("DefaultNpmGlobalPaseoCli", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "paseo-npm-global-"));
     tempDirs.push(dir);
     const root = path.join(dir, "prefix", "lib");
-    const packagePath = path.join(root, "node_modules", "@getpaseo", "cli");
+    const packagePath = path.join(root, "node_modules", "@chof64", "concurrent-cli");
     const checkoutCli = path.join(dir, "checkout", "packages", "cli");
     if (options.linked) {
       mkdirSync(checkoutCli, { recursive: true });

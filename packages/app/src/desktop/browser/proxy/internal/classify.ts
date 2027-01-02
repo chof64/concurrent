@@ -1,5 +1,6 @@
-import { parseHostPort } from "@getpaseo/protocol/daemon-endpoints";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseHostPort } from "@chof64/concurrent-protocol/daemon-endpoints";
+import type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
 import type {
   ActiveConnection,
   HostRuntimeConnectionStatus,

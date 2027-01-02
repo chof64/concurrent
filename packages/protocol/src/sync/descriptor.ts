@@ -1,4 +1,5 @@
-// Zero-Zod sync contract. @getpaseo/client and thin CLI commands import this module at startup,
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+// Zero-Zod sync contract. @chof64/concurrent-client and thin CLI commands import this module at startup,
 // so it must never import zod or ../messages.js at runtime. Wire schemas live in ./schemas.ts.
 
 /** Where a subscriber left off: the partition's epoch and the last sequence it applied. */

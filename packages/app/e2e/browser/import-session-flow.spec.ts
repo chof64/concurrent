@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { copyFile, mkdir, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { TestInfo } from "@playwright/test";
-import type { FetchRecentProviderSessionsRequestMessage } from "@getpaseo/protocol/messages";
+import type { FetchRecentProviderSessionsRequestMessage } from "@chof64/concurrent-protocol/messages";
 import { loadProtocolSchemas } from "../support/helpers/daemon-client-loader";
 import { expect, test, type Page } from "../support/fixtures";
 import { installDaemonWebSocketGate } from "../support/helpers/daemon-websocket-gate";

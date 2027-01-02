@@ -1,8 +1,9 @@
-import type { PluginTheme } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import type {
   PluginChatFooterItemContribution,
   PluginChatFooterItemProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { createContext, useContext, useMemo } from "react";
 import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

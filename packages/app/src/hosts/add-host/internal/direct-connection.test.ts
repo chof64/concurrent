@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { encodeConnectionOffer } from "@getpaseo/protocol/connection-offer";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { encodeConnectionOffer } from "@chof64/concurrent-protocol/connection-offer";
 import { describe, expect, it } from "vitest";
 import {
   canSwitchToForm,

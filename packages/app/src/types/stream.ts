@@ -1,4 +1,5 @@
-import type { AgentMessage } from "@getpaseo/protocol/agent-message";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentMessage } from "@chof64/concurrent-protocol/agent-message";
 import type {
   AgentMetric,
   AgentProvider,
@@ -9,10 +10,13 @@ import type {
   UploadedImage,
   UserMessageAuthor,
   McpToolIdentity,
-} from "@getpaseo/protocol/agent-types";
-import { timelineItemIdentity } from "@getpaseo/protocol/timeline-identity";
-import { continuesAssistantReply } from "@getpaseo/protocol/timeline-turn";
-import type { AgentAttachment, AgentStreamEventPayload } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/agent-types";
+import { timelineItemIdentity } from "@chof64/concurrent-protocol/timeline-identity";
+import { continuesAssistantReply } from "@chof64/concurrent-protocol/timeline-turn";
+import type {
+  AgentAttachment,
+  AgentStreamEventPayload,
+} from "@chof64/concurrent-protocol/messages";
 import type { AttachmentMetadata } from "@/attachments/types";
 import type { OverviewSummary } from "@/tool-calls/detail-level/overview/model";
 import { stampCompletedTurnMetrics } from "@/timeline/turn-metrics";

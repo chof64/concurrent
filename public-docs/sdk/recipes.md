@@ -1,4 +1,5 @@
 ---
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Recipes
 description: Complete TypeScript SDK patterns for issue integrations, parallel review, resident agents, and temporary-agent cleanup.
 nav: Recipes
@@ -8,7 +9,7 @@ category: Automate
 
 # Recipes
 
-Each example assumes a connected `client` created with `createPaseoClient()` from `@getpaseo/client`. See [TypeScript SDK](/docs/sdk) to connect and [TypeScript SDK API](/docs/reference/sdk) for full signatures.
+Each example assumes a connected `client` created with `createPaseoClient()` from `@chof64/concurrent-client`. See [TypeScript SDK](/docs/sdk) to connect and [TypeScript SDK API](/docs/reference/sdk) for full signatures.
 
 ## Turn an issue into visible work
 

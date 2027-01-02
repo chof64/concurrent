@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import type {
   PluginClientContext,
   PluginPopoverProps,
   PluginScreenProps,
   PluginSidebarItemProps,
-} from "@getpaseo/plugin/client";
-import { SidebarFooterIcon, SidebarRow } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { SidebarFooterIcon, SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const REVIEW_BADGE = {

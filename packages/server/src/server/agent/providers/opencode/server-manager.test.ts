@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import pino from "pino";
 import { beforeEach, expect, test, vi } from "vitest";
 import type {
@@ -67,7 +68,8 @@ test("settings mismatch warning records which settings differ without logging th
 test.runIf(process.platform === "linux")(
   "records managed server pid asynchronously when the Linux proxy process launcher is active",
   async () => {
-    const { setProcessSpawnBackend } = await import("@getpaseo/plugin/internal/process-backend");
+    const { setProcessSpawnBackend } =
+      await import("@chof64/concurrent-plugin/internal/process-backend");
     const { createProcessLauncher } = await import("../../../../process-launcher/index.js");
     const { OpenCodeServerManager } = await import("./server-manager.js");
     const { logger } = createCapturingLogger();

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   PluginFileConflictError,
   PluginFileDeletedError,
   type PluginFile,
   type PluginFileEvent,
   type PluginFileWriteOptions,
-} from "@getpaseo/plugin/client";
-import type { FileVersion, FileWriteResult } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-plugin/client";
+import type { FileVersion, FileWriteResult } from "@chof64/concurrent-protocol/messages";
 import { decodeUtf8 } from "@/utils/decode-utf8";
 
 export interface FileTarget {

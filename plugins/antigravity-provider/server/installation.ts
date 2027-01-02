@@ -1,9 +1,10 @@
-import { spawnProcess } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { spawnProcess } from "@chof64/concurrent-plugin/server";
 import type {
   ProviderInstallation,
   ProviderUpdateCheck,
   ProviderUpdateResult,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import {
   invalidateAgyVersionCache,

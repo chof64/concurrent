@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -5,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type {
   ProviderInstallationLaunch,
   ProviderUpdateReport,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { readAgyVersion } from "./agy-cli.js";
 import { antigravityManifestTarget, createAntigravityInstallation } from "./installation.js";
 

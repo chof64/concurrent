@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { createServer, type AddressInfo, type Server, type Socket } from "node:net";
 import pino from "pino";
@@ -8,7 +9,7 @@ import {
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 import { TunnelSession, type TunnelSocketLike } from "./tunnel-session.js";
 
 class InMemoryTunnelSocket implements TunnelSocketLike {

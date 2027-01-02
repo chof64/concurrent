@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
-import type { LocalSpeechModel } from "@getpaseo/protocol/speech/rpc-schemas";
+import type { LocalSpeechModel } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 import { useHostQuery } from "@/data/host-query";
 import { useHostRuntimeClient } from "@/runtime/host-runtime";
 import { isLocalModelBusy } from "./voice-settings";

@@ -1,4 +1,4 @@
-<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
 
 # Testing
 
@@ -26,14 +26,14 @@ CONCURRENT_DESKTOP_SMOKE=1 CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR=/tmp/concurrent
 
 ### Undeclared peer dependencies break `app.asar`
 
-`electron-builder` only walks declared production `dependencies`. A package importing a `peerDependency` passes hoisted workspace tests and then throws `ERR_MODULE_NOT_FOUND` inside `app.asar`. `packages/highlight/src/__tests__/dependency-closure.test.ts` catches this statically for `@getpaseo/highlight`. Keep web editor grammars under `packages/app/src/file-panels/source/editor/language/` (`.web` imports only), vendoring editor-extension parsers when needed.
+`electron-builder` only walks declared production `dependencies`. A package importing a `peerDependency` passes hoisted workspace tests and then throws `ERR_MODULE_NOT_FOUND` inside `app.asar`. `packages/highlight/src/__tests__/dependency-closure.test.ts` catches this statically for `@chof64/concurrent-highlight`. Keep web editor grammars under `packages/app/src/file-panels/source/editor/language/` (`.web` imports only), vendoring editor-extension parsers when needed.
 
 ## Desktop browser regression
 
 On Linux, install `xvfb`, `xauth`, and `xdotool` (required for `Ctrl+W` delivery). Run:
 
 ```bash
-npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
+npm run test:e2e:browser-tabs --workspace=@chof64/concurrent-desktop
 ```
 
 Set `CONCURRENT_DESKTOP_BROWSER_PROFILES_ONLY=1` to run only the per-tab profile journey, and `CONCURRENT_DESKTOP_BROWSER_E2E_ARTIFACT_DIR` to keep artifacts.

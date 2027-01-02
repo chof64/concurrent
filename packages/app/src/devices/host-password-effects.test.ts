@@ -1,4 +1,5 @@
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import { describe, expect, test } from "vitest";
 import {
   describePasswordChange,

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import pLimit from "p-limit";
 import { z } from "zod";
-import { normalizeHost } from "@getpaseo/protocol/git-remote";
+import { normalizeHost } from "@chof64/concurrent-protocol/git-remote";
 import {
   ChangeRequestRateLimitError,
   createPerHostChangeRequestPoller,

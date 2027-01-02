@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   formatResolvedCommand,
   profileTakesPrompt,
   substitutePrompt,
-} from "@getpaseo/protocol/terminal-profiles";
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/terminal-profiles";
+import type { TerminalProfile } from "@chof64/concurrent-protocol/messages";
 import type { AgentInputDraft } from "@/composer/draft/input-draft";
 import type { ComposerTextSource } from "@/composer/text-source";
 import type { TextReplacement } from "@/composer/types";

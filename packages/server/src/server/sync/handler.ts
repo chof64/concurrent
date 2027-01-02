@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   SyncCursor,
   SyncErrorCode,
@@ -7,8 +8,8 @@ import type {
   SyncResponseMeta,
   SyncResponsePayload,
   SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/sync/descriptor";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import type { OwnedSubscription, SessionDelivery } from "../session/owned-subscriptions/index.js";
 
 /** `authorize` throws this to refuse a partition. A client retries any other failure. */

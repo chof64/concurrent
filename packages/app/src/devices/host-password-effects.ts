@@ -1,10 +1,11 @@
-import type { AccessPolicy } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessPolicy } from "@chof64/concurrent-protocol/access";
 import {
   describeSignIn,
   findOpenRoutes,
   signInRulesOf,
   type SignInStatus,
-} from "@getpaseo/protocol/sign-in-status";
+} from "@chof64/concurrent-protocol/sign-in-status";
 import { buildAccessImpact, type AccessImpact } from "./access/access-impact";
 import { signsInAs } from "./access/this-device-sign-in";
 import type { LiveClients } from "./live-clients";

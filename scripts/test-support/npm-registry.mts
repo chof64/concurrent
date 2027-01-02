@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execCommand } from "../../packages/server/src/utils/spawn.js";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -166,7 +166,7 @@ export default function contribute() {
       version: "2.0.0",
       files,
       dependencies: { "paseo-fixture-dependency": "1.0.0" },
-      peerDependencies: { "@getpaseo/plugin": "*" },
+      peerDependencies: { "@chof64/concurrent-plugin": "*" },
     },
   ];
 }

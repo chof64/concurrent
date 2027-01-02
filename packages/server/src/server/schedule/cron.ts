@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   parseCronExpression,
   type ParsedCronExpression,
   validateCronExpression,
-} from "@getpaseo/protocol/schedule/cron-expression";
-import type { ScheduleCadence } from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-protocol/schedule/cron-expression";
+import type { ScheduleCadence } from "@chof64/concurrent-protocol/schedule/types";
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;

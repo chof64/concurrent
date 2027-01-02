@@ -1,11 +1,12 @@
-import * as pluginAuthenticationRuntime from "@getpaseo/plugin/server/authentication";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import * as pluginAuthenticationRuntime from "@chof64/concurrent-plugin/server/authentication";
 import { createRequire } from "node:module";
-import * as pluginSharedRuntime from "@getpaseo/plugin";
-import * as pluginProviderRuntime from "@getpaseo/plugin/server/provider";
-import * as pluginAcpRuntime from "@getpaseo/plugin/server/acp";
-import * as pluginUsageRuntime from "@getpaseo/plugin/server/usage";
-import * as pluginServerRuntime from "@getpaseo/plugin/server";
-import type { PluginServerContribution } from "@getpaseo/plugin/server";
+import * as pluginSharedRuntime from "@chof64/concurrent-plugin";
+import * as pluginProviderRuntime from "@chof64/concurrent-plugin/server/provider";
+import * as pluginAcpRuntime from "@chof64/concurrent-plugin/server/acp";
+import * as pluginUsageRuntime from "@chof64/concurrent-plugin/server/usage";
+import * as pluginServerRuntime from "@chof64/concurrent-plugin/server";
+import type { PluginServerContribution } from "@chof64/concurrent-plugin/server";
 import * as zod from "zod";
 import { isPluginClientOnlySdkSpecifier } from "./plugin-sdk-specifiers.js";
 
@@ -15,14 +16,15 @@ function runtimeRequire(name: string): unknown {
   if (isPluginClientOnlySdkSpecifier(name)) {
     throw new Error(`${name} is available only in plugin client code`);
   }
-  if (name === "@getpaseo/plugin") return pluginSharedRuntime;
-  if (name === "@getpaseo/plugin/server") return pluginServerRuntime;
-  if (name === "@getpaseo/plugin/server/provider") return pluginProviderRuntime;
-  if (name === "@getpaseo/plugin/server/acp") return pluginAcpRuntime;
-  if (name === "@getpaseo/plugin/server/authentication") return pluginAuthenticationRuntime;
-  if (name === "@getpaseo/plugin/server/usage") return pluginUsageRuntime;
+  if (name === "@chof64/concurrent-plugin") return pluginSharedRuntime;
+  if (name === "@chof64/concurrent-plugin/server") return pluginServerRuntime;
+  if (name === "@chof64/concurrent-plugin/server/provider") return pluginProviderRuntime;
+  if (name === "@chof64/concurrent-plugin/server/acp") return pluginAcpRuntime;
+  if (name === "@chof64/concurrent-plugin/server/authentication")
+    return pluginAuthenticationRuntime;
+  if (name === "@chof64/concurrent-plugin/server/usage") return pluginUsageRuntime;
   if (name === "zod") return zod;
-  if (name === "@getpaseo/plugin/client/host")
+  if (name === "@chof64/concurrent-plugin/client/host")
     throw new Error(`${name} is private to the app host`);
   return nodeRequire(name);
 }

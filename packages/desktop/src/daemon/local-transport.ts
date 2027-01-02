@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { validatePort, validateSshHost } from "@getpaseo/protocol/ssh-transport";
-import { readDaemonInstance } from "@getpaseo/server/daemon-files";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { validatePort, validateSshHost } from "@chof64/concurrent-protocol/ssh-transport";
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-files";
 import { connect } from "node:net";
 import type { WebContents } from "electron";
 import { getPaseoHome } from "../paseo-home.js";

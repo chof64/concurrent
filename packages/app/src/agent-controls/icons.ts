@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ComponentType } from "react";
 import Bot from "lucide-react-native/icons/bot";
 import Brain from "lucide-react-native/icons/brain";
@@ -12,7 +13,10 @@ import ShieldPlus from "lucide-react-native/icons/shield-plus";
 import ShieldQuestionMark from "lucide-react-native/icons/shield-question-mark";
 import Zap from "lucide-react-native/icons/zap";
 import { isLucideIconName, pluginIconComponent } from "@/plugins/icons";
-import { getModeVisuals, type AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import {
+  getModeVisuals,
+  type AgentProviderDefinition,
+} from "@chof64/concurrent-protocol/provider-manifest";
 
 export interface AgentControlIconProps {
   size: number;

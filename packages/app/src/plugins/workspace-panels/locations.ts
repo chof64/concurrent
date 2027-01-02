@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PluginWorkspacePanelContribution } from "../types";
-import type { PluginPanelLocation } from "@getpaseo/plugin/client";
+import type { PluginPanelLocation } from "@chof64/concurrent-plugin/client";
 import type { PaneHost } from "@/panels/panel-manifest";
 import { panelSupportsHost } from "@/panels/panel-manifest";
 import type { PluginWorkspaceTabTarget, WorkspaceTabTarget } from "@/workspace-tabs/model";

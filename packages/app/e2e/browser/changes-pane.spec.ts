@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, symlink, unlink, writeFile } from "node:fs/promises";
@@ -369,7 +370,8 @@ async function addOneLineToFirstFile(workspace: DirtyWorkspace): Promise<void> {
   await writeFile(file, (await readFile(file, "utf8")) + "export const refreshed = true;\n");
 }
 async function holdDiffCompletion(page: Page) {
-  const { decodeDiffFrame, DiffOpcode } = await import("@getpaseo/protocol/binary-frames/index");
+  const { decodeDiffFrame, DiffOpcode } =
+    await import("@chof64/concurrent-protocol/binary-frames/index");
   let holding = true;
   let connections = 0;
   let completed = 0;

@@ -1,4 +1,5 @@
-import type { ProviderUpdateCheck } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderUpdateCheck } from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 /** What a Muse update channel publishes; the launcher installs `version` when it differs. */

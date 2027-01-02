@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Buffer } from "buffer";
-import { buildAgentDeepLinkRoute } from "@getpaseo/protocol/agent-deep-link";
+import { buildAgentDeepLinkRoute } from "@chof64/concurrent-protocol/agent-deep-link";
 import {
   INTERNAL_SETTINGS_SECTION_SLUGS,
   type InternalSettingsSectionSlug,
-} from "@getpaseo/protocol/internal-link";
+} from "@chof64/concurrent-protocol/internal-link";
 
 type NullableString = string | null | undefined;
 const BASE64_WORKSPACE_ID_PREFIX = "b64_";

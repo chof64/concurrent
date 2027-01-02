@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import type { ProviderEvent } from "@getpaseo/plugin/server/provider";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { ProviderEvent } from "@chof64/concurrent-plugin/server/provider";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { consume } from "./shared/contract.js";
 export default function contribute(server: PluginServerContext) {
   let changes = 0;

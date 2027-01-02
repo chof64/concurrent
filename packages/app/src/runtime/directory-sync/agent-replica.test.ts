@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { DaemonClient, FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type {
+  DaemonClient,
+  FetchAgentsEntry,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import {
   selectAgentTimelineState,
   selectAgentTurnPresentation,

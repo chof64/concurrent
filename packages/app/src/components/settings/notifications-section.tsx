@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { normalizeNotificationPreferences } from "@getpaseo/protocol/notification-preferences";
+import { normalizeNotificationPreferences } from "@chof64/concurrent-protocol/notification-preferences";
 import { SettingsCard, SettingsInfoTip, SettingsRow, SettingsSection } from "@/components/settings";
 import {
   collectNotificationPlugins,

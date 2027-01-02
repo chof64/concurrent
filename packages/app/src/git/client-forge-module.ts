@@ -1,7 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ComponentType } from "react";
 import type { ReactNode } from "react";
 import type { z } from "zod";
-import type { CheckoutPrMergeMethod, CheckoutPrStatusResponse } from "@getpaseo/protocol/messages";
+import type {
+  CheckoutPrMergeMethod,
+  CheckoutPrStatusResponse,
+} from "@chof64/concurrent-protocol/messages";
 import type { Theme } from "@/styles/theme";
 import type { Forge } from "@/git/forge";
 import type { PrPaneCheck } from "@/git/pull-request-panel/data";

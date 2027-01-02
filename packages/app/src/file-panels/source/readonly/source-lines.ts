@@ -1,4 +1,5 @@
-import type { HighlightToken } from "@getpaseo/highlight/themes";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { HighlightToken } from "@chof64/concurrent-highlight/themes";
 import {
   highlightEngineLoader,
   type HighlightEngine,

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
+import { DAEMON_PERMISSIONS } from "@chof64/concurrent-protocol/messages";
 import { formatConnectedDuration, summarizePermissions } from "./scope-summary";
 
 describe("summarizePermissions", () => {

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -5,8 +6,8 @@ import {
   type AccessAccountsSnapshot,
   type AccessPolicySetResponse,
   type AccessStatusGetResponse,
-} from "@getpaseo/client";
-import type { AccessMode } from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-client";
+import type { AccessMode } from "@chof64/concurrent-protocol/access";
 import { useAccountDirectory, type Directory } from "@/accounts";
 import { updateCachedAccessPolicy, useAccessStatus } from "@/devices/access/use-access-status";
 import {

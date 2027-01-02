@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { PluginThemeContribution } from "@getpaseo/plugin";
+import type { PluginThemeContribution } from "@chof64/concurrent-plugin";
 import { buildPluginTheme } from "@/plugins/themes/palette";
 import { contrastRatio, mixHexColors, paintHexOver } from "@/utils/color";
 import { darkPureBlackTheme, THEME_OPTIONS, type Theme } from "./theme";

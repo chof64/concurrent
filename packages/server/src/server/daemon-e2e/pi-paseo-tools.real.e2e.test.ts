@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import net from "node:net";
 import os, { homedir } from "node:os";
@@ -8,8 +8,11 @@ import { beforeAll, beforeEach, expect, test } from "vitest";
 import pino from "pino";
 import ts from "typescript";
 
-import type { BrowserAutomationExecuteRequest } from "@getpaseo/protocol/browser-automation/rpc-schemas";
-import { MCP_SERVER_PERMISSION_PRESETS, type AgentProfile } from "@getpaseo/protocol/messages";
+import type { BrowserAutomationExecuteRequest } from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
+import {
+  MCP_SERVER_PERMISSION_PRESETS,
+  type AgentProfile,
+} from "@chof64/concurrent-protocol/messages";
 import { createPaseoDaemon } from "../bootstrap.js";
 import type { AgentClient, AgentProvider } from "../agent/agent-sdk-types.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";

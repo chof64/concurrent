@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -467,7 +468,7 @@ export async function withPluginHoldingNewWorkspaceComposer(
   );
   await writeFile(
     path.join(directory, "index.client.tsx"),
-    `import { useComposer } from "@getpaseo/plugin/client";
+    `import { useComposer } from "@chof64/concurrent-plugin/client";
 
 function Holder() {
   globalThis.heldComposer = useComposer();
@@ -792,7 +793,7 @@ export async function withPluginSettingsFromComposer(
     path.join(directory, "index.client.tsx"),
     `import { useState } from "react";
 import { Pressable, Text } from "react-native";
-import { Action, Modal } from "@getpaseo/plugin/client/ui";
+import { Action, Modal } from "@chof64/concurrent-plugin/client/ui";
 
 function Button({ title, onPress }) {
   return <Pressable accessibilityRole="button" onPress={onPress}><Text>{title}</Text></Pressable>;

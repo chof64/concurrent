@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { i18n } from "@/i18n/i18next";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { describe, expect, it } from "vitest";
 import { resolveSchedule, scheduleBucket, type ScheduleTargetAgent } from "./schedule-derivation";
 

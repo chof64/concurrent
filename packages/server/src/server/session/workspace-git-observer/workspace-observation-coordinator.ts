@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolve } from "node:path";
 import type pino from "pino";
 import {
   deriveAgentStateBucket,
   getWorkspaceStateBucketPriority,
   type WorkspaceStateBucket,
-} from "@getpaseo/protocol/agent-state-bucket";
+} from "@chof64/concurrent-protocol/agent-state-bucket";
 import type { WorkspaceDescriptorPayload } from "../../messages.js";
 import {
   maxValidIsoTimestamp,

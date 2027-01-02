@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   type CollectionState,
   createCollectionReducer,
@@ -9,10 +10,10 @@ import {
   type SyncSnapshot,
   type SyncStore,
   type SyncStreamDescriptor,
-} from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
-import type { SyncDescriptor } from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
+import type { SyncDescriptor } from "@chof64/concurrent-protocol/sync/descriptor";
 import { getHostRuntimeStore, type HostRuntimeStore } from "@/runtime/host-runtime";
 import { type CachedSyncEntry, toPersistedSyncState } from "@/runtime/replica-cache";
 

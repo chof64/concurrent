@@ -37,7 +37,7 @@ function createTempDir(prefix) {
 }
 
 async function assertBuiltinPluginsStarted(listen) {
-  const { DaemonClient } = await import("@getpaseo/client/internal/daemon-client");
+  const { DaemonClient } = await import("@chof64/concurrent-client/internal/daemon-client");
   const { builtinPlugins } =
     await import("../../server/dist/server/server/plugins/builtin/index.js");
   const client = new DaemonClient({
@@ -325,7 +325,14 @@ function findBundledDarwinPtyAddon(appPath, arch = process.arch) {
   const expectedSuffix = path.join("node-pty", "prebuilds", `darwin-${arch}`, "pty.node");
   const directCandidates = [
     path.join(unpackedRoot, "node_modules", expectedSuffix),
-    path.join(unpackedRoot, "node_modules", "@getpaseo", "server", "node_modules", expectedSuffix),
+    path.join(
+      unpackedRoot,
+      "node_modules",
+      "@chof64",
+      "concurrent-server",
+      "node_modules",
+      expectedSuffix,
+    ),
   ];
   for (const candidate of directCandidates) {
     if (fs.existsSync(candidate)) {

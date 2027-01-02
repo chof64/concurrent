@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import type { AuthenticationSource } from "@getpaseo/plugin/server";
+import type { AuthenticationSource } from "@chof64/concurrent-plugin/server";
 
 /** Synthetic, memory-only credentials. No vendor login or network exchange. */
 export function createSyntheticSource(): AuthenticationSource<{

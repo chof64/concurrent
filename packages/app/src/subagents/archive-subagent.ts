@@ -1,4 +1,5 @@
-import { isAgentBusy } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { isAgentBusy } from "@chof64/concurrent-protocol/agent-state-bucket";
 import type { Agent } from "@/stores/session-store";
 import type { ConfirmDialogInput } from "@/utils/confirm-dialog";
 

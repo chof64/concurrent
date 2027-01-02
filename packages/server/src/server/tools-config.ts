@@ -1,5 +1,12 @@
-import type { MutableDaemonConfig, MutableDaemonToolGroups } from "@getpaseo/protocol/messages";
-import { DEFAULT_DAEMON_TOOL_GROUPS, type BuiltInToolGroup } from "@getpaseo/protocol/tool-groups";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  MutableDaemonConfig,
+  MutableDaemonToolGroups,
+} from "@chof64/concurrent-protocol/messages";
+import {
+  DEFAULT_DAEMON_TOOL_GROUPS,
+  type BuiltInToolGroup,
+} from "@chof64/concurrent-protocol/tool-groups";
 
 export type ResolvedDaemonToolGroups = Record<BuiltInToolGroup, boolean>;
 

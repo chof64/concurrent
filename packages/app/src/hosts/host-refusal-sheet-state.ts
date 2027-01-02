@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect } from "react";
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@chof64/concurrent-client/internal/daemon-client";
 import { create } from "zustand";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import type { AccessAccountsSnapshot } from "@getpaseo/client";
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+import type { AccessAccountsSnapshot } from "@chof64/concurrent-client";
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import type { AccountsReplica } from "@/accounts/replica";
 import { useHostFeature } from "@/runtime/host-features";
 import {

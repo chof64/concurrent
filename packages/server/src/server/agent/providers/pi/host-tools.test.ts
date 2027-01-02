@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { createServer, type Server } from "node:http";
 
-import { MutableDaemonConfigSchema } from "@getpaseo/protocol/messages";
+import { MutableDaemonConfigSchema } from "@chof64/concurrent-protocol/messages";
 import { afterEach, describe, expect, test } from "vitest";
 import { z } from "zod";
 

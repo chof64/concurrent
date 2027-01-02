@@ -1,4 +1,5 @@
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 import type { Command } from "commander";
 import { connectToDaemon, getDaemonHost } from "../../utils/client.js";
 import type { CommandError, OutputSchema, SingleResult } from "../../output/index.js";

@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginTheme, PluginThemeContribution } from "@getpaseo/plugin";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { PluginTheme, PluginThemeContribution } from "@chof64/concurrent-plugin";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";

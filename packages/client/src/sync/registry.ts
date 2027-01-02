@@ -1,4 +1,5 @@
-import { isSyncErrorCode, type SyncErrorCode } from "@getpaseo/protocol/sync/descriptor";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { isSyncErrorCode, type SyncErrorCode } from "@chof64/concurrent-protocol/sync/descriptor";
 import type {
   SyncCollectionDescriptor,
   SyncCursor,
@@ -8,7 +9,7 @@ import type {
   SyncResponsePayload,
   SyncStreamDescriptor,
   SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import type { OwnedSubscription } from "../connection/owned.js";
 import { type CollectionState, createCollectionReducer } from "./collection-reducer.js";
 import {

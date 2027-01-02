@@ -1,5 +1,9 @@
-import type { DaemonClient, FileReadResult } from "@getpaseo/client/internal/daemon-client";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  DaemonClient,
+  FileReadResult,
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
 import { createAssistantImageFilePreviewAttachmentId } from "@/assistant-image/acquisition-cache";
 import {
   computeSampledByteFingerprint,

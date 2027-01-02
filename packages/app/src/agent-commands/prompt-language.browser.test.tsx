@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { type ReactNode } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { userEvent } from "vitest/browser";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { RetainedPanelActivity } from "@/components/retained-panel";
 import { useComposerEditingSession } from "@/composer/editing-session";
 import { useComposerPromptLanguage } from "@/hooks/use-agent-autocomplete";

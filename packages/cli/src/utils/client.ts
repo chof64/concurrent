@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { hostname } from "node:os";
 import {
   createFileDeviceKeyStore,
@@ -6,15 +6,18 @@ import {
   getDaemonHelloRejection,
   parseHostTarget,
   type DaemonClientCore,
-} from "@getpaseo/client/node/lean";
-import type { HelloClientInfo, HelloClientPlatform } from "@getpaseo/protocol/daemon-clients";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-client/node/lean";
+import type {
+  HelloClientInfo,
+  HelloClientPlatform,
+} from "@chof64/concurrent-protocol/daemon-clients";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import {
   waitForDaemonReady,
   resolvePaseoHome,
   readProductEnv,
   type DaemonInstance,
-} from "@getpaseo/server/daemon-files";
+} from "@chof64/concurrent-server/daemon-files";
 import { describeDaemonTarget, type DaemonTarget } from "./daemon-target.js";
 export type { DaemonTarget } from "./daemon-target.js";
 import { getOrCreateCliClientId } from "./client-id.js";

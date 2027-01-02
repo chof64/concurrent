@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -6,9 +7,9 @@ import { expect, type Page } from "@playwright/test";
 import {
   decodeFileTransferFrame,
   FileTransferOpcode,
-} from "@getpaseo/protocol/binary-frames/file-transfer";
-import { decodeHostRouteFrame } from "@getpaseo/protocol/binary-frames/host-route";
-import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
+} from "@chof64/concurrent-protocol/binary-frames/file-transfer";
+import { decodeHostRouteFrame } from "@chof64/concurrent-protocol/binary-frames/host-route";
+import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@chof64/concurrent-protocol/websocket-message-limit";
 import { test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
 import { connectDaemonClient } from "../support/helpers/daemon-client-loader";

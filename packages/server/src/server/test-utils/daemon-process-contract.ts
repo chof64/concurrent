@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * What `daemon-process.ts` takes and reports. Kept apart from it so a test in another package can
  * import the types without compiling the daemon.
  */
-import { AgentTimelineItemPayloadSchema } from "@getpaseo/protocol/messages";
+import { AgentTimelineItemPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import { z } from "zod";
 
 /** Passed to the process as its one JSON argument. */

@@ -1,4 +1,5 @@
-import type { PaseoAgentBackgroundWorkItem as AgentBackgroundWorkItem } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoAgentBackgroundWorkItem as AgentBackgroundWorkItem } from "@chof64/concurrent-client";
 
 interface Port {
   list(): Promise<AgentBackgroundWorkItem[]>;

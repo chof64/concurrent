@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { isNightlyVersion } from "@getpaseo/protocol/release-track";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { isNightlyVersion } from "@chof64/concurrent-protocol/release-track";
 
 const GITHUB_RELEASES_BASE = "https://github.com/chof64/concurrent/releases";
 

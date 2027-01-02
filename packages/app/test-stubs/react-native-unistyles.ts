@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createElement, useSyncExternalStore, type ElementType } from "react";
-import { lightHighlightColors } from "@getpaseo/highlight/themes";
+import { lightHighlightColors } from "@chof64/concurrent-highlight/themes";
 import { lightTheme, REGISTERED_THEMES, type Theme } from "../src/styles/theme";
 
 const pinnedTheme = {

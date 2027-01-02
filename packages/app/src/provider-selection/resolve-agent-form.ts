@@ -1,9 +1,10 @@
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 import type {
   AgentModelDefinition,
   AgentProvider,
   ProviderSnapshotEntry,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import {
   mergeProviderPreferences,
   type FormPreferences,

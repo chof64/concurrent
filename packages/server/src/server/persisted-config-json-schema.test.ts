@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import Ajv from "ajv";
 import { expect, test } from "vitest";
@@ -48,7 +48,7 @@ test("the published schema stays current with the daemon's configuration schema"
   generated.title = "ConcurrentConfigV1";
   expect(
     publishedSchema,
-    "Run npm run generate:config-schema --workspace=@getpaseo/server",
+    "Run npm run generate:config-schema --workspace=@chof64/concurrent-server",
   ).toEqual(generated);
 });
 

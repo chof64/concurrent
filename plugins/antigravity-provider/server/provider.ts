@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseTurnError } from "./turn-error.js";
 import { isVersionAtLeast, parseSemverTriplet, readAgyVersion } from "./agy-cli.js";
 import { createAntigravityInstallation } from "./installation.js";
@@ -5,8 +6,8 @@ import {
   runAcpProvider,
   type AcpModeMetadata,
   type AcpTransformer,
-} from "@getpaseo/plugin/server/acp";
-import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import { mapToolCall, mapToolCallTimeline } from "./tool-calls.js";
 import { createAntigravitySubagentObserver } from "./subagents.js";

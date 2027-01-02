@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import type {
   DaemonSessionSummary,
   DaemonSessionTransport,
-} from "@getpaseo/protocol/daemon-clients";
+} from "@chof64/concurrent-protocol/daemon-clients";
 import { formatConnectedDuration } from "./scope-summary";
 
 export interface SessionStatus {

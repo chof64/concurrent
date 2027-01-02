@@ -1,4 +1,5 @@
-import { spawnProcess } from "@getpaseo/server/process";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { spawnProcess } from "@chof64/concurrent-server/process";
 import log from "electron-log/main";
 import type { NodeEntrypointInvocation } from "../node-entrypoint-launcher.js";
 import { loginShellEnv } from "../../login-shell-env.js";

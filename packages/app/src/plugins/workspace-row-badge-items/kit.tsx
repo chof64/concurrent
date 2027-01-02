@@ -1,4 +1,5 @@
-import type { WorkspaceRowBadgeProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceRowBadgeProps } from "@chof64/concurrent-plugin/client/ui";
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { withUnistyles } from "react-native-unistyles";
 import {

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
-import type { AgentTimelineItem, ToolCallDetail } from "@getpaseo/protocol/agent-types";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
+import type { AgentTimelineItem, ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
 import {
   appendSubmittedUserMessage,
   createPendingProviderSwitchItem,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import type {
   AgentToolDefinition,
@@ -6,7 +7,7 @@ import type {
   PluginNotifications,
   PluginSessionOpenRequest,
   PluginHookAgent,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import type { DaemonCaller } from "../authorization/index.js";
 import { toJsonSchemaCompat } from "@modelcontextprotocol/sdk/server/zod-json-schema-compat.js";
 

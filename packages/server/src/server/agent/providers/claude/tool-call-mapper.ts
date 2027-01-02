@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 import type { McpToolIdentity, ToolCallTimelineItem } from "../../agent-sdk-types.js";
-import { isSpeakToolName } from "@getpaseo/protocol/tool-name-normalization";
+import { isSpeakToolName } from "@chof64/concurrent-protocol/tool-name-normalization";
 import { deriveClaudeToolDetail } from "./tool-call-detail-parser.js";
 
 interface MapperParams {

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PersistedWorkspaceRecord } from "./workspace-registry.js";
-import type { WorkspaceSetupSnapshot } from "@getpaseo/protocol/messages";
+import type { WorkspaceSetupSnapshot } from "@chof64/concurrent-protocol/messages";
 
 type Listener = (
   workspaceId: string,

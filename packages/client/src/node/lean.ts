@@ -1,5 +1,6 @@
-import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
-import { parseHostTarget } from "@getpaseo/protocol/host-target";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createNodeDeflateRawCodec } from "@chof64/concurrent-protocol/node-frame-codec";
+import { parseHostTarget } from "@chof64/concurrent-protocol/host-target";
 import { DaemonClientCore, type DaemonClientConfig } from "../daemon-client-core.js";
 import { leanProtocolCodec } from "../daemon-protocol-codec-lean.js";
 import { HostTransportBudget } from "./buffering.js";
@@ -8,7 +9,7 @@ import { createHostTransportFactory, type HostTransportOptions } from "./transpo
 export { parseHostTarget };
 export { HostTransportBudget } from "./buffering.js";
 export { createHostTransportFactory, type HostTransportOptions } from "./transport.js";
-export type { HostTransportSpec } from "@getpaseo/protocol/host-target";
+export type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
 export type { DaemonTransport } from "../daemon-client-transport-types.js";
 export type { SshTunnel, SshTunnelOptions } from "./ssh-tunnel.js";
 export { createSshTunnel, resolveSshFailureDetail } from "./ssh-tunnel.js";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import {
   readDaemonInstance,
@@ -5,9 +6,9 @@ import {
   DaemonInstanceError,
   retryUnconfirmedTerminalCleanup,
   TerminalCleanupNotConfirmedError,
-} from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-server/daemon-control";
 import { setTimeout as delay } from "node:timers/promises";
-import type { DaemonGetStatusResponse } from "@getpaseo/protocol/messages";
+import type { DaemonGetStatusResponse } from "@chof64/concurrent-protocol/messages";
 import { connectToDaemon } from "../../utils/client.js";
 import { withOutput, type CommandOptions } from "../../output/index.js";
 import { addJsonAndDaemonHostOptions } from "../../utils/command-options.js";

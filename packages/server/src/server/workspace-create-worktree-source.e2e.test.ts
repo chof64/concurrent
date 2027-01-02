@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -11,7 +11,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import {
   DaemonClient as SocketDaemonClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { createTestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import { getCheckoutShortstat } from "../utils/checkout-git.js";
 import { readPaseoWorktreeMetadata } from "../utils/worktree-metadata.js";
@@ -783,9 +783,12 @@ const timer = setInterval(() => {
     const viewer = await connect("setup-viewer");
     const sibling = await connect("setup-viewer");
     const quiet = await connect("setup-quiet");
-    const viewerMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
-    const quietMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
-    const siblingMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
+    const viewerMessages: import("@chof64/concurrent-protocol/messages").SessionOutboundMessage[] =
+      [];
+    const quietMessages: import("@chof64/concurrent-protocol/messages").SessionOutboundMessage[] =
+      [];
+    const siblingMessages: import("@chof64/concurrent-protocol/messages").SessionOutboundMessage[] =
+      [];
     viewer.subscribeRawMessages((message) => viewerMessages.push(message));
     quiet.subscribeRawMessages((message) => quietMessages.push(message));
     sibling.subscribeRawMessages((message) => siblingMessages.push(message));

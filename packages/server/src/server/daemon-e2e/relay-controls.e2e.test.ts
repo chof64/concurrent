@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, test } from "vitest";
 import { WebSocket } from "ws";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+import { buildRelayWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
+import { DEFAULT_RELAY_ENDPOINT } from "@chof64/concurrent-protocol/relay-endpoints";
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import { WSTunnelHandshakeResponseSchema } from "../messages.js";
 import { loadPersistedConfig } from "../persisted-config.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";

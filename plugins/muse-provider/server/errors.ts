@@ -1,4 +1,5 @@
-import type { ProviderError, ProviderLaunch } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderError, ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 import path from "node:path";
 
 export class MuseError extends Error {

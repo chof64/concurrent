@@ -1,7 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { router, useLocalSearchParams } from "expo-router";
 import { useIsFocused } from "expo-router/react-navigation";
-import type { PluginIcon, PluginScreenParams, PluginScreenProps } from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import type {
+  PluginIcon,
+  PluginScreenParams,
+  PluginScreenProps,
+} from "@chof64/concurrent-plugin/client";
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import { useCallback, useMemo, type ComponentType } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

@@ -1,7 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Writable } from "node:stream";
 import pino from "pino";
 import { describe, expect, it } from "vitest";
-import type { TunnelEvent, TunnelProviderStatus, TunnelTarget } from "@getpaseo/plugin/server";
+import type {
+  TunnelEvent,
+  TunnelProviderStatus,
+  TunnelTarget,
+} from "@chof64/concurrent-plugin/server";
 import { TunnelError, TunnelManager, type TunnelManagerEvent } from "./manager.js";
 
 function createFakeProvider(options: {

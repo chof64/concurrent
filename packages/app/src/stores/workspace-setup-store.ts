@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createNameId } from "mnemonic-id";
 import { generateDraftId } from "@/stores/draft-keys";
 import type {
   WorkspaceSetupSnapshot as SetupDetailSnapshot,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { create } from "zustand";
 import { buildWorkspaceTabPersistenceKey } from "@/workspace-tabs/model";
 

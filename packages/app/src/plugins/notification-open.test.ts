@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClient } from "@tanstack/react-query";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginNotificationOpenHandler } from "@getpaseo/plugin/client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { PluginNotificationOpenHandler } from "@chof64/concurrent-plugin/client";
 import { describe, expect, it } from "vitest";
 import {
   openPluginNotification,

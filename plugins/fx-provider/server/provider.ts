@@ -1,5 +1,6 @@
-import { runAcpProvider } from "@getpaseo/plugin/server/acp";
-import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 import { fileToolTransformer } from "./file-tools.js";
 
 export function createFxProvider(): ProviderRegistration {

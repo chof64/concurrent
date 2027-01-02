@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   ProjectRemoveBlockedError,
   type DaemonClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { ProjectRemoveBlockedWorkspace } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { ProjectRemoveBlockedWorkspace } from "@chof64/concurrent-protocol/messages";
 import { selectHostFeature } from "@/runtime/host-features";
 import { useSessionStore } from "@/stores/session-store";
 

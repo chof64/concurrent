@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   pluginKnownReviewStatus,
   pluginReviewTone,
   type PluginMeterTone,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { useTranslation } from "react-i18next";
 import { useLocale, useLocalizePath } from "~/i18n";
 import { InstallCount } from "./install-count";

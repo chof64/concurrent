@@ -1,9 +1,10 @@
-import type { AccessPolicy } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessPolicy } from "@chof64/concurrent-protocol/access";
 import {
   describeSignIn,
   signInRulesOf,
   type SignInStatus,
-} from "@getpaseo/protocol/sign-in-status";
+} from "@chof64/concurrent-protocol/sign-in-status";
 
 /** In the words of the app's Devices page (`devices.signIn.*`). */
 const SIGN_IN_TEXT: Record<SignInStatus, string> = {

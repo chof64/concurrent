@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
-import type { PluginRegistryIndex } from "@getpaseo/protocol/plugin-registry";
+import type { PluginRegistryIndex } from "@chof64/concurrent-protocol/plugin-registry";
 
 export type PluginCategory = PluginRegistryIndex["categories"][number];
 export type CategorySlug = string;

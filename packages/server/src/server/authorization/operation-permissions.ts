@@ -1,4 +1,5 @@
-import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DAEMON_PERMISSIONS } from "@chof64/concurrent-protocol/messages";
 import type { SessionInboundMessage, SessionOutboundMessage } from "../messages.js";
 import type { DaemonPermission } from "./index.js";
 

@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { parseHostTarget } from "@getpaseo/protocol/host-target";
-import { readProductEnv, resolvePaseoHome } from "@getpaseo/server/daemon-files";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseHostTarget } from "@chof64/concurrent-protocol/host-target";
+import { readProductEnv, resolvePaseoHome } from "@chof64/concurrent-server/daemon-files";
 
 export type DaemonTarget = { kind: "instance"; home: string } | { kind: "endpoint"; host: string };
 

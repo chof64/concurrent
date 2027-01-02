@@ -1,4 +1,5 @@
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import type { AgentProfileValue } from "./profile-form-model";
 
 export type AgentProfileWriteFailure = "host_unavailable" | "profile_missing";

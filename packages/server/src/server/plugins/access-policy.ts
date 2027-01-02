@@ -1,16 +1,17 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { IncomingHttpHeaders } from "node:http";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   DaemonPermissionSchema,
   type DaemonPermission,
-} from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/daemon-permissions";
 import {
   HelloRejectedOpenUrlActionSchema,
   SessionScopeSchema,
   parseHelloRejectedAction,
   type HelloRejectedAction,
   type SessionScope,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 import type {
   PluginAccessAdmitDecision,
   PluginAccessAdmitRequest,
@@ -25,7 +26,7 @@ import type {
   PluginAgentPermissionDecision,
   PluginCallOrigin,
   PluginHookChecks,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import { intersectPermissions, intersectSessionScopes } from "../authorization/index.js";
 

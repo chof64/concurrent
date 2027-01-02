@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Platform } from "react-native";
 import Constants from "expo-constants";
-import { isNightlyVersion } from "@getpaseo/protocol/release-track";
+import { isNightlyVersion } from "@chof64/concurrent-protocol/release-track";
 import appPackage from "../../package.json";
 
 export interface AppVersionSource {

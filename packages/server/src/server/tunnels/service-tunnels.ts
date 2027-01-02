@@ -1,4 +1,5 @@
-import type { TunnelExposure, WorkspaceScriptTunnel } from "@getpaseo/protocol/tunnels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TunnelExposure, WorkspaceScriptTunnel } from "@chof64/concurrent-protocol/tunnels";
 import { resolveLocalServiceHost } from "../local-service-connection.js";
 import type { TunnelManager } from "./manager.js";
 

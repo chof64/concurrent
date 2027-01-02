@@ -1,9 +1,9 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
+import { DEFAULT_RELAY_ENDPOINT } from "@chof64/concurrent-protocol/relay-endpoints";
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { SettingsCard } from "@/components/settings";

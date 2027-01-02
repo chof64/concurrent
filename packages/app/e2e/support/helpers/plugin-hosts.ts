@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Page } from "../fixtures";
 import { gotoAppShell } from "./app";
 import { addConnectedHostAndReload } from "./hosts";
@@ -8,7 +9,7 @@ import { withInstalledDirectoryPlugins } from "./plugin-fixture";
 import { parseWsJsonFrame } from "./ws-frames";
 
 const id = "host-clients";
-const source = `import { useHosts, getPaseoClient, usePaseo } from "@getpaseo/plugin/client";
+const source = `import { useHosts, getPaseoClient, usePaseo } from "@chof64/concurrent-plugin/client";
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 export default function contribute(plugin) {

@@ -1,4 +1,5 @@
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TerminalProfile } from "@chof64/concurrent-protocol/messages";
 import type { LaunchTarget } from "@/create-agent-preferences/preferences";
 
 export type { LaunchTarget };

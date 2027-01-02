@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { WorkerInstanceRequest } from "../agent/provider-instances/worker.js";
 import { validateWorktreePath } from "../../utils/worktree-path.js";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import type {
   PluginAccount,
   PluginCallOrigin,
   PluginHookPayload,
   PluginServerHost,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import type {
   PluginLifecycleBeforeName,
   PluginLifecycleEmitContext,
@@ -19,7 +20,7 @@ import {
   AuthenticationService,
   createAuthenticationPluginBridge,
 } from "../authentication/index.js";
-import type { UsageScope } from "@getpaseo/plugin/server/usage";
+import type { UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import {
   ProviderInspectionSchema,
   ProviderUpdateCheckSchema,
@@ -34,7 +35,7 @@ import {
   type ProviderUpdateCheckContext,
   type ProviderStatus,
   type ProviderStatusRequest,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import {
   applyAdmissionStateToRequest,
   combineAdmissionDecisions,
@@ -67,7 +68,7 @@ import type {
   TunnelEvent,
   TunnelProviderStatus,
   TunnelTarget,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import {
   validateArchiveCheckResult,
@@ -88,11 +89,14 @@ import {
   type ProviderConnection,
   type ProviderEvent,
   type ProviderInput,
-} from "@getpaseo/plugin/server/provider";
-import type { PluginLogEntry } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-plugin/server/provider";
+import type { PluginLogEntry } from "@chof64/concurrent-protocol/messages";
 import { compileDirectoryPlugin } from "./compiler.js";
 import { loadBuiltinPlugin, type BuiltinPlugin } from "./builtin/index.js";
-import type { PluginRequirements, WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type {
+  PluginRequirements,
+  WorkspaceArchiveWarning,
+} from "@chof64/concurrent-protocol/messages";
 import type {
   PluginProcessMessage,
   PluginProcessRequest,
@@ -147,7 +151,7 @@ export interface PluginScopedSessionIdentity {
   authMethod: AccessAuthMethod;
   permissions: readonly DaemonPermission[];
   permissionCeiling?: readonly DaemonPermission[];
-  scope?: import("@getpaseo/protocol/session-scope").SessionScope;
+  scope?: import("@chof64/concurrent-protocol/session-scope").SessionScope;
   parentSessionId?: string;
   transport?: AccessTransport;
 }

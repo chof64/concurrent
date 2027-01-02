@@ -1,4 +1,5 @@
-import type { SyncResponseMeta } from "@getpaseo/protocol/sync/descriptor";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { SyncResponseMeta } from "@chof64/concurrent-protocol/sync/descriptor";
 import type { SyncReducer } from "./reducer.js";
 import type { PersistedSyncState } from "./registry.js";
 

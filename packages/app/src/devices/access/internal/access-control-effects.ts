@@ -1,11 +1,12 @@
-import type { AccessPolicy } from "@getpaseo/protocol/access";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessPolicy } from "@chof64/concurrent-protocol/access";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import {
   describeSignIn,
   findOpenRoutes,
   signInRulesOf,
   type SignInStatus,
-} from "@getpaseo/protocol/sign-in-status";
+} from "@chof64/concurrent-protocol/sign-in-status";
 import {
   buildAccessImpact,
   usesHostPassword,

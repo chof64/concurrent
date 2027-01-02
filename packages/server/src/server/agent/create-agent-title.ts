@@ -1,5 +1,6 @@
-import { MAX_EXPLICIT_AGENT_TITLE_CHARS } from "@getpaseo/protocol/agent-title-limits";
-import type { FirstAgentContext } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { MAX_EXPLICIT_AGENT_TITLE_CHARS } from "@chof64/concurrent-protocol/agent-title-limits";
+import type { FirstAgentContext } from "@chof64/concurrent-protocol/messages";
 
 const MAX_INITIAL_AGENT_TITLE_CHARS = Math.min(60, MAX_EXPLICIT_AGENT_TITLE_CHARS);
 

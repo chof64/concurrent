@@ -1,12 +1,12 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { DaemonClient, type DaemonTransport } from "../daemon-client.js";
 import {
   encodeDiffFrame,
   DiffOpcode,
   type DiffFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type { DiffState } from "./index.js";
 function socket() {
   let message: (data: unknown, binary?: boolean) => void = () => {};

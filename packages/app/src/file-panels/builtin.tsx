@@ -1,4 +1,5 @@
-import { useWorkspace, useFileUrl } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { useWorkspace, useFileUrl } from "@chof64/concurrent-plugin/client";
 import type { BuiltinFilePanelProps } from "./panels";
 import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";

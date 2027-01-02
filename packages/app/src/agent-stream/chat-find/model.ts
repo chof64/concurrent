@@ -1,4 +1,5 @@
-import type { AgentTimelineSearchPayload } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentTimelineSearchPayload } from "@chof64/concurrent-client/internal/daemon-client";
 import type { StreamItem } from "@/types/stream";
 
 /**

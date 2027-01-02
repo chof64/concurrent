@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
-import { countedBackgroundWork } from "@getpaseo/protocol/agent-state-bucket";
-import type { AgentBackgroundWorkSummary } from "@getpaseo/protocol/messages";
+import { countedBackgroundWork } from "@chof64/concurrent-protocol/agent-state-bucket";
+import type { AgentBackgroundWorkSummary } from "@chof64/concurrent-protocol/messages";
 
 export interface AgentBackgroundWorkInput {
   id: string;

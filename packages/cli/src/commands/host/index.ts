@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
-import type { HostSummary, HostUpdate } from "@getpaseo/client";
+import type { HostSummary, HostUpdate } from "@chof64/concurrent-client";
 import {
   withOutput,
   type CommandOptions,

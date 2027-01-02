@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   JSONL_PROVIDER_LINE_BYTES,
   ProviderLineReader,
   ProviderStreamLimitError,
-} from "@getpaseo/protocol/provider-line-reader";
+} from "@chof64/concurrent-protocol/provider-line-reader";
 
 export { JSONL_PROVIDER_LINE_BYTES, ProviderLineReader, ProviderStreamLimitError };
 

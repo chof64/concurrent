@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+import type { TailscaleStatus } from "@chof64/concurrent-protocol/messages";
 import { i18n } from "@/i18n/i18next";
 import { describeTailscale } from "./tailscale-hint";
 

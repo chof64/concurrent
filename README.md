@@ -53,12 +53,12 @@ Concurrent selectively cherry-picks bug fixes and core improvements from [`getpa
 To keep selective upstream merges low-friction:
 
 - User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
-- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, and `CONCURRENT_*` environment variables (with `CONCURRENT_*` spellings kept as legacy fallbacks).
-- Internal workspace package names (`@getpaseo/*`), protocol internals, and repository project files (`concurrent.json`, `.paseo/`) are kept aligned with upstream.
+- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, `CONCURRENT_*` environment variables, and `@chof64/concurrent-*` packages.
+- Protocol internals and repository project files (`concurrent.json`) stay clean and self-contained.
 
 ## CLI
 
-Run, monitor, and steer coding agents from the terminal (the published package ships only the `concurrent` command, so it installs alongside Paseo's `paseo` without conflict; this source tree also builds a `paseo` alias for development):
+Run, monitor, and steer coding agents from the terminal (ships the `concurrent` command so it installs alongside Paseo's `paseo` without conflict):
 
 ```bash
 concurrent run --provider claude "implement user authentication"
@@ -83,7 +83,7 @@ concurrent send <agent-id> "add tests"  # send a follow-up prompt
 - `packages/server` — Daemon (agent orchestration, WebSocket API, MCP server, terminal workers)
 - `packages/app` — Client app (web, iOS, Android)
 - `packages/desktop` — Electron desktop wrapper
-- `packages/cli` — `concurrent` CLI (`@getpaseo/cli`)
+- `packages/cli` — `concurrent` CLI (`@chof64/concurrent-cli`)
 - `packages/client` & `packages/protocol` — Shared TypeScript SDK and wire protocol
 - `packages/relay` — End-to-end encrypted relay transport
 - `packages/website` — Site and docs

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
-import type { PluginServerContribution } from "@getpaseo/plugin/server";
+import type { PluginServerContribution } from "@chof64/concurrent-plugin/server";
 import { createPluginWorker, type PluginWorkerChannel } from "./plugin-process.js";
 import type { PluginProcessMessage, PluginProcessRequest } from "./plugin-process-protocol.js";
 

@@ -1,5 +1,6 @@
-import type { SetRelayConfigInput } from "@getpaseo/client";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { SetRelayConfigInput } from "@chof64/concurrent-client";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 import { useCallback } from "react";
 import {
   useChangeHostStatus,

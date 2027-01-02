@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { hash } from "bcryptjs";
 import { resolveDaemonVersion } from "./daemon-version.js";
 import os from "node:os";
@@ -2084,8 +2084,8 @@ process.on("SIGTERM", () => {
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { runAcpProvider } from "@getpaseo/plugin/server/acp";
-import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
+    `import { runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderRegistration } from "@chof64/concurrent-plugin/server/provider";
 
 const provider: ProviderRegistration = runAcpProvider({
   id: ${JSON.stringify(providerId)},

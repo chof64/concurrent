@@ -1,21 +1,21 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AccessAccountEntry,
   AccessAccountSummary,
   AccessInvitationRequest,
   AccessInvitationSummary,
   AccessPolicy,
-} from "@getpaseo/protocol/access";
-import { parseHostTarget } from "@getpaseo/protocol/host-target";
-import type { DirectEndpoint } from "@getpaseo/protocol/invite-links";
-import { DaemonRpcError } from "@getpaseo/client";
-import type { DaemonClientCore } from "@getpaseo/client/node/lean";
+} from "@chof64/concurrent-protocol/access";
+import { parseHostTarget } from "@chof64/concurrent-protocol/host-target";
+import type { DirectEndpoint } from "@chof64/concurrent-protocol/invite-links";
+import { DaemonRpcError } from "@chof64/concurrent-client";
+import type { DaemonClientCore } from "@chof64/concurrent-client/node/lean";
 import {
   getMainListenAddress,
   readPersistedConfig,
   resolveConfigFromPersisted,
-} from "@getpaseo/server/configuration";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-server/configuration";
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import { connectToDaemon } from "../../utils/client.js";
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 import type { CommandError } from "../../output/index.js";
@@ -204,7 +204,8 @@ function createOnlineControl(
 
 async function openOfflineControl(home: string): Promise<AccessControl> {
   // Loaded only here: the database and crypto behind it are not needed to talk to a running daemon.
-  const { openOfflineAccess, isAccessError } = await import("@getpaseo/server/access-offline");
+  const { openOfflineAccess, isAccessError } =
+    await import("@chof64/concurrent-server/access-offline");
   const access = await openOfflineAccess({ paseoHome: home });
   const toCommandError = (error: unknown): unknown =>
     isAccessError(error) ? accessCommandError(error.code.toUpperCase(), error.message) : error;

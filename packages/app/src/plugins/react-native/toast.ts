@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { ToastApi, ToastOptions } from "@getpaseo/plugin/client/ui";
+import type { ToastApi, ToastOptions } from "@chof64/concurrent-plugin/client/ui";
 import { useToast as useAppToast } from "@/contexts/toast-api-context";
 
 export function useToast(): ToastApi {

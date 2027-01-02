@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile, execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -16,8 +16,8 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { afterEach, beforeEach, expect, test } from "vitest";
 
-import { ProjectRemoveBlockedError } from "@getpaseo/client/internal/daemon-client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { ProjectRemoveBlockedError } from "@chof64/concurrent-client/internal/daemon-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 
 import {
   createDaemonTestContext,

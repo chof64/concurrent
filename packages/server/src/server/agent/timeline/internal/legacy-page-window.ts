@@ -1,6 +1,7 @@
 // COMPAT(boundedTimelinePages): added in v0.23.0, remove after 2027-06-27 once client floor >= v0.23.0.
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Delete this file, `legacyPages`, and `TimelinePageSource.spanStartAtOrBefore`.
-import { continuesTimelineTurn } from "@getpaseo/protocol/timeline-turn";
+import { continuesTimelineTurn } from "@chof64/concurrent-protocol/timeline-turn";
 import type {
   ProjectedTimelinePageOptions,
   TimelinePageBudget,

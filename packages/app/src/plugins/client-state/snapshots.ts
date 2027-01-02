@@ -1,11 +1,12 @@
-import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
-import { countedBackgroundWork } from "@getpaseo/protocol/agent-state-bucket";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getParentAddressFromLabels } from "@chof64/concurrent-protocol/agent-labels";
+import { countedBackgroundWork } from "@chof64/concurrent-protocol/agent-state-bucket";
 import { i18n } from "@/i18n/i18next";
 import type {
   PluginAgentSnapshot,
   PluginWorkspaceSnapshot,
   PluginProjectSnapshot,
-} from "@getpaseo/plugin";
+} from "@chof64/concurrent-plugin";
 import type { Agent, WorkspaceDescriptor, ProjectDescriptor } from "@/stores/session-store";
 import { cloneAndFreeze } from "../freeze";
 

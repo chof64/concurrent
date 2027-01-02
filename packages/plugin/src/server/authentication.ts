@@ -1,11 +1,12 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { ZodType } from "zod";
 import type { PluginCleanup } from "../contracts.js";
 import type {
   AuthStatus,
   AuthProblem,
   AuthStep as WireAuthStep,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 export type { AuthStatus, AuthProblem };
 export interface CredentialType<T extends JsonValue> {
   id: string;

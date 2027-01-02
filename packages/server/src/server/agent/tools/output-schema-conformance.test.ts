@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   Client as McpClientV2,
   InMemoryTransport as InMemoryTransportV2,
@@ -11,9 +12,9 @@ import {
   type BrowserAutomationDialogEvent,
   type BrowserAutomationErrorCode,
   type BrowserAutomationResult,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
-import type { StoredSchedule } from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
+import type { StoredSchedule } from "@chof64/concurrent-protocol/schedule/types";
 import { afterAll, describe, expect, test } from "vitest";
 
 import { createTempDirSync, removeTempDirSync } from "../../../test-utils/temp-dir.js";

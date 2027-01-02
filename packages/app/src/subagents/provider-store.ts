@@ -1,9 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentStreamEventPayload,
   ProviderSubagentDescriptorPayload,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
-import { DaemonConnectionError, type DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import {
+  DaemonConnectionError,
+  type DaemonClient,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { create } from "zustand";
 import {
   getProviderSubagentDescriptor,
@@ -21,7 +25,7 @@ import {
   type TimelineCursor,
 } from "@/timeline/session-stream-reducers";
 import type { StreamItem } from "@/types/stream";
-import type { AgentLifecycleStatus } from "@getpaseo/protocol/agent-lifecycle";
+import type { AgentLifecycleStatus } from "@chof64/concurrent-protocol/agent-lifecycle";
 
 export interface ProviderSubagentTimelineState {
   tail: StreamItem[];

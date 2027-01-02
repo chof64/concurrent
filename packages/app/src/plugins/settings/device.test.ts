@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { defineSettings } from "@getpaseo/plugin";
+import { defineSettings } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 import { createDeviceSettings } from "./device";
 

@@ -1,4 +1,5 @@
-import { PluginWorkspaceUnavailableError } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginWorkspaceUnavailableError } from "@chof64/concurrent-plugin/client";
 import { getFocusedWorkspaceSelection } from "@/navigation/workspace-route-navigation";
 import { selectWorkspace } from "@/stores/session-store-hooks/selectors";
 import { useSessionStore } from "@/stores/session-store";

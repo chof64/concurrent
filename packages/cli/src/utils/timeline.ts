@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DEFAULT_TIMELINE_PAGE_LIMIT,
   type DaemonClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import { createDaemonConnectionLostError, isDaemonConnectionLostError } from "./wait-for-stop.js";
 
 export const LIVE_HISTORY_FETCH_TIMEOUT_MS = 2_000;

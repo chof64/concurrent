@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -12,9 +12,12 @@ import {
   UnauthorizedError,
   type OAuthClientProvider,
 } from "@modelcontextprotocol/client";
-import { createPaseoApi } from "@getpaseo/client";
-import { createHostClient } from "@getpaseo/client/node";
-import { MCP_SERVER_PERMISSION_PRESETS, type DaemonPermission } from "@getpaseo/protocol/messages";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { createHostClient } from "@chof64/concurrent-client/node";
+import {
+  MCP_SERVER_PERMISSION_PRESETS,
+  type DaemonPermission,
+} from "@chof64/concurrent-protocol/messages";
 import { WebSocket, WebSocketServer } from "ws";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { hashDaemonPassword } from "../auth.js";

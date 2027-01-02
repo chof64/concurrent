@@ -1,13 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
 import { useQuery, QueryClientProvider, skipToken } from "@tanstack/react-query";
-import type { MutableDaemonConfig } from "@getpaseo/protocol/messages";
+import type { MutableDaemonConfig } from "@chof64/concurrent-protocol/messages";
 import { getStringAsync } from "expo-clipboard";
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import type {
   ProviderConfigField,
   ProviderInstanceSettingsSnapshot,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 import { ToastApiProvider } from "@/contexts/toast-api-context";
 import {
   readSettingValues,

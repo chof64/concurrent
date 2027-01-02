@@ -1,5 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { PluginListing, PluginListingIndex } from "@getpaseo/protocol/plugin-registry";
+import type {
+  PluginListing,
+  PluginListingIndex,
+} from "@chof64/concurrent-protocol/plugin-registry";
 import {
   directoryFailures,
   directoryReader,

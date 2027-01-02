@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 import type {
@@ -5,8 +6,8 @@ import type {
   TunnelProviderStatus,
   TunnelStability,
   TunnelTarget,
-} from "@getpaseo/plugin/server";
-import type { TunnelExposure, TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+} from "@chof64/concurrent-plugin/server";
+import type { TunnelExposure, TunnelProviderInfo } from "@chof64/concurrent-protocol/tunnels";
 import type pino from "pino";
 
 const DEFAULT_READY_TIMEOUT_MS = 30_000;

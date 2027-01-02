@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -28,12 +28,12 @@ async function createInstanceFixturePlugin(root: string, logPath: string): Promi
     `import { appendFileSync, existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { DirectoryFieldValueSchema } from "@getpaseo/plugin/server/provider";
+import { DirectoryFieldValueSchema } from "@chof64/concurrent-plugin/server/provider";
 import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const LOG = ${JSON.stringify(logPath)};
 const log = (entry: unknown) => appendFileSync(LOG, JSON.stringify(entry) + "\\n");

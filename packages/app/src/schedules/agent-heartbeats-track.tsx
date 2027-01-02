@@ -1,4 +1,5 @@
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { router } from "expo-router";
 import Pause from "lucide-react-native/icons/pause";
 import Play from "lucide-react-native/icons/play";

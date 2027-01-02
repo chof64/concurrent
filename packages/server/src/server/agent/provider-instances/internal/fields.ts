@@ -1,10 +1,11 @@
-import type { ProviderInstanceHooks } from "@getpaseo/plugin/server/provider";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderInstanceHooks } from "@chof64/concurrent-plugin/server/provider";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   missingRequiredSecretFields,
   visibleProviderConfigFields,
   type ProviderConfigField,
-} from "@getpaseo/protocol/provider-config";
+} from "@chof64/concurrent-protocol/provider-config";
 
 /** A stored secret is an own, non-empty string: a key named like an Object property is not one. */
 export function storedSecret(

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { build } from "esbuild";
 import { describe, expect, it, vi } from "vitest";
@@ -5,12 +6,12 @@ import { REPLICA_ROW_STORE_SCHEMA_VERSION } from "./row-store-schema";
 import { createSqliteReplicaRowStore } from "./row-store-sqlite";
 import { createNodeSqliteDriver } from "./row-store-sqlite.test-driver";
 
-vi.mock("@getpaseo/protocol/messages", () => {
-  throw new Error("@getpaseo/protocol/messages must not be evaluated by replica-cache");
+vi.mock("@chof64/concurrent-protocol/messages", () => {
+  throw new Error("@chof64/concurrent-protocol/messages must not be evaluated by replica-cache");
 });
 
 describe("ReplicaCache startup module isolation", () => {
-  it("imports replica-cache and runs cold reads without evaluating @getpaseo/protocol/messages", async () => {
+  it("imports replica-cache and runs cold reads without evaluating @chof64/concurrent-protocol/messages", async () => {
     const { ReplicaCache } = await import("./index");
     const store = createSqliteReplicaRowStore(
       createNodeSqliteDriver(),
@@ -28,7 +29,7 @@ describe("ReplicaCache startup module isolation", () => {
     expect(await cache.readSyncRow("srv-1", JSON.stringify(["agent.queue", "agent-1"]))).toBeNull();
   });
 
-  it("evicts corrupt JSON, broken envelopes, and schema-version mismatches without loading @getpaseo/protocol/messages", async () => {
+  it("evicts corrupt JSON, broken envelopes, and schema-version mismatches without loading @chof64/concurrent-protocol/messages", async () => {
     const { ReplicaCache } = await import("./index");
     const driver = createNodeSqliteDriver();
     const store = createSqliteReplicaRowStore(driver, REPLICA_ROW_STORE_SCHEMA_VERSION);
@@ -94,7 +95,7 @@ describe("ReplicaCache startup module isolation", () => {
     expect(await bumpedStore.read("srv-1", ["project"])).toEqual([]);
   });
 
-  it("keeps @getpaseo/protocol/messages and @getpaseo/client root out of the bundled replica-cache graph", async () => {
+  it("keeps @chof64/concurrent-protocol/messages and @chof64/concurrent-client root out of the bundled replica-cache graph", async () => {
     const appDir = path.resolve(import.meta.dirname, "../../..");
     const result = await build({
       entryPoints: [path.join(import.meta.dirname, "index.ts")],

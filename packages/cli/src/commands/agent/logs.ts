@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseSafeInteger } from "../../utils/integer.js";
 import { Command } from "commander";
 import { connectToDaemon } from "../../utils/client.js";
@@ -14,12 +14,12 @@ import {
   fetchProjectedTimelineItems,
   LIVE_HISTORY_FETCH_TIMEOUT_MS,
 } from "../../utils/timeline.js";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import {
   curateAgentActivity,
   curateProjectedActivityEntries,
-} from "@getpaseo/server/agent-activity";
+} from "@chof64/concurrent-server/agent-activity";
 import { matchesFilter, readLogHistory, selectLogTail, type LogView } from "./logs-history.js";
 
 export function addLogsOptions(cmd: Command): Command {

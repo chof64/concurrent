@@ -1,6 +1,6 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { DaemonClient, DaemonRpcError, type DaemonTransport } from "./daemon-client.js";
 
 function createFakeTransport(options: {

@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   BUILTIN_PROVIDER_ICON_NAMES,
   KNOWN_PROVIDER_ICON_NAMES,
-} from "@getpaseo/protocol/provider-icon-names";
+} from "@chof64/concurrent-protocol/provider-icon-names";
 
 export type ProviderIconName =
   | { kind: "builtin"; id: string }

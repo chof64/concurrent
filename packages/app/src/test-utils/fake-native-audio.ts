@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { NativeAudioEngineDeps } from "@/audio/native-audio-engine";
 
 type Listener<T> = (event: T) => void;
@@ -62,7 +62,7 @@ export interface FakeTwoWayAudioOptions {
 }
 
 /**
- * In-memory `@getpaseo/expo-two-way-audio` matching its iOS and Android modules:
+ * In-memory `@chof64/concurrent-expo-two-way-audio` matching its iOS and Android modules:
  * one native engine per app, `initialize()` reuses it, `tearDown()` frees it, and
  * `startRecording()` / `startDictation()` return false while no engine exists.
  * Session handling follows iOS: recording activates the OS audio session, stopping drains

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   CollectionState,
   SyncCollectionDescriptor,
@@ -5,7 +6,7 @@ import type {
   SyncSnapshot,
   SyncStatus,
   SyncStreamDescriptor,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { createHostSyncStore, hostRuntimeSyncHost, type SyncFeature } from "./host-store";

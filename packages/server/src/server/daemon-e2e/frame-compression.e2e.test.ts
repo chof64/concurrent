@@ -7,19 +7,19 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { createHostChannelTransport } from "@getpaseo/client/node";
-import { ConnectionOfferSchema } from "@getpaseo/protocol/connection-offer";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { createHostChannelTransport } from "@chof64/concurrent-client/node";
+import { ConnectionOfferSchema } from "@chof64/concurrent-protocol/connection-offer";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import { buildRelayWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
 import {
   DEFAULT_FRAME_COMPRESSION_MIN_BYTES,
   FRAME_CODEC_DEFLATE_RAW,
   type FrameCodec,
-} from "@getpaseo/protocol/frame-transport";
-import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
-import { createWebDeflateRawCodec } from "@getpaseo/protocol/web-frame-codec";
+} from "@chof64/concurrent-protocol/frame-transport";
+import { createNodeDeflateRawCodec } from "@chof64/concurrent-protocol/node-frame-codec";
+import { createWebDeflateRawCodec } from "@chof64/concurrent-protocol/web-frame-codec";
 import { describe, expect, test } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { generateLocalPairingOffer } from "../pairing-offer.js";

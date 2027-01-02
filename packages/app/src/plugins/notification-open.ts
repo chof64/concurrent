@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PluginCommandCapabilities,
   PluginNotificationOpenContext,
   PluginNotificationOpenEvent,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import type { NotificationOpenTarget } from "@/notification-open/model";
 import { buildHostRootRoute, parseServerIdFromPathname } from "@/utils/host-routes";
 import { createPluginCapabilities } from "./actions";

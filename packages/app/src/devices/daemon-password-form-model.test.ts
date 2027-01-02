@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
-import { DaemonRpcError } from "@getpaseo/client";
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+import { DaemonRpcError } from "@chof64/concurrent-client";
+import { DaemonConnectionError } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   changeDaemonPassword,
   classifyPasswordSubmitError,

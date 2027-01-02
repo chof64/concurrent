@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   isCompleteGitRemote,
   parseGitHubRemoteUrl,
   parseGitRemoteLocation,
-} from "@getpaseo/protocol/git-remote";
+} from "@chof64/concurrent-protocol/git-remote";
 import type { GithubRepositoryChoice } from "./model";
 
 export function pathBaseName(path: string): string {

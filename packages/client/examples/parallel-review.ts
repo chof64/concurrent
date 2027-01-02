@@ -1,4 +1,5 @@
-import type { PaseoAgentHandle, PaseoClient } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoAgentHandle, PaseoClient } from "@chof64/concurrent-client";
 
 export async function reviewInParallel(client: PaseoClient, cwd: string): Promise<string[]> {
   const agents: PaseoAgentHandle[] = [];

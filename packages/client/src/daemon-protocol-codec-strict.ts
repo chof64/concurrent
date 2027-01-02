@@ -1,4 +1,5 @@
-import { BrowserAutomationHostCapabilitySchema } from "@getpaseo/protocol/browser-automation/capabilities";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { BrowserAutomationHostCapabilitySchema } from "@chof64/concurrent-protocol/browser-automation/capabilities";
 import {
   AgentCreateFailedStatusPayloadSchema,
   AgentCreatedStatusPayloadSchema,
@@ -10,8 +11,8 @@ import {
   SessionInboundMessageSchema,
   ShutdownRequestedStatusPayloadSchema,
   parseServerInfoStatusPayload,
-} from "@getpaseo/protocol/messages";
-import { validateWSOutboundMessage } from "@getpaseo/protocol/validation/ws-outbound";
+} from "@chof64/concurrent-protocol/messages";
+import { validateWSOutboundMessage } from "@chof64/concurrent-protocol/validation/ws-outbound";
 import type { DaemonProtocolCodec } from "./daemon-protocol-codec.js";
 
 export const strictProtocolCodec: DaemonProtocolCodec = {

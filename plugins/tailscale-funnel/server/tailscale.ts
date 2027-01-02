@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   execCommand,
   spawnProcess,
   terminateProcess,
   type TunnelProviderRegistration,
   type TunnelProviderStatus,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 
 export const TAILSCALE_FUNNEL_PORTS = [443, 8443, 10000] as const;
 

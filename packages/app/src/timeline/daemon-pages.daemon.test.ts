@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * The app's own chat sync, reducer and store against a real daemon, whose pages hold at most 200
  * rows and whose live updates name the row they change.
  */
 import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import { selectAgentTimelineState, useSessionStore } from "@/stores/session-store";
 import { createTestTimelineOwner } from "@/test/timeline-owner";
 import { type DaemonProcess, startDaemonProcess } from "@/test-utils/daemon-process";

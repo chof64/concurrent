@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   KnownStatusPayload,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 type Request = Extract<SessionInboundMessage, { requestId?: string }>;
 type ConventionalReply<T extends string> = T extends `${infer P}.request`

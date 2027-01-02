@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { describe, expect, test, vi } from "vitest";
 import { WebSocketServer, type WebSocket as ServerSocket } from "ws";
-import { exportPublicKey, generateKeyPair } from "@getpaseo/relay/e2ee";
+import { exportPublicKey, generateKeyPair } from "@chof64/concurrent-relay/e2ee";
 import { DaemonClient, DaemonConnectionError } from "./daemon-client.js";
 import { createHostChannelTransport } from "./hosts/index.js";
 import { defaultWebSocketFactory } from "./daemon-client-websocket-transport.js";

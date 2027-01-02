@@ -1,14 +1,16 @@
-# @getpaseo/workflows
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
+# @chof64/concurrent-workflows
 
 The workflow engine library behind Paseo automations. You write a workflow in TypeScript or YAML, and the engine runs it against a store, runner and gate sink that your host supplies.
 
-| Entry point                   | What it holds                                          |
-| ----------------------------- | ------------------------------------------------------ |
-| `@getpaseo/workflows`         | The engine and the host interfaces                     |
-| `@getpaseo/workflows/dsl`     | TypeScript workflows: `defineWorkflow`, `step`         |
-| `@getpaseo/workflows/yaml`    | Workflow files: `compileWorkflowYaml`                  |
-| `@getpaseo/workflows/ir`      | The compiled workflow and `validateWorkflowIR`         |
-| `@getpaseo/workflows/testing` | In-memory store, fake runner, fake gate sink and clock |
+| Entry point                            | What it holds                                          |
+| -------------------------------------- | ------------------------------------------------------ |
+| `@chof64/concurrent-workflows`         | The engine and the host interfaces                     |
+| `@chof64/concurrent-workflows/dsl`     | TypeScript workflows: `defineWorkflow`, `step`         |
+| `@chof64/concurrent-workflows/yaml`    | Workflow files: `compileWorkflowYaml`                  |
+| `@chof64/concurrent-workflows/ir`      | The compiled workflow and `validateWorkflowIR`         |
+| `@chof64/concurrent-workflows/testing` | In-memory store, fake runner, fake gate sink and clock |
 
 ## Outcomes and routes
 

@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, type RefObject } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
-import type { RelayEndpoint } from "@getpaseo/protocol/relay-endpoints";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
+import type { RelayEndpoint } from "@chof64/concurrent-protocol/relay-endpoints";
 import { StyleSheet } from "react-native-unistyles";
 import { FULL_SHEET_SNAP_POINTS } from "@/components/adaptive-modal-sheet";
 import { SettingsCard, SettingsChoiceRow, SettingsCollapsibleRow } from "@/components/settings";

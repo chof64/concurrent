@@ -1,4 +1,5 @@
-import type { AgentModelDefinition } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentModelDefinition } from "@chof64/concurrent-protocol/agent-types";
 import { describe, expect, it } from "vitest";
 import { findModelByReference, formatShortModelLabel } from "./model-catalog";
 

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test } from "vitest";
@@ -8,10 +8,10 @@ import { hostname, tmpdir } from "node:os";
 import path from "node:path";
 import type { Command } from "commander";
 import { WebSocketServer } from "ws";
-import { readPersistedConfig } from "@getpaseo/server/configuration";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
-import { openOfflineAccess } from "@getpaseo/server/access-offline";
-import { isBearerTokenValidAsync } from "@getpaseo/server/auth";
+import { readPersistedConfig } from "@chof64/concurrent-server/configuration";
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
+import { openOfflineAccess } from "@chof64/concurrent-server/access-offline";
+import { isBearerTokenValidAsync } from "@chof64/concurrent-server/auth";
 import {
   persistDaemonPasswordHash,
   runSetPasswordCommand,

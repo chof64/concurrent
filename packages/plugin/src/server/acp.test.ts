@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ChildProcess } from "node:child_process";
 import diagnosticsChannel from "node:diagnostics_channel";
 import { existsSync } from "node:fs";
@@ -19,8 +19,8 @@ import type {
   ProviderPermissionResponse,
 } from "./provider.js";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { AgentTimelineItemPayloadSchema } from "@getpaseo/protocol/messages";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import { AgentTimelineItemPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import {
   runAcpProvider,
   type AcpSessionObserverContext,

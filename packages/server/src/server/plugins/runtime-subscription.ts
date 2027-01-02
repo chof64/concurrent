@@ -1,4 +1,5 @@
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 
 /** Receives a plugin subscription's events once its owner attached. */
 export interface PluginSubscriptionSink {

@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { z } from "zod";
 import type {
   ProviderInput,
   ProviderLaunch,
   ProviderSessionSummary,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { MspConnection } from "./connection.js";
 import { sessionListSchema } from "./wire.js";
 

@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   BUILTIN_TOOL_GROUPS,
   type BuiltInToolGroup,
   type DaemonPermission,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { PaseoToolGroup, PaseoToolScope } from "./types.js";
 
 export interface PaseoToolMetadata {

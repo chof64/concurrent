@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { createServer, type ServerResponse } from "node:http";
-import type { PluginRegistryIndex } from "@getpaseo/protocol/plugin-registry";
+import type { PluginRegistryIndex } from "@chof64/concurrent-protocol/plugin-registry";
 import { describe, expect, it } from "vitest";
 import { getTranslator } from "~/i18n";
 import { pageMeta } from "~/meta";

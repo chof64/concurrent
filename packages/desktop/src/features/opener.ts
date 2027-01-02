@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { BrowserWindow, HandlerDetails, WindowOpenHandlerResponse } from "electron";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import type { PaseoInternalLinkTarget } from "@chof64/concurrent-protocol/internal-link";
+import { classifyLink } from "@chof64/concurrent-protocol/link-classification";
 import type { ExternalProtocolPolicy } from "./external-protocol-policy.js";
 import { extractOrigin } from "./session-permissions.js";
 

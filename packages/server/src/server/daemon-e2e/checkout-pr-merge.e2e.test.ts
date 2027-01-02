@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { execSync } from "child_process";
 import { existsSync, writeFileSync } from "fs";
@@ -12,7 +13,7 @@ import {
   type DaemonTestContext,
 } from "../test-utils/index.js";
 import { createWorktree as createWorktreePrimitive } from "../../utils/worktree.js";
-import type { PullRequestMergeable } from "@getpaseo/protocol/messages";
+import type { PullRequestMergeable } from "@chof64/concurrent-protocol/messages";
 
 const GhPrViewSchema = z.object({
   state: z.string(),

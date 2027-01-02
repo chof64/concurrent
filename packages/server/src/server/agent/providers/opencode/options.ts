@@ -1,4 +1,5 @@
-import type { ProviderOptions, ToolPolicy } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderOptions, ToolPolicy } from "@chof64/concurrent-protocol/agent-types";
 import { z } from "zod";
 
 import { preapprovedMcpTools } from "../../tool-policy.js";

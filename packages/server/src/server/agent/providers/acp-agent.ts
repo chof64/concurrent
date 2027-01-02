@@ -1,11 +1,12 @@
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
-import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
+import { parseMcpToolName } from "@chof64/concurrent-protocol/mcp-tool-name";
 import { readFileStamp } from "../../../utils/file-stamp.js";
 import { isWebUrl } from "./tool-call-detail-primitives.js";
 import {
   createBoundedNdJsonStream,
   type ProviderStreamLimitError,
-} from "@getpaseo/protocol/provider-line-reader";
+} from "@chof64/concurrent-protocol/provider-line-reader";
 import { ACPProviderOptionsSchema } from "./acp-options.js";
 import { applyProviderOptionsPatch } from "../option-controls.js";
 import { assertChangesAreLive } from "../provider-options.js";
@@ -19,7 +20,10 @@ import path from "node:path";
 import { Readable, Writable } from "node:stream";
 import { setImmediate } from "node:timers/promises";
 
-import type { ProviderCatalogRefreshMode, ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import type {
+  ProviderCatalogRefreshMode,
+  ProviderLaunch,
+} from "@chof64/concurrent-plugin/server/provider";
 import { resolveDaemonVersion } from "../../daemon-version.js";
 import { terminateWithTreeKill } from "../../../utils/tree-kill.js";
 import type { ProcessTerminator } from "../../../utils/tree-kill.js";

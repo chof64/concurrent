@@ -1,7 +1,7 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: TypeScript SDK API
-description: Public configuration, methods, handles, provider options, defaults, and lifecycle behavior for @getpaseo/client.
+description: Public configuration, methods, handles, provider options, defaults, and lifecycle behavior for @chof64/concurrent-client.
 nav: TypeScript SDK API
 order: 73
 category: References
@@ -9,7 +9,7 @@ category: References
 
 # TypeScript SDK API
 
-Import every supported runtime value and TypeScript type from `@getpaseo/client`. For walkthroughs and patterns, see [SDK overview](/docs/sdk), [Agents and workspaces](/docs/sdk/agents-and-workspaces), [Providers and events](/docs/sdk/providers-and-events), and [Recipes](/docs/sdk/recipes).
+Import every supported runtime value and TypeScript type from `@chof64/concurrent-client`. For walkthroughs and patterns, see [SDK overview](/docs/sdk), [Agents and workspaces](/docs/sdk/agents-and-workspaces), [Providers and events](/docs/sdk/providers-and-events), and [Recipes](/docs/sdk/recipes).
 
 ## `createPaseoClient(config)` {#createpaseoclient}
 
@@ -708,7 +708,7 @@ Provider options are not a host boundary. They constrain the agent CLI, which ru
 Confine writes to one directory, cut off network access, and stop approval prompts so the run is unattended:
 
 ```ts
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 
 const client = createPaseoClient({ url: "ws://127.0.0.1:6777/ws" });
 await client.connect();
@@ -752,7 +752,7 @@ await client.close();
 Turn on Claude's own sandbox, restrict writes to the project, deny reads of credential directories, and allow only two domains:
 
 ```ts
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 
 const client = createPaseoClient({ url: "ws://127.0.0.1:6777/ws" });
 await client.connect();
@@ -804,7 +804,7 @@ await client.close();
 Allow reads and edits, deny anything that reaches outside the project, and gate shell commands by pattern:
 
 ```ts
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 
 const client = createPaseoClient({ url: "ws://127.0.0.1:6777/ws" });
 await client.connect();

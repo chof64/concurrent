@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export type { TerminalReplayEvent, TerminalStreamEvent } from "./terminal-stream-router.js";
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
-import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
-export type { AgentAddress } from "@getpaseo/protocol/addresses";
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
+import { parentAddressLabels } from "@chof64/concurrent-protocol/agent-labels";
+export type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import { createHostActions, type PaseoHostActions } from "./hosts/index.js";
 import { requireHostFeature } from "./host-features/index.js";
 import {
@@ -109,7 +109,12 @@ export type {
   PaseoProviderSubagentTimelineResult,
 } from "./provider-subagents/index.js";
 export type { PaseoHostActions } from "./hosts/index.js";
-export type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@getpaseo/protocol/hosts";
+export type {
+  HostAdd,
+  HostUpdate,
+  HostSummary,
+  HostDirectory,
+} from "@chof64/concurrent-protocol/hosts";
 import type {
   DaemonClientsSnapshot,
   DaemonSessionSummary,
@@ -117,7 +122,7 @@ import type {
   HelloClientInfo,
   HelloClientPlatform,
   WSClientType,
-} from "@getpaseo/protocol/daemon-clients";
+} from "@chof64/concurrent-protocol/daemon-clients";
 export type {
   DaemonClientsSnapshot,
   DaemonSessionSummary,
@@ -148,12 +153,12 @@ export type {
 };
 export type { OwnedSubscription, SubscriptionObserver } from "./connection/index.js";
 import type { DaemonClientConfig } from "./daemon-client.js";
-export type { FrameCodec } from "@getpaseo/protocol/frame-transport";
+export type { FrameCodec } from "@chof64/concurrent-protocol/frame-transport";
 import type {
   AgentPermissionResponse,
   AgentProviderNotice,
   JsonValue,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import type {
   ActiveTurnBehavior,
   AgentSnapshotPayload,
@@ -180,9 +185,9 @@ import type {
   WorkspaceDescriptorPayload,
   WorkspaceArchiveWarning,
   WorkspaceCreateRequest,
-} from "@getpaseo/protocol/messages";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-export type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/messages";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
+export type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import type {
   AccessAccountEntry,
   AccessAccountSummary,
@@ -192,7 +197,7 @@ import type {
   AccessMode,
   AccessPolicy,
   SessionScope,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 import {
   AgentProviderSwitchError,
   attachAccessAccountsListener,
@@ -227,7 +232,7 @@ export {
   type SetRelayConfigResult,
   type StartDictationStreamOptions,
 } from "./daemon-client.js";
-export type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
+export type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
 export type {
   AccessAccountAvatarGetResponse,
   AccessAccountAvatarSetResponse,
@@ -254,14 +259,14 @@ export type {
   AccessSessionSetScopeResponse,
   AccessStatusGetResponse,
   SessionScope,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 export {
   AgentQueueCollection,
   ARCHIVE_HEAD_LIMIT,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
   LiveHeartbeatCollection,
-} from "@getpaseo/protocol/sync/resources";
+} from "@chof64/concurrent-protocol/sync/resources";
 export type {
   SyncCollectionDescriptor,
   SyncCursor,
@@ -269,7 +274,7 @@ export type {
   SyncResponseMeta,
   SyncStreamDescriptor,
   SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 export {
   type CollectionReducer,
   type CollectionState,
@@ -311,7 +316,7 @@ export type {
   PaseoTerminalSubscribeOptions,
   PaseoTerminalSubscription,
 } from "./terminals/index.js";
-import type { PluginTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { PluginTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentBackgroundWorkItem,
   AgentProviderSwitchTarget,
