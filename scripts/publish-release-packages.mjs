@@ -1,5 +1,5 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,23 +83,64 @@ export function getNpmStdio({
 
 function defaultRunNpm(args, options = {}) {
   const command = process.platform === "win32" ? "npm.cmd" : "npm";
-  const result = spawnSync(command, args, {
-    cwd: rootDir,
-    encoding: "utf8",
-    shell: process.platform === "win32",
-    stdio: getNpmStdio(options),
-    timeout: options.timeout,
-  });
+  const stdio = getNpmStdio(options);
+  if (stdio[0] === "inherit") {
+    const result = spawnSync(command, args, {
+      cwd: rootDir,
+      encoding: "utf8",
+      shell: process.platform === "win32",
+      stdio,
+      timeout: options.timeout,
+    });
 
-  if (result.error) {
-    return { status: 1, stdout: "", stderr: result.error.message };
+    if (result.error) {
+      return { status: 1, stdout: "", stderr: result.error.message };
+    }
+
+    return {
+      status: result.status ?? 1,
+      stdout: result.stdout ?? "",
+      stderr: result.stderr ?? "",
+    };
   }
 
-  return {
-    status: result.status ?? 1,
-    stdout: result.stdout ?? "",
-    stderr: result.stderr ?? "",
-  };
+  return new Promise((resolve) => {
+    const child = spawn(command, args, {
+      cwd: rootDir,
+      shell: process.platform === "win32",
+      stdio,
+    });
+    let stdout = "";
+    let stderr = "";
+    let timedOut = false;
+    let timer;
+    if (options.timeout) {
+      timer = setTimeout(() => {
+        timedOut = true;
+        child.kill("SIGTERM");
+      }, options.timeout);
+    }
+    child.stdout?.setEncoding("utf8");
+    child.stdout?.on("data", (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr?.setEncoding("utf8");
+    child.stderr?.on("data", (chunk) => {
+      stderr += chunk;
+    });
+    child.on("error", (error) => {
+      if (timer) clearTimeout(timer);
+      resolve({ status: 1, stdout, stderr: error.message });
+    });
+    child.on("close", (code) => {
+      if (timer) clearTimeout(timer);
+      resolve({
+        status: timedOut ? 1 : (code ?? 1),
+        stdout,
+        stderr: timedOut ? `${stderr}\nETIMEDOUT`.trim() : stderr,
+      });
+    });
+  });
 }
 
 function defaultSleep(delayMs) {
@@ -242,7 +283,7 @@ async function publishOnePackage(
   }
 
   for (let attempt = 1; attempt <= PUBLISH_ATTEMPTS; attempt += 1) {
-    const result = runNpm(args, { interactive: !dryRun });
+    const result = await runNpm(args, { interactive: !dryRun });
     if (result.status === 0) {
       if (result.stdout) {
         writeStdout(result.stdout);
@@ -293,7 +334,7 @@ async function assertDistTagNotSuperseded(version, distTag, { runNpm, sleep }, p
   for (const pkg of packageNames) {
     let result;
     for (let attempt = 1; attempt <= VIEW_ATTEMPTS; attempt += 1) {
-      result = runNpm(["view", pkg, "dist-tags", "--json"]);
+      result = await runNpm(["view", pkg, "dist-tags", "--json"]);
       if (result.status === 0 || isNotFoundOutput(outputOf(result))) break;
       if (attempt === VIEW_ATTEMPTS || !isTransientNpmError(outputOf(result))) {
         throw new Error(`Failed to read ${pkg} dist-tags:\n${outputOf(result)}`);
@@ -350,6 +391,27 @@ export function prepareCanary(suffix, target, directory = rootDir) {
   }
 }
 
+async function publishTargets(targets, version, publishOptions, runtime) {
+  const interactiveTty =
+    !publishOptions.dryRun && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
+  if (interactiveTty || targets.length <= 1) {
+    for (const target of targets) {
+      await publishOnePackage(target.dir ? target : target.name, version, publishOptions, runtime);
+    }
+    return;
+  }
+
+  // Publish the first package alone so deterministic auth or registry errors fail fast
+  // in a single attempt, then publish the remaining independent tarballs concurrently.
+  const [first, ...rest] = targets;
+  await publishOnePackage(first.dir ? first : first.name, version, publishOptions, runtime);
+  await Promise.all(
+    rest.map((target) =>
+      publishOnePackage(target.dir ? target : target.name, version, publishOptions, runtime),
+    ),
+  );
+}
+
 async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
   validateCanary(options.canarySuffix, options.package);
   if (
@@ -363,14 +425,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
     options.package === "all"
       ? targets
       : targets.filter((target) => target.name === options.package);
-  for (const target of selected) {
-    await publishOnePackage(
-      target.dir ? target : target.name,
-      version,
-      { distTag: "canary", dryRun, otp },
-      deps,
-    );
-  }
+  await publishTargets(selected, version, { distTag: "canary", dryRun, otp }, deps);
   await verifyVisibility(
     selected.map((target) => target.name),
     version,
@@ -392,14 +447,7 @@ async function publishNightly(version, { dryRun, otp, tag, beta }, deps, targets
   }
   const packageNames = targets.map((target) => target.name);
   if (!dryRun) await assertDistTagNotSuperseded(version, "nightly", deps, packageNames);
-  for (const target of targets) {
-    await publishOnePackage(
-      target.dir ? target : target.name,
-      version,
-      { distTag: "nightly", dryRun, otp },
-      deps,
-    );
-  }
+  await publishTargets(targets, version, { distTag: "nightly", dryRun, otp }, deps);
   await verifyVisibility(packageNames, version, dryRun, deps);
 }
 
@@ -462,14 +510,7 @@ export async function publishReleasePackages(options = {}, deps = {}) {
 
   assertStableRelease(version, options);
 
-  for (const target of staged.targets) {
-    await publishOnePackage(
-      target.dir ? target : target.name,
-      version,
-      { distTag: "latest", dryRun, otp },
-      runtime,
-    );
-  }
+  await publishTargets(staged.targets, version, { distTag: "latest", dryRun, otp }, runtime);
   await verifyVisibility(
     staged.targets.map((target) => target.name),
     version,

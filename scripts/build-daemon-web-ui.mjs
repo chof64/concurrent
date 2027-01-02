@@ -33,8 +33,14 @@ function run(command, args, options) {
   });
 }
 
-async function exportBrowserWebApp() {
+async function exportBrowserWebApp({ skipDeps = false } = {}) {
   console.log("Exporting browser web app...");
+  if (skipDeps) {
+    await run("npx", ["expo", "export", "--platform", "web"], {
+      cwd: APP_DIR,
+    });
+    return;
+  }
   await run("npm", ["run", "build:web", "--workspace=@chof64/concurrent-app"], {
     cwd: REPO_ROOT,
   });
@@ -81,7 +87,13 @@ async function measureBundle(dir) {
 }
 
 async function main() {
-  await exportBrowserWebApp();
+  const args = new Set(process.argv.slice(2));
+  const skipExport = args.has("--skip-export");
+  const skipDeps = args.has("--skip-deps");
+
+  if (!skipExport) {
+    await exportBrowserWebApp({ skipDeps });
+  }
 
   const sourceStat = await stat(SOURCE_DIST).catch(() => null);
   if (!sourceStat?.isDirectory()) {

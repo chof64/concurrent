@@ -1,7 +1,6 @@
 # Modified in 2027 for Concurrent (@chof64/concurrent)
 name: Desktop Release
-# The Nightly workflow finds the build it dispatched by this name.
-run-name: ${{ github.event.inputs.nightly_version && format('Desktop Nightly {0}', github.event.inputs.nightly_version) || github.event_name == 'workflow_dispatch' && format('Desktop Release {0}', github.event.inputs.tag) || format('Desktop Release {0}', github.ref_name) }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Desktop Release {0}', github.event.inputs.tag) || format('Desktop Release {0}', github.ref_name) }}
 
 on:
   push:
@@ -10,24 +9,12 @@ on:
       - "!v*-*"
       - "desktop-v*"
       - "desktop-macos-v*"
-      - "desktop-linux-v*"
-      - "desktop-windows-v*"
   workflow_dispatch:
     inputs:
       tag:
         description: "Existing tag to build (e.g. v0.1.0)"
         required: true
         type: string
-      platform:
-        description: "Optional desktop platform to build."
-        required: false
-        default: "macos"
-        type: choice
-        options:
-          - macos
-          - all
-          - linux
-          - windows
       checkout_ref:
         description: "Optional branch/ref to checkout while using tag for release metadata."
         required: false
@@ -46,36 +33,40 @@ on:
         required: false
         default: "18"
         type: string
-      nightly_version:
-        description: "Set by the Nightly workflow. Builds this Nightly version into workflow artifacts and never publishes."
-        required: false
-        default: ""
-        type: string
 
 concurrency:
-  group: desktop-release-${{ github.event.inputs.nightly_version || github.ref }}
+  group: desktop-release-${{ github.ref }}
   cancel-in-progress: false
 
 env:
   SOURCE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
   CHECKOUT_REF: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.checkout_ref || github.ref_name) || github.ref_name }}
-  # A Nightly build only produces workflow artifacts. The Nightly workflow owns its release.
-  SHOULD_PUBLISH: ${{ github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version) }}
-  NIGHTLY_VERSION: ${{ github.event.inputs.nightly_version }}
+  SHOULD_PUBLISH: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.publish != 'false' }}
   ROLLOUT_HOURS: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.rollout_hours || '18' }}
   DESKTOP_PACKAGE_PATH: "packages/desktop"
+  ONNXRUNTIME_NODE_INSTALL: skip
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+
+permissions:
+  contents: read
 
 jobs:
   create-release:
-    if: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'desktop-linux-v') && !startsWith(github.ref_name, 'desktop-windows-v')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version) }}
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish != 'false') }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           sparse-checkout: scripts
           ref: ${{ env.CHECKOUT_REF }}
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
 
       - name: Resolve release metadata
         shell: bash
@@ -106,7 +97,7 @@ jobs:
 
   publish-macos:
     needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'macos')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v') || startsWith(github.ref_name, 'desktop-v') || startsWith(github.ref_name, 'desktop-macos-v')))) }}
+    if: ${{ !cancelled() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -124,43 +115,44 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
           ref: ${{ env.CHECKOUT_REF }}
 
-      - name: Resolve release metadata
-        shell: bash
-        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" --nightly-version "$NIGHTLY_VERSION" >> "$GITHUB_ENV"
-
-      - name: Verify attestation source
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: |
-          if [[ "$RELEASE_CHANNEL" == "nightly" ]]; then
-            # Provenance names this run's commit, so a Nightly builds only that commit.
-            # A rebuild after main has moved stops here instead of attesting the wrong source.
-            if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
-              echo "::error::This run is at $GITHUB_SHA but the Nightly is $(git rev-parse HEAD). main has moved, so the next Nightly will include this commit."
-              exit 1
-            fi
-          elif [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" || "$(git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}")" != "$GITHUB_SHA" ]]; then
-            echo "::error::Run this workflow from the checked-out release ref so provenance names the built commit."
-            exit 1
-          fi
-
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: package-lock.json
 
+      - name: Resolve release metadata
+        shell: bash
+        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" >> "$GITHUB_ENV"
+
+      - name: Verify attestation source
+        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
+        shell: bash
+        run: |
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" || "$(git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}")" != "$GITHUB_SHA" ]]; then
+            echo "::error::Run this workflow from the checked-out release ref so provenance names the built commit."
+            exit 1
+          fi
+
       - name: Install JS dependencies
         run: node scripts/npm-retry.mjs ci
 
+      - name: Restore Metro transform cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: /tmp/metro-cache
+          key: metro-cache-desktop-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            metro-cache-desktop-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-
+            metro-cache-desktop-${{ runner.os }}-
+
       - name: Set desktop package version from tag
-        if: env.RELEASE_CHANNEL != 'nightly'
         shell: bash
         run: |
           node <<'NODE'
@@ -175,11 +167,6 @@ jobs:
           packageJson.version = version;
           fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
           NODE
-
-      - name: Stamp Nightly version
-        if: env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: npm pkg set version="$RELEASE_VERSION" && npm run version:sync-internal
 
       - name: Detect macOS signing credentials
         id: signing_mode
@@ -208,9 +195,6 @@ jobs:
           HAS_APPLE_SIGNING: ${{ steps.signing_mode.outputs.signed }}
           CONCURRENT_DESKTOP_SMOKE: "1"
           CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
-          # Metro's jest workers OOM on the generated ws-outbound.aot.js validator,
-          # the last module in the web bundle. Node's default heap is sized from
-          # runner RAM, which is not enough on the Intel runner.
           NODE_OPTIONS: --max-old-space-size=${{ matrix.node_heap_mb }}
         run: |
           set -euo pipefail
@@ -236,7 +220,7 @@ jobs:
 
       - name: Upload packaged smoke diagnostics
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: desktop-smoke-macos-${{ matrix.electron_arch }}
           path: ${{ runner.temp }}/desktop-smoke
@@ -274,25 +258,53 @@ jobs:
         run: |
           set -euo pipefail
           release_dir="${DESKTOP_PACKAGE_PATH}/release"
-          release_lookup="$(node scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG")"
+          release_lookup="$(node scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG" --cleanup-duplicates)"
           node scripts/upload-release-assets.mjs "$release_lookup" "$release_dir" "${{ github.repository }}"
 
       - name: Attest desktop binaries
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: |
             ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.dmg
             ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.zip
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.exe
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.AppImage
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.deb
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.rpm
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.tar.gz
+
+      - name: Publish GitHub release
+        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_APPLE_SIGNING: ${{ steps.signing_mode.outputs.signed }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_lookup="$(node scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG" --cleanup-duplicates)"
+
+          if [[ "$HAS_APPLE_SIGNING" == "true" ]]; then
+            manifest_name="${RELEASE_CHANNEL}-mac.yml"
+            manifest_src="${DESKTOP_PACKAGE_PATH}/release/${manifest_name}"
+            mkdir -p release-manifests
+            manifest_out="release-manifests/${manifest_name}"
+            node scripts/merge-mac-manifest.mjs "$manifest_src" "$manifest_out"
+            timestamp="$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")"
+            node scripts/stamp-rollout.mjs --release-date "$timestamp" --rollout-hours "$ROLLOUT_HOURS" "$manifest_out"
+            node scripts/validate-desktop-manifests.mjs \
+              --release-date "$timestamp" \
+              --rollout-hours "$ROLLOUT_HOURS" \
+              "$manifest_out"
+            gh release upload "$release_lookup" "$manifest_out" --clobber --repo "${{ github.repository }}"
+          else
+            echo "Skipping ${RELEASE_CHANNEL}-mac.yml upload for ad-hoc signed macOS build; Squirrel.Mac auto-updates require Apple Developer ID signing."
+          fi
+
+          publish_args=(release edit "$release_lookup" --tag "$RELEASE_TAG" --draft=false --repo "${{ github.repository }}")
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            publish_args+=(--prerelease)
+          fi
+          gh "${publish_args[@]}"
 
       - name: Upload desktop artifacts to workflow
         if: env.SHOULD_PUBLISH != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: desktop-macos-${{ matrix.electron_arch }}
           path: |
@@ -302,488 +314,30 @@ jobs:
             ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.yml
           retention-days: 7
 
-      - name: Upload manifest artifact
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: mac-manifest-${{ matrix.electron_arch }}
-          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/${{ env.RELEASE_CHANNEL }}-mac.yml
-          retention-days: 1
-
       - name: Upload Homebrew Cask artifact
         if: matrix.electron_arch == 'arm64' && env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true' && env.IS_PRERELEASE != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: homebrew-cask
           path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/concurrent.rb
           retention-days: 1
 
-  publish-linux:
-    needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-linux-v'))) }}
-    permissions:
-      contents: write
-      id-token: write
-      attestations: write
-    runs-on: ubuntu-22.04
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-          ref: ${{ env.CHECKOUT_REF }}
-
-      - name: Resolve release metadata
-        shell: bash
-        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" --nightly-version "$NIGHTLY_VERSION" >> "$GITHUB_ENV"
-
-      - name: Verify attestation source
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: |
-          if [[ "$RELEASE_CHANNEL" == "nightly" ]]; then
-            # Provenance names this run's commit, so a Nightly builds only that commit.
-            # A rebuild after main has moved stops here instead of attesting the wrong source.
-            if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
-              echo "::error::This run is at $GITHUB_SHA but the Nightly is $(git rev-parse HEAD). main has moved, so the next Nightly will include this commit."
-              exit 1
-            fi
-          elif [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" || "$(git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}")" != "$GITHUB_SHA" ]]; then
-            echo "::error::Run this workflow from the checked-out release ref so provenance names the built commit."
-            exit 1
-          fi
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: package-lock.json
-
-      - name: Install JS dependencies
-        run: node scripts/npm-retry.mjs ci
-
-      - name: Set desktop package version from tag
-        if: env.RELEASE_CHANNEL != 'nightly'
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-
-          const version = process.env.DESKTOP_VERSION;
-          if (!version) throw new Error('DESKTOP_VERSION env var is missing');
-
-          const packageJsonPath = path.join(process.env.DESKTOP_PACKAGE_PATH, 'package.json');
-          const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
-          packageJson.version = version;
-          fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
-          NODE
-
-      - name: Stamp Nightly version
-        if: env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: npm pkg set version="$RELEASE_VERSION" && npm run version:sync-internal
-
-      - name: Install Linux smoke display
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth rpm
-
-      - name: Build desktop release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EP_GH_IGNORE_TIME: true
-          CONCURRENT_DESKTOP_SMOKE: "1"
-          CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
-        run: |
-          set -euo pipefail
-          build_args=(-- --publish never --linux --x64)
-          build_args+=("-c.publish.releaseType=$RELEASE_TYPE")
-          build_args+=("-c.publish.channel=$RELEASE_CHANNEL")
-          npm run build:desktop "${build_args[@]}"
-
-      - name: Upload packaged smoke diagnostics
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: desktop-smoke-linux-x64
-          path: ${{ runner.temp }}/desktop-smoke
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Generate desktop checksums
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        run: node scripts/release-checksums.mjs "${{ env.DESKTOP_PACKAGE_PATH }}/release" "SHA256SUMS-desktop-linux.txt"
-
-      - name: Upload desktop artifacts to release
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          release_dir="${DESKTOP_PACKAGE_PATH}/release"
-          release_lookup="$(node scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG")"
-          node scripts/upload-release-assets.mjs "$release_lookup" "$release_dir" "${{ github.repository }}"
-
-      - name: Attest desktop binaries
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
-        with:
-          subject-path: |
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.dmg
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.zip
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.exe
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.AppImage
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.deb
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.rpm
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.tar.gz
-
-      - name: Upload desktop artifacts to workflow
-        if: env.SHOULD_PUBLISH != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: desktop-linux
-          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/*
-          retention-days: 7
-
-      - name: Upload manifest artifact
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: linux-manifest
-          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/${{ env.RELEASE_CHANNEL }}-linux.yml
-          retention-days: 1
-
-  publish-windows:
-    needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows')) || (github.event_name == 'push' && startsWith(github.ref_name, 'desktop-windows-v'))) }}
-    permissions:
-      contents: write
-      id-token: write
-      attestations: write
-    runs-on: windows-latest
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-          ref: ${{ env.CHECKOUT_REF }}
-
-      - name: Resolve release metadata
-        shell: bash
-        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" --nightly-version "$NIGHTLY_VERSION" >> "$GITHUB_ENV"
-
-      - name: Verify attestation source
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: |
-          if [[ "$RELEASE_CHANNEL" == "nightly" ]]; then
-            # Provenance names this run's commit, so a Nightly builds only that commit.
-            # A rebuild after main has moved stops here instead of attesting the wrong source.
-            if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
-              echo "::error::This run is at $GITHUB_SHA but the Nightly is $(git rev-parse HEAD). main has moved, so the next Nightly will include this commit."
-              exit 1
-            fi
-          elif [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" || "$(git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}")" != "$GITHUB_SHA" ]]; then
-            echo "::error::Run this workflow from the checked-out release ref so provenance names the built commit."
-            exit 1
-          fi
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: package-lock.json
-
-      - name: Install JS dependencies
-        run: node scripts/npm-retry.mjs ci
-
-      - name: Set desktop package version from tag
-        if: env.RELEASE_CHANNEL != 'nightly'
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-
-          const version = process.env.DESKTOP_VERSION;
-          if (!version) throw new Error('DESKTOP_VERSION env var is missing');
-
-          const packageJsonPath = path.join(process.env.DESKTOP_PACKAGE_PATH, 'package.json');
-          const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
-          packageJson.version = version;
-          fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
-          NODE
-
-      - name: Stamp Nightly version
-        if: env.RELEASE_CHANNEL == 'nightly'
-        shell: bash
-        run: npm pkg set version="$RELEASE_VERSION" && npm run version:sync-internal
-
-      - name: Build desktop release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EP_GH_IGNORE_TIME: true
-          CONCURRENT_DESKTOP_SMOKE: "1"
-          CONCURRENT_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
-        run: |
-          set -euo pipefail
-          build_args=(-- --publish never --win --x64 --arm64)
-          build_args+=("-c.publish.releaseType=$RELEASE_TYPE")
-          build_args+=("-c.publish.channel=$RELEASE_CHANNEL")
-          npm run build:desktop "${build_args[@]}"
-
-      - name: Upload packaged smoke diagnostics
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: desktop-smoke-windows-x64
-          path: ${{ runner.temp }}/desktop-smoke
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Generate desktop checksums
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        run: node scripts/release-checksums.mjs "${{ env.DESKTOP_PACKAGE_PATH }}/release" "SHA256SUMS-desktop-windows.txt"
-
-      - name: Upload desktop artifacts to release
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          release_dir="${DESKTOP_PACKAGE_PATH}/release"
-          release_lookup="$(node scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG")"
-          node scripts/upload-release-assets.mjs "$release_lookup" "$release_dir" "${{ github.repository }}"
-
-      - name: Attest desktop binaries
-        if: (env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true') || env.RELEASE_CHANNEL == 'nightly'
-        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
-        with:
-          subject-path: |
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.dmg
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.zip
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.exe
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.AppImage
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.deb
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.rpm
-            ${{ env.DESKTOP_PACKAGE_PATH }}/release/*.tar.gz
-
-      - name: Upload desktop artifacts to workflow
-        if: env.SHOULD_PUBLISH != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: desktop-windows
-          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/*
-          retention-days: 7
-
-      - name: Upload manifest artifact
-        if: env.SHOULD_PUBLISH == 'true' && env.IS_SMOKE_TAG != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: windows-manifest
-          path: ${{ env.DESKTOP_PACKAGE_PATH }}/release/${{ env.RELEASE_CHANNEL }}.yml
-          retention-days: 1
-
-  finalize-rollout:
-    needs: [publish-macos, publish-linux, publish-windows]
-    if: ${{ always() && (github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version)) }}
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    concurrency:
-      group: desktop-rollout-${{ github.event.inputs.tag || github.ref_name }}
-      cancel-in-progress: false
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          sparse-checkout: |
-            package.json
-            package-lock.json
-            scripts
-          ref: ${{ env.CHECKOUT_REF }}
-          fetch-depth: 0
-
-      - name: Resolve release tag
-        shell: bash
-        run: node scripts/emit-release-env.mjs --source-tag "$SOURCE_TAG" >> "$GITHUB_ENV"
-
-      - name: Verify release source
-        if: env.IS_SMOKE_TAG != 'true'
-        shell: bash
-        run: |
-          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" || "$(git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}")" != "$GITHUB_SHA" ]]; then
-            echo "::error::Run this workflow from the release tag so provenance names the built commit."
-            exit 1
-          fi
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: package-lock.json
-
-      - name: Install JS dependencies
-        run: node scripts/npm-retry.mjs ci
-
-      - name: Download mac manifest artifacts
-        if: env.IS_SMOKE_TAG != 'true' && needs.publish-macos.result == 'success'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          pattern: mac-manifest-*
-          path: release-manifests
-
-      - name: Download Linux manifest artifact
-        if: env.IS_SMOKE_TAG != 'true' && needs.publish-linux.result == 'success'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: linux-manifest
-          path: release-manifests/linux-manifest
-
-      - name: Download Windows manifest artifact
-        if: env.IS_SMOKE_TAG != 'true' && needs.publish-windows.result == 'success'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: windows-manifest
-          path: release-manifests/windows-manifest
-
-      - name: Assemble manifests and publish release
-        if: env.IS_SMOKE_TAG != 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p release-manifests
-          cd release-manifests
-          manifests_dir="$PWD/final"
-          mkdir -p "$manifests_dir"
-
-          ran_platforms=0
-          expected_manifests=()
-          macos_signed="${{ needs.publish-macos.outputs.signed }}"
-          if [[ "${{ needs.publish-macos.result }}" != "skipped" ]]; then
-            ran_platforms=$((ran_platforms + 1))
-            if [[ "$macos_signed" == "true" ]]; then
-              expected_manifests+=("${RELEASE_CHANNEL}-mac.yml")
-            else
-              echo "Skipping ${RELEASE_CHANNEL}-mac.yml upload for ad-hoc signed macOS build; Squirrel.Mac auto-updates require Apple Developer ID signing."
-            fi
-          fi
-          if [[ "${{ needs.publish-linux.result }}" != "skipped" ]]; then
-            ran_platforms=$((ran_platforms + 1))
-            expected_manifests+=("${RELEASE_CHANNEL}-linux.yml")
-          fi
-          if [[ "${{ needs.publish-windows.result }}" != "skipped" ]]; then
-            ran_platforms=$((ran_platforms + 1))
-            expected_manifests+=("${RELEASE_CHANNEL}.yml")
-          fi
-          if (( ran_platforms == 0 )); then
-            echo "::error::No desktop platforms ran for this release"
-            exit 1
-          fi
-          release_lookup="$(node ../scripts/github-release.mjs --repo "${{ github.repository }}" --tag "$RELEASE_TAG" --cleanup-duplicates)"
-          existing_assets="$(gh release view "$release_lookup" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
-          for manifest_name in "${expected_manifests[@]}"; do
-            if grep -Fxq "$manifest_name" <<< "$existing_assets"; then
-              case "$manifest_name" in
-                "${RELEASE_CHANNEL}-mac.yml") platform_result="${{ needs.publish-macos.result }}" ;;
-                "${RELEASE_CHANNEL}-linux.yml") platform_result="${{ needs.publish-linux.result }}" ;;
-                "${RELEASE_CHANNEL}.yml") platform_result="${{ needs.publish-windows.result }}" ;;
-              esac
-              if [[ "$platform_result" =~ ^(success|skipped)$ ]]; then
-                gh release download "$release_lookup" \
-                  --repo "${{ github.repository }}" \
-                  --pattern "$manifest_name" \
-                  --dir "$manifests_dir"
-              else
-                gh release delete-asset "$release_lookup" "$manifest_name" \
-                  --repo "${{ github.repository }}" \
-                  --yes
-              fi
-            fi
-          done
-
-          if [[ "${{ needs.publish-macos.result }}" == "success" && "$macos_signed" == "true" ]]; then
-            manifest_name="${RELEASE_CHANNEL}-mac.yml"
-            shopt -s nullglob
-            mac_manifests=( mac-manifest-*/"${manifest_name}" )
-            if (( ${#mac_manifests[@]} == 0 )); then
-              echo "::error::No macOS manifest artifacts were downloaded"
-              exit 1
-            fi
-            node ../scripts/merge-mac-manifest.mjs "${mac_manifests[@]}" "$manifests_dir/${manifest_name}"
-          fi
-
-          if [[ "${{ needs.publish-linux.result }}" == "success" ]]; then
-            cp "linux-manifest/${RELEASE_CHANNEL}-linux.yml" "$manifests_dir/"
-          fi
-
-          if [[ "${{ needs.publish-windows.result }}" == "success" ]]; then
-            cp "windows-manifest/${RELEASE_CHANNEL}.yml" "$manifests_dir/"
-          fi
-
-          shopt -s nullglob
-          files=( "$manifests_dir"/*.yml )
-          if (( ${#expected_manifests[@]} > 0 && ${#files[@]} == 0 )); then
-            echo "::error::No manifest artifacts were available to publish"
-            exit 1
-          fi
-          if (( ${#files[@]} > 0 )); then
-            timestamp="$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")"
-            node ../scripts/stamp-rollout.mjs --release-date "$timestamp" --rollout-hours "$ROLLOUT_HOURS" "${files[@]}"
-            node ../scripts/validate-desktop-manifests.mjs \
-              --release-date "$timestamp" \
-              --rollout-hours "$ROLLOUT_HOURS" \
-              "${files[@]}"
-            gh release upload "$release_lookup" "${files[@]}" --clobber --repo "${{ github.repository }}"
-          fi
-
-          failed_builds=()
-          [[ "${{ needs.publish-macos.result }}" =~ ^(success|skipped)$ ]] || failed_builds+=(macOS)
-          [[ "${{ needs.publish-linux.result }}" =~ ^(success|skipped)$ ]] || failed_builds+=(Linux)
-          [[ "${{ needs.publish-windows.result }}" =~ ^(success|skipped)$ ]] || failed_builds+=(Windows)
-          if (( ${#failed_builds[@]} > 0 )); then
-            echo "::error::Desktop builds did not complete for ${failed_builds[*]}; the release remains a draft"
-            exit 1
-          fi
-
-          missing_manifests=()
-          for manifest_name in "${expected_manifests[@]}"; do
-            [[ -f "$manifests_dir/$manifest_name" ]] || missing_manifests+=("$manifest_name")
-          done
-          if (( ${#missing_manifests[@]} > 0 )); then
-            echo "::error::Missing updater manifests: ${missing_manifests[*]}; the release remains a draft"
-            exit 1
-          fi
-
-          publish_args=(release edit "$release_lookup" --tag "$RELEASE_TAG" --draft=false --repo "${{ github.repository }}")
-          if [[ "$IS_PRERELEASE" == "true" ]]; then
-            publish_args+=(--prerelease)
-          fi
-          gh "${publish_args[@]}"
-
   update-homebrew-cask:
-    needs: [publish-macos, finalize-rollout]
-    # !cancelled() overrides the implicit success() check, which would fail on
-    # macOS-only runs where publish-linux/publish-windows (transitive needs via
-    # finalize-rollout) are skipped. The explicit needs.*.result checks below
-    # still require the macOS build and rollout to have succeeded.
-    if: ${{ !cancelled() && needs.publish-macos.result == 'success' && needs.finalize-rollout.result == 'success' && (github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version)) }}
+    needs: [publish-macos]
+    if: ${{ !cancelled() && needs.publish-macos.result == 'success' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish != 'false') }}
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           sparse-checkout: scripts
           ref: ${{ env.CHECKOUT_REF }}
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
 
       - name: Resolve release metadata
         shell: bash
@@ -807,14 +361,14 @@ jobs:
 
       - name: Download Homebrew Cask artifact
         if: steps.tap_config.outputs.enabled == 'true'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
           name: homebrew-cask
           path: homebrew-cask
 
       - name: Checkout Homebrew tap
         if: steps.tap_config.outputs.enabled == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ steps.tap_config.outputs.repo }}
           ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}

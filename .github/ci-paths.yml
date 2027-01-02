@@ -1,4 +1,4 @@
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 # Pull-request checks are routed by the behavior they prove. Package consumers
 # do not inherit their dependencies' test suites, except where noted below; main
 # and manual runs execute every contract regardless of these paths.
@@ -17,7 +17,6 @@ workspace:
   - "vitest.config.ts"
 
 ci:
-  - ".github/actions/**"
   - ".github/workflows/ci.yml"
 
 format:
@@ -88,15 +87,6 @@ browser:
 
 relay:
   - "packages/relay/**"
-
-website:
-  - "packages/website/**"
-  - "packages/protocol/**"
-  - "public-docs/**"
-  - "CHANGELOG.md"
-  - "README.md"
-  - "assets/brand/**"
-  - "packages/app/assets/images/editor-apps/finder.png"
 
 # cli-tests is also a daemon end-to-end suite: it drives a real daemon, built-in
 # plugins and the plugin runtime included, so their changes run it too.

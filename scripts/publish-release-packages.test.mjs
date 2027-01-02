@@ -826,3 +826,36 @@ test("publishes staged @chof64/concurrent-* directories in manifest order when f
     rmSync(stageDir, { recursive: true, force: true });
   }
 });
+
+test("publishes remaining packages concurrently after the first package succeeds in non-interactive mode", async () => {
+  let inFlight = 0;
+  let maxInFlight = 0;
+  const published = new Set();
+
+  await publishReleasePackages(
+    { version: "0.25.0", dryRun: false },
+    {
+      sleep: noSleep,
+      async runNpm(args) {
+        if (args[0] === "view" && args[2] === "version") {
+          return published.has(args[1]) ? ok(JSON.stringify("0.25.0")) : fail("E404");
+        }
+        if (args[0] === "publish") {
+          const pkg = args
+            .find((arg) => arg.startsWith("--workspace="))
+            .slice("--workspace=".length);
+          inFlight += 1;
+          maxInFlight = Math.max(maxInFlight, inFlight);
+          await new Promise((resolve) => setTimeout(resolve, 10));
+          inFlight -= 1;
+          published.add(`${pkg}@0.25.0`);
+          return ok();
+        }
+        throw new Error(`Unexpected npm args: ${args.join(" ")}`);
+      },
+    },
+  );
+
+  assert.equal(published.size, PUBLISH_WORKSPACES.length);
+  assert.equal(maxInFlight, PUBLISH_WORKSPACES.length - 1);
+});
