@@ -107,7 +107,7 @@ for (const action of actions) {
       await expect(runCommand(agentId, undefined, options, new Command())).rejects.toEqual({
         code: "MISSING_ARGUMENT",
         message: "Request ID is required unless --all is specified",
-        details: `Usage: paseo permit ${action.name} <agent> <req_id> or paseo permit ${action.name} <agent> --all`,
+        details: `Usage: concurrent permit ${action.name} <agent> <req_id> or concurrent permit ${action.name} <agent> --all`,
       });
     });
 
@@ -121,7 +121,7 @@ for (const action of actions) {
         await expect(runCommand(agentId, blankId, options, new Command())).rejects.toEqual({
           code: "MISSING_ARGUMENT",
           message: "Request ID is required unless --all is specified",
-          details: `Usage: paseo permit ${action.name} <agent> <req_id> or paseo permit ${action.name} <agent> --all`,
+          details: `Usage: concurrent permit ${action.name} <agent> <req_id> or concurrent permit ${action.name} <agent> --all`,
         });
       },
     );
@@ -136,7 +136,7 @@ for (const action of actions) {
       ).rejects.toEqual({
         code: "INVALID_OPTIONS",
         message: "Specify either a request ID or --all, not both",
-        details: `Usage: paseo permit ${action.name} <agent> <req_id> or paseo permit ${action.name} <agent> --all`,
+        details: `Usage: concurrent permit ${action.name} <agent> <req_id> or concurrent permit ${action.name} <agent> --all`,
       });
     });
 

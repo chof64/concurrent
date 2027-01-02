@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { buildPluginsRoute } from "@/utils/host-routes";
 import { expect, type Page } from "../fixtures";
 import { gotoAppShell } from "./app";

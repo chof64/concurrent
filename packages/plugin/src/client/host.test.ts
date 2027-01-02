@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { ComponentProps } from "react";
 import type {

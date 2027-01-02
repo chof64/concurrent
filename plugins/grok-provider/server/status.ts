@@ -1,4 +1,7 @@
-import type { ProviderStatus, ProviderStatusRequest } from "@getpaseo/plugin/server/provider";
+import type {
+  ProviderStatus,
+  ProviderStatusRequest,
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import {
   GROK_INSTALL_URL,

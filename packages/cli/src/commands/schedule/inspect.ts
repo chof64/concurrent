@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import type { InspectRow, ListResult } from "../../output/index.js";
 import { createScheduleInspectRows, createScheduleInspectSchema } from "./schema.js";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, Profiler } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { View } from "react-native";

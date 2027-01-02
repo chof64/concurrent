@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { promptMatchRanges } from "@/rich-text";
 import { textRunMatches, type TextRun } from "@/utils/text-run-ranges.web";
 

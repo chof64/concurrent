@@ -50,6 +50,7 @@ The following upstream files use formats that do not support inline header
 comments (JSON manifests, lockfiles, and localization JSON) and were modified
 in 2026-2027 for Concurrent (@chof64/concurrent):
 
+- .oxlintrc.json
 - knip.json
 - package-lock.json
 - package.json
@@ -68,6 +69,8 @@ in 2026-2027 for Concurrent (@chof64/concurrent):
 - packages/react-native-enriched-markdown/package.json
 - packages/relay/package.json
 - packages/server/package.json
+- packages/server/tsconfig.scripts.json
+- packages/server/tsconfig.server.json
 - packages/website/package.json
 - packages/website/src/i18n/resources/en.json
 - plugins/package.json

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { PALETTE_SIZE, readAbi, type GhosttyAbi } from "./abi.js";
 
 type WasmFn = (...args: number[]) => number;

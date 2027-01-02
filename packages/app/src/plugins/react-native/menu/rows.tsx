@@ -1,4 +1,4 @@
-import type { PluginIcon } from "@getpaseo/plugin/client";
+import type { PluginIcon } from "@chof64/concurrent-plugin/client";
 import { memo, useCallback, useMemo, type ReactNode } from "react";
 import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

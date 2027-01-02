@@ -166,7 +166,7 @@ move gesture and error display.
 
 ## Add row menus
 
-Use `ContextMenu` and `DropdownMenu` from `@getpaseo/plugin/client/ui` to attach right-click and
+Use `ContextMenu` and `DropdownMenu` from `@chof64/concurrent-plugin/client/ui` to attach right-click and
 button-triggered menus to sidebar rows. Share one lazy `getItems` function so closed rows allocate
 nothing and the same menu works on browsers, Electron, native GPUI desktop, iOS, and Android:
 
@@ -176,14 +176,14 @@ import {
   useWorkspace,
   type PluginSidebarViewProps,
   type WorkspaceRef,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import {
   ContextMenu,
   DropdownMenu,
   Icon,
   useToast,
   type MenuEntry,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import { Pressable, Text, View } from "react-native";
 
 function WorkspaceRow({

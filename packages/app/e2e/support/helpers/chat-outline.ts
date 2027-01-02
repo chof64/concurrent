@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Locator, type Page } from "@playwright/test";
 import { resolveResourceBudgets } from "../../../src/constants/resource-budget-tables";
 import { expectChatLoaded } from "./agent-stream";

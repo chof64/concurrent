@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ShortcutKey } from "@/utils/format-shortcut";
 
 export interface KeyCombo {

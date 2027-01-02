@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { gate as createGate } from "../../test-utils/gate.js";
 import {
   AgentModeUnavailableError,

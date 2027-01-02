@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { constants } from "node:fs";
 import { access, stat } from "node:fs/promises";
 import path from "node:path";

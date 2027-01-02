@@ -25,7 +25,7 @@ let container: HTMLDivElement | null = null;
 let activeStore: HostRuntimeStore | null = null;
 let restoreHosts: (() => void) | null = null;
 
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { useSessionStore } from "@/stores/session-store";
 
 async function createStoreWithHosts(

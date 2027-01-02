@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Code, Root } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 

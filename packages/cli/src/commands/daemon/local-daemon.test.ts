@@ -19,7 +19,11 @@ function createFakeCliPackage(cliRoot: string): { moduleDir: string; binEntry: s
   mkdirSync(binDir, { recursive: true });
   writeFileSync(
     path.join(cliRoot, "package.json"),
-    JSON.stringify({ name: "@chof64/concurrent-cli", version: "0.0.0", bin: { concurrent: "bin/concurrent" } }),
+    JSON.stringify({
+      name: "@chof64/concurrent-cli",
+      version: "0.0.0",
+      bin: { concurrent: "bin/concurrent" },
+    }),
   );
   const binEntry = path.join(binDir, "concurrent");
   writeFileSync(binEntry, "#!/usr/bin/env node\n");

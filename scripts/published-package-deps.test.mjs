@@ -50,7 +50,11 @@ test("guardrail catches missing runtime dependencies such as pre-#15563 @noble/c
 
   const cryptoFile = path.join(serverInfo.dir, "src/server/access/internal/crypto.ts");
   assert.ok(existsSync(cryptoFile), "Expected access/internal/crypto.ts to exist");
-  const shippedServerFiles = collectPackageShippedFiles("@chof64/concurrent-server", serverInfo, repoRoot);
+  const shippedServerFiles = collectPackageShippedFiles(
+    "@chof64/concurrent-server",
+    serverInfo,
+    repoRoot,
+  );
   assert.ok(
     shippedServerFiles.includes(path.resolve(cryptoFile)),
     "Expected access/internal/crypto.ts to be included in audited @chof64/concurrent-server files",

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import readline from "node:readline";
 import { randomUUID } from "node:crypto";
 

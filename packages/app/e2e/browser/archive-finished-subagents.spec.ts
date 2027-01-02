@@ -1,4 +1,5 @@
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 import { expect } from "@playwright/test";
 import { test } from "../support/fixtures";
 import { openAgentRoute } from "../support/helpers/mock-agent";

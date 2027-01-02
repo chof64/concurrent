@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act, createRef, useCallback, useMemo, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Pressable, Text, View } from "react-native";

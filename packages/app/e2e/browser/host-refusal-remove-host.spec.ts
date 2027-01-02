@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect } from "@playwright/test";
 import { buildSettingsSectionRoute } from "../../src/utils/host-routes";
 import { test } from "../support/fixtures";

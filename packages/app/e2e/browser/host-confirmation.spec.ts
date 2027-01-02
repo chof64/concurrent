@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { buildNewWorkspaceRoute } from "@/utils/host-routes";
 import { test, expect } from "../support/fixtures";
 import { openSettings } from "../support/helpers/app";

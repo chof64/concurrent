@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import {
   Pressable,

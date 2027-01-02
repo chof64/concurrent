@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Derived from cprecioso/paseo-worktreeinclude (MIT); see ./LICENSE in the plugin root.
 // Copyright (c) 2026 Carlos Precioso.
 import { execFile } from "node:child_process";

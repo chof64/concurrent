@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { MenuEntry } from "@getpaseo/plugin/client/ui";
+import type { MenuEntry } from "@chof64/concurrent-plugin/client/ui";
 import { encodeMenuPath, normalizeMenuEntries, safeEvaluateMenuBuilder } from "./normalize";
 
 afterEach(() => {

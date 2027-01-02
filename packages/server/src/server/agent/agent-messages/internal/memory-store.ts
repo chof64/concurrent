@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createKeyedSerializer } from "../../../keyed-serializer.js";
 import type { AgentMessageQueueStore, PersistedQueuedMessage } from "../store.js";
 import {

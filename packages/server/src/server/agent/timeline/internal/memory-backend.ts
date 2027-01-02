@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import type { AgentMetric, AgentTimelineItem } from "../../agent-sdk-types.js";
 import type {

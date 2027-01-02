@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

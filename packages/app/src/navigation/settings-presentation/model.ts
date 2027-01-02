@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ActiveWorkspaceSelection } from "@/stores/last-workspace-selection";
 import { isSettingsPathname } from "@/utils/host-routes";
 import { createStore } from "zustand/vanilla";

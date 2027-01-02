@@ -1,4 +1,8 @@
-import type { ContextMenuProps, DropdownMenuProps, MenuEntry } from "@getpaseo/plugin/client/ui";
+import type {
+  ContextMenuProps,
+  DropdownMenuProps,
+  MenuEntry,
+} from "@chof64/concurrent-plugin/client/ui";
 import {
   cloneElement,
   isValidElement,

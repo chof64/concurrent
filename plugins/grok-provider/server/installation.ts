@@ -1,10 +1,10 @@
-import { spawnProcess } from "@getpaseo/plugin/server";
+import { spawnProcess } from "@chof64/concurrent-plugin/server";
 import type {
   ProviderInstallation,
   ProviderLaunch,
   ProviderUpdateCheck,
   ProviderUpdateResult,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import {
   GROK_INSTALL_URL,

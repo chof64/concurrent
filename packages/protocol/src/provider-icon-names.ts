@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export const BUILTIN_PROVIDER_ICON_NAMES = [
   "antigravity",
   "claude",

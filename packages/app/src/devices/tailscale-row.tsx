@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 import { useMutation } from "@tanstack/react-query";

@@ -3096,7 +3096,7 @@ describe("plugin menu UI SDK boundary", () => {
         type ContextMenuProps,
         type DropdownMenuProps,
         type MenuEntry,
-      } from "@getpaseo/plugin/client/ui";
+      } from "@chof64/concurrent-plugin/client/ui";
       import { Pressable, Text, View } from "react-native";
 
       const CustomIcon = ({ size, color }: { size: number; color: string }) => {

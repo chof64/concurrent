@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { mkdir, realpath, rm } from "node:fs/promises";

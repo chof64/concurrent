@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Colour maths in OKLab, for the cases where a colour has to be adjusted rather than chosen.
  *

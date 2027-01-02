@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   MAX_AGENT_QUEUE_DEPTH,
   type EnqueueStoreInput,

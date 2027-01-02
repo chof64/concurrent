@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Page } from "@playwright/test";
 import { keepStorageOnNextLoad } from "./hosts";
 import { LISTING } from "./plugin-directory";

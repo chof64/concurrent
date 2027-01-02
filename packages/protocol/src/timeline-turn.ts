@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** Canonical run identity wins over trigger-shaped rows steered into that run. */
 export function continuesTimelineTurn(
   previousTurnId: string | undefined,

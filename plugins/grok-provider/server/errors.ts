@@ -1,5 +1,5 @@
-import type { AcpErrorContext } from "@getpaseo/plugin/server/acp";
-import type { ProviderError } from "@getpaseo/plugin/server/provider";
+import type { AcpErrorContext } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderError } from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import { GROK_SIGN_IN_HINT } from "./cli.js";
 

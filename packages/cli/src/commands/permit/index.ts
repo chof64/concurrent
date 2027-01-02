@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { runLsCommand } from "./ls.js";
 import { runAllowCommand } from "./allow.js";

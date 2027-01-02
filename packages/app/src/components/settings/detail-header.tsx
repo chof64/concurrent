@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import ArrowLeft from "lucide-react-native/icons/arrow-left";
 import X from "lucide-react-native/icons/x";
 import { useMemo, type ReactNode } from "react";

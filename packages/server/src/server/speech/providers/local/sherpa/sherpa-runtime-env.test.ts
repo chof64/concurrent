@@ -12,9 +12,9 @@ describe("resolveSherpaLoaderEnv", () => {
     const platformPkg = sherpaPlatformPackageName(platform, arch);
 
     // Mirror pnpm's isolated store layout:
-    // - @getpaseo/server sees only its direct dependency sherpa-onnx-node
+    // - @chof64/concurrent-server sees only its direct dependency sherpa-onnx-node
     // - sherpa-onnx-node sees its optional platform sibling inside .pnpm/sherpa-onnx-node/node_modules/
-    // - the platform package is NOT hoisted to @getpaseo/server's node_modules/
+    // - the platform package is NOT hoisted to @chof64/concurrent-server's node_modules/
     const pnpmSherpaStore = path.join(root, ".pnpm", "sherpa-onnx-node", "node_modules");
     const sherpaPkgDir = path.join(pnpmSherpaStore, "sherpa-onnx-node");
     const platformPkgDir = path.join(pnpmSherpaStore, platformPkg);

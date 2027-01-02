@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import type { ChangeRequestSnapshot } from "./change-request-source.js";
 import { parseOptionalTime } from "./forge-service.js";

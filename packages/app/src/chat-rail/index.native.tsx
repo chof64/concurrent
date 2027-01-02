@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { CSSProperties, ReactNode } from "react";
 import type { DimensionValue } from "react-native";
 

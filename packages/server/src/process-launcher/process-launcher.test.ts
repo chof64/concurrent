@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ChildProcess, ExecFileException } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";

@@ -1,4 +1,5 @@
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import type { AgentStreamEvent } from "./agent-sdk-types.js";
 
 interface Rewindable {

@@ -1,5 +1,13 @@
-import type { AcpContext, AcpTurnEndContext, AcpVendorUpdate } from "@getpaseo/plugin/server/acp";
-import type { ProviderError, ProviderModel, ProviderUsage } from "@getpaseo/plugin/server/provider";
+import type {
+  AcpContext,
+  AcpTurnEndContext,
+  AcpVendorUpdate,
+} from "@chof64/concurrent-plugin/server/acp";
+import type {
+  ProviderError,
+  ProviderModel,
+  ProviderUsage,
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 const SESSION_NOTIFICATION_METHODS = new Set([

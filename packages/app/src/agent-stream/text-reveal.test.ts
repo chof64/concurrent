@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";

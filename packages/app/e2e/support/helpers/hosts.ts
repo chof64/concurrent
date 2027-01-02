@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Locator, type Page } from "@playwright/test";
 import { buildSettingsRoute } from "@/utils/host-routes";
 import { identityForeground, type IdentityColorName } from "@/styles/identity-colors";

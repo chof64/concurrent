@@ -171,7 +171,10 @@ async function main() {
   // paths. Analyze them at their real importer so nft retains the package exports,
   // manifests and workspace symlinks used by Node's resolution.
   const runtimeDependencies = new Map([
-    ["packages/cli/dist/index.js", ["@chof64/concurrent-server", "@chof64/concurrent-cli/bin/concurrent"]],
+    [
+      "packages/cli/dist/index.js",
+      ["@chof64/concurrent-server", "@chof64/concurrent-cli/bin/concurrent"],
+    ],
     [terminalModule, ["node-pty/package.json"]],
     [sherpaModule, ["sherpa-onnx-node"]],
     [sherpaEnvModule, ["sherpa-onnx-node/package.json"]],

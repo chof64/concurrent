@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createContext, useCallback, useContext } from "react";
 import type { Insets, StyleProp, ViewStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";

@@ -328,7 +328,7 @@ try {
     restartedDaemon = await startTestDaemon({
       ...offlineDirs,
       probeViaHome: true,
-      env: extra ? { PASEO_LISTEN: `127.0.0.1:0,${extra}` } : {},
+      env: extra ? { CONCURRENT_LISTEN: `127.0.0.1:0,${extra}` } : {},
     });
     const offlineTcp = `tcp://127.0.0.1:${restartedDaemon.port}`;
     const online = (...args: string[]) => runLocalPaseo(["access", ...args, "--home", offlineHome]);

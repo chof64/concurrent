@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { TerminalActivityTracker } from "./activity/terminal-activity-tracker.js";
 import { createHeadlessTerminalEmulator, type TerminalProgramStatus } from "./headless-terminal.js";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Repo-specific oxlint rules. Each rule is its own name, so its burn-down list in .oxlintrc.json
 // is one override that cannot interact with the `no-restricted-imports` burn-downs.
 

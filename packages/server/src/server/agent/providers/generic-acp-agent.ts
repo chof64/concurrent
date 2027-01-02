@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 
 import type { ResolvedProviderLaunch } from "../provider-launch-config.js";

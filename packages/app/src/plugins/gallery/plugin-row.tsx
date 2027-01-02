@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { Fragment, useCallback, useMemo, type ReactNode } from "react";
 import { Image, Text, View, type PressableStateCallbackType } from "react-native";

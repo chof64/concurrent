@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export { ResizeHandle, type ResizeDrag, type ResizeHandleProps } from "./handle";
 export { SplitResizeHandle, type SplitResizeHandleProps } from "./split-handle";
 export type { ResizeAxis } from "./use-axis-resize-drag";

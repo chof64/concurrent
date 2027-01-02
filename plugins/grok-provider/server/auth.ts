@@ -1,4 +1,4 @@
-import type { AcpAuthContext } from "@getpaseo/plugin/server/acp";
+import type { AcpAuthContext } from "@chof64/concurrent-plugin/server/acp";
 
 export function hasApiKey(env: Readonly<Record<string, string | undefined>>): boolean {
   return Boolean(env.XAI_API_KEY || env.GROK_CODE_XAI_API_KEY);

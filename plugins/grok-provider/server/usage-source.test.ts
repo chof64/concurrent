@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import type { ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 import { afterEach, describe, expect, it } from "vitest";
 import { GrokUsageSource, createGrokUsageSource, mapGrokCliUsageReport } from "./usage-source.js";
 

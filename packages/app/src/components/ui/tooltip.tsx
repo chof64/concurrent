@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Modal } from "@/components/ui/modal";
 import {
   Children,

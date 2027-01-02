@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolveRasterImageMimeType } from "@/attachments/file-types";
 import { holdSavedAttachments, persistAttachmentFromFileUri } from "@/attachments/service";
 import { getFileNameFromPath } from "@/attachments/utils";

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 import { render } from "@testing-library/react";
 import { createRef } from "react";

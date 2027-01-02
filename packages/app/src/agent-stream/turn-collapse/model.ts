@@ -1,4 +1,5 @@
-import { isProviderImageMessageId } from "@getpaseo/protocol/timeline-turn";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { isProviderImageMessageId } from "@chof64/concurrent-protocol/timeline-turn";
 import {
   continuesProjectedTrigger,
   isTurnBoundary,

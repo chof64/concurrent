@@ -1,4 +1,4 @@
-import type { AcpRequestContext } from "@getpaseo/plugin/server/acp";
+import type { AcpRequestContext } from "@chof64/concurrent-plugin/server/acp";
 import { z } from "zod";
 
 const requestSchema = z.object({

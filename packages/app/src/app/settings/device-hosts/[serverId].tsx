@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { buildSettingsHostSectionRoute, buildSettingsHostsRoute } from "@/utils/host-routes";
 

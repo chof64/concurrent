@@ -2,11 +2,11 @@ import type {
   AcpRequestContext,
   AcpToolCallSnapshot,
   AcpToolCallTimelineResult,
-} from "@getpaseo/plugin/server/acp";
+} from "@chof64/concurrent-plugin/server/acp";
 import type {
   ProviderPermissionResponse,
   ProviderTimelineItem,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import { toolCallText } from "./tool-calls.js";
 

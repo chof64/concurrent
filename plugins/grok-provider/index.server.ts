@@ -1,4 +1,4 @@
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { createGrokProvider } from "./server/provider.js";
 import { createGrokUsageSource } from "./server/usage-source.js";
 

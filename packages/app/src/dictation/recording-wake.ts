@@ -9,7 +9,7 @@ export function createRecordingWake(wake: WakeAdapter): AcquireRecordingWake {
   let sequence = 0;
   return function acquire() {
     sequence += 1;
-    const tag = `paseo:dictation:${sequence}`;
+    const tag = `concurrent:dictation:${sequence}`;
     const activation = wake.activate(tag).then(
       () => true,
       () => false,

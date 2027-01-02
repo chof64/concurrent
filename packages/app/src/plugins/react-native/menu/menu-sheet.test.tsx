@@ -8,14 +8,14 @@ import { I18nextProvider } from "react-i18next";
 import { Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { usePaseo, type PluginPaseoApi } from "@getpaseo/plugin/client";
+import { usePaseo, type PluginPaseoApi } from "@chof64/concurrent-plugin/client";
 import {
   PaseoApiProvider,
   PluginRpcProvider,
   PluginTranslationProvider,
   PluginTranslationRuntime,
   type PluginSubscribe,
-} from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client/host";
 import type { ToastApi } from "@/components/toast-host";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { ToastApiProvider } from "@/contexts/toast-api-context";

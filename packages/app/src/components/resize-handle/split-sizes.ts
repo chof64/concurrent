@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { MIN_SPLIT_SIZE } from "@/stores/workspace-layout-constants";
 
 interface ComputeResizeHandleSizesInput {

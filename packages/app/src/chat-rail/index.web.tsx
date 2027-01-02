@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CHAT_OUTLINE_MIN_PANEL_WIDTH } from "@/agent-stream/chat-outline/geometry";
 import { inlineUnistylesStyle } from "@/styles/unistyles-inline-style";

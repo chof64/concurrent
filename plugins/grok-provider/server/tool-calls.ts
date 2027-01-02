@@ -2,11 +2,11 @@ import type {
   AcpToolCallContext,
   AcpToolCallSnapshot,
   AcpToolCallTimelineResult,
-} from "@getpaseo/plugin/server/acp";
+} from "@chof64/concurrent-plugin/server/acp";
 import type {
   ProviderTimelineItem,
   ProviderToolCallDetail,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 const text = z.string().optional().catch(undefined);

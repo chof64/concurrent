@@ -886,8 +886,8 @@ it("injects terminal id and Paseo CLI PATH without legacy hook env vars", async 
   const cliDir = createTrackedTempDir("worker-terminal-manager-cli-bin-");
   const cliExecutable = join(cliDir, process.platform === "win32" ? "paseo.cmd" : "paseo");
   writeFileSync(cliExecutable, "");
-  const previousPaseoCli = process.env.PASEO_CLI;
-  process.env.PASEO_CLI = cliExecutable;
+  const previousPaseoCli = process.env.CONCURRENT_CLI;
+  process.env.CONCURRENT_CLI = cliExecutable;
   try {
     const envPath = join(cwd, "activity-env.json");
     manager = await startRealWorkerManager();
@@ -938,9 +938,9 @@ it("injects terminal id and Paseo CLI PATH without legacy hook env vars", async 
     expect(env.path?.split(delimiter)[0]).toBe(paseoCliBinDir);
   } finally {
     if (previousPaseoCli === undefined) {
-      delete process.env.PASEO_CLI;
+      delete process.env.CONCURRENT_CLI;
     } else {
-      process.env.PASEO_CLI = previousPaseoCli;
+      process.env.CONCURRENT_CLI = previousPaseoCli;
     }
   }
 });

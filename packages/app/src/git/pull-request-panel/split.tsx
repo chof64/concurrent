@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useSidebarSurfaceStyles } from "@/components/sidebar-surface";
 import { Children, useCallback, useMemo, useState, type ReactNode } from "react";
 import { ScrollView, View, type LayoutChangeEvent } from "react-native";

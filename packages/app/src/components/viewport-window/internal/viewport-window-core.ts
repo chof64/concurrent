@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** Viewports of contents kept mounted above the visible area, and again below it. */
 export const OVERSCAN_VIEWPORTS = 1;
 

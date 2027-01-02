@@ -1,4 +1,5 @@
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import { createPluginDaemonTransportFactory } from "./daemon-transport.js";
 import type { PluginProcessMessage, PluginProcessRequest } from "./plugin-process-protocol.js";
@@ -38,6 +39,7 @@ describe("plugin daemon IPC transport", () => {
   describe("with a known server_info", () => {
     const serverInfo: ServerInfoStatusPayload & { futureAccountField: string } = {
       status: "server_info",
+      product: "concurrent",
       serverId: "daemon",
       hostname: "host",
       version: "1.2.3",
@@ -72,6 +74,7 @@ describe("plugin daemon IPC transport", () => {
             type: "status",
             payload: {
               status: "server_info",
+              product: "concurrent",
               serverId: "daemon",
               hostname: "host",
               version: "1.2.3",

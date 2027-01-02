@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import type { SharedValue } from "react-native-reanimated";

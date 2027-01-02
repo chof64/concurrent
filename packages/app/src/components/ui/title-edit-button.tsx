@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import Pencil from "lucide-react-native/icons/pencil";
 import { createContext, useContext, useMemo } from "react";
 import { View, type Insets } from "react-native";

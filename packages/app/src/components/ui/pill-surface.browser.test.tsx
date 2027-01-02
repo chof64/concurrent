@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { fireEvent, waitFor } from "@testing-library/react";
 import X from "lucide-react-native/icons/x";
 import React, { act, forwardRef } from "react";

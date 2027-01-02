@@ -10,12 +10,12 @@ test("a call opens a connection for context.paseo only when its handler uses it"
   const directory = await createTempDir("paseo-call-scope-plugin-");
   await writeFile(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "call-scope", requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id: "call-scope", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(directory, "index.server.ts"),
     `
-import { defineRpc, defineSubscription } from "@getpaseo/plugin";
+import { defineRpc, defineSubscription } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 const input = z.object({});
 export default function contribute(server) {
@@ -87,12 +87,12 @@ test("a caller evicted while its handler runs cannot open context.paseo afterwar
   const directory = await createTempDir("paseo-evicted-caller-plugin-");
   await writeFile(
     path.join(directory, "paseo-plugin.json"),
-    JSON.stringify({ id: "evicted", requirements: { paseo: ">=0.8.0" } }),
+    JSON.stringify({ id: "evicted", requirements: { paseo: ">=0.0.1" } }),
   );
   await writeFile(
     path.join(directory, "index.server.ts"),
     `
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 const input = z.object({});
 export default function contribute(server) {

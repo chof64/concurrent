@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createStore, type StoreApi } from "zustand/vanilla";
 import type { AudioCaptureStartFailure } from "@/audio";
 import type { OutputMute } from "@/audio/output-mute";

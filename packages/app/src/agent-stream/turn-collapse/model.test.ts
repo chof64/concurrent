@@ -1,4 +1,5 @@
-import { createProviderImageMessageId } from "@getpaseo/protocol/timeline-turn";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createProviderImageMessageId } from "@chof64/concurrent-protocol/timeline-turn";
 import { describe, expect, it } from "vitest";
 import type {
   PluginTimelineStreamItem,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useState } from "react";
 import { useSharedValue, type SharedValue } from "react-native-reanimated";
 import { useStableEvent } from "@/hooks/use-stable-event";

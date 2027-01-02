@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import ts from "typescript";

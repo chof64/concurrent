@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { OutputMute } from "@/audio/output-mute";
 import type {
   DictationAudioSourceConfig,

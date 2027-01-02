@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Reads every icon name the lucide-react-native barrel exports, as the compact base-name list
 // stored in src/plugins/lucide-catalog/names.ts. A base name N stands for N, `${N}Icon` and
 // `Lucide${N}`.

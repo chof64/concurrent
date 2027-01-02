@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { SPACING } from "@/styles/theme";
 
 export const CHAT_COLUMN_BASE_GUTTER = SPACING[4];

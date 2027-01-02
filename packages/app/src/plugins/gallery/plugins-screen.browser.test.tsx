@@ -1,7 +1,10 @@
-import { DaemonRpcError } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginListItem, ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
-import type { PluginListing, PluginListingIndex } from "@getpaseo/protocol/plugin-registry";
+import { DaemonRpcError } from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { PluginListItem, ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
+import type {
+  PluginListing,
+  PluginListingIndex,
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { QueryClientProvider } from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { MODE } from "./abi.js";
 import { CursorStyleTracker } from "./cursor-style.js";
 import { countPrimaryHistory, formatPlainLines, formatReplay } from "./formatter.js";

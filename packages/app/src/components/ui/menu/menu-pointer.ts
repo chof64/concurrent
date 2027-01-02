@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PointerEvent } from "react-native";
 import { isHoverPointerEvent } from "../list-navigation";
 

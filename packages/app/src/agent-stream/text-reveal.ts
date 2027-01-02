@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Nodes } from "mdast";
 import { parseFences } from "@/components/markdown/fence/closing-lines";
 

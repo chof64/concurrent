@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { FONT_SIZE } from "@/styles/theme";
 import { isNative, isWeb } from "./platform";
 

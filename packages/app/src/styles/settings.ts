@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { StyleSheet } from "react-native-unistyles";
 import { BORDER_WIDTH } from "@/styles/theme";
 

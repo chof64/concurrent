@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { KeyboardShortcutInput } from "./key-event";
 
 export interface KeyboardInputEvent extends KeyboardShortcutInput {

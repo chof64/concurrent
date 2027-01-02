@@ -37,7 +37,7 @@ import { resolve } from "node:path";
 import {
   matchesSessionQuery,
   normalizeImportSessionQuery,
-} from "@getpaseo/plugin/internal/session-search";
+} from "@chof64/concurrent-plugin/internal/session-search";
 import { stat } from "node:fs/promises";
 import {
   AGENT_LIFECYCLE_STATUSES,

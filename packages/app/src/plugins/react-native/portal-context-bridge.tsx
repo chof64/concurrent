@@ -1,5 +1,5 @@
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import { usePluginRuntimeContextBridge } from "@getpaseo/plugin/client/host";
+import { usePluginRuntimeContextBridge } from "@chof64/concurrent-plugin/client/host";
 import { useCallback, type ReactNode } from "react";
 import { ToastApiProvider, useToast as useAppToast } from "@/contexts/toast-api-context";
 import { usePluginInstallationServerIdBridge } from "../installation-provider";

@@ -1,5 +1,5 @@
-import type { PluginIcon } from "@getpaseo/plugin/client";
-import type { MenuEntry } from "@getpaseo/plugin/client/ui";
+import type { PluginIcon } from "@chof64/concurrent-plugin/client";
+import type { MenuEntry } from "@chof64/concurrent-plugin/client/ui";
 import { parsePluginIcon } from "../../icons";
 
 const MAX_MENU_DEPTH = 10;

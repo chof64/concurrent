@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { forwardRef } from "react";
 import { StyleSheet as RNStyleSheet, View } from "react-native";
 import Animated, { type AnimatedStyle } from "react-native-reanimated";

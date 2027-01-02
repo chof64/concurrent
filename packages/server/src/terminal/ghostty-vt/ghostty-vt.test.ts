@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   loadGhosttyVtModule,

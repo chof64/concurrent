@@ -15,15 +15,15 @@ vi.mock("@gorhom/bottom-sheet", async () => {
   return createGorhomSheetPassthrough(420);
 });
 
-import { usePaseo, type PluginPaseoApi } from "@getpaseo/plugin/client";
+import { usePaseo, type PluginPaseoApi } from "@chof64/concurrent-plugin/client";
 import {
   PaseoApiProvider,
   PluginRpcProvider,
   PluginTranslationProvider,
   PluginTranslationRuntime,
   type PluginSubscribe,
-} from "@getpaseo/plugin/client/host";
-import type { MenuEntry } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/host";
+import type { MenuEntry } from "@chof64/concurrent-plugin/client/ui";
 import type { ToastApi } from "@/components/toast-host";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { RetainedPanelActivity } from "@/components/retained-panel";

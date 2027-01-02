@@ -801,7 +801,7 @@ An agent can ask questions, steer, and report usage through methods ACP does not
 Transformers handle them. `context.request(method, params)` sends an extension request to the agent.
 
 ```ts
-import type { AcpTransformer } from "@getpaseo/plugin/server/acp";
+import type { AcpTransformer } from "@chof64/concurrent-plugin/server/acp";
 import { z } from "zod";
 
 const question = z.object({ text: z.string() });

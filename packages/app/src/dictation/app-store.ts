@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { outputMute } from "@/audio/output-mute";
 import { saveLocalFile } from "@/utils/save-local-file";

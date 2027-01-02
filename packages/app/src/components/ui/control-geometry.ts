@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { StyleProp, ViewStyle } from "react-native";
 import { ICON_SIZE, ICON_STROKE_WIDTH, SPACING, type Theme } from "@/styles/theme";
 import { FLOATING_CAPSULE_PITCH } from "./floating-control";

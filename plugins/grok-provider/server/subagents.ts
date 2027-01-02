@@ -3,8 +3,8 @@ import type {
   AcpSessionObserverContext,
   AcpToolCallPresenter,
   AcpToolCallSnapshot,
-} from "@getpaseo/plugin/server/acp";
-import type { ProviderTimelineItem } from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderTimelineItem } from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import { visibleReply } from "./wrappers.js";
 

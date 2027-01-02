@@ -1,5 +1,5 @@
-import { execCommand } from "@getpaseo/plugin/server";
-import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import { execCommand } from "@chof64/concurrent-plugin/server";
+import type { ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 
 export const GROK_INSTALL_URL = "https://docs.grok.com/build/overview";
 export const GROK_SIGN_IN_HINT =

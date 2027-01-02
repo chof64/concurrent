@@ -1,5 +1,5 @@
-import type { AcpSteerContext } from "@getpaseo/plugin/server/acp";
-import type { ProviderPrompt } from "@getpaseo/plugin/server/provider";
+import type { AcpSteerContext } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderPrompt } from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 const queuedSchema = z.object({ status: z.literal("queued") });

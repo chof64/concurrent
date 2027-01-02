@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import GripVertical from "lucide-react-native/icons/grip-vertical";
 import { useCallback, useMemo, useState, type ReactNode, type Ref } from "react";

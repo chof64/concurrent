@@ -1,4 +1,7 @@
-import type { ProviderModel, ProviderThinkingOption } from "@getpaseo/plugin/server/provider";
+import type {
+  ProviderModel,
+  ProviderThinkingOption,
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 // `_x.ai/models/list` and `_x.ai/models/update` share this shape.

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { cleanup, render } from "@testing-library/react";
 import { View } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";

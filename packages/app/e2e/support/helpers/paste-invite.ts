@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { expectThisDeviceListedOnce } from "./access-control";
 import { blockDeveloperDaemon } from "./developer-daemon";

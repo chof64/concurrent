@@ -4,9 +4,9 @@ import {
   PluginTranslationProvider,
   PluginTranslationRuntime,
   type PluginSubscribe,
-} from "@getpaseo/plugin/client/host";
-import type { PluginPaseoApi } from "@getpaseo/plugin/client";
-import type { AgentChatComposer } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/host";
+import type { PluginPaseoApi } from "@chof64/concurrent-plugin/client";
+import type { AgentChatComposer } from "@chof64/concurrent-plugin/client/ui";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { z } from "zod";
-import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import type { ProviderLaunch } from "@chof64/concurrent-plugin/server/provider";
 import {
   hashAccountKey,
   toneFromUsedPct,
@@ -16,7 +16,7 @@ import {
   type UsageScope,
   type UsageSourceRegistration,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import { hasApiKey } from "./auth.js";
 import { GROK_INSTALL_URL, GROK_SIGN_IN_HINT, runGrok } from "./cli.js";
 

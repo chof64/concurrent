@@ -4,14 +4,14 @@ import {
   type AcpRequestContext,
   type AcpRequestResult,
   type AcpTransformer,
-} from "@getpaseo/plugin/server/acp";
+} from "@chof64/concurrent-plugin/server/acp";
 import type {
   ProviderConnectRequest,
   ProviderConnection,
   ProviderLaunch,
   ProviderModel,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import { selectGrokAuthMethod } from "./auth.js";
 import { grokEnv } from "./cli.js";

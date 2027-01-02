@@ -293,12 +293,12 @@ Client code runs on iOS, Android, browsers and Electron (React Native Web), and 
 desktop client (macOS, Linux, and Windows). A component that assumes DOM globals crashes on phones
 and on the native desktop client. The rules:
 
-| Do                                                                                                                                                                   | Do not                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `View`, `Text`, `Pressable`, `TextInput` from `react-native`; `ScrollView`, `FlatList`, `ContextMenu`, `DropdownMenu` from `@chof64/concurrent-plugin/client/ui`     | `<div>`, `<span>`, `<button>`, or any HTML element                          |
-| `style` objects built from `theme.colors` and `layout.compact`                                                                                                       | `className`, CSS strings, or hardcoded colors                               |
-| `onPress` and host primitives such as `ContextMenu` and `DropdownMenu`                                                                                               | `onClick`, `onMouseEnter`, or hand-rolled `Platform.OS === "web"` menus     |
-| `Linking`, `copyText`, and host UI primitives                                                                                                                        | `window`, `document`, `localStorage`, `navigator`, `location` in components |
+| Do                                                                                                                                                               | Do not                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `View`, `Text`, `Pressable`, `TextInput` from `react-native`; `ScrollView`, `FlatList`, `ContextMenu`, `DropdownMenu` from `@chof64/concurrent-plugin/client/ui` | `<div>`, `<span>`, `<button>`, or any HTML element                          |
+| `style` objects built from `theme.colors` and `layout.compact`                                                                                                   | `className`, CSS strings, or hardcoded colors                               |
+| `onPress` and host primitives such as `ContextMenu` and `DropdownMenu`                                                                                           | `onClick`, `onMouseEnter`, or hand-rolled `Platform.OS === "web"` menus     |
+| `Linking`, `copyText`, and host UI primitives                                                                                                                    | `window`, `document`, `localStorage`, `navigator`, `location` in components |
 
 The scaffold's `tsconfig.json` omits the DOM library. Keep DOM globals out of cross-platform
 components; do not add `/// <reference lib="dom" />` or `"DOM"` to `lib`.
@@ -3044,7 +3044,7 @@ Modal children keep the plugin runtime context. `usePaseo`, `useRpc`, `useWorksp
 
 ### ContextMenu and DropdownMenu
 
-Import `ContextMenu` and `DropdownMenu` from `@getpaseo/plugin/client/ui` for declarative menus
+Import `ContextMenu` and `DropdownMenu` from `@chof64/concurrent-plugin/client/ui` for declarative menus
 that work across browsers, Electron, native GPUI desktop, iOS, and Android without platform
 branches.
 
@@ -3061,14 +3061,14 @@ navigation intact.
 Share one `getItems` builder between a row's `ContextMenu` and its trailing `DropdownMenu`:
 
 ```tsx
-import { usePaseo, useWorkspace, type WorkspaceRef } from "@getpaseo/plugin/client";
+import { usePaseo, useWorkspace, type WorkspaceRef } from "@chof64/concurrent-plugin/client";
 import {
   ContextMenu,
   DropdownMenu,
   Icon,
   useToast,
   type MenuEntry,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import { Pressable, Text, View } from "react-native";
 
 function WorkspaceRow({ reference }: { reference: WorkspaceRef }) {

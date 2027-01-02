@@ -517,7 +517,7 @@ describe("access policy commands", () => {
       daemonStatus,
     });
     await writeFile(
-      path.join(home, "paseo.pid"),
+      path.join(home, "concurrent.pid"),
       JSON.stringify({
         pid: process.pid,
         startedAt: new Date().toISOString(),

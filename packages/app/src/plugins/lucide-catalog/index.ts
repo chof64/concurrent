@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { LucideIcon } from "lucide-react-native";
 import { useEffect, useSyncExternalStore } from "react";
 import { LUCIDE_BASE_NAMES } from "./names";

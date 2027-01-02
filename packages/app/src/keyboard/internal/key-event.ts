@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseChordString, resolveModifiers, type KeyCombo } from "../shortcut-string";
 
 /** What holds keyboard focus when a key is pressed. */

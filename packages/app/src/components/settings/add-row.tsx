@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import Plus from "lucide-react-native/icons/plus";
 import { useCallback } from "react";
 import { Text, View, type PressableStateCallbackType } from "react-native";

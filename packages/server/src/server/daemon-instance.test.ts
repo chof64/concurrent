@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { chmodSync, existsSync, realpathSync, writeFileSync } from "node:fs";
@@ -170,7 +170,7 @@ describe("daemon instance identity when the system hides its boot time", () => {
 
     await expect(
       acquirePidLock(paseoHome, null, { ownerPid: process.pid + 10_000 }),
-    ).rejects.toThrow("Another Paseo daemon is already running");
+    ).rejects.toThrow("Another Concurrent daemon is already running");
 
     expect(await getPidLockInfo(paseoHome)).toEqual(lock);
   });

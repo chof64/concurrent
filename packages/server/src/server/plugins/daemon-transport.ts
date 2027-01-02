@@ -21,6 +21,7 @@ function serverInfoFrame(serverInfo: ServerInfoStatusPayload): string {
   const payload: ServerInfoStatusPayload = {
     status: serverInfo.status,
     protocolVersion: serverInfo.protocolVersion,
+    product: serverInfo.product,
     serverId: serverInfo.serverId,
     hostname: serverInfo.hostname,
     version: serverInfo.version,

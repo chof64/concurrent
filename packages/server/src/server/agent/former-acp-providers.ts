@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Catalog providers that moved from `extends: "acp"` to a bundled plugin with the same ID.
 export const BUNDLED_FORMER_ACP_PROVIDERS: ReadonlyArray<{
   id: string;

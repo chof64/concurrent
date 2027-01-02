@@ -10,7 +10,7 @@ import type {
   ProviderPersistence,
   ProviderTimelineItem,
   ProviderUpdateReport,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { afterEach, describe, expect, it } from "vitest";
 import { createGrokInstallation } from "./installation.js";
 import { attachGrokSessionCleanup, createGrokProvider } from "./provider.js";

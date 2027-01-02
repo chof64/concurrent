@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ACP_PROVIDER_ICON_SVGS } from "@/assets/acp-provider-icons";
 import type { HostFeatureName } from "@/runtime/host-features";
 

@@ -56,7 +56,6 @@ import {
   refreshTailscaleAvailability,
   slowConnectionToHost,
   expandWaysToConnect,
-  expectTailscaleUpdateRequired,
   expectWaysToConnectFolded,
   foldWaysToConnect,
   expectCompletePairingQr,
