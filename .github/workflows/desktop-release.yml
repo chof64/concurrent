@@ -771,7 +771,11 @@ jobs:
 
   update-homebrew-cask:
     needs: [publish-macos, finalize-rollout]
-    if: ${{ needs.publish-macos.result == 'success' && needs.finalize-rollout.result == 'success' && (github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version)) }}
+    # !cancelled() overrides the implicit success() check, which would fail on
+    # macOS-only runs where publish-linux/publish-windows (transitive needs via
+    # finalize-rollout) are skipped. The explicit needs.*.result checks below
+    # still require the macOS build and rollout to have succeeded.
+    if: ${{ !cancelled() && needs.publish-macos.result == 'success' && needs.finalize-rollout.result == 'success' && (github.event_name != 'workflow_dispatch' || (github.event.inputs.publish != 'false' && !github.event.inputs.nightly_version)) }}
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -793,14 +797,13 @@ jobs:
           HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
           HOMEBREW_TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO }}
         run: |
-          tap_repo="${HOMEBREW_TAP_REPO:-${GITHUB_REPOSITORY_OWNER}/homebrew-tap}"
+          tap_repo="${HOMEBREW_TAP_REPO:-${GITHUB_REPOSITORY_OWNER}/homebrew-concurrent}"
           echo "repo=$tap_repo" >> "$GITHUB_OUTPUT"
-          if [[ -n "$HOMEBREW_TAP_DEPLOY_KEY" ]]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "HOMEBREW_TAP_DEPLOY_KEY secret is not set; skipping push to $tap_repo. concurrent.rb is attached to the GitHub Release."
+          if [[ -z "$HOMEBREW_TAP_DEPLOY_KEY" ]]; then
+            echo "::error::HOMEBREW_TAP_DEPLOY_KEY secret is not set; cannot push concurrent.rb to $tap_repo. concurrent.rb is attached to the GitHub Release as a fallback."
+            exit 1
           fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
 
       - name: Download Homebrew Cask artifact
         if: steps.tap_config.outputs.enabled == 'true'
@@ -815,16 +818,16 @@ jobs:
         with:
           repository: ${{ steps.tap_config.outputs.repo }}
           ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
-          path: homebrew-tap
+          path: homebrew-concurrent
 
       - name: Commit and push Cask update
         if: steps.tap_config.outputs.enabled == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p homebrew-tap/Casks
-          cp homebrew-cask/concurrent.rb homebrew-tap/Casks/concurrent.rb
-          cd homebrew-tap
+          mkdir -p homebrew-concurrent/Casks
+          cp homebrew-cask/concurrent.rb homebrew-concurrent/Casks/concurrent.rb
+          cd homebrew-concurrent
           if git diff --quiet -- Casks/concurrent.rb && [[ -z "$(git ls-files --others --exclude-standard Casks/concurrent.rb)" ]]; then
             echo "Homebrew Cask is already up to date for $DESKTOP_VERSION."
             exit 0

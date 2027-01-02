@@ -35,7 +35,7 @@ test("renders an unsigned arm64 Homebrew Cask with quarantine removal and concur
     /url "https:\/\/github\.com\/chof64\/concurrent\/releases\/download\/v#\{version\}\/Concurrent-#\{version\}-arm64\.dmg"/,
   );
   assert.match(cask, /depends_on arch: :arm64/);
-  assert.match(cask, /depends_on macos: ">= :ventura"/);
+  assert.match(cask, /depends_on macos: :ventura/);
   assert.match(cask, /binary "#\{appdir\}\/Concurrent\.app\/Contents\/Resources\/bin\/concurrent"/);
   assert.match(cask, /com\.apple\.quarantine/);
   assert.match(cask, /must_succeed: false/);

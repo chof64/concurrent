@@ -53,7 +53,7 @@ export function renderHomebrewCask({
     `  homepage "https://github.com/${repo}"`,
     "",
     "  depends_on arch: :arm64",
-    '  depends_on macos: ">= :ventura"',
+    "  depends_on macos: :ventura",
     "",
     '  app "Concurrent.app"',
     '  binary "#{appdir}/Concurrent.app/Contents/Resources/bin/concurrent"',
