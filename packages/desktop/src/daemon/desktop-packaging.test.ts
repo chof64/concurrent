@@ -454,6 +454,7 @@ describe("desktop packaging", () => {
         genericHelperResult?: { status: number; stdout: string; stderr: string };
         sipEnabled?: boolean;
         missingRuntimeFlagFor?: string;
+        unsignedCodeSignFor?: string;
         defaultCodeSignFlags?: string;
         entitlementsOverride?: Map<string, string>;
       }) => {
@@ -469,6 +470,9 @@ describe("desktop packaging", () => {
           invocations.push({ command, args });
           if (command === "codesign") {
             if (args[0] === "-d" && args[1] === "-v") {
+              if (overrides?.unsignedCodeSignFor === args[2]) {
+                return { status: 1, stdout: "", stderr: "code object is not signed at all\n" };
+              }
               const flags =
                 overrides?.missingRuntimeFlagFor === args[2]
                   ? "flags=0x0(none)"
@@ -567,6 +571,22 @@ describe("desktop packaging", () => {
           }),
         }),
       ).toThrow(/Unexpected Hardened Runtime flag on ad-hoc Concurrent\.app/);
+
+      // An unsigned bundle on the ad-hoc path must report a codesign failure, not a missing runtime flag.
+      expect(() =>
+        smoke.assertDarwinSigningAndLibraryValidation(appPath, {
+          platform: "darwin",
+          arch: "arm64",
+          allowUnsigned: true,
+          log: () => {},
+          spawnSync: createFakeSpawn({
+            genericHelperResult: addonLoadedResult,
+            sipEnabled: false,
+            defaultCodeSignFlags: "flags=0x2(adhoc)",
+            unsignedCodeSignFor: join(appPath, "Contents", "Frameworks", "Concurrent Helper.app"),
+          }),
+        }),
+      ).toThrow(/codesign -d -v failed for Concurrent Helper\.app/);
 
       // Even when SIP is disabled, an unrelated non-zero generic Helper failure must still fail smoke.
       expect(() =>
