@@ -1,8 +1,34 @@
-<!-- Modified in 2026 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
 
 # Concurrent
 
 An opinionated fork of [Paseo](https://github.com/getpaseo/paseo) for running and orchestrating local and remote AI coding agents, focused on simpler workflows and a leaner codebase.
+
+## Installation
+
+### Desktop app (macOS, Homebrew)
+
+```bash
+brew tap chof64/concurrent
+brew trust chof64/concurrent
+brew install --cask concurrent
+```
+
+The cask installs the desktop app (Apple Silicon, macOS Ventura or later) plus the `concurrent` CLI. The `trust` step is required once: Homebrew only loads casks from explicitly trusted third-party taps. The app bundles its own daemon and starts it automatically, so no separate daemon setup is needed. Linux, Windows, and Intel Mac builds are on the [releases page](https://github.com/chof64/concurrent/releases).
+
+### Headless daemon (servers and remote boxes)
+
+On machines without the desktop UI, install the CLI and run the daemon in managed background mode:
+
+```bash
+npm install -g @chof64/concurrent-cli
+concurrent daemon start
+concurrent daemon status
+```
+
+This needs Node.js `>= 22.16.0` and at least one installed and authenticated coding agent CLI (e.g. Claude Code, Codex). The daemon listens on `127.0.0.1:6777` and keeps state in `~/.concurrent`.
+
+For production servers, run the daemon in the foreground under systemd (`concurrent daemon run`) or use the Docker image — see [Installation](public-docs/installation.md) and [Running the daemon](public-docs/server/running-the-daemon.md) for the systemd unit, Docker, remote access, and configuration.
 
 ## Direction
 
