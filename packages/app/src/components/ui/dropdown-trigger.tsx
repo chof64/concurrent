@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { AppearanceText as Text } from "@/appearance/text";
 import { useCallback, useMemo, type ReactElement, type ReactNode } from "react";
 import { View } from "react-native";
@@ -33,6 +34,8 @@ export interface DropdownTriggerViewProps {
   leading?: ReactNode;
   size?: ControlSize;
   disabled?: boolean;
+  hovered?: boolean;
+  open?: boolean;
   pressed?: boolean;
   testID?: string;
 }
@@ -49,10 +52,11 @@ function useDropdownTriggerPresentation({
   const sizeStyle = size === "sm" ? styles.sm : styles.md;
   const labelStyle = useMemo(() => [styles.label, size === "sm" && styles.labelSm], [size]);
   const resolveStyle = useCallback(
-    (pressed: boolean) => [
+    (pressed: boolean, hovered: boolean, open = false) => [
       styles.base,
       sizeStyle,
-      pressed ? styles.pressed : null,
+      !disabled && (hovered || open) ? styles.hovered : null,
+      !disabled && pressed ? styles.pressed : null,
       disabled ? styles.disabled : null,
     ],
     [disabled, sizeStyle],
@@ -93,6 +97,8 @@ export function DropdownTriggerView({
   leading,
   size: sizeProp,
   disabled,
+  hovered = false,
+  open = false,
   pressed = false,
   testID,
 }: DropdownTriggerViewProps): ReactElement {
@@ -100,7 +106,10 @@ export function DropdownTriggerView({
     size: sizeProp,
     disabled,
   });
-  const triggerStyle = useMemo(() => resolveStyle(pressed), [pressed, resolveStyle]);
+  const triggerStyle = useMemo(
+    () => resolveStyle(pressed, hovered, open),
+    [hovered, open, pressed, resolveStyle],
+  );
 
   return (
     <View pointerEvents="none" style={triggerStyle} testID={testID}>
@@ -128,7 +137,8 @@ export function DropdownTrigger({
     disabled,
   });
   const triggerStyle = useCallback(
-    ({ pressed }: { pressed: boolean }) => resolveStyle(pressed),
+    ({ pressed, hovered, open }: { pressed: boolean; hovered: boolean; open: boolean }) =>
+      resolveStyle(pressed, hovered, open),
     [resolveStyle],
   );
 
@@ -154,6 +164,10 @@ const styles = StyleSheet.create((theme) => {
     },
     sm: geometry.buttonSm,
     md: geometry.buttonMd,
+    hovered: {
+      backgroundColor: theme.colors.interactionHighlight,
+      borderColor: theme.colors.borderFocus,
+    },
     pressed: {
       opacity: 0.85,
     },

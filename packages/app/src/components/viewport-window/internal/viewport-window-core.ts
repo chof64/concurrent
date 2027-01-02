@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** Viewports of contents kept mounted above the visible area, and again below it. */
 export const OVERSCAN_VIEWPORTS = 1;
 
@@ -139,6 +140,7 @@ export function createViewportWindowCore<Node, MeasureContext = void>(
     let focused = false;
     let releaseParentFocusHold: (() => void) | null = null;
     let estimate = 0;
+    let lastLayoutHeight: number | null = null;
     let snapshot = INITIAL_CELL;
 
     function settle(): void {
@@ -184,6 +186,7 @@ export function createViewportWindowCore<Node, MeasureContext = void>(
           focused = false;
           releaseParentFocusHold?.();
           releaseParentFocusHold = null;
+          lastLayoutHeight = null;
           node = null;
         };
       },
@@ -191,7 +194,14 @@ export function createViewportWindowCore<Node, MeasureContext = void>(
         estimate = next;
       },
       recordLayoutHeight(height) {
+        const matchesLastLayout = height === lastLayoutHeight;
+        const matchesInitialMeasured =
+          lastLayoutHeight === null && height === snapshot.measured?.height;
+        lastLayoutHeight = height;
         attached.recordHeight(height);
+        if (matchesLastLayout || matchesInitialMeasured) {
+          return;
+        }
         host.onCellLayout?.();
       },
       setFocused(nextFocused) {

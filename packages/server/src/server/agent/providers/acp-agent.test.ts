@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { type ChildProcess, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { EventEmitter, once } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -2465,6 +2465,57 @@ describe("deriveModelDefinitionsFromACP", () => {
     });
   });
 
+  test("keeps thinking_levels when effortOptions is malformed", () => {
+    const [model] = deriveModelDefinitionsFromACP("acp", {
+      currentModelId: "other",
+      availableModels: [
+        {
+          modelId: "other",
+          name: "Other",
+          _meta: { thinking_levels: ["low"], effortOptions: null },
+        },
+      ],
+    });
+
+    expect(model.thinkingOptions).toMatchObject([{ id: "low", label: "Low" }]);
+  });
+
+  test.each(["enabled", "high"])(
+    "keeps On in effortOptions with %s selected at startup",
+    (selected) => {
+      const defaultId = selected === "enabled" ? "enabled" : undefined;
+      const models = deriveModelDefinitionsFromACP(
+        "acp",
+        {
+          currentModelId: "startup",
+          availableModels: [
+            { modelId: "startup", name: "Startup" },
+            {
+              modelId: "other",
+              name: "Other",
+              _meta: {
+                effortOptions: [
+                  { value: "low", name: "Low" },
+                  { value: "xhigh", name: "X-High" },
+                ],
+              },
+            },
+          ],
+        },
+        [selectConfigOption("thought_level", ["high", "enabled"], selected)],
+      );
+
+      expect(models[1]).toMatchObject({
+        thinkingOptions: [
+          { id: "low", label: "Low" },
+          { id: "xhigh", label: "X-High" },
+          { id: "enabled", isDefault: selected === "enabled" },
+        ],
+        defaultThinkingOptionId: defaultId,
+      });
+    },
+  );
+
   test("uses the wire value and a model's marked default when no reasoningEffort is provided", () => {
     const models = deriveModelDefinitionsFromACP("acp", {
       currentModelId: "current",
@@ -2511,6 +2562,7 @@ describe("deriveModelDefinitionsFromACP", () => {
 
   test.each([
     { supportsReasoningEffort: true },
+    { effortOptions: [{ value: "high", name: 42 }] },
     { reasoningEfforts: [{ id: "high", label: "High", description: 42 }] },
     {
       reasoningEfforts: [

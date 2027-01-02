@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Command } from "commander";
 import type { InspectRow, ListResult } from "../../output/index.js";
 import { createScheduleInspectRows, createScheduleInspectSchema } from "./schema.js";
@@ -17,9 +18,6 @@ export async function runInspectCommand(
     const payload = await client.scheduleInspect({ id });
     if (payload.error || !payload.schedule) {
       throw new Error(payload.error ?? `Schedule not found: ${id}`);
-    }
-    if (payload.schedule.target.type !== "new-agent") {
-      throw new Error(`Schedule not found: ${id}`);
     }
     const rows = createScheduleInspectRows(payload.schedule);
     return {

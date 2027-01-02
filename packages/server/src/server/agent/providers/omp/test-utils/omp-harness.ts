@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -526,6 +527,10 @@ export class OmpHarness {
 
   eventTypes(): AgentStreamEvent["type"][] {
     return this.events.map((event) => event.type);
+  }
+
+  turnStartIds(): Array<string | undefined> {
+    return this.events.flatMap((event) => (event.type === "turn_started" ? [event.turnId] : []));
   }
 
   acceptFastOnNextRuntime(): void {

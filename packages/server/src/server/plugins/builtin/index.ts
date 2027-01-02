@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,7 +18,7 @@ export const builtinPlugins = [
   "cursor-usage-source",
   "fx-provider",
   "goose-provider",
-  "grok-usage-source",
+  "grok-provider",
   "hermes-provider",
   "hoplite-provider",
   "kimi-usage-source",

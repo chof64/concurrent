@@ -1,7 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { Platform, type View } from "react-native";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { useDismissKeyboardOnOpen } from "@/components/ui/keyboard-dismiss";
+import { hasSoftwareKeyboard } from "@/keyboard";
 import {
   closeSubPage,
   goBack as goBackPath,
@@ -134,7 +136,7 @@ export function useMenuState({
       setInternalAnchorRect(null);
     }
   }
-  useDismissKeyboardOnOpen(isOpen);
+  useDismissKeyboardOnOpen(isOpen, hasSoftwareKeyboard);
   useDismissibleOverlay(isOpen, () => setOpen(false));
 
   const selectItem = useCallback(

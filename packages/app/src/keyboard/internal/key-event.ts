@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { parseChordString, resolveModifiers, type KeyCombo } from "../shortcut-string";
 
 /** What holds keyboard focus when a key is pressed. */
@@ -65,7 +66,7 @@ function matchesKeyOrCode(combo: KeyCombo, event: KeyboardShortcutInput): boolea
     return event.code === combo.code;
   }
   const eventKey = event.key.toLowerCase();
-  if (eventKey === combo.key) return true;
+  if (eventKey === combo.key.toLowerCase()) return true;
   if (combo.shift === true && combo.shiftedKey !== undefined && eventKey === combo.shiftedKey) {
     return true;
   }

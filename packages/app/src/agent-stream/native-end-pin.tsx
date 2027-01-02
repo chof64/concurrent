@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { forwardRef, type ReactNode, type RefObject } from "react";
 import {
   Animated,
@@ -40,6 +40,9 @@ const END_ANCHOR_STYLE: ViewStyle = {
 const END_ANCHOR_POSITION = { minIndexForVisible: 0 };
 
 export type EndPinMode = "off" | "initial" | "following";
+
+// iOS and Android keep the end pinned across content growth, not viewport resizes.
+export const END_PIN_FOLLOWS_VIEWPORT_RESIZE: boolean = false;
 
 /**
  * How the native scroll view places the initial end-anchored frame:

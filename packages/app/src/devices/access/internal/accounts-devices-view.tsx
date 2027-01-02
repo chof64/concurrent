@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -14,7 +15,7 @@ import {
 } from "@/devices/connected-devices-view";
 import { canManageDaemon } from "@/devices/can-manage-access";
 import { SignInStatusAlert } from "@/devices/access/sign-in-status-alert";
-import { ConnectivitySection } from "@/devices/ways-to-connect";
+import type { RelayRowProps } from "@/devices/relay-row";
 import { useRetainedValue } from "@/hooks/use-retained-value";
 import { useHostName } from "@/devices/use-host-name";
 import type { HostRuntimeConnectionStatus } from "@/runtime/host-runtime";
@@ -299,9 +300,7 @@ function OwnerDevicesBody({
   controlsDisabled,
   accessControl,
   signOutActions,
-  showConnectivity,
-  onConfirmRelayTurnOff,
-  onOpenRelayServer,
+  waysToConnect,
   onEditProfile,
   onConnectAnotherDevice,
   onInviteSomeone,
@@ -313,9 +312,7 @@ function OwnerDevicesBody({
   controlsDisabled: boolean;
   accessControl: ReturnType<typeof useAccessControl>;
   signOutActions: AccountsSectionActions;
-  showConnectivity: boolean;
-  onConfirmRelayTurnOff: () => void;
-  onOpenRelayServer: () => void;
+  waysToConnect: RelayRowProps | null;
   onEditProfile: () => void;
   onConnectAnotherDevice: () => void;
   onInviteSomeone: () => void;
@@ -325,15 +322,16 @@ function OwnerDevicesBody({
   const { serverId, serverInfo } = data;
   return (
     <>
-      <View style={settingsStyles.section}>
+      <SettingsSection>
         <SignInStatusAlert status={model.hostAccess.signIn} />
-      </View>
+      </SettingsSection>
       <DevicesAccessSection
         serverId={serverId}
         disabled={controlsDisabled}
         serverInfo={serverInfo}
         connections={data.connections}
         accessControl={accessControl.switchRow(model, controlsDisabled)}
+        waysToConnect={waysToConnect}
         callout={accessControl.relayCallout(model, controlsDisabled)}
       />
       {model.yourAccount ? (
@@ -371,14 +369,6 @@ function OwnerDevicesBody({
           )}
         </ConnectedClientsSection>
       )}
-      {showConnectivity ? (
-        <ConnectivitySection
-          serverId={serverId}
-          connections={data.connections}
-          onConfirmTurnOff={onConfirmRelayTurnOff}
-          onOpenServer={onOpenRelayServer}
-        />
-      ) : null}
       <HostsSectionIfAny data={data} />
     </>
   );
@@ -404,7 +394,7 @@ export function AccountsDevicesView({
   // A directory that just arrived is newer than the minute tick, so a fresh invite reads its full
   // time instead of a minute less.
   const nowMs = freshestNowMs(data.nowMs, access.state);
-  const mayManageDaemon = canManageDaemon(serverInfo?.permissions);
+  const mayManageDaemon = canManageDaemon(serverInfo);
   const relayTurnOff = useRelayTurnOff({
     serverId,
     connections: data.connections,
@@ -415,6 +405,18 @@ export function AccountsDevicesView({
     connections: data.connections,
     enabled: mayManageDaemon,
   });
+  const waysToConnect = useMemo(
+    () =>
+      mayManageDaemon
+        ? {
+            serverId,
+            connections: data.connections,
+            onConfirmTurnOff: relayTurnOff.request,
+            onOpenServer: relayServer.open,
+          }
+        : null,
+    [data.connections, mayManageDaemon, relayServer.open, relayTurnOff.request, serverId],
+  );
   // Never treat an offline host with no handshake as a legacy host: wait until `serverInfo` arrives.
   // Also wait on accounts hosts for the first reads of the connected clients and of Relay, whose
   // callout goes away when it is off, so the page settles in one paint instead of shifting rows.
@@ -469,7 +471,7 @@ export function AccountsDevicesView({
   const connectionAlert = renderConnectionAlert(offlineFallback);
   const accessErrorBanner =
     isOnline && access.state.status === "error" ? (
-      <View style={settingsStyles.section}>
+      <SettingsSection>
         <Alert
           size="sm"
           variant="error"
@@ -477,7 +479,7 @@ export function AccountsDevicesView({
           description={access.state.message}
           testID="devices-access-error-banner"
         />
-      </View>
+      </SettingsSection>
     ) : null;
 
   let body: ReactNode;
@@ -486,6 +488,13 @@ export function AccountsDevicesView({
   } else if (model.mode === "collaborator") {
     body = (
       <>
+        <DevicesAccessSection
+          serverId={serverId}
+          disabled={controlsDisabled}
+          serverInfo={serverInfo}
+          connections={data.connections}
+          waysToConnect={waysToConnect}
+        />
         <YourAccountSection
           serverId={serverId}
           account={model.yourAccount}
@@ -494,14 +503,6 @@ export function AccountsDevicesView({
           disabled={controlsDisabled}
           onEditProfile={editProfile}
         />
-        {mayManageDaemon ? (
-          <ConnectivitySection
-            serverId={serverId}
-            connections={data.connections}
-            onConfirmTurnOff={relayTurnOff.request}
-            onOpenServer={relayServer.open}
-          />
-        ) : null}
       </>
     );
   } else {
@@ -513,9 +514,7 @@ export function AccountsDevicesView({
         controlsDisabled={controlsDisabled}
         accessControl={accessControl}
         signOutActions={signOut.rowActions}
-        showConnectivity={mayManageDaemon}
-        onConfirmRelayTurnOff={relayTurnOff.request}
-        onOpenRelayServer={relayServer.open}
+        waysToConnect={waysToConnect}
         onEditProfile={editProfile}
         onConnectAnotherDevice={handleConnectAnotherDevice}
         onInviteSomeone={handleInviteSomeone}

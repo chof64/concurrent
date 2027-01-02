@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -106,13 +106,18 @@ if (mode === "osc") {
     }
   });
   process.stdout.write("\\x1b[?2031hWATCH2031_READY\\n");
+} else if (mode === "env") {
+  clearTimeout(timer);
+  const name = process.argv[3];
+  const hasKey = Object.keys(process.env).some((key) => key.toLowerCase() === name.toLowerCase());
+  process.stdout.write("ENV_CHECK:" + name + ":" + (hasKey ? "SET" : "UNSET") + "\\n");
+  process.exit(0);
 }
 `;
 
 const TERMINAL_PALETTE_SCENARIOS = {
   light: {
     label: "Light",
-    colorFgBg: "0;15",
     schemeCode: "2",
     colors: {
       10: "rgb:1a1a/1a1a/1e1e",
@@ -122,7 +127,6 @@ const TERMINAL_PALETTE_SCENARIOS = {
   },
   dark: {
     label: "Dark",
-    colorFgBg: "15;0",
     schemeCode: "1",
     colors: {
       10: "rgb:fafa/fafa/fafa",
@@ -336,7 +340,7 @@ test.describe("Terminal protocol queries", () => {
     }
   });
 
-  test("reports Light and Dark palettes through OSC 10/11/12, COLORFGBG, DSR 996/997, and live DEC 2031 toggles", async ({
+  test("reports Light and Dark palettes through OSC 10/11/12, DSR 996/997, and live DEC 2031 toggles without injecting COLORFGBG", async ({
     page,
   }) => {
     const createAppTerminal = async (): Promise<string> => {
@@ -358,13 +362,10 @@ test.describe("Terminal protocol queries", () => {
       await page.keyboard.press("Enter");
     };
 
-    const expectColorFgBg = async (
-      terminalId: string,
-      scenario: TerminalPaletteScenario,
-    ): Promise<void> => {
+    const expectColorFgBgUnset = async (terminalId: string): Promise<void> => {
       await visibleTerminal(page).click();
-      await visibleTerminal(page).pressSequentially('echo "CFGBG=$COLORFGBG"\n', { delay: 0 });
-      await expectTerminalOutput(terminalId, `CFGBG=${scenario.colorFgBg}`);
+      await runProbe("env COLORFGBG");
+      await expectTerminalOutput(terminalId, "ENV_CHECK:COLORFGBG:UNSET");
     };
 
     const runPaletteChecks = async (
@@ -389,7 +390,7 @@ test.describe("Terminal protocol queries", () => {
     const lightTerminalId = await createAppTerminal();
     const terminalIds = [lightTerminalId];
     try {
-      await expectColorFgBg(lightTerminalId, TERMINAL_PALETTE_SCENARIOS.light);
+      await expectColorFgBgUnset(lightTerminalId);
       await runPaletteChecks(lightTerminalId, TERMINAL_PALETTE_SCENARIOS.light);
 
       // 2. Start DEC 2031 watcher in that running Light terminal, then toggle Light -> Dark -> Light.
@@ -412,10 +413,10 @@ test.describe("Terminal protocol queries", () => {
       await selectAppThemeInApp(page, "Dark");
       await runPaletteChecks(lightTerminalId, TERMINAL_PALETTE_SCENARIOS.dark);
 
-      // 3. Fresh Dark terminal reports Dark OSC 10/11/12, COLORFGBG=15;0, and DSR 996 -> dark (1).
+      // 3. Fresh Dark terminal reports Dark OSC 10/11/12 and DSR 996 -> dark (1) without COLORFGBG.
       const darkTerminalId = await createAppTerminal();
       terminalIds.push(darkTerminalId);
-      await expectColorFgBg(darkTerminalId, TERMINAL_PALETTE_SCENARIOS.dark);
+      await expectColorFgBgUnset(darkTerminalId);
       await runPaletteChecks(darkTerminalId, TERMINAL_PALETTE_SCENARIOS.dark);
     } finally {
       for (const terminalId of terminalIds) {

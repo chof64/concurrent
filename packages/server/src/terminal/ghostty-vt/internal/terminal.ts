@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { MODE } from "./abi.js";
 import { CursorStyleTracker } from "./cursor-style.js";
 import { countPrimaryHistory, formatPlainLines, formatReplay } from "./formatter.js";
@@ -53,7 +54,8 @@ export interface GhosttyVtTerminalOptions {
   scrollbackMaxBytes?: number;
   /** Whether growing the screen reveals history. False for Windows ConPTY. Defaults to true. */
   resizePullScrollback?: boolean;
-  palette: GhosttyVtPalette;
+  /** Known client colors to report on OSC 10/11/12 and DSR ?996n; omit when unknown. */
+  palette?: GhosttyVtPalette;
   callbacks: GhosttyVtCallbacks;
 }
 
@@ -93,7 +95,7 @@ export class GhosttyVtTerminal {
   private session: Session;
   private cols: number;
   private rows: number;
-  private palette: GhosttyVtPalette;
+  private palette: GhosttyVtPalette | undefined;
   private readonly cursorStyle = new CursorStyleTracker();
   private disposed = false;
   private readonly handlers: GhosttyCallbackHandlers;
@@ -160,7 +162,7 @@ export class GhosttyVtTerminal {
   setDefaultColors(palette: GhosttyVtPalette): void {
     this.palette = palette;
     this.read(() => {
-      this.session.runtime.setDefaultColors(this.session.handle, this.palette);
+      this.session.runtime.setDefaultColors(this.session.handle, palette);
     });
   }
 
@@ -308,7 +310,9 @@ export class GhosttyVtTerminal {
     runtime.setResizePullScrollback(handle, this.options.resizePullScrollback ?? true);
     // Grapheme clustering is a reset default so RIS keeps it.
     runtime.setModeDefault(handle, MODE.GRAPHEME_CLUSTER, true);
-    runtime.setDefaultColors(handle, this.palette);
+    if (this.palette !== undefined) {
+      runtime.setDefaultColors(handle, this.palette);
+    }
     runtime.setUnknownOscMaxBytes(handle, UNKNOWN_OSC_MAX_BYTES);
     return { runtime, handle };
   }
@@ -333,7 +337,7 @@ export class GhosttyVtTerminal {
         features: DA1_FEATURES,
         secondaryDeviceType: DA2_DEVICE_TYPE_VT220,
       }),
-      colorScheme: () => this.palette.colorScheme,
+      colorScheme: () => this.palette?.colorScheme,
       reset: () => {
         this.cursorStyle.set(undefined);
       },

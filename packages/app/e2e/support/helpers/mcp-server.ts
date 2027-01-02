@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
@@ -12,7 +12,7 @@ import { getE2EDaemonPort } from "./daemon-port";
 import { getServerId } from "./server-id";
 import { connectNewWorkspaceDaemonClient } from "./new-workspace";
 import { pluginRequirements } from "./plugin-fixture";
-import { openHostSection } from "./settings";
+import { expectSettingsHeader, openHostSection } from "./settings";
 
 const ARTIFACT_DIR = process.env.CONCURRENT_MCP_ARTIFACT_DIR?.trim() || null;
 
@@ -109,7 +109,7 @@ export async function openMcpServerSettings(page: Page, serverId = getServerId()
   await gotoAppShell(page);
   await openSettings(page);
   await openHostSection(page, serverId, "mcp-server");
-  await expect(page.getByTestId("page-title")).toHaveText("MCP Server");
+  await expectSettingsHeader(page, "MCP Server");
 }
 
 /** Sets a settings switch row (`mcp-server-enabled`, `mcp-server-auth-bearer`, `mcp-server-auth-sign-in`). */

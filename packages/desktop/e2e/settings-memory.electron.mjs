@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createWriteStream } from "node:fs";
 
 const GC_ATTEMPTS = 6;
@@ -9,13 +9,13 @@ const MAX_TRANSIENT_DETACHED_PANES = 2;
 
 const SETTINGS_DESTINATIONS = [
   "General",
-  "Hosts",
   "Appearance",
   "Sidebar",
   "Chat & panes",
   "Shortcuts",
   "Notifications",
   "About",
+  "Connection",
   "Providers",
   "Tools & prompts",
   "Projects",

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { resolvePresentationCapabilities } from "./presentation";
 
@@ -8,6 +8,7 @@ describe("presentation capabilities per target", () => {
       allowsInlineWorkspaceRename: false,
       usesCompactBottomSheet: true,
       usesDesktopPopoverSpacing: false,
+      keepsPopoverMountedOnPlace: false,
       showsSidebarServiceStatus: false,
       opensSupportingViewsInWorkspace: false,
       supportsDesktopPaneSplits: false,
@@ -21,6 +22,7 @@ describe("presentation capabilities per target", () => {
       allowsInlineWorkspaceRename: true,
       usesCompactBottomSheet: false,
       usesDesktopPopoverSpacing: true,
+      keepsPopoverMountedOnPlace: true,
       showsSidebarServiceStatus: true,
       opensSupportingViewsInWorkspace: true,
       supportsDesktopPaneSplits: true,

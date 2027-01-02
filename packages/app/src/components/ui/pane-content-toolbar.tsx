@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo, type ReactNode } from "react";
 import {
   Text,
@@ -131,7 +132,7 @@ export function ToolbarButton({
   if (kind === "menu") {
     return (
       <Tooltip delayDuration={300} enabledOnDesktop enabledOnMobile={false}>
-        <TooltipTrigger asChild triggerRefProp="triggerRef">
+        <TooltipTrigger asChild>
           <DropdownMenuTrigger
             {...props}
             disabled={disabled}

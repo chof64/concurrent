@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -305,6 +306,73 @@ test("repository config enforces no-raw-settings-row across packages/app/src wit
     assert.equal(rejected.failed, true, rejected.output);
     assert.match(rejected.output, /no-raw-settings-row/);
   }
+});
+
+for (const source of [
+  'import { settingsStyles } from "@/styles/settings"; export const s = settingsStyles.section;',
+  'import { settingsStyles } from "@/styles/settings"; export const s = settingsStyles.sectionHeader;',
+  'import { settingsStyles as s } from "@/styles/settings"; export const r = s["sectionHeaderTitle"];',
+  'import { settingsStyles } from "@/styles/settings"; const alias = settingsStyles; export const { section } = alias;',
+]) {
+  test(`raw settings section style usage is reported: ${source}`, () => {
+    const result = lint(source, "paseo/no-raw-settings-section");
+    assert.equal(result.failed, true, result.output);
+    assert.match(result.output, /no-raw-settings-section/);
+    assert.match(result.output, /SettingsSection/);
+  });
+}
+
+test("re-adding section keys in packages/app/src/styles/settings.ts is reported", () => {
+  const result = lint(
+    "export const settingsStyles = { card: {}, section: {} };\n",
+    "paseo/no-raw-settings-section",
+    undefined,
+    "packages/app/src/styles/settings.ts",
+  );
+  assert.equal(result.failed, true, result.output);
+  assert.match(result.output, /no-raw-settings-section/);
+});
+
+test("a section key defined as a quoted entry of the stylesheet is reported", () => {
+  const result = lint(
+    'export const settingsStyles = StyleSheet.create((theme) => ({ ["section"]: {} }));\n',
+    "paseo/no-raw-settings-section",
+    undefined,
+    "packages/app/src/styles/settings.ts",
+  );
+  assert.equal(result.failed, true, result.output);
+  assert.match(result.output, /no-raw-settings-section/);
+});
+
+test("a section key outside the stylesheet's entries is allowed in styles/settings.ts", () => {
+  const result = lint(
+    'export const settingsStyles = StyleSheet.create(() => ({ card: { section: 1 } }));\nexport const metadata = { section: "general" };\n',
+    "paseo/no-raw-settings-section",
+    undefined,
+    "packages/app/src/styles/settings.ts",
+  );
+  assert.equal(result.failed, false, result.output);
+});
+
+test("repository config enforces no-raw-settings-section across packages/app/src", () => {
+  const config = readFileSync(path.join(repoRoot, ".oxlintrc.json"), "utf8").replace(
+    '"./scripts/oxlint/paseo-plugin.mjs"',
+    JSON.stringify(pluginPath),
+  );
+  const rejected = lintWithConfig(
+    'import { settingsStyles } from "@/styles/settings";\nexport const s = settingsStyles.section;\n',
+    config,
+    "packages/app/src/plugins/gallery/probe.tsx",
+  );
+  assert.equal(rejected.failed, true, rejected.output);
+  assert.match(rejected.output, /no-raw-settings-section/);
+
+  const card = lintWithConfig(
+    'import { settingsStyles } from "@/styles/settings";\nexport const s = settingsStyles.card;\n',
+    config,
+    "packages/app/src/plugins/gallery/probe.tsx",
+  );
+  assert.equal(card.failed, false, card.output);
 });
 
 for (const source of [

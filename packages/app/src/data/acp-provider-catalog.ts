@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ACP_PROVIDER_ICON_SVGS } from "@/assets/acp-provider-icons";
 import type { HostFeatureName } from "@/runtime/host-features";
 
@@ -221,16 +222,6 @@ const CATALOG_DATA = [
     iconId: "goose",
     installLink: "https://block.github.io/goose/",
     command: ["goose", "acp"],
-  },
-  {
-    id: "grok",
-    title: "Grok",
-    description:
-      "xAI's Grok Build agentic coding CLI with plan mode and parallel subagents. Requires a SuperGrok or X Premium+ subscription.",
-    version: "0.2.11",
-    iconId: "grok",
-    installLink: "https://docs.x.ai/build/overview",
-    command: ["grok", "agent", "stdio"],
   },
   {
     id: "hermes",

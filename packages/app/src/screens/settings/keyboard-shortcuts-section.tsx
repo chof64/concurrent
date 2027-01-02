@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, Text, type PressableStateCallbackType } from "react-native";
@@ -581,18 +582,20 @@ export function KeyboardShortcutsSection() {
 
   return (
     <>
-      <View style={styles.searchRow}>
-        <SearchField
-          ref={searchRef}
-          value={search.query}
-          onChangeText={handleSearch}
-          onFocus={cancelCapture}
-          placeholder={t("settings.shortcuts.searchPlaceholder")}
-          clearAccessibilityLabel={t("settings.shortcuts.clearSearch")}
-          clearOnEscape
-          testID="shortcuts-search"
-        />
-      </View>
+      <SettingsSection>
+        <View style={styles.searchRow}>
+          <SearchField
+            ref={searchRef}
+            value={search.query}
+            onChangeText={handleSearch}
+            onFocus={cancelCapture}
+            placeholder={t("settings.shortcuts.searchPlaceholder")}
+            clearAccessibilityLabel={t("settings.shortcuts.clearSearch")}
+            clearOnEscape
+            testID="shortcuts-search"
+          />
+        </View>
+      </SettingsSection>
       <View style={heldResults.style} onLayout={heldResults.onLayout}>
         {visibleSections.map((section) => (
           <SettingsSection key={section.id} title={section.title}>
@@ -650,7 +653,6 @@ export function KeyboardShortcutsSection() {
 const styles = StyleSheet.create((theme) => ({
   searchRow: {
     flexDirection: "row",
-    marginBottom: theme.spacing[6],
   },
   noMatches: {
     paddingHorizontal: theme.spacing[4],

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { buildNewWorkspaceRoute } from "@/utils/host-routes";
 import { test, expect } from "../support/fixtures";
 import { openSettings } from "../support/helpers/app";
@@ -7,7 +8,7 @@ import {
   connectToConfirmedHost,
   expectHostConfirmationFor,
   expectHostIdentityChangedWarning,
-  expectHostInHostPicker,
+  expectHostInSettings,
   hostConfirmation,
   keyFingerprintOf,
   openPairingLink,
@@ -35,7 +36,7 @@ test("a pairing link asks before saving a host and reconnects without asking aga
       await cancelHostConfirmation(page);
       await expectPairingSheetClosed(page);
       await expectAppRoute(page, PAIRING_LANDING_ROUTE);
-      await expectHostInHostPicker(page, serverId, "not listed");
+      await expectHostInSettings(page, serverId, "not listed");
     });
 
     await test.step("Connect saves the host and opens a project", async () => {
@@ -44,7 +45,7 @@ test("a pairing link asks before saving a host and reconnects without asking aga
       await connectToConfirmedHost(page);
       await expectAppRoute(page, home, { timeout: 30_000 });
       await openSettings(page);
-      await expectHostInHostPicker(page, serverId, "listed");
+      await expectHostInSettings(page, serverId, "listed");
     });
 
     await test.step("reopening the saved host link connects without asking", async () => {

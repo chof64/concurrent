@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { ACP_PROVIDER_CATALOG } from "@/data/acp-provider-catalog";
 import { buildAcpProviderConfigPatch, getAcpProviderCatalog } from "./use-acp-provider-catalog";
@@ -51,6 +52,10 @@ describe("ACP provider catalog", () => {
 
   it("does not duplicate Mistral Vibe, which ships as a default-on bundled plugin provider", () => {
     expect(ACP_PROVIDER_CATALOG.some((entry) => entry.id === "mistral-vibe")).toBe(false);
+  });
+
+  it("does not duplicate Grok Build, which ships as a default-on bundled plugin provider", () => {
+    expect(ACP_PROVIDER_CATALOG.some((entry) => entry.id === "grok")).toBe(false);
   });
 
   it("uses PATH commands for entries that were binary distributions upstream", () => {

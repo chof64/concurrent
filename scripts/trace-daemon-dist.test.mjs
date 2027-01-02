@@ -1,6 +1,7 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { cp, mkdtemp, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import os from "node:os";
@@ -38,15 +39,12 @@ test("traced daemon closure ships runtime dependencies and OpenCode bridge plugi
   try {
     await installTracedDaemon(outRoot);
 
-    const { sherpaPlatformPackageName } = await import(
-      pathToFileURL(path.join(outRoot, sherpaEnvModule)).href
-    );
     const runtimeEdges = [
       [cliEntry, "@chof64/concurrent-server"],
-      [terminalModule, "@chof64/concurrent-cli/bin/concurrent"],
+      [cliEntry, "@chof64/concurrent-cli/bin/concurrent"],
       [terminalModule, "node-pty/package.json"],
       [sherpaModule, "sherpa-onnx-node"],
-      [sherpaEnvModule, `${sherpaPlatformPackageName()}/package.json`],
+      [sherpaEnvModule, "sherpa-onnx-node/package.json"],
     ];
     for (const [importer, specifier] of runtimeEdges) {
       const resolved = createRequire(path.join(outRoot, importer)).resolve(specifier);
@@ -55,6 +53,20 @@ test("traced daemon closure ships runtime dependencies and OpenCode bridge plugi
         `expected ${importer} -> ${specifier} to resolve inside installed closure, got ${resolved}`,
       );
     }
+
+    // Verify the runtime Sherpa loader env resolves the native platform package inside outRoot
+    // via sherpa-onnx-node (without requiring hoisting to the server package).
+    const { resolveSherpaLoaderEnv, sherpaPlatformPackageName } = await import(
+      pathToFileURL(path.join(outRoot, sherpaEnvModule)).href
+    );
+    const resolvedSherpa = resolveSherpaLoaderEnv();
+    assert.ok(resolvedSherpa, "expected resolveSherpaLoaderEnv() to resolve inside outRoot");
+    assert.equal(resolvedSherpa.packageName, sherpaPlatformPackageName());
+    assert.ok(
+      resolvedSherpa.libDir.startsWith(outRoot + path.sep),
+      `expected sherpa libDir inside installed closure, got ${resolvedSherpa.libDir}`,
+    );
+    assert.ok(existsSync(path.join(resolvedSherpa.libDir, "package.json")));
 
     const installedBridgeUrl = pathToFileURL(path.join(outRoot, bridgeModule)).href;
     const { loadOpenCodeBridgePluginArtifact } = await import(installedBridgeUrl);

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { PALETTE_SIZE, readAbi, type GhosttyAbi } from "./abi.js";
 
 type WasmFn = (...args: number[]) => number;
@@ -89,7 +90,7 @@ export interface GhosttyCallbackHandlers {
   /** An OSC the parser does not know, such as OSC 633; never called for truncated ones. */
   unknownOsc(content: string): void;
   deviceAttributes(): DeviceAttributesReply;
-  colorScheme(): "light" | "dark";
+  colorScheme(): "light" | "dark" | undefined;
   reset(): void;
   programStatus(status: GhosttyProgramStatus): void;
 }
@@ -230,15 +231,18 @@ export class GhosttyRuntime {
         case "device_attributes":
           this.encodeDeviceAttributes(a, handlers.deviceAttributes());
           return 1;
-        case "color_scheme":
+        case "color_scheme": {
+          const scheme = handlers.colorScheme();
+          if (scheme === undefined) {
+            return 0;
+          }
           this.view.setUint32(
             a,
-            handlers.colorScheme() === "dark"
-              ? this.abi.colorScheme.DARK
-              : this.abi.colorScheme.LIGHT,
+            scheme === "dark" ? this.abi.colorScheme.DARK : this.abi.colorScheme.LIGHT,
             true,
           );
           return 1;
+        }
         case "reset":
           handlers.reset();
           return 0;

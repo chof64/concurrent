@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { onTestFinished } from "vitest";
 import { createTestLogger } from "../../../test-utils/test-logger.js";
@@ -15,6 +16,7 @@ import type { AgentTimeline } from "./internal/agent-timeline.js";
 import type {
   AgentTimelineBackend,
   ChildUpdatePlan,
+  CommittedTimelineEntry,
   DeliveryEvidence,
   DeliveryKeys,
   MaybePromise,
@@ -255,6 +257,12 @@ export class DeferredTimelineBackend implements AgentTimelineBackend {
   }
   lastItem(scope: TimelineScope): Promise<AgentTimelineItem | null> {
     return this.defer(() => this.inner.lastItem(scope));
+  }
+  walkActiveCommitsBack(
+    scope: TimelineScope,
+    visit: (entry: CommittedTimelineEntry) => boolean,
+  ): Promise<void> {
+    return this.defer(() => this.inner.walkActiveCommitsBack(scope, visit));
   }
   lastAssistantMessage(scope: TimelineScope, turnId?: string): Promise<string | null> {
     return this.defer(() => this.inner.lastAssistantMessage(scope, turnId));

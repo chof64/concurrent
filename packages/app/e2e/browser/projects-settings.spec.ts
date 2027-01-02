@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmod, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test as base, type Page } from "../support/fixtures";
@@ -48,7 +48,11 @@ import {
 import { expectPencilTouchTarget } from "../support/helpers/title-pencil";
 import { gotoAppShell } from "../support/helpers/app";
 import { openProjectContextMenu } from "../support/helpers/sidebar";
-import { openCompactSettings } from "../support/helpers/settings";
+import {
+  expectCompactHostPages,
+  openCompactSettings,
+  openCompactSettingsHost,
+} from "../support/helpers/settings";
 import { addProjectFlowInput, openAddProjectFlow } from "../support/helpers/add-project-flow";
 import { createTempGitRepo } from "../support/helpers/workspace";
 import {
@@ -331,12 +335,13 @@ test.describe("Projects settings", () => {
 test.describe("Projects settings — compact navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("project Back returns through Projects and Settings without reopening the project", async ({
+  test("project Back returns through Projects, the host and Settings without reopening the project", async ({
     page,
     editableProject,
   }) => {
     await gotoAppShell(page);
     await openCompactSettings(page, buildNewWorkspaceRoute({ serverId: getServerId() }));
+    await openCompactSettingsHost(page, getServerId());
     await page.getByRole("button", { name: "Projects", exact: true }).click();
     await expect(page).toHaveURL(buildProjectsSettingsRoute(getServerId()));
 
@@ -354,6 +359,9 @@ test.describe("Projects settings — compact navigation", () => {
     await expect(page).toHaveURL(buildProjectsSettingsRoute(getServerId()));
 
     await page.getByRole("button", { name: "Back", exact: true }).click();
+    await expectCompactHostPages(page, getServerId());
+
+    await page.getByRole("button", { name: "Back", exact: true }).click();
     await expect(page).toHaveURL(buildSettingsRoute());
     await expect(page.getByTestId("settings-sidebar")).toBeVisible();
   });
@@ -364,6 +372,7 @@ test.describe("Projects settings — compact navigation", () => {
   }) => {
     await gotoAppShell(page);
     await openCompactSettings(page, buildNewWorkspaceRoute({ serverId: getServerId() }));
+    await openCompactSettingsHost(page, getServerId());
     await page.getByRole("button", { name: "Projects", exact: true }).click();
     await expect(page).toHaveURL(buildProjectsSettingsRoute(getServerId()));
 

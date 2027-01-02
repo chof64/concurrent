@@ -3,6 +3,7 @@ import type {
   PluginListing,
   PluginListingIndex,
 } from "@chof64/concurrent-protocol/plugin-registry";
+import { hostsHaveSettled, readyHosts, type PluginHost } from "./plugin-hosts";
 
 /** One host's directory. After a failed refresh it has both the error and what it listed before. */
 export interface HostDirectory {
@@ -10,7 +11,20 @@ export interface HostDirectory {
   pending: boolean;
   index?: PluginListingIndex;
   error?: string;
+  /** True when a non-manageable older daemon (`<= v0.23.3`) denied reading with `access_denied`. */
+  legacyReadDenied?: boolean;
 }
+
+/**
+ * Whether Browse has a directory to show, or why not. Host connectivity and plugin-list failures
+ * belong to `PluginsScreen`, which only opens Browse when at least one host is ready.
+ */
+export type DirectoryAvailability =
+  | "available"
+  | "requiresUpdateForReadAccess"
+  | "unsupported"
+  | "loading"
+  | "unavailable";
 
 /** The host to read a listing from, with what its directory has. */
 export interface ListingReader {
@@ -60,11 +74,41 @@ export function knownIndexes(directories: readonly HostDirectory[]): PluginListi
   return known.flatMap(({ index }) => index ?? []);
 }
 
-/** The hosts whose directory could not be read, or could not be refreshed. */
+/**
+ * The hosts whose directory could not be read, or could not be refreshed. Legacy read denials
+ * (`<= v0.23.3` non-manageable hosts returning `access_denied`) are handled separately by
+ * `directoryAvailability`.
+ */
 export function directoryFailures(directories: readonly HostDirectory[]) {
-  return directories.flatMap(({ serverId, error }) =>
-    error === undefined ? [] : [{ serverId, error }],
+  return directories.flatMap(({ serverId, error, legacyReadDenied }) =>
+    error === undefined || legacyReadDenied ? [] : [{ serverId, error }],
   );
+}
+
+function isDirectoryActive(directory: HostDirectory): boolean {
+  if (directory.pending) return true;
+  if (directory.index !== undefined) return true;
+  return directory.error !== undefined && !directory.legacyReadDenied;
+}
+
+/**
+ * Resolves the directory state so loading, older collaborator daemons, and unavailable hosts are
+ * never collapsed into "Update this host to browse plugins".
+ */
+export function directoryAvailability(
+  hosts: readonly PluginHost[],
+  directories: readonly HostDirectory[],
+): DirectoryAvailability {
+  if (directories.some(isDirectoryActive)) return "available";
+  if (!hostsHaveSettled(hosts)) return "loading";
+  if (directories.some((directory) => directory.legacyReadDenied)) {
+    return "requiresUpdateForReadAccess";
+  }
+  const hasUnsupportedHost =
+    readyHosts(hosts).some((host) => !host.installs.listings) ||
+    hosts.some((host) => host.state === "unsupported");
+  if (hasUnsupportedHost) return "unsupported";
+  return "unavailable";
 }
 
 /**
@@ -83,6 +127,6 @@ export function directoryReader(
     const listing = index?.plugins.find(({ id }) => id === listingId);
     if (listing) return { serverId, listing, registry: index?.registry };
   }
-  const [first] = directories;
-  return first && { serverId: first.serverId, registry: first.index?.registry };
+  const fallback = directories.find((directory) => !directory.legacyReadDenied);
+  return fallback && { serverId: fallback.serverId, registry: fallback.index?.registry };
 }

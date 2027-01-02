@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { resolveSpeechConfig } from "./speech/speech-config-resolver.js";
 import {
   chmodSync,
@@ -1129,6 +1129,8 @@ test.each([
   ["hermes", ["/opt/bin/hermes", "acp"], false],
   ["mistral-vibe", ["vibe-acp"], true],
   ["mistral-vibe", ["/opt/bin/vibe-acp"], false],
+  ["grok", ["grok", "agent", "stdio"], true],
+  ["grok", ["/opt/bin/grok", "agent", "stdio"], false],
 ] as const)(
   "migrates the legacy %s entry and preserves command overrides (%j)",
   (provider, command, isDefaultCommand) => {

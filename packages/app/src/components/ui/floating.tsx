@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { forwardRef, useMemo, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import {
   ScrollView,
@@ -39,31 +40,37 @@ export interface FloatingScrollViewProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function FloatingScrollView({
-  bounces,
-  children,
-  contentContainerStyle,
-  keyboardShouldPersistTaps,
-  showsVerticalScrollIndicator,
-  style,
-}: FloatingScrollViewProps): ReactElement {
-  const inlineStyle = useMemo(() => {
-    const flattened = StyleSheet.flatten(style);
-    return flattened ? inlineUnistylesStyle(stripUnistylesMetadata(flattened)) : undefined;
-  }, [style]);
+export const FloatingScrollView = forwardRef<ScrollView, FloatingScrollViewProps>(
+  function FloatingScrollView(
+    {
+      bounces,
+      children,
+      contentContainerStyle,
+      keyboardShouldPersistTaps,
+      showsVerticalScrollIndicator,
+      style,
+    },
+    ref,
+  ): ReactElement {
+    const inlineStyle = useMemo(() => {
+      const flattened = StyleSheet.flatten(style);
+      return flattened ? inlineUnistylesStyle(stripUnistylesMetadata(flattened)) : undefined;
+    }, [style]);
 
-  return (
-    <ScrollView
-      bounces={bounces}
-      contentContainerStyle={contentContainerStyle}
-      keyboardShouldPersistTaps={keyboardShouldPersistTaps}
-      showsVerticalScrollIndicator={showsVerticalScrollIndicator}
-      style={inlineStyle}
-    >
-      {children}
-    </ScrollView>
-  );
-}
+    return (
+      <ScrollView
+        ref={ref}
+        bounces={bounces}
+        contentContainerStyle={contentContainerStyle}
+        keyboardShouldPersistTaps={keyboardShouldPersistTaps}
+        showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+        style={inlineStyle}
+      >
+        {children}
+      </ScrollView>
+    );
+  },
+);
 
 function appendStyle(
   style: StyleProp<ViewStyle>,

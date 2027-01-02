@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TestInfo } from "@playwright/test";
 import { expect, test, type Page } from "../support/fixtures";
 import {
@@ -45,7 +46,7 @@ const STREAMED_RESPONSE = [
 ].join("\n\n");
 
 const RESPONSE =
-  'İ😀hello **world**; hello *world*.\n\n[hello &amp; world](https://example.com/hidden-destination)\n\n```ts\nconst a = "a.b";\n```\n\n- first cell\n- second cell';
+  'İ😀hello **world**; hello *world*.\n\n[hello &amp; world](https://example.com/hidden-destination)\n\n```ts\nconst a = "a.b";\n```\n\n- first cell\n- second cell\n\nwrapped\nline';
 
 // One message taller than the viewport, exercising navigation between distant
 // matches inside the same rendered row.
@@ -277,6 +278,11 @@ test("rejects invisible source matches and ignores a late reply after closing", 
     await expect(chatFindStatus(page)).toHaveText("No matches");
     await chatFindQuery(page).fill("first cell second cell");
     await expect(chatFindStatus(page)).toHaveText("No matches");
+    // A newline inside a paragraph is drawn as a line break, which is whitespace to Find.
+    // The range's own text has no character for it.
+    await chatFindQuery(page).fill("wrapped line");
+    await expectChatFindHighlight(page, "wrappedline");
+    await expect(chatFindStatus(page)).toHaveText("1 of 1");
     gate.holdNextServerMessage("agent.timeline.search.response");
     await chatFindQuery(page).fill("hello world");
     await expect(chatFindStatus(page)).toHaveText("Searching…");

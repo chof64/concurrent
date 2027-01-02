@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { skipToken, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useShallow } from "zustand/shallow";
 import { preloadMarkdownParser } from "@/components/markdown/parser-ready";
+import { DaemonRpcError } from "@chof64/concurrent-client";
 import type { PluginUpdatePreview } from "@chof64/concurrent-protocol/messages";
 import type {
   PluginListingDetail,
@@ -19,7 +20,13 @@ import {
 } from "@/data/host-query";
 import { useHostFeature } from "@/runtime/host-features";
 import { useHostRuntimeStore, type HostRuntimeStore } from "@/runtime/host-runtime";
-import { directoryFailures, directoryReader, knownIndexes, mergeDirectories } from "./directory";
+import {
+  directoryAvailability,
+  directoryFailures,
+  directoryReader,
+  knownIndexes,
+  mergeDirectories,
+} from "./directory";
 import type { ListingAnswer } from "./install-target";
 import { directoryHosts, readyHosts, type PluginHost } from "./plugin-hosts";
 import { buildPluginListingRoute } from "./routes";
@@ -29,6 +36,15 @@ import { toErrorMessage } from "@/utils/error-messages";
 // refetch on mount only once stale, so opening a plugin's page does not fetch them again.
 const DIRECTORY_STALE_MS = 10 * 60_000;
 
+function isAccessDeniedError(error: unknown): boolean {
+  return error instanceof DaemonRpcError && error.code === "access_denied";
+}
+
+function retryUnlessAccessDenied(maxRetries: number) {
+  return (failureCount: number, error: Error) =>
+    !isAccessDeniedError(error) && failureCount < maxRetries;
+}
+
 function pluginDirectoryQueryInput(serverId: string): HostQueryInput<PluginListingIndex> {
   return {
     serverId,
@@ -37,6 +53,7 @@ function pluginDirectoryQueryInput(serverId: string): HostQueryInput<PluginListi
     dataShape: "value",
     staleTimeMs: DIRECTORY_STALE_MS,
     refetchOnMount: true,
+    retry: retryUnlessAccessDenied(3),
   };
 }
 
@@ -48,6 +65,7 @@ function pluginListingQueryInput(serverId: string, listingId: string | undefined
     dataShape: "value",
     staleTimeMs: DIRECTORY_STALE_MS,
     refetchOnMount: true,
+    retry: retryUnlessAccessDenied(3),
   } satisfies HostQueryInput<PluginListingDetail>;
 }
 
@@ -59,7 +77,7 @@ export function useMergedPluginDirectory(hosts: readonly PluginHost[]) {
   const queries = useHostQueries(
     readers.map(({ serverId }) => pluginDirectoryQueryInput(serverId)),
   );
-  const directories = readers.flatMap(({ serverId, state }, position) => {
+  const directories = readers.flatMap(({ serverId, state, canManage }, position) => {
     const { data, error, isPending } = queries[position]!;
     // A host that is away only has what was read from it before.
     if (state !== "ready" && data === undefined) return [];
@@ -69,22 +87,25 @@ export function useMergedPluginDirectory(hosts: readonly PluginHost[]) {
         pending: isPending,
         index: data,
         error: error ? toErrorMessage(error) : undefined,
+        legacyReadDenied: !canManage && error !== null && isAccessDeniedError(error),
       },
     ];
   });
   const indexes = useShallow(knownIndexes)(directories);
   const index = useMemo(() => mergeDirectories(indexes), [indexes]);
+  const availability = directoryAvailability(hosts, directories);
   const readerOf = (listingId: string, preferredHost?: string) =>
     directoryReader(directories, listingId, preferredHost);
   return {
-    /** False when no connected host can read a directory and none was read earlier. */
-    supported: directories.length > 0,
+    availability,
     /** The plugins whose reader is known so far. */
     index,
     pending: directories.some((directory) => directory.pending),
     failures: directoryFailures(directories),
     retry() {
-      for (const query of queries) if (query.isError) void query.refetch();
+      for (const query of queries) {
+        if (query.isError && !isAccessDeniedError(query.error)) void query.refetch();
+      }
     },
     /**
      * The host to read a listing from: the preferred one when its directory has the listing.
@@ -126,7 +147,7 @@ export function useFreshListings(
     lookups.map(({ serverId, listingId }) => ({
       ...pluginListingQueryInput(serverId, listingId),
       staleTimeMs: 0,
-      retry: 1,
+      retry: retryUnlessAccessDenied(1),
     })),
   );
   return lookups.map((lookup, index) => {

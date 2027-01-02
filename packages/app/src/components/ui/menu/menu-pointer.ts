@@ -1,4 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PointerEvent } from "react-native";
+import { isHoverPointerEvent } from "../list-navigation";
 
 /**
  * Whether a pointer event came from something that can rest on a row without pressing it.
@@ -9,5 +11,5 @@ import type { PointerEvent } from "react-native";
  * attached too, so this has to be asked of each event, not of the device.
  */
 export function isHoverPointer(event: PointerEvent): boolean {
-  return event.nativeEvent.pointerType !== "touch";
+  return isHoverPointerEvent(event);
 }

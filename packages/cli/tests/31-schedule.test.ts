@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 import assert from "node:assert";
 import { mkdir, realpath, rm } from "node:fs/promises";
@@ -355,6 +356,14 @@ try {
       ),
       all.stdout,
     );
+
+    const inspected = await ctx.paseo(["schedule", "inspect", createdJson.id, "--json"]);
+    assert.strictEqual(inspected.exitCode, 0, inspected.stderr);
+    assert.strictEqual(JSON.parse(inspected.stdout).target.type, "agent");
+
+    const logs = await ctx.paseo(["schedule", "logs", createdJson.id, "--json"]);
+    assert.strictEqual(logs.exitCode, 0, logs.stderr);
+    assert.deepStrictEqual(JSON.parse(logs.stdout), []);
 
     const deleted = await ctx.paseo(["schedule", "delete", createdJson.id, "--json"]);
     assert.strictEqual(deleted.exitCode, 0, deleted.stderr);

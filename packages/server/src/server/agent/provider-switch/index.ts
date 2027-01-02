@@ -1,6 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 export {
   buildProviderSwitchHandoff,
-  HANDOFF_TAIL_LIMIT,
   MAX_HANDOFF_CONTEXT_CHARS,
   prependHandoffAttachment,
   promptHasChatHistoryAttachment,

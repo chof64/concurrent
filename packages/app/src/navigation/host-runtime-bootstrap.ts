@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AppState } from "react-native";
 import type { ActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
 import type {
@@ -11,6 +12,7 @@ import {
   buildHostWorkspaceRoute,
   buildNewWorkspaceRoute,
 } from "@/utils/host-routes";
+import { subscribeToNetworkRecovery } from "@/runtime/network-change-listener";
 
 export interface HostRuntimeBootstrapStore {
   boot: () => Promise<void>;
@@ -324,4 +326,13 @@ export function bindHostRuntimeAppState(
   });
   store.setAppVisible(appState.currentState === "active");
   return () => subscription.remove();
+}
+
+export function bindHostRuntimeNetworkRecovery(
+  store: { recoverFromNetworkChange: () => unknown },
+  subscribe: (onRecovery: () => void) => () => void = subscribeToNetworkRecovery,
+): () => void {
+  return subscribe(() => {
+    void store.recoverFromNetworkChange();
+  });
 }

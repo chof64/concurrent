@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { CompactSidebarTopChrome } from "./desktop/compact-sidebar-top-chrome";
 import { router } from "expo-router";
 import { SidebarViewSlot, useIsDefaultSidebarViewShown } from "@/plugins/sidebar-view";
@@ -130,7 +130,7 @@ import {
   buildPluginsRoute,
   buildSchedulesRoute,
   buildSettingsHostSectionRoute,
-  buildSettingsSectionRoute,
+  buildSettingsHostsRoute,
 } from "@/utils/host-routes";
 import {
   useGetCurrentRouteLocation,
@@ -282,7 +282,8 @@ export const LeftSidebar = memo(function LeftSidebar({ active }: { active: boole
       workspace,
       isCompact: isCompactLayout,
       currentPathname: pathname,
-      route: buildSettingsSectionRoute("hosts"),
+      // The Settings root lists the hosts on a phone. The rail does in a wide window.
+      route: isCompactLayout ? undefined : buildSettingsHostsRoute(),
     });
   }, [isCompactLayout, readSidebarSettingsOrigin]);
 

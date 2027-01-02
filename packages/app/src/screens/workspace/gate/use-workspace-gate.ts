@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useRouter, type Href } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { useArchivedWorkspace, type ArchivedWorkspaceLookup } from "@/archived-workspaces";
@@ -29,7 +30,7 @@ import {
   useWorkspaceLayoutStore,
   useWorkspaceLayoutStoreHydrated,
 } from "@/stores/workspace-layout-store";
-import { buildHostRootRoute, buildSettingsHostRoute } from "@/utils/host-routes";
+import { buildHostRootRoute, buildSettingsHostSectionRoute } from "@/utils/host-routes";
 import { useWorkspaceRecovery } from "@/workspace-recovery/use-workspace-recovery";
 import type { WorkspaceRecoveryModel } from "@/workspace-recovery/model";
 import type { WorkspaceAgentVisibility } from "@/workspace-tabs/agent-visibility";
@@ -223,7 +224,7 @@ export function useWorkspaceGate(
     void getHostRuntimeStore().runProbeCycleNow(serverId, { clearRefusals: true });
   }, [serverId]);
   const onManageHost = useCallback(() => {
-    router.push(buildSettingsHostRoute(serverId) as Href);
+    router.push(buildSettingsHostSectionRoute(serverId, "connection"));
   }, [serverId, router]);
   const onDismissMissingWorkspace = useCallback(() => {
     if (router.canGoBack()) {

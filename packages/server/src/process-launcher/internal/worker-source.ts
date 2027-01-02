@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import cp from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
@@ -23,7 +24,7 @@ function requireWorkerBuiltin(specifier: string): unknown {
  * Single source of truth for the process-launcher helper worker.
  *
  * Kept as a zero-dependency CommonJS script using only Node builtins so it runs
- * identically via `node -e` (in `tsx`, `vitest`, compiled dist, npm CLI, and
+ * identically from a file (in `tsx`, `vitest`, compiled dist, npm CLI, and
  * Electron `app.asar`) and inside packaged/SEA binaries via `runProcessLauncherWorker()`.
  */
 export const WORKER_SOURCE = `"use strict";

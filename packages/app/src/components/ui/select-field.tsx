@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import {
   Pressable,
@@ -93,6 +94,8 @@ export interface SelectFieldTriggerProps {
   placeholder: string;
   hovered?: boolean;
   focused?: boolean;
+  pressed?: boolean;
+  open?: boolean;
   active?: boolean;
   disabled?: boolean;
   loading?: boolean;
@@ -340,6 +343,8 @@ export function SelectField<TValue>({
               placeholder,
               hovered: Boolean(hovered),
               focused: triggerFocused,
+              pressed,
+              open,
               active: pressed || open,
               disabled,
               loading,

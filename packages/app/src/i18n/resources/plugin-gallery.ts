@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /** Plugins: the installed list, the directory and a plugin's page. */
 export const pluginGallery = {
   en: {
@@ -101,6 +101,7 @@ export const pluginGallery = {
     directory: {
       errorTitle: "Unable to load the plugin directory",
       update: "Update this host to browse plugins",
+      updateForReadAccess: "Update this host to browse plugins without admin access",
     },
     install: {
       title: "Install {{name}}?",

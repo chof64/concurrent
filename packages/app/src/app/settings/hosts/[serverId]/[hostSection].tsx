@@ -1,9 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
 import { HostRouteBootstrapBoundary } from "@/components/host-route-bootstrap-boundary";
 import { LazySettingsScreen } from "@/screens/lazy-settings-screen";
 import {
-  buildClientHostSettingsRoute,
   buildPluginsRoute,
   buildSettingsHostSectionRoute,
   isHostSectionSlug,
@@ -21,18 +21,15 @@ export default function SettingsHostSectionRoute() {
     [serverId, section],
   );
 
-  if (rawSection === "connections" && serverId) {
-    return <Redirect href={buildClientHostSettingsRoute(serverId)} />;
-  }
-
   if (normalized && !isHostSectionSlug(rawSection) && serverId) {
     return <Redirect href={buildSettingsHostSectionRoute(serverId, normalized)} />;
   }
 
   if (!view) return <Redirect href={buildPluginsRoute()} />;
 
+  // The connection page works without the host, so it stays open when the daemon fails to start.
   return (
-    <HostRouteBootstrapBoundary>
+    <HostRouteBootstrapBoundary allowDaemonError={section === "connection"}>
       <LazySettingsScreen view={view} />
     </HostRouteBootstrapBoundary>
   );

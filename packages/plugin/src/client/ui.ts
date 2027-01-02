@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   ComponentType,
   FunctionComponent,
@@ -436,3 +437,5 @@ export declare const Toggle: ComponentType<ToggleProps>;
 export declare function Select<Value extends string>(props: SelectProps<Value>): ReactNode;
 export declare const Action: ComponentType<ActionProps>;
 export declare function Combobox<Item extends ComboboxItem>(props: ComboboxProps<Item>): ReactNode;
+
+export * from "./menu.js";

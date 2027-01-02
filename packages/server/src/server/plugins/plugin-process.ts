@@ -65,6 +65,7 @@ import {
   ProviderUpdateResultSchema,
 } from "@chof64/concurrent-plugin/server/provider";
 import { createPaseoApi, type PaseoApi } from "@chof64/concurrent-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import {
   DaemonClient,
   SDK_CLIENT_CAPABILITIES,
@@ -729,7 +730,7 @@ export function createPluginWorker(options: {
       reconnect: { enabled: clientOptions.reconnect },
       transportFactory: clientOptions.transportFactory,
       closedMessage: clientOptions.closedMessage,
-      capabilities: SDK_CLIENT_CAPABILITIES,
+      capabilities: { ...SDK_CLIENT_CAPABILITIES, [CLIENT_CAPS.projectlessWorkspaces]: true },
       // The channel is a pipe to the daemon (or an in-process queue for built-in plugins); its
       // loss is reported directly, so a 10 s ping would only wake both sides.
       livenessHeartbeat: false,
@@ -761,6 +762,9 @@ export function createPluginWorker(options: {
           },
         },
         callScopeId,
+        // A handler that never uses `context.paseo` then costs the daemon no session. Both clients talk
+        // to the same daemon, so what the plugin's own one knows about it holds here too.
+        daemonClient?.getLastServerInfoMessage(),
       ),
     });
     const api = createPaseoApi(client);

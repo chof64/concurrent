@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Catalog providers that moved from `extends: "acp"` to a bundled plugin with the same ID.
 export const BUNDLED_FORMER_ACP_PROVIDERS: ReadonlyArray<{
   id: string;
@@ -9,6 +10,8 @@ export const BUNDLED_FORMER_ACP_PROVIDERS: ReadonlyArray<{
   { id: "hermes", defaultCommand: ["hermes", "acp"] },
   // COMPAT(mistralVibeProvider): added in v0.22.0, remove after 2027-12-19 once legacy configs and handles have migrated.
   { id: "mistral-vibe", defaultCommand: ["vibe-acp"] },
+  // COMPAT(grokProvider): added in v0.24.0, remove after 2028-01-01 once legacy configs and handles have migrated.
+  { id: "grok", defaultCommand: ["grok", "agent", "stdio"] },
 ];
 
 export const FORMER_ACP_PROVIDER_IDS: ReadonlySet<string> = new Set(

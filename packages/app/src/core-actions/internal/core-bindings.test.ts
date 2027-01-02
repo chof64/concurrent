@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
 import {
   displayKeysFor,
@@ -438,8 +439,22 @@ describe("keyboard-shortcuts", () => {
       action: "paseo.message-input.dictation-confirm",
     },
     {
+      name: "routes NumpadEnter to confirm dictation in the composer while dictation is active",
+      event: { key: "Enter", code: "NumpadEnter" },
+      context: { focusScope: "message-input" },
+      scopes: ["paseo.dictation"],
+      action: "paseo.message-input.dictation-confirm",
+    },
+    {
       name: "routes Enter to confirm dictation from other focus while dictation is active",
       event: { key: "Enter", code: "Enter" },
+      context: { focusScope: "other" },
+      scopes: ["paseo.dictation"],
+      action: "paseo.message-input.dictation-confirm",
+    },
+    {
+      name: "routes NumpadEnter to confirm dictation from other focus while dictation is active",
+      event: { key: "Enter", code: "NumpadEnter" },
       context: { focusScope: "other" },
       scopes: ["paseo.dictation"],
       action: "paseo.message-input.dictation-confirm",

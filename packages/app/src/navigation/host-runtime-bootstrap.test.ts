@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   createHostRuntimeBootstrapController,
@@ -7,6 +8,7 @@ import {
   resolveStartupRoute,
   startHostRuntimeBootstrap,
   bindHostRuntimeAppState,
+  bindHostRuntimeNetworkRecovery,
 } from "./host-runtime-bootstrap";
 import type { DaemonStartResult, StartDaemonIfEnabledInput } from "@/runtime/daemon-start-service";
 
@@ -506,4 +508,30 @@ describe("host runtime app lifecycle", () => {
       expect(subscribed).toBe(false);
     },
   );
+
+  it("forwards network recovery to the store and unsubscribes on dispose", () => {
+    let recoveries = 0;
+    let emitRecovery: (() => void) | undefined;
+    let subscribed = true;
+    const dispose = bindHostRuntimeNetworkRecovery(
+      {
+        recoverFromNetworkChange: () => {
+          recoveries += 1;
+        },
+      },
+      (onRecovery) => {
+        emitRecovery = onRecovery;
+        return () => {
+          subscribed = false;
+        };
+      },
+    );
+
+    expect(recoveries).toBe(0);
+    emitRecovery?.();
+    expect(recoveries).toBe(1);
+
+    dispose();
+    expect(subscribed).toBe(false);
+  });
 });

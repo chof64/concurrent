@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act, cleanup, renderHook } from "@testing-library/react";
 import Bot from "lucide-react-native/icons/bot";
 import PackagePlus from "lucide-react-native/icons/package-plus";
@@ -18,7 +19,7 @@ function renderIcon(Component: ProviderIconComponent) {
 }
 
 describe("useProviderIcon", () => {
-  it.each(["devin", "hermes", "kiro", "antigravity", "mistral-vibe"])(
+  it.each(["devin", "hermes", "kiro", "antigravity", "mistral-vibe", "grok"])(
     "#7087: %s has a provider mark before a host snapshot arrives",
     (provider) => {
       const Icon = renderHook(() => useProviderIcon(provider)).result.current;

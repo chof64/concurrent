@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -46,7 +47,7 @@ export function useRelayPairing(serverId: string) {
   const queryClient = useQueryClient();
   const lastServerInfo = serverInfo ?? client?.getLastServerInfoMessage();
   const features = lastServerInfo?.features;
-  const mayManageDaemon = canManageDaemon(lastServerInfo?.permissions);
+  const mayManageDaemon = canManageDaemon(lastServerInfo);
   const supportsPairingRpc = features?.daemonStatusRpc === true;
 
   const pairingQuery = useHostQuery({

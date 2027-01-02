@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 import { gotoAppShell } from "../support/helpers/app";
@@ -11,7 +12,7 @@ import {
 } from "../support/helpers/plugin-fixture";
 import { getServerId } from "../support/helpers/server-id";
 import {
-  openClientHostSettings,
+  openHostConnectionPage,
   openSettingsSection,
   removeCurrentHostFromSettings,
 } from "../support/helpers/settings";
@@ -362,7 +363,7 @@ test("cached plugin theme falls back to System and clears snapshot when its host
         snapshotName: "Catppuccin Mocha",
       });
 
-      await openClientHostSettings(page, getServerId());
+      await openHostConnectionPage(page, getServerId());
       await removeCurrentHostFromSettings(page);
       await openSettingsSection(page, "appearance");
 

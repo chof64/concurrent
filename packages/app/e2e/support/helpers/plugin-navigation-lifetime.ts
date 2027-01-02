@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page } from "../fixtures";
@@ -7,7 +8,7 @@ import { withInstalledDirectoryPlugins } from "./plugin-fixture";
 import { getServerId } from "./server-id";
 import {
   clickSettingsBackToWorkspace,
-  openClientHostSettings,
+  openHostConnectionPage,
   removeCurrentHostFromSettings,
 } from "./settings";
 import type { WithWorkspace } from "./with-workspace";
@@ -152,7 +153,7 @@ export async function withNavigationLifetimeProbe(
         },
         async removeHostInSettings() {
           await openSettings(page);
-          await openClientHostSettings(page, getServerId());
+          await openHostConnectionPage(page, getServerId());
           await removeCurrentHostFromSettings(page);
         },
       });

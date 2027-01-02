@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ReactNode, RefObject } from "react";
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 
@@ -14,7 +15,7 @@ export interface ViewportWindowBinding {
   /** Spread onto the hosted `<ScrollView>` so the window tracks scroll and viewport geometry. */
   scrollProps: ViewportWindowScrollProps;
   /** Attach to `onLayout` of content regions whose height changes shift cells below them. */
-  onContentLayout: () => void;
+  onContentLayout: (event?: LayoutChangeEvent) => void;
 }
 
 export interface ViewportWindowProps {

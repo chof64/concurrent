@@ -65,9 +65,7 @@ function useClientStates(
 function useCanManageHosts(serverIds: readonly string[]): boolean[] {
   return useSessionStore(
     useShallow((state) =>
-      serverIds.map((serverId) =>
-        canManageDaemon(state.sessions[serverId]?.serverInfo?.permissions),
-      ),
+      serverIds.map((serverId) => canManageDaemon(state.sessions[serverId]?.serverInfo)),
     ),
   );
 }

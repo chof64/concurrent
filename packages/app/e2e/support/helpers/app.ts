@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Page } from "@playwright/test";
 import { escapeRegex } from "./regex";
 
@@ -35,12 +36,13 @@ export const openSettings = async (page: Page) => {
   const settingsButton = page.locator('[data-testid="sidebar-settings"]:visible').first();
   await expect(settingsButton).toBeVisible();
   await settingsButton.click();
-  await expect(page).toHaveURL(/\/settings\/general$/);
+  // Settings opens on the page it was left on, and on General the first time.
+  await expect(page).toHaveURL(/\/settings\/./);
 };
 
 export async function openSettingsWithShortcut(page: Page): Promise<void> {
   await page.keyboard.press("ControlOrMeta+,");
-  await expect(page).toHaveURL(/\/settings\/general$/);
+  await expect(page).toHaveURL(/\/settings\/./);
 }
 
 export const setWorkingDirectory = async (page: Page, directory: string) => {

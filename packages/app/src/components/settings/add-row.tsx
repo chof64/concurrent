@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import Plus from "lucide-react-native/icons/plus";
 import { useCallback } from "react";
 import { Text, View, type PressableStateCallbackType } from "react-native";
@@ -5,6 +6,7 @@ import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { mutedIconColorMapping } from "@/components/ui/icon-color";
 import { PressHighlight } from "@/components/ui/press-highlight";
 import { ICON_SIZE } from "@/styles/theme";
+import { useRowCornerStyle } from "./row-corners";
 import { useSettingsRowLayout } from "./row-density";
 
 const ThemedPlus = withUnistyles(Plus);
@@ -27,15 +29,17 @@ export function SettingsAddRow({
   testID?: string;
 }) {
   const layout = useSettingsRowLayout();
+  const cornerStyle = useRowCornerStyle();
   const rowStyle = useCallback(
     ({ hovered, pressed }: HoverState) => [
       layout.row,
       styles.row,
+      cornerStyle,
       hovered && styles.hovered,
       pressed && styles.pressed,
       disabled && styles.disabled,
     ],
-    [disabled, layout],
+    [cornerStyle, disabled, layout],
   );
   const iconSize = layout.controlSize === "sm" ? ICON_SIZE.sm : ICON_SIZE.md;
   return (

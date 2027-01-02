@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, type ReactNode } from "react";
 import {
   Pressable,
@@ -200,8 +201,8 @@ function SegmentItem<T extends string>({
       fill === true && styles.segmentFill,
       fill === "content" && styles.segmentFillContent,
       isSelected && selectedStyle,
-      Boolean(hovered) && !isSelected && styles.segmentHover,
-      pressed && !isSelected && styles.segmentPressed,
+      Boolean(hovered) && !isSelected && !option.disabled && styles.segmentHover,
+      pressed && !isSelected && !option.disabled && styles.segmentPressed,
       option.disabled && styles.segmentDisabled,
     ],
     [fill, isSelected, option.disabled, segmentSizeStyle, selectedStyle],
