@@ -159,21 +159,18 @@ test("the NOTICE parser covers the repository's listed files", async () => {
   const noticeText = await readFile(new URL("../NOTICE", import.meta.url), "utf8");
   const coverage = compileNoticeCoverage(parseNoticeCoverage(noticeText));
   for (const covered of [
+    "knip.json",
     "package.json",
     "package-lock.json",
     "concurrent.json",
     "paseo.json",
-    "packages/app/eas.json",
     "packages/app/package.json",
     "packages/website/src/i18n/resources/en.json",
     "plugins/my-plugin/paseo-plugin.json",
     "plugin-examples/demo/paseo-plugin.json",
     "packages/app/e2e/support/fixtures/recording/paseo-plugin.json",
     "packages/server/src/server/plugins/test-fixtures/demo/paseo-plugin.json",
-    "packages/app/e2e/mobile/agent-device/native-terminal-selection-panels.android.ad",
-    "packages/app/e2e/mobile/agent-device/native-terminal-selection-panels.ios.ad",
     "packages/server/src/server/agent/providers/pi/extensions/edxeth-pi-subagents/fixtures/background.json",
-    "fastlane/metadata/android/en-US/full_description.txt",
   ]) {
     assert.equal(isNoticeCovered(coverage, covered), true, covered);
   }

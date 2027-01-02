@@ -1,4 +1,4 @@
-// Modified in 2027 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -575,95 +575,6 @@ test("CI and desktop packaging verify release branches isolated from main traffi
   for (const action of ["actions/checkout", "actions/setup-node", "actions/upload-artifact"]) {
     assert.match(source, new RegExp(`${action}@[0-9a-f]{40} # v\\d+\\.\\d+\\.\\d+`));
   }
-});
-
-test("stable iOS releases upload once and distribute to external testers before App Store review", () => {
-  const source = readFileSync(
-    new URL("packages/app/.eas/workflows/release-mobile.yml", repoRoot),
-    "utf8",
-  );
-  const jobs = jobBlocks(source);
-  const uploads = [...jobs.entries()].filter(
-    ([, lines]) =>
-      lines.some((line) => /^    type: (submit|testflight)$/.test(line)) &&
-      lines.some((line) => line.includes("needs.build_ios.outputs.build_id")),
-  );
-  assert.equal(uploads.length, 1, "the iOS binary must be uploaded exactly once");
-  const [distributionId, distributionLines] = uploads[0];
-  const distribution = distributionLines.join("\n");
-  assert.match(distribution, /^    type: testflight$/m);
-  assert.match(distribution, /external_groups:\s*\n\s+- Concurrent Beta/);
-  assert.match(distribution, /^      submit_beta_review: true$/m);
-  assert.match(distribution, /^      wait_processing_timeout_seconds: 3600$/m);
-
-  const review = jobs.get("submit_ios_for_review").join("\n");
-  assert.match(review, new RegExp(`needs: \\[build_ios, ${distributionId}\\]`));
-  assert.match(review, /APP_VERSION="\$\{\{ needs\.build_ios\.outputs\.app_version \}\}"/);
-  assert.match(
-    review,
-    /APP_BUILD_VERSION="\$\{\{ needs\.build_ios\.outputs\.app_build_version \}\}"/,
-  );
-  assert.match(review, /REPLACE_IN_REVIEW="false"/);
-  assert.match(review, /bundle exec fastlane ios submit_review/);
-});
-
-test("iOS App Store review queue EAS workflows and Fastlane lanes stay wired and tested", () => {
-  const resubmit = readFileSync(
-    new URL("packages/app/.eas/workflows/resubmit-ios-review.yml", repoRoot),
-    "utf8",
-  );
-  assert.match(
-    resubmit,
-    /replace_in_review:\s*\n\s+type: boolean\s*\n\s+required: false\s*\n\s+default: false/,
-  );
-  assert.match(resubmit, /export REPLACE_IN_REVIEW="\$\{\{ inputs\.replace_in_review \}\}"/);
-  assert.match(resubmit, /bundle exec fastlane ios submit_review/);
-
-  const status = readFileSync(
-    new URL("packages/app/.eas/workflows/ios-review-status.yml", repoRoot),
-    "utf8",
-  );
-  assert.match(status, /^  workflow_dispatch: \{\}$/m);
-  assert.match(status, /bundle exec fastlane ios review_status/);
-
-  const cancel = readFileSync(
-    new URL("packages/app/.eas/workflows/cancel-ios-review.yml", repoRoot),
-    "utf8",
-  );
-  assert.match(cancel, /expected_version:\s*\n\s+type: string\s*\n\s+required: false/);
-  assert.match(cancel, /export EXPECTED_VERSION="\$\{\{ inputs\.expected_version \}\}"/);
-  assert.match(cancel, /bundle exec fastlane ios cancel_review/);
-
-  // Validate all EAS workflow YAML files with Ruby's built-in Psych YAML parser,
-  // check Ruby syntax on Fastlane files, and run the Ruby unit test suite.
-  for (const easWorkflowPath of [
-    "packages/app/.eas/workflows/release-mobile.yml",
-    "packages/app/.eas/workflows/nightly-ios.yml",
-    "packages/app/.eas/workflows/resubmit-ios-review.yml",
-    "packages/app/.eas/workflows/ios-review-status.yml",
-    "packages/app/.eas/workflows/cancel-ios-review.yml",
-  ]) {
-    const parsed = loadWorkflowYaml(easWorkflowPath);
-    assert.ok(
-      parsed && typeof parsed === "object" && parsed.jobs && typeof parsed.jobs === "object",
-      `Invalid YAML: ${easWorkflowPath}`,
-    );
-  }
-
-  for (const rubyFile of [
-    "packages/app/fastlane/Fastfile",
-    "packages/app/fastlane/ios_review.rb",
-    "packages/app/fastlane/ios_review_test.rb",
-  ]) {
-    const syntax = spawnSync("ruby", ["-c", rubyFile], { cwd: repoRoot, encoding: "utf8" });
-    assert.equal(syntax.status, 0, syntax.stderr || syntax.stdout);
-  }
-
-  const unitTests = spawnSync("ruby", ["packages/app/fastlane/ios_review_test.rb"], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  });
-  assert.equal(unitTests.status, 0, `${unitTests.stdout}\n${unitTests.stderr}`);
 });
 
 test("website tests run in their own website-gated job without blocking typecheck", () => {
@@ -1275,10 +1186,7 @@ test("npm release uses pinned actions, stages @chof64/concurrent-* packages, and
 });
 
 test("release workflows attest binaries and publish separate checksums", () => {
-  for (const [file, checksum] of [
-    ["desktop-release.yml", "SHA256SUMS-desktop"],
-    ["android-apk-release.yml", "SHA256SUMS-android.txt"],
-  ]) {
+  for (const [file, checksum] of [["desktop-release.yml", "SHA256SUMS-desktop"]]) {
     const workflow = readFileSync(new URL(`.github/workflows/${file}`, repoRoot), "utf8");
     assert.match(workflow, /attestations: write/);
     assert.match(workflow, /id-token: write/);
@@ -1312,7 +1220,6 @@ test("each desktop release job attests and checksums its uploaded assets", () =>
 test("release attestation jobs require checkout to match the workflow commit", () => {
   for (const [file, names] of [
     ["desktop-release.yml", ["publish-macos", "publish-linux", "publish-windows"]],
-    ["android-apk-release.yml", ["publish-android-apk"]],
   ]) {
     const jobs = jobBlocks(readFileSync(new URL(`.github/workflows/${file}`, repoRoot), "utf8"));
     for (const name of names) {
@@ -1322,36 +1229,6 @@ test("release attestation jobs require checkout to match the workflow commit", (
       assert.ok(job.indexOf("git rev-parse HEAD") < job.indexOf("attest-build-provenance"));
     }
   }
-});
-
-test("android release jobs check out the explicit tag ref and verify it before running release scripts", () => {
-  const workflowSource = readFileSync(
-    new URL(".github/workflows/android-apk-release.yml", repoRoot),
-    "utf8",
-  );
-  const jobs = jobBlocks(workflowSource);
-  const ensureRelease = jobs.get("ensure-release").join("\n");
-  assert.match(
-    ensureRelease,
-    /^\s+ref: \$\{\{ startsWith\(env\.SOURCE_TAG, 'refs\/tags\/'\) && env\.SOURCE_TAG \|\| format\('refs\/tags\/\{0\}', env\.SOURCE_TAG\) \}\}$/m,
-    "ensure-release",
-  );
-  const publishAndroid = jobs.get("publish-android-apk").join("\n");
-  assert.match(publishAndroid, /^\s+ref: \$\{\{ env\.CHECKOUT_REF \}\}$/m, "publish-android-apk");
-  assert.match(
-    workflowSource,
-    /^\s+CHECKOUT_REF: \$\{\{ github\.event_name == 'workflow_dispatch' && \(github\.event\.inputs\.checkout_ref \|\| \(startsWith\(github\.event\.inputs\.tag, 'refs\/tags\/'\) && github\.event\.inputs\.tag \|\| format\('refs\/tags\/\{0\}', github\.event\.inputs\.tag\)\)\) \|\| github\.ref \}\}$/m,
-  );
-
-  const verifyStep = ensureRelease.indexOf("Verify checkout is the release tag");
-  assert.ok(verifyStep >= 0, "ensure-release verifies the checkout");
-  const verifyScript = ensureRelease.slice(
-    verifyStep,
-    ensureRelease.indexOf("- name:", verifyStep + 1),
-  );
-  assert.match(verifyScript, /git rev-parse HEAD/);
-  assert.ok(verifyScript.includes('git rev-parse "refs/tags/${SOURCE_TAG#refs/tags/}^{commit}"'));
-  assert.ok(verifyStep < ensureRelease.indexOf("emit-release-env.mjs"));
 });
 
 test("npm publication serializes releases and runs checksum tests in CI", () => {
@@ -1431,81 +1308,6 @@ test("nightly workflow pins actions and wires plan and publish jobs", () => {
   assert.doesNotMatch(saveStep.run, /gh api[^\n]*--jq[^\n]*--arg/);
 
   const publishJob = parsed.jobs.publish;
-  assert.deepEqual(publishJob.needs, ["plan", "desktop", "npm", "android", "ios"]);
+  assert.deepEqual(publishJob.needs, ["plan", "desktop", "npm"]);
   assert.match(publishJob.if, /!cancelled\(\)/);
-});
-
-test("Nightly iOS passes nightly.json via workflow artifact under least-privilege permissions and gives ASC processing a 60-minute budget", () => {
-  const nightlyParsed = loadWorkflowYaml(".github/workflows/nightly.yml");
-
-  const planJob = nightlyParsed.jobs.plan;
-  const uploadStateStep = planJob.steps.find((step) =>
-    step.uses?.startsWith("actions/upload-artifact@"),
-  );
-  assert.ok(uploadStateStep, "plan uploads nightly.json as a workflow artifact");
-  assert.equal(uploadStateStep.with.path, "nightly/nightly.json");
-  assert.equal(uploadStateStep["continue-on-error"], true);
-  assert.match(uploadStateStep.if, /steps\.mode\.outputs\.publish == 'true'/);
-  assert.match(uploadStateStep.if, /steps\.plan\.outputs\.action == 'build'/);
-  assert.match(uploadStateStep.if, /' ios '/);
-  assert.ok(planJob.outputs.state_artifact_name, "plan exposes state_artifact_name output");
-  assert.equal(planJob.outputs.release_lookup, undefined);
-
-  const iosJob = nightlyParsed.jobs.ios;
-  assert.equal(iosJob["timeout-minutes"], 90);
-  assert.deepEqual(iosJob.permissions, { contents: "read", packages: "read" });
-  const downloadStateStep = iosJob.steps.find((step) =>
-    step.uses?.startsWith("actions/download-artifact@"),
-  );
-  assert.ok(downloadStateStep, "ios downloads nightly.json via workflow artifact");
-  assert.equal(downloadStateStep.if, "needs.plan.outputs.action == 'build'");
-  assert.equal(downloadStateStep.with.name, "${{ needs.plan.outputs.state_artifact_name }}");
-  assert.equal(downloadStateStep.with.path, "nightly");
-  for (const step of iosJob.steps) {
-    if (typeof step.run === "string") {
-      assert.doesNotMatch(
-        step.run,
-        /gh release download/,
-        "ios job must not download nightly.json from a draft release under contents: read",
-      );
-    }
-  }
-
-  const easNightlyParsed = loadWorkflowYaml("packages/app/.eas/workflows/nightly-ios.yml");
-  assert.equal(easNightlyParsed.jobs.distribute_ios.params.wait_processing_timeout_seconds, 3600);
-  assert.ok(easNightlyParsed.jobs.check_review.outputs.status);
-  assert.ok(easNightlyParsed.jobs.check_review.outputs.target_build_number);
-  assert.equal(easNightlyParsed.jobs.check_review.outputs.should_build, undefined);
-  assert.equal(easNightlyParsed.jobs.check_review.outputs.should_distribute_existing, undefined);
-
-  const distributeExisting = easNightlyParsed.jobs.distribute_existing_ios;
-  assert.ok(distributeExisting, "nightly-ios.yml defines distribute_existing_ios recovery job");
-  assert.deepEqual(distributeExisting.needs, ["check_review"]);
-  assert.equal(
-    distributeExisting.env?.APP_BUILD_VERSION,
-    "${{ needs.check_review.outputs.target_build_number }}",
-  );
-  assert.equal(distributeExisting.env?.TESTFLIGHT_CHANGELOG, "${{ inputs.changelog }}");
-  const distributeRunStep = distributeExisting.steps.find((step) =>
-    step.run?.includes("distribute_existing_nightly_build"),
-  );
-  assert.ok(distributeRunStep, "distribute_existing_ios invokes Fastlane recovery lane");
-  assert.doesNotMatch(distributeRunStep.run, /\$\{\{\s*inputs\.changelog\s*\}\}/);
-
-  const verifyJob = easNightlyParsed.jobs.verify_beta_state;
-  assert.deepEqual(verifyJob.after, [
-    "check_review",
-    "build_ios",
-    "distribute_ios",
-    "distribute_existing_ios",
-  ]);
-  assert.equal(verifyJob.needs, undefined);
-  for (const [jobId, job] of Object.entries(easNightlyParsed.jobs)) {
-    if (typeof job.if === "string") {
-      assert.ok(
-        job.if.length <= 250,
-        `EAS workflow job ${jobId} if condition exceeds 250-char schema limit (${job.if.length})`,
-      );
-    }
-  }
 });

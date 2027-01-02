@@ -47,10 +47,10 @@ line-1 directive (such as #!, # syntax=, <!doctype html>, @echo off,
 Modified Files Without Inline Comment Support
 ---------------------------------------------
 The following upstream files use formats that do not support inline header
-comments (JSON manifests, lockfiles, localization JSON, and plain-text store
-metadata) and were modified in 2026-2027 for Concurrent (@chof64/concurrent):
+comments (JSON manifests, lockfiles, and localization JSON) and were modified
+in 2026-2027 for Concurrent (@chof64/concurrent):
 
-- fastlane/metadata/android/en-US/full_description.txt
+- knip.json
 - package-lock.json
 - package.json
 - concurrent.json (renamed from upstream paseo.json; project config file and env renamed
@@ -76,14 +76,10 @@ metadata) and were modified in 2026-2027 for Concurrent (@chof64/concurrent):
 - packages/app/e2e/support/fixtures/*/paseo-plugin.json and
   packages/server/src/server/plugins/test-fixtures/*/paseo-plugin.json (7 test fixture
   manifests; requirements.paseo lowered to >=0.0.1)
-- packages/app/eas.json (Expo build env renamed from PASEO_* to CONCURRENT_*)
-- packages/app/e2e/mobile/agent-device/native-terminal-selection-panels.android.ad and
-  native-terminal-selection-panels.ios.ad (agent-device DSL; env renamed PASEO_* to CONCURRENT_*)
 - packages/server/src/server/agent/providers/pi/extensions/edxeth-pi-subagents/fixtures/
   background.json, foreground.json, background-child-session.jsonl,
   foreground-child-session.jsonl (test fixtures; env renamed PASEO_* to CONCURRENT_*)
 - paseo.json (re-added in 2027 for Paseo workspace tooling; kept until the first Concurrent release)
-- knip.json
 - packages/website/e2e/registry.fixture.json
 - packages/workflows/package.json
 - plugin-examples/agent-chat/package.json

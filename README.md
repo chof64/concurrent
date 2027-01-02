@@ -1,4 +1,4 @@
-<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2026-2027 for Concurrent (@chof64/concurrent) -->
 
 # Concurrent
 
@@ -52,7 +52,7 @@ Concurrent selectively cherry-picks bug fixes and core improvements from [`getpa
 
 To keep selective upstream merges low-friction:
 
-- User-facing branding, desktop/mobile app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
+- User-facing branding, desktop app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
 - Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, `CONCURRENT_*` environment variables, and `@chof64/concurrent-*` packages.
 - Protocol internals and repository project files (`concurrent.json`) stay clean and self-contained.
 
@@ -81,7 +81,7 @@ concurrent send <agent-id> "add tests"  # send a follow-up prompt
 ### Monorepo Layout
 
 - `packages/server` — Daemon (agent orchestration, WebSocket API, MCP server, terminal workers)
-- `packages/app` — Client app (web, iOS, Android)
+- `packages/app` — Client app (web and desktop renderer)
 - `packages/desktop` — Electron desktop wrapper
 - `packages/cli` — `concurrent` CLI (`@chof64/concurrent-cli`)
 - `packages/client` & `packages/protocol` — Shared TypeScript SDK and wire protocol

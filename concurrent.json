@@ -2,7 +2,6 @@
   "worktree": {
     "setup": [
       "npm ci",
-      "node ./scripts/seed-ios-native-cache.mjs",
       "node ./scripts/seed-worktree-dev-state.mjs",
       "npm run build:server",
       "npm run build --workspace=@chof64/concurrent-expo-two-way-audio"
@@ -20,10 +19,6 @@
     "desktop": {
       "type": "service",
       "command": "CONCURRENT_DEV_MANAGED_HOME=1 CONCURRENT_DEV_ROOT=\"${CONCURRENT_WORKTREE_PATH:-$PWD}\" CONCURRENT_HOME=\"${CONCURRENT_WORKTREE_PATH:-$PWD}/.dev/concurrent-home\" CONCURRENT_LISTEN=0.0.0.0:${CONCURRENT_SERVICE_DAEMON_PORT:-6778} CONCURRENT_DEV_DAEMON_ENDPOINT=localhost:${CONCURRENT_SERVICE_DAEMON_PORT:-6778} EXPO_PORT=${CONCURRENT_PORT:-} exec ./packages/desktop/scripts/dev.sh"
-    },
-    "ios-simulator": {
-      "type": "service",
-      "command": "CONCURRENT_DEV_MANAGED_HOME=1 CONCURRENT_DEV_ROOT=\"$PWD\" CONCURRENT_HOME=\"$PWD/.dev/concurrent-home\" CONCURRENT_LISTEN=0.0.0.0:${CONCURRENT_SERVICE_DAEMON_PORT} CONCURRENT_DEV_DAEMON_ENDPOINT=localhost:${CONCURRENT_SERVICE_DAEMON_PORT} ./scripts/paseo-ios-simulator-service.sh"
     },
     "typecheck": {
       "command": "npm run typecheck"

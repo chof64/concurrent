@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -57,8 +57,6 @@ function writeDesktopArtifact(dir, name, version = VERSION) {
     writeFileSync(path.join(dir, `Concurrent-${version}-amd64.deb`), "linux-deb");
     writeFileSync(path.join(dir, `Concurrent-${version}-x86_64.rpm`), "linux-rpm");
     writeManifest(path.join(dir, "nightly-linux.yml"), version);
-  } else if (name === "android-nightly-apk") {
-    writeFileSync(path.join(dir, `Concurrent-${version}-android.apk`), "android-apk");
   }
 }
 
@@ -220,7 +218,6 @@ function createFakeGitHub({
     "desktop-macos-x64",
     "desktop-windows",
     "desktop-linux",
-    "android-nightly-apk",
   ],
 } = {}) {
   const targetTag = nightlyReleaseTag(targetVersion);
@@ -324,7 +321,7 @@ function createFakeGitHub({
   };
 }
 
-test("publishes Electron + Android atomically to v<version>, prunes beyond 5 with --cleanup-tag, and cleans stale drafts", async () => {
+test("publishes Electron atomically to v<version>, prunes beyond 5 with --cleanup-tag, and cleans stale drafts", async () => {
   const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-"));
   try {
     const extraReleases = [
@@ -349,16 +346,9 @@ test("publishes Electron + Android atomically to v<version>, prunes beyond 5 wit
         repo: REPO,
         version: VERSION,
         commit: COMMIT,
-        platforms: "macos windows linux npm android ios",
+        platforms: "macos windows linux npm",
         desktopRunId: "101",
-        androidRunId: "202",
         npmResult: "success",
-        iosResultJson: JSON.stringify({
-          status: "available",
-          appVersion: "0.999.0",
-          buildNumber: "2026121501",
-          approvedBuilds: ["2026121501"],
-        }),
         workDir,
       },
       fake.deps,
@@ -377,7 +367,6 @@ test("publishes Electron + Android atomically to v<version>, prunes beyond 5 wit
     assert.ok(fake.targetAssets.has("nightly-mac.yml"));
     assert.ok(fake.targetAssets.has("nightly.yml"));
     assert.ok(fake.targetAssets.has("nightly-linux.yml"));
-    assert.ok(fake.targetAssets.has(`Concurrent-${VERSION}-android.apk`));
 
     assert.doesNotMatch(fake.targetRelease.body, /Source code archives below are not this Nightly/);
 
@@ -386,7 +375,7 @@ test("publishes Electron + Android atomically to v<version>, prunes beyond 5 wit
     assert.deepEqual(fake.deletedDraftIds, [3]);
 
     assert.equal(result.state.nightlies[0].publishedAt, AT.toISOString());
-    assert.equal(platformHead(result.state, "android")?.version, VERSION);
+    assert.equal(platformHead(result.state, "npm")?.version, VERSION);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -433,55 +422,6 @@ test("keeps release as a draft and never prunes when a required Electron desktop
   }
 });
 
-test("quiet-day iOS backfill updates nightly.json and notes on the target published Nightly release", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-backfill-"));
-  try {
-    const entry = plannedEntry(VERSION, {
-      publishedAt: "2026-12-14T23:30:00.000Z",
-      platforms: {
-        macos: { availableAt: "2026-12-14T23:30:00.000Z" },
-        windows: { availableAt: "2026-12-14T23:30:00.000Z" },
-        linux: { availableAt: "2026-12-14T23:30:00.000Z" },
-      },
-      pendingPlatforms: {
-        ios: {
-          appVersion: "0.999.0",
-          buildNumber: "2026121401",
-          submittedAt: "2026-12-14T23:25:00.000Z",
-        },
-      },
-    });
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [entry] },
-      targetDraft: false,
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: "",
-        targetVersion: VERSION,
-        platforms: "",
-        iosResultJson: JSON.stringify({
-          status: "checked",
-          appVersion: "0.999.0",
-          approvedBuilds: ["2026121401"],
-        }),
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.promoted, false);
-    assert.equal(platformHead(result.state, "ios")?.version, VERSION);
-    assert.equal(result.state.nightlies[0].pendingPlatforms, undefined);
-    assert.equal(fake.editedNotes.length, 1);
-    assert.match(fake.editedNotes[0], /All changes since Stable 0\.21\.4/);
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
 test("failed promotion PATCH keeps the release a draft and reconciles back to unpublished on read", async () => {
   const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-fail-patch-"));
   try {
@@ -510,34 +450,6 @@ test("failed promotion PATCH keeps the release a draft and reconciles back to un
     const persisted = JSON.parse(fake.targetAssets.get("nightly.json"));
     const reconciled = reconcileDraftReleases(persisted, [fake.targetRelease]);
     assert.equal(reconciled.nightlies[0].publishedAt, null);
-  } finally {
-    rmSync(workDir, { recursive: true, force: true });
-  }
-});
-
-test("missing Android checksums prevent Android from being marked published", async () => {
-  const workDir = mkdtempSync(path.join(tmpdir(), "paseo-nightly-publish-missing-sums-"));
-  try {
-    const fake = createFakeGitHub({
-      state: { schemaVersion: 1, nightlies: [plannedEntry()] },
-      failUploadNames: [`SHA256SUMS-${VERSION}-android.txt`],
-    });
-
-    const result = await publishNightlyRelease(
-      {
-        repo: REPO,
-        version: VERSION,
-        commit: COMMIT,
-        platforms: "macos windows linux android",
-        desktopRunId: "1001",
-        androidRunId: "2001",
-        workDir,
-      },
-      fake.deps,
-    );
-
-    assert.equal(result.promoted, true);
-    assert.equal(result.state.nightlies[0].platforms.android, undefined);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }

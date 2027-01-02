@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2026-2027 for Concurrent (@chof64/concurrent)
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -111,7 +111,7 @@ test("keeps newer beta or promoted stable changelog entries when reconciling an 
   );
 });
 
-test("reconcileRelease updates changelogs, F-Droid files, and versions only when tag is newer", () => {
+test("reconcileRelease updates changelogs and versions only when tag is newer", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "reconcile-release-"));
   try {
     writeFileSync(path.join(dir, "CHANGELOG.md"), MAIN_CHANGELOG_WITH_BETA);
@@ -125,18 +125,12 @@ test("reconcileRelease updates changelogs, F-Droid files, and versions only when
         "CHANGELOG.md",
         "# Changelog\n\n## 0.16.3 - 2026-11-20\n\n### Fixed\n\n- Hotfix ([#103](https://github.com/getpaseo/paseo/pull/103))\n\n## 0.16.2 - 2026-11-18\n",
       ],
-      ["fastlane/metadata/android/en-US/changelogs/160031.txt", "Hotfix notes\n"],
-      ["fastlane/metadata/android/en-US/changelogs/160032.txt", "Hotfix notes\n"],
     ]);
 
     const ranCommands = [];
     const hotfixResult = reconcileRelease(
       { tag: "v0.16.3", cwd: dir },
       {
-        getFdroidVersionCodes: () => [
-          { abi: "armeabi-v7a", versionCode: 160031 },
-          { abi: "arm64-v8a", versionCode: 160032 },
-        ],
         readRefFile(_ref, filePath) {
           if (!tagFiles.has(filePath)) {
             throw new Error(`Missing ${filePath}`);
@@ -157,27 +151,20 @@ test("reconcileRelease updates changelogs, F-Droid files, and versions only when
       JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")).version,
       "0.17.0-beta.1",
     );
-    assert.equal(
-      readFileSync(path.join(dir, "fastlane/metadata/android/en-US/changelogs/160031.txt"), "utf8"),
-      "Hotfix notes\n",
-    );
     assert.match(
       readFileSync(path.join(dir, "CHANGELOG.md"), "utf8"),
       /## 0\.17\.0-beta\.1[\s\S]*## 0\.16\.3[\s\S]*## 0\.16\.2/,
     );
 
     // Now reconcile 0.17.0 promotion (newer than 0.17.0-beta.1): updates root version and runs sync + prepare.
-    mkdirSync(path.join(dir, "fastlane/metadata/android/en-US/changelogs"), { recursive: true });
     tagFiles.set(
       "CHANGELOG.md",
       "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- **Shipped:** Ready. ([#105](https://github.com/getpaseo/paseo/pull/105))\n",
     );
-    tagFiles.set("fastlane/metadata/android/en-US/changelogs/170001.txt", "0.17.0 notes\n");
 
     const promoResult = reconcileRelease(
       { tag: "v0.17.0", cwd: dir },
       {
-        getFdroidVersionCodes: () => [{ abi: "armeabi-v7a", versionCode: 170001 }],
         readRefFile(_ref, filePath) {
           return tagFiles.get(filePath);
         },
@@ -274,7 +261,6 @@ test("reconcileRelease retries version sync and lockfile install when a prior ru
 
 function makeRefDeps(dir, refFiles, calls = {}) {
   return {
-    getFdroidVersionCodes: () => [{ abi: "arm64-v8a", versionCode: 170002 }],
     verifyRef(ref) {
       calls.verified = ref;
     },
@@ -317,7 +303,6 @@ test("reconcileRelease reads a beta release branch ref without any tag", () => {
     assert.equal(calls.verified, "origin/release/v0.17.0-beta.2");
     assert.equal(result.version, "0.17.0-beta.2");
     assert.equal(result.versionUpdated, true);
-    assert.deepEqual(result.fdroidFiles, []);
     assert.deepEqual(calls.npm, [
       ["run", "version:sync-internal"],
       ["run", "release:prepare"],
@@ -332,14 +317,13 @@ test("reconcileRelease reads a beta release branch ref without any tag", () => {
   }
 });
 
-test("reconcileRelease reads a stable release branch ref including F-Droid changelogs", () => {
+test("reconcileRelease reads a stable release branch ref", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "reconcile-ref-stable-"));
   try {
     writeMainCheckout(dir);
     const refFiles = new Map([
       ["package.json", `${JSON.stringify({ name: "paseo", version: "0.17.0" })}\n`],
       ["CHANGELOG.md", "# Changelog\n\n## 0.17.0 - 2026-11-22\n\n- Stable\n"],
-      ["fastlane/metadata/android/en-US/changelogs/170002.txt", "Stable notes\n"],
     ]);
     const calls = {};
 
@@ -351,13 +335,6 @@ test("reconcileRelease reads a stable release branch ref including F-Droid chang
     assert.equal(calls.verified, "release/v0.17.0");
     assert.equal(result.version, "0.17.0");
     assert.equal(result.versionUpdated, true);
-    assert.deepEqual(result.fdroidFiles, [
-      path.join("fastlane", "metadata", "android", "en-US", "changelogs", "170002.txt"),
-    ]);
-    assert.equal(
-      readFileSync(path.join(dir, "fastlane/metadata/android/en-US/changelogs/170002.txt"), "utf8"),
-      "Stable notes\n",
-    );
     assert.ok(calls.reads.every((read) => read.startsWith("release/v0.17.0:")));
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -1,4 +1,4 @@
-<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+<!-- Modified in 2026-2027 for Concurrent (@chof64/concurrent) -->
 
 # Release
 
@@ -41,25 +41,20 @@ npm dist-tags are independent pointers:
 
 ## Nightly
 
-`.github/workflows/nightly.yml` builds `main` at 22:00 UTC (05:00 ICT) and publishes desktop, npm (`nightly` dist-tag), Android APK, and iOS TestFlight.
+`.github/workflows/nightly.yml` builds `main` at 22:00 UTC (05:00 ICT) and publishes desktop and npm (`nightly` dist-tag).
 
 - **Off until enabled:** The workflow runs only when repo variable `NIGHTLY_PUBLISH` is `true`. Use `dry_run` to plan without building.
-- **Unchanged days:** Skips publishing when the newest Nightly already matches `main`'s commit. If `pendingPlatforms.ios` is set, a quiet-day run still calls App Store Connect (`check_only=true`) to backfill approved builds.
+- **Unchanged days:** Skips publishing when the newest Nightly already matches `main`'s commit.
 - **Tag isolation:** Version is next Stable patch plus `-nightly.YYYYMMDD.N`. Every `v*` release workflow excludes `!v*-nightly.*`, so Nightly tags never start production workflows.
-- **Atomic Electron promotion:** Draft promotes to a published prerelease only when macOS, Windows, and Linux and their `nightly*.yml` manifests are all present. Failures in Android, iOS, or npm never block Electron publication.
-- **Android Nightly:** Uses `nightly-apk` (`com.madebydev.concurrent.nightly`, secret `GOOGLE_SERVICES_FILE_NIGHTLY`), side-by-side with Stable `com.madebydev.concurrent`.
-- **iOS Nightly:** `packages/app/.eas/workflows/nightly-ios.yml` uses `nightly-ios` (`com.madebydev.concurrent`), pinned marketing version `0.999.0` (reserved minor `999`, blocked from App Store review), and build `YYYYMMDDNN`, distributing to `Concurrent Beta`.
-  - If a retry targets a build already uploaded as `PROCESSING` or `VALID`, `distribute_existing_nightly_build` distributes it instead of rebuilding (`ITMS-90189`). Commits predating that helper still run the old preflight.
-  - Builds queued for Beta App Review sit under `pendingPlatforms.ios` and count as zero exposure until approved.
-  - If a `0.999.0` build sticks in `WAITING_FOR_REVIEW`, dispatch `nightly-ios.yml` with `replace_pending_review=true`.
+- **Atomic Electron promotion:** Draft promotes to a published prerelease only when macOS, Windows, and Linux and their `nightly*.yml` manifests are all present. Failures in npm never block Electron publication.
 - **Retry and provenance:** Dispatch with `retry_version` to finish missing platforms (reuses artifacts for 7 days; otherwise rebuilds while `main` stays on that commit). Each build fails if its commit does not match the Nightly commit.
 - **Linux AppImage and pruning:** Linux keeps the unversioned `Concurrent-x86_64.AppImage` so `electron-updater` preserves shortcuts and symlinks. `scripts/nightly-publish.mjs` prunes Nightly releases beyond the newest **5** to leave at least 5 of the 10 slots in GitHub's `releases.atom` feed open.
 
-For the morning Stable decision, inspect `nightly.json` on the newest published Nightly for `platforms.<platform>.availableAt` (treat ~2-3 days on affected platforms as useful evidence; `pendingPlatforms.ios` counts as zero).
+For the morning Stable decision, inspect `nightly.json` on the newest published Nightly for `platforms.<platform>.availableAt` (treat ~2-3 days on affected platforms as useful evidence).
 
 ## Beta flow
 
-Use the Beta flow only when you need a manual prerelease desktop or Android APK build before promoting to Stable. Early iOS builds ship through [Nightly](#nightly); manual `Release iOS Beta` is retired.
+Use the Beta flow only when you need a manual prerelease desktop build before promoting to Stable.
 
 ```bash
 # 1. Preparation on release/vX.Y.Z-beta.N:
@@ -104,25 +99,10 @@ Stable desktop updates decide locally from `releaseDate` and `rolloutHours` in t
 - **Fix a bad release:** Halt, ship the next patch, confirm `releases/latest` points to the fix, and **immediately flip the fix to `rollout_hours=0`**. Leaving a fix paced leaves affected installs stuck in their 24-hour cooldown or holding the bad staged update.
 - **macOS system floor:** Keep `packages/desktop/electron-builder.yml` (`LSMinimumSystemVersion`, macOS marketing version `13`) and `scripts/merge-mac-manifest.mjs` (`minimumSystemVersion`, Darwin kernel version `22`) aligned. Do not copy the macOS version into the update manifest.
 
-## Mobile builds (EAS)
-
-Stable tags trigger `Release Mobile` (`packages/app/.eas/workflows/release-mobile.yml`) via the EAS GitHub app; there is no mobile-release workflow in `.github/workflows`. Check progress from `packages/app/` with `npx eas workflow:runs --json` and `npx eas workflow:logs <job-id> --all-steps --non-interactive`.
-
-- **Green `submit_ios_for_review` trap:** When an earlier version is already in Apple's queue, `submit_review` leaves it untouched, logs `IOS_REVIEW_SKIPPED`, and exits `0`. Always read the log on green runs and report both versions to the maintainer.
-- **Review recovery:** Use `npx eas workflow:run ios-review-status.yml`, `resubmit-ios-review.yml` (pass `replace_in_review=true` to replace an urgent hotfix), or `cancel-ios-review.yml -F expected_version=X.Y.Z`.
-
-### Store screenshots
-
-Committed exports live under `assets/store-screenshots/output/` (see [its README](../assets/store-screenshots/README.md)).
-
-- **App Store:** On `appStoreVersions ... is not in valid state`, fastlane hides the reason. Read `meta.associatedErrors` via `POST /v1/reviewSubmissionItems` (commonly a new required age-rating question such as `socialMedia`).
-- **Google Play:** Uses `GOOGLE_PLAY_JSON_KEY` in the EAS `production` environment (separate from Expo's `eas submit` key, requires **Manage store presence**). Fastlane stages only `en-US` because Play rejects F-Droid locales such as `ja` and fails the entire edit.
-- **F-Droid:** Shares Google Play's images through symlinks rewritten by `render.mjs`.
-
 ## Fixing a failed release build
 
-- **Docker-only retries:** Never push or force-push a `v*` tag (it rebuilds desktop, APK, and EAS). Dispatch `docker.yml` manually from a ref whose `package.json` matches `concurrent_version`; see [docker/README.md](../docker/README.md#building-locally-and-publishing).
-- **Non-Docker retries:** Force-move the target retry tag onto the fixed commit: `desktop-vX.Y.Z`, `desktop-macos-vX.Y.Z`, `desktop-linux-vX.Y.Z`, `desktop-windows-vX.Y.Z`, or `android-vX.Y.Z`.
+- **Docker-only retries:** Never push or force-push a `v*` tag (it rebuilds desktop and npm). Dispatch `docker.yml` manually from a ref whose `package.json` matches `concurrent_version`; see [docker/README.md](../docker/README.md#building-locally-and-publishing).
+- **Non-Docker retries:** Force-move the target retry tag onto the fixed commit: `desktop-vX.Y.Z`, `desktop-macos-vX.Y.Z`, `desktop-linux-vX.Y.Z`, or `desktop-windows-vX.Y.Z`.
 - **NPM Release failures:** Fix the cause and rerun on the same tag. Do not move the `v*` tag; `scripts/publish-release-packages.mjs` skips already-visible versions.
 - **Manual draft publish:** Editing `--draft=false` directly bypasses updater-manifest guarantees; use only when the release is intentionally unavailable to desktop updaters.
 
@@ -155,8 +135,8 @@ Create a release heartbeat via `create_heartbeat` immediately after `npm run rel
 - [ ] Every PR and linked issue in the range read; single `## X.Y.Z-beta.N - YYYY-MM-DD` entry approved and committed
 - [ ] `npm run release:prep:beta:patch` / `:minor` / `:next` committed on `release/vX.Y.Z-beta.N`; branch passed `CI` and `Desktop Packages`; unmerged reconcile PR opened; pre-release dependency checks passed
 - [ ] After go-ahead, `npm run release:push` pushed `vX.Y.Z-beta.N`; reconcile PR checked against tag and merged; heartbeat created
-- [ ] `Desktop Release`, `Android APK Release`, `Docker` (versioned beta tag only, `latest` unchanged), and `Release Notes Sync` are green
-- [ ] GitHub prerelease is published with changelog body, macOS/Linux/Windows/APK assets, and `beta-mac.yml`, `beta-linux.yml`, `beta.yml`
+- [ ] `Desktop Release`, `Docker` (versioned beta tag only, `latest` unchanged), and `Release Notes Sync` are green
+- [ ] GitHub prerelease is published with changelog body, desktop assets, and `beta-mac.yml`, `beta-linux.yml`, `beta.yml`
 - [ ] `origin/release/vX.Y.Z-beta.N` and release heartbeat deleted
 
 ### Stable release (or promotion)
@@ -164,9 +144,8 @@ Create a release heartbeat via `create_heartbeat` immediately after `npm run rel
 - [ ] Pre-release sanity check completed and findings surfaced; patch/minor version and base/inventory approved (promotions ship soaked beta unchanged unless overridden)
 - [ ] Every PR and linked issue in the range read; strict `## X.Y.Z - YYYY-MM-DD` entry committed; `format`, `lint`, and `typecheck` green on clean tree
 - [ ] `npm run release:prep:patch` / `:minor` / `:promote` committed on `release/vX.Y.Z`; branch passed `CI` and `Desktop Packages`; unmerged reconcile PR opened; pre-release dependency checks passed
-- [ ] After go-ahead, `npm run release:push` pushed `vX.Y.Z`; reconcile PR (with F-Droid changelogs) checked against tag and merged; heartbeat created
+- [ ] After go-ahead, `npm run release:push` pushed `vX.Y.Z`; reconcile PR checked against tag and merged; heartbeat created
 - [ ] All seven `@chof64/concurrent-*` npm packages show `latest` at the new stable (`beta` stays untouched; npm Beta publication is retired)
-- [ ] `Desktop Release`, `Android APK Release`, `Docker` (versioned and `latest`), `Release Notes Sync`, `Deploy App`, and `Deploy Website` are green
-- [ ] GitHub Release is published with changelog body, macOS/Linux/Windows/APK assets, `latest-mac.yml` (with current `minimumSystemVersion`), `latest-linux.yml`, and `latest.yml`
-- [ ] EAS `Release Mobile` is green (`build_ios`, `distribute_ios`, `submit_ios_for_review` checked for `IOS_REVIEW_SKIPPED`, `build_android`, `submit_android`, `upload_android_screenshots`)
+- [ ] `Desktop Release`, `Docker` (versioned and `latest`), `Release Notes Sync`, `Deploy App`, and `Deploy Website` are green
+- [ ] GitHub Release is published with changelog body, desktop assets, `latest-mac.yml` (with current `minimumSystemVersion`), `latest-linux.yml`, and `latest.yml`
 - [ ] `origin/release/vX.Y.Z` and release heartbeat deleted
