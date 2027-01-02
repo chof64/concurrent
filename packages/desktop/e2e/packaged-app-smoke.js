@@ -372,8 +372,15 @@ function assertDarwinHardenedRuntimeFlag(
     timeout: 15_000,
   });
   const output = `${result.stderr ?? ""}\n${result.stdout ?? ""}`.trim();
+  if (result.status !== 0) {
+    throw new Error(
+      `codesign -d -v failed for ${label} (${bundlePath}) (code ${result.status}).\nOutput:\n${
+        output || "<empty>"
+      }`,
+    );
+  }
   const hasRuntimeFlag = DARWIN_HARDENED_RUNTIME_FLAG_PATTERN.test(output);
-  if (result.status !== 0 || (expectRuntime && !hasRuntimeFlag)) {
+  if (expectRuntime && !hasRuntimeFlag) {
     throw new Error(
       `Expected Hardened Runtime flag on ${label} (${bundlePath}), got code ${result.status}.\nOutput:\n${
         output || "<empty>"
