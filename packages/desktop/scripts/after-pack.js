@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-const { execFileSync } = require("child_process");
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -118,42 +118,135 @@ function fmtMB(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-function adhocSignMacApp(appPath, { run = execFileSync, exists = fs.existsSync } = {}) {
+// Bundle layouts codesign must seal explicitly once `--deep` is gone. Electron
+// ships .app helpers and .frameworks; the rest keeps future layouts covered.
+const MAC_SIGNABLE_BUNDLE_SUFFIXES = [".app", ".framework", ".xpc", ".appex", ".bundle"];
+
+// Mach-O magic numbers as read big-endian, covering thin and fat binaries in
+// either byte order.
+const MACHO_MAGIC_NUMBERS = new Set([
+  0xfeedface, 0xfeedfacf, 0xcafebabe, 0xcafebabf, 0xcefaedfe, 0xcffaedfe, 0xbebafeca, 0xbfbafeca,
+]);
+
+function isMachOFile(filePath) {
+  let fd = null;
+  try {
+    fd = fs.openSync(filePath, "r");
+    const header = Buffer.alloc(4);
+    if (fs.readSync(fd, header, 0, 4, 0) !== 4) {
+      return false;
+    }
+    return MACHO_MAGIC_NUMBERS.has(header.readUInt32BE(0));
+  } catch {
+    return false;
+  } finally {
+    if (fd !== null) {
+      try {
+        fs.closeSync(fd);
+      } catch {}
+    }
+  }
+}
+
+function collectMacAdhocSignTargets(appPath) {
+  const files = [];
+  const bundles = [];
+  const pending = [appPath];
+  while (pending.length > 0) {
+    const dir = pending.pop();
+    let entries = [];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      // Never chase symlinks: versioned frameworks expose the same binary
+      // through Versions/Current aliases, and codesign resolves them itself.
+      if (entry.isSymbolicLink()) {
+        continue;
+      }
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (MAC_SIGNABLE_BUNDLE_SUFFIXES.some((suffix) => entry.name.endsWith(suffix))) {
+          bundles.push(fullPath);
+        }
+        pending.push(fullPath);
+      } else if (entry.isFile() && isMachOFile(fullPath)) {
+        files.push(fullPath);
+      }
+    }
+  }
+  // Innermost first so each bundle seals already-signed code.
+  const byDepthDescending = (a, b) => b.split(path.sep).length - a.split(path.sep).length;
+  files.sort(byDepthDescending);
+  bundles.sort(byDepthDescending);
+  return { files, bundles };
+}
+
+function entitlementsForAdhocBundle(
+  bundlePath,
+  { frameworksDir, inheritEntitlements, pluginEntitlements },
+) {
+  if (path.dirname(bundlePath) !== frameworksDir || !bundlePath.endsWith(".app")) {
+    return null;
+  }
+  if (path.basename(bundlePath, ".app") === `${EXECUTABLE_NAME} Helper (Plugin)`) {
+    return pluginEntitlements;
+  }
+  return inheritEntitlements;
+}
+
+function defaultCaptureSignature(command, args) {
+  const result = spawnSync(command, args, { encoding: "utf8" });
+  const output = [result.stdout, result.stderr, result.error?.message]
+    .filter((part) => typeof part === "string" && part.length > 0)
+    .join("\n");
+  return { status: result.status ?? 1, output };
+}
+
+function verifyMacAdhocSignatures(files, { capture = defaultCaptureSignature } = {}) {
+  for (const file of files) {
+    const { status, output } = capture("codesign", ["--display", "--verbose=4", file]);
+    if (status !== 0 || !output.includes("Signature=adhoc")) {
+      throw new Error(
+        `Ad-hoc signing verification failed for ${file} (code ${status}): expected Signature=adhoc.\n` +
+          `A nested binary keeps a foreign Team ID, and dyld aborts the launch with "different Team IDs".\n` +
+          `Output:\n${output || "<empty>"}`,
+      );
+    }
+  }
+}
+
+function adhocSignMacApp(appPath, { run = execFileSync, capture = defaultCaptureSignature } = {}) {
   const mainEntitlements = path.join(BUILD_DIR, "entitlements.mac.plist");
   const inheritEntitlements = path.join(BUILD_DIR, "entitlements.mac.inherit.plist");
   const pluginEntitlements = path.join(BUILD_DIR, "entitlements.mac.plugin.plist");
-
-  // Ad-hoc sign nested frameworks, dylibs, and native addons first, then re-sign
-  // each helper and the main bundle with its exact entitlements.
-  run("codesign", ["--force", "--deep", "--sign", "-", "--options", "runtime", appPath], {
-    stdio: "inherit",
-  });
-
   const frameworksDir = path.join(appPath, "Contents", "Frameworks");
-  const helperSpecs = [
-    { name: `${EXECUTABLE_NAME} Helper.app`, entitlements: inheritEntitlements },
-    { name: `${EXECUTABLE_NAME} Helper (GPU).app`, entitlements: inheritEntitlements },
-    { name: `${EXECUTABLE_NAME} Helper (Renderer).app`, entitlements: inheritEntitlements },
-    { name: `${EXECUTABLE_NAME} Helper (Plugin).app`, entitlements: pluginEntitlements },
-  ];
 
-  for (const { name, entitlements } of helperSpecs) {
-    const helperPath = path.join(frameworksDir, name);
-    if (!exists(helperPath)) continue;
-    run(
-      "codesign",
-      [
-        "--force",
-        "--sign",
-        "-",
-        "--options",
-        "runtime",
-        "--entitlements",
-        entitlements,
-        helperPath,
-      ],
-      { stdio: "inherit" },
-    );
+  // Never `codesign --deep`: it silently skips nested frameworks, leaving them
+  // on Electron's Team ID while the main binary goes ad-hoc, and dyld then
+  // aborts the launch. Sign every binary and bundle explicitly, innermost first.
+  const { files, bundles } = collectMacAdhocSignTargets(appPath);
+
+  for (const file of files) {
+    run("codesign", ["--force", "--sign", "-", "--options", "runtime", file], {
+      stdio: "inherit",
+    });
+  }
+
+  for (const bundle of bundles) {
+    const args = ["--force", "--sign", "-", "--options", "runtime"];
+    const entitlements = entitlementsForAdhocBundle(bundle, {
+      frameworksDir,
+      inheritEntitlements,
+      pluginEntitlements,
+    });
+    if (entitlements !== null) {
+      args.push("--entitlements", entitlements);
+    }
+    args.push(bundle);
+    run("codesign", args, { stdio: "inherit" });
   }
 
   run(
@@ -161,6 +254,8 @@ function adhocSignMacApp(appPath, { run = execFileSync, exists = fs.existsSync }
     ["--force", "--sign", "-", "--options", "runtime", "--entitlements", mainEntitlements, appPath],
     { stdio: "inherit" },
   );
+
+  verifyMacAdhocSignatures(files, { capture });
 }
 
 exports.default = async function afterPack(context) {

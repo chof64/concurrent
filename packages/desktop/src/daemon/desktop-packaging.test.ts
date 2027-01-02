@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
@@ -8,11 +8,12 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, posix } from "node:path";
+import { dirname, join, posix, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -671,34 +672,154 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
   }
 });
 
-it("ad-hoc signs macOS bundles with Hardened Runtime and per-helper entitlements", () => {
-  const { adhocSignMacApp } = requireFromTest(join(packageRoot, "scripts", "after-pack.js")) as {
-    adhocSignMacApp: (
-      appPath: string,
-      deps?: {
-        run?: (command: string, args: string[], options?: unknown) => void;
-        exists?: (target: string) => boolean;
-      },
-    ) => void;
-  };
-
-  const calls: Array<{ command: string; args: string[] }> = [];
-  const appPath = "/tmp/Concurrent.app";
-  adhocSignMacApp(appPath, {
-    exists: () => true,
-    run: (command, args) => {
-      calls.push({ command, args });
+interface AfterPackScript {
+  adhocSignMacApp: (
+    appPath: string,
+    deps?: {
+      run?: (command: string, args: string[], options?: unknown) => void;
+      capture?: (command: string, args: string[]) => { status: number | null; output: string };
     },
-  });
+  ) => void;
+}
 
-  expect(calls).toHaveLength(6);
-  expect(calls[0]).toEqual({
-    command: "codesign",
-    args: ["--force", "--deep", "--sign", "-", "--options", "runtime", appPath],
-  });
-  expect(calls[4]).toEqual({
-    command: "codesign",
-    args: [
+function requireAfterPack(): AfterPackScript {
+  return requireFromTest(join(packageRoot, "scripts", "after-pack.js")) as AfterPackScript;
+}
+
+function writeMachOFile(filePath: string): void {
+  mkdirSync(dirname(filePath), { recursive: true });
+  // Little-endian 64-bit Mach-O magic (CF FA ED FE), as shipped in arm64 Mac binaries.
+  writeFileSync(filePath, Buffer.from([0xcf, 0xfa, 0xed, 0xfe, 0x00, 0x00, 0x00, 0x00]));
+  chmodSync(filePath, 0o755);
+}
+
+function createAdhocSignFixture(): {
+  root: string;
+  appPath: string;
+  machOFiles: string[];
+  plainFiles: string[];
+  frameworkBundle: string;
+  genericHelperBundle: string;
+  pluginHelperBundle: string;
+} {
+  const root = mkdtempSync(join(tmpdir(), "paseo-adhoc-sign-"));
+  const appPath = join(root, "Concurrent.app");
+  const frameworkBundle = join(appPath, "Contents", "Frameworks", "Electron Framework.framework");
+  const genericHelperBundle = join(appPath, "Contents", "Frameworks", "Concurrent Helper.app");
+  const pluginHelperBundle = join(
+    appPath,
+    "Contents",
+    "Frameworks",
+    "Concurrent Helper (Plugin).app",
+  );
+  const machOFiles = [
+    join(appPath, "Contents", "MacOS", "Concurrent"),
+    join(frameworkBundle, "Versions", "A", "Electron Framework"),
+    join(frameworkBundle, "Versions", "A", "Libraries", "libffmpeg.dylib"),
+    join(genericHelperBundle, "Contents", "MacOS", "Concurrent Helper"),
+    join(pluginHelperBundle, "Contents", "MacOS", "Concurrent Helper (Plugin)"),
+    join(
+      appPath,
+      "Contents",
+      "Resources",
+      "app.asar.unpacked",
+      "node_modules",
+      "node-pty",
+      "prebuilds",
+      "darwin-arm64",
+      "pty.node",
+    ),
+  ];
+  for (const file of machOFiles) {
+    writeMachOFile(file);
+  }
+  const plainFiles = [
+    join(appPath, "Contents", "Resources", "app.asar"),
+    join(appPath, "Contents", "Info.plist"),
+  ];
+  for (const file of plainFiles) {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, "not-code");
+  }
+  // Versioned-framework symlinks resolve inside codesign; signing must not chase them.
+  symlinkSync("A", join(frameworkBundle, "Versions", "Current"));
+  return {
+    root,
+    appPath,
+    machOFiles,
+    plainFiles,
+    frameworkBundle,
+    genericHelperBundle,
+    pluginHelperBundle,
+  };
+}
+
+it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
+  const { adhocSignMacApp } = requireAfterPack();
+  const {
+    root,
+    appPath,
+    machOFiles,
+    plainFiles,
+    frameworkBundle,
+    genericHelperBundle,
+    pluginHelperBundle,
+  } = createAdhocSignFixture();
+  try {
+    const calls: Array<{ command: string; args: string[] }> = [];
+    const inspections: string[] = [];
+    adhocSignMacApp(appPath, {
+      run: (command, args) => {
+        calls.push({ command, args });
+      },
+      capture: (command, args) => {
+        expect(command).toBe("codesign");
+        inspections.push(args[args.length - 1]!);
+        return { status: 0, output: "Executable=/fake\nSignature=adhoc\n" };
+      },
+    });
+
+    // Regression guard: `codesign --deep` silently leaves nested frameworks on a
+    // foreign Team ID, and dyld aborts the launch with "different Team IDs".
+    for (const call of calls) {
+      expect(call.args).not.toContain("--deep");
+    }
+
+    for (const file of machOFiles) {
+      const matches = calls.filter(
+        (call) => call.command === "codesign" && call.args[call.args.length - 1] === file,
+      );
+      expect(matches).toEqual([
+        { command: "codesign", args: ["--force", "--sign", "-", "--options", "runtime", file] },
+      ]);
+    }
+    for (const file of plainFiles) {
+      expect(calls.map((call) => call.args[call.args.length - 1])).not.toContain(file);
+    }
+
+    const bundleCall = (bundle: string) =>
+      calls.find(
+        (call) => call.command === "codesign" && call.args[call.args.length - 1] === bundle,
+      );
+    expect(bundleCall(frameworkBundle)?.args).toEqual([
+      "--force",
+      "--sign",
+      "-",
+      "--options",
+      "runtime",
+      frameworkBundle,
+    ]);
+    expect(bundleCall(genericHelperBundle)?.args).toEqual([
+      "--force",
+      "--sign",
+      "-",
+      "--options",
+      "runtime",
+      "--entitlements",
+      join(packageRoot, "build", "entitlements.mac.inherit.plist"),
+      genericHelperBundle,
+    ]);
+    expect(bundleCall(pluginHelperBundle)?.args).toEqual([
       "--force",
       "--sign",
       "-",
@@ -706,20 +827,72 @@ it("ad-hoc signs macOS bundles with Hardened Runtime and per-helper entitlements
       "runtime",
       "--entitlements",
       join(packageRoot, "build", "entitlements.mac.plugin.plist"),
-      join(appPath, "Contents", "Frameworks", "Concurrent Helper (Plugin).app"),
-    ],
-  });
-  expect(calls[5]).toEqual({
-    command: "codesign",
-    args: [
-      "--force",
-      "--sign",
-      "-",
-      "--options",
-      "runtime",
-      "--entitlements",
-      join(packageRoot, "build", "entitlements.mac.plist"),
-      appPath,
-    ],
-  });
+      pluginHelperBundle,
+    ]);
+
+    const lastCall = calls[calls.length - 1]!;
+    expect(lastCall).toEqual({
+      command: "codesign",
+      args: [
+        "--force",
+        "--sign",
+        "-",
+        "--options",
+        "runtime",
+        "--entitlements",
+        join(packageRoot, "build", "entitlements.mac.plist"),
+        appPath,
+      ],
+    });
+
+    // Innermost first: every binary precedes its containing bundle, and every
+    // bundle precedes the main app seal.
+    const callIndex = new Map(calls.map((call, index) => [call.args[call.args.length - 1], index]));
+    const nestedBundles = [frameworkBundle, genericHelperBundle, pluginHelperBundle];
+    for (const file of machOFiles) {
+      expect(callIndex.get(file)!).toBeLessThan(callIndex.get(appPath)!);
+      const container = nestedBundles.find((bundle) => file.startsWith(`${bundle}${sep}`));
+      if (container) {
+        expect(callIndex.get(file)!).toBeLessThan(callIndex.get(container)!);
+      }
+    }
+
+    // Post-sign verification inspects every signed binary for a foreign Team ID.
+    expect([...inspections].sort()).toEqual([...machOFiles].sort());
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("fails the ad-hoc build when a nested binary keeps a foreign Team ID", () => {
+  const { adhocSignMacApp } = requireAfterPack();
+  const { root, appPath } = createAdhocSignFixture();
+  try {
+    expect(() =>
+      adhocSignMacApp(appPath, {
+        run: () => {},
+        capture: () => ({
+          status: 0,
+          output: "Authority=Developer ID Application: Someone Else\nTeamIdentifier=FOREIGNTEAM\n",
+        }),
+      }),
+    ).toThrow(/different Team IDs/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("fails the ad-hoc build when a nested binary is left unsigned", () => {
+  const { adhocSignMacApp } = requireAfterPack();
+  const { root, appPath } = createAdhocSignFixture();
+  try {
+    expect(() =>
+      adhocSignMacApp(appPath, {
+        run: () => {},
+        capture: () => ({ status: 1, output: "code object is not signed at all" }),
+      }),
+    ).toThrow(/not signed/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
