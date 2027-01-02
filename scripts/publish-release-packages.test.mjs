@@ -788,12 +788,8 @@ test("publishes staged @chof64/concurrent-* directories in manifest order when f
       JSON.stringify({
         version: "0.24.0",
         packages: [
-          {
-            name: "@chof64/concurrent-highlight",
-            internal: "@chof64/concurrent-highlight",
-            dir: "highlight",
-          },
-          { name: "@chof64/concurrent-cli", internal: "@chof64/concurrent-cli", dir: "cli" },
+          { name: "@chof64/concurrent-highlight", dir: "highlight" },
+          { name: "@chof64/concurrent-cli", dir: "cli" },
         ],
       }),
     );

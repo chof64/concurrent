@@ -74,16 +74,11 @@ function globalNodeModulesPath(globalRootPath: string): string {
     : path.join(normalized, "node_modules");
 }
 
-const SERVER_PACKAGE_NAMES = new Set(["@chof64/concurrent-server"]);
-
 function resolveCurrentServerPackageRoot(): string | null {
-  return resolvePackageRootFrom(fileURLToPath(import.meta.url), SERVER_PACKAGE_NAMES);
+  return resolvePackageRootFrom(fileURLToPath(import.meta.url), "@chof64/concurrent-server");
 }
 
-function resolvePackageRootFrom(
-  startPath: string,
-  packageNames: ReadonlySet<string>,
-): string | null {
+function resolvePackageRootFrom(startPath: string, packageName: string): string | null {
   let currentDir = path.dirname(startPath);
 
   while (true) {
@@ -93,7 +88,7 @@ function resolvePackageRootFrom(
         const packageJson = PackageJsonSchema.parse(
           JSON.parse(readFileSync(packageJsonPath, "utf8")),
         );
-        if (packageJson.name && packageNames.has(packageJson.name)) {
+        if (packageJson.name === packageName) {
           return currentDir;
         }
       } catch {

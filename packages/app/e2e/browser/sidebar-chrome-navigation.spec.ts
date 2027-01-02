@@ -103,7 +103,7 @@ import { waitForSidebarHydration } from "../support/helpers/workspace-ui";
 const DISCORD_DESTINATION =
   /^https:\/\/(?:discord\.gg\/jz8T2uahpH|discord\.com\/invite\/jz8T2uahpH)(?:[/?#]|$)/;
 const GITHUB_ISSUE_DESTINATION =
-  /^https:\/\/github\.com\/(?:getpaseo\/paseo\/issues\/new\?template=bug-report\.yml&paseo-version=\d+\.\d+\.\d+|login\?return_to=https%3A%2F%2Fgithub\.com%2Fgetpaseo%2Fpaseo%2Fissues%2Fnew%3Ftemplate%3Dbug-report\.yml%26paseo-version%3D\d+\.\d+\.\d+)/;
+  /^https:\/\/github\.com\/(?:chof64\/concurrent\/issues\/new\?template=bug-report\.yml&concurrent-version=\d+\.\d+\.\d+|login\?return_to=https%3A%2F%2Fgithub\.com%2Fchof64%2Fconcurrent%2Fissues%2Fnew%3Ftemplate%3Dbug-report\.yml%26concurrent-version%3D\d+\.\d+\.\d+)/;
 const CHANGELOG_DESTINATION = /^https:\/\/github\.com\/chof64\/concurrent(?:[/?#]|$)/;
 const APP_VERSION = /^Concurrent\s*v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 

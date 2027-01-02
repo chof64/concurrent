@@ -274,7 +274,7 @@ function loadPublishTargets(fromDir) {
   if (!fromDir) {
     return {
       version: null,
-      targets: PUBLISH_WORKSPACES.map((name) => ({ name, internal: name, dir: null })),
+      targets: PUBLISH_WORKSPACES.map((name) => ({ name, dir: null })),
     };
   }
   const resolvedDir = path.resolve(fromDir);
@@ -283,7 +283,6 @@ function loadPublishTargets(fromDir) {
     version: manifest.version,
     targets: manifest.packages.map((entry) => ({
       name: entry.name,
-      internal: entry.internal,
       dir: path.join(resolvedDir, entry.dir),
     })),
   };
@@ -363,7 +362,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps, targets) {
   const selected =
     options.package === "all"
       ? targets
-      : targets.filter((target) => target.internal === options.package);
+      : targets.filter((target) => target.name === options.package);
   for (const target of selected) {
     await publishOnePackage(
       target.dir ? target : target.name,

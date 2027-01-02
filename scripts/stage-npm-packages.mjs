@@ -9,8 +9,6 @@ import { isMainModule } from "./is-main-module.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-export const PUBLISH_SCOPE_PREFIX = "@chof64/concurrent-";
-
 export const STAGED_PACKAGES = [
   {
     slug: "highlight",
@@ -199,7 +197,6 @@ export function stageNpmPackages({
 
     manifestEntries.push({
       name: pkg.name,
-      internal: pkg.name,
       dir: pkg.slug,
       version: resolvedVersion,
     });
