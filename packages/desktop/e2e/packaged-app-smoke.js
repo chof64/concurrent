@@ -361,15 +361,28 @@ const DARWIN_HARDENED_RUNTIME_FLAG_PATTERN = /flags=0x[0-9a-f]+\([^)]*\bruntime\
 const DARWIN_LIBRARY_VALIDATION_ERROR_PATTERN =
   /not valid for use in process|different Team IDs|mapping process and mapped file|library validation|code signature/i;
 
-function assertDarwinHardenedRuntimeFlag(bundlePath, label, runSync) {
+function assertDarwinHardenedRuntimeFlag(
+  bundlePath,
+  label,
+  runSync,
+  { expectRuntime = true } = {},
+) {
   const result = runSyncChecked(runSync, "codesign", ["-d", "-v", bundlePath], {
     encoding: "utf8",
     timeout: 15_000,
   });
   const output = `${result.stderr ?? ""}\n${result.stdout ?? ""}`.trim();
-  if (result.status !== 0 || !DARWIN_HARDENED_RUNTIME_FLAG_PATTERN.test(output)) {
+  const hasRuntimeFlag = DARWIN_HARDENED_RUNTIME_FLAG_PATTERN.test(output);
+  if (result.status !== 0 || (expectRuntime && !hasRuntimeFlag)) {
     throw new Error(
       `Expected Hardened Runtime flag on ${label} (${bundlePath}), got code ${result.status}.\nOutput:\n${
+        output || "<empty>"
+      }`,
+    );
+  }
+  if (!expectRuntime && hasRuntimeFlag) {
+    throw new Error(
+      `Unexpected Hardened Runtime flag on ad-hoc ${label} (${bundlePath}): ad-hoc signatures have no Team ID, so Hardened Runtime triggers Library Validation ("different Team IDs") crashes on SIP-enabled Macs.\nOutput:\n${
         output || "<empty>"
       }`,
     );
@@ -389,7 +402,7 @@ function readDarwinSipStatus(runSync) {
   return { enabled: !disabled, raw: raw || `<exit ${result.status}>` };
 }
 
-function assertDarwinBundleEntitlements(appPath, { runSync, log }) {
+function assertDarwinBundleEntitlements(appPath, { runSync, log, allowUnsigned = false }) {
   const expectedBundles = [
     {
       label: `${EXECUTABLE_NAME}.app`,
@@ -423,7 +436,9 @@ function assertDarwinBundleEntitlements(appPath, { runSync, log }) {
   ];
 
   for (const { label, bundlePath, expectedKeys } of expectedBundles) {
-    assertDarwinHardenedRuntimeFlag(bundlePath, label, runSync);
+    assertDarwinHardenedRuntimeFlag(bundlePath, label, runSync, {
+      expectRuntime: !allowUnsigned,
+    });
     const actualKeys = readDarwinBundleEntitlements(bundlePath, runSync);
     log(`Packaged desktop smoke: entitlements for ${label}: ${actualKeys.join(", ") || "<none>"}`);
     assert.deepEqual(
@@ -469,11 +484,14 @@ function assertGenericHelperLibraryValidationResult({
   }
 
   if (genericLoad.status === 0 && (!sip.enabled || allowUnsigned)) {
-    const reason = !sip.enabled
-      ? `host SIP is disabled (${sip.raw})`
-      : "the app bundle is ad-hoc signed";
+    const reason = allowUnsigned
+      ? "the app bundle is ad-hoc signed without Hardened Runtime"
+      : `host SIP is disabled (${sip.raw})`;
+    const verified = allowUnsigned
+      ? "ad-hoc code-signing flags and entitlements were verified via codesign"
+      : "Hardened Runtime flag and entitlements were verified via codesign";
     log(
-      `Packaged desktop smoke: generic Helper loaded ad-hoc-signed pty.node because ${reason}; Hardened Runtime flag and entitlements were verified via codesign`,
+      `Packaged desktop smoke: generic Helper loaded ad-hoc-signed pty.node because ${reason}; ${verified}`,
     );
     return;
   }
@@ -568,7 +586,7 @@ function assertDarwinSigningAndLibraryValidation(appPath, deps = {}) {
   const log = deps.log ?? console.log;
   const allowUnsigned =
     deps.allowUnsigned ?? process.env.CONCURRENT_DESKTOP_SMOKE_ALLOW_UNSIGNED === "1";
-  assertDarwinBundleEntitlements(appPath, { runSync, log });
+  assertDarwinBundleEntitlements(appPath, { runSync, log, allowUnsigned });
   assertDarwinAdhocAddonLibraryValidation(appPath, {
     runSync,
     arch: deps.arch ?? process.arch,

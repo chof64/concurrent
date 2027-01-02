@@ -208,6 +208,8 @@ function defaultCaptureSignature(command, args) {
   return { status: result.status ?? 1, output };
 }
 
+const MAC_HARDENED_RUNTIME_FLAG_PATTERN = /flags=0x[0-9a-f]+\([^)]*\bruntime\b[^)]*\)/i;
+
 function verifyMacAdhocSignatures(files, { capture = defaultCaptureSignature } = {}) {
   for (const file of files) {
     const { status, output } = capture("codesign", ["--display", "--verbose=4", file]);
@@ -215,6 +217,13 @@ function verifyMacAdhocSignatures(files, { capture = defaultCaptureSignature } =
       throw new Error(
         `Ad-hoc signing verification failed for ${file} (code ${status}): expected Signature=adhoc.\n` +
           `A nested binary keeps a foreign Team ID, and dyld aborts the launch with "different Team IDs".\n` +
+          `Output:\n${output || "<empty>"}`,
+      );
+    }
+    if (MAC_HARDENED_RUNTIME_FLAG_PATTERN.test(output)) {
+      throw new Error(
+        `Ad-hoc signing verification failed for ${file}: unexpected Hardened Runtime flag.\n` +
+          `Ad-hoc signatures have no Team ID, so --options runtime enables Library Validation and dyld aborts the launch with "different Team IDs" on SIP-enabled Macs.\n` +
           `Output:\n${output || "<empty>"}`,
       );
     }
@@ -229,17 +238,21 @@ function adhocSignMacApp(appPath, { run = execFileSync, capture = defaultCapture
 
   // Never `codesign --deep`: it silently skips nested frameworks, leaving them
   // on Electron's Team ID while the main binary goes ad-hoc, and dyld then
-  // aborts the launch. Sign every binary and bundle explicitly, innermost first.
+  // aborts the launch. Never `--options runtime` on ad-hoc builds either:
+  // Hardened Runtime enables Library Validation, which requires a matching
+  // non-empty Team ID, so SIP-enabled Macs abort when loading Electron
+  // Framework with "different Team IDs". Sign every binary and bundle
+  // explicitly, innermost first, without Hardened Runtime.
   const { files, bundles } = collectMacAdhocSignTargets(appPath);
 
   for (const file of files) {
-    run("codesign", ["--force", "--sign", "-", "--options", "runtime", file], {
+    run("codesign", ["--force", "--sign", "-", file], {
       stdio: "inherit",
     });
   }
 
   for (const bundle of bundles) {
-    const args = ["--force", "--sign", "-", "--options", "runtime"];
+    const args = ["--force", "--sign", "-"];
     const entitlements = entitlementsForAdhocBundle(bundle, {
       frameworksDir,
       inheritEntitlements,
@@ -252,11 +265,9 @@ function adhocSignMacApp(appPath, { run = execFileSync, capture = defaultCapture
     run("codesign", args, { stdio: "inherit" });
   }
 
-  run(
-    "codesign",
-    ["--force", "--sign", "-", "--options", "runtime", "--entitlements", mainEntitlements, appPath],
-    { stdio: "inherit" },
-  );
+  run("codesign", ["--force", "--sign", "-", "--entitlements", mainEntitlements, appPath], {
+    stdio: "inherit",
+  });
 
   verifyMacAdhocSignatures(files, { capture });
 }

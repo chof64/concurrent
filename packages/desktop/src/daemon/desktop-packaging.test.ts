@@ -454,6 +454,7 @@ describe("desktop packaging", () => {
         genericHelperResult?: { status: number; stdout: string; stderr: string };
         sipEnabled?: boolean;
         missingRuntimeFlagFor?: string;
+        defaultCodeSignFlags?: string;
         entitlementsOverride?: Map<string, string>;
       }) => {
         const map = overrides?.entitlementsOverride ?? entitlementsByPath;
@@ -471,7 +472,7 @@ describe("desktop packaging", () => {
               const flags =
                 overrides?.missingRuntimeFlagFor === args[2]
                   ? "flags=0x0(none)"
-                  : "flags=0x10000(runtime)";
+                  : (overrides?.defaultCodeSignFlags ?? "flags=0x10000(runtime)");
               return { status: 0, stdout: "", stderr: `CodeDirectory v=20500 size=100 ${flags}\n` };
             }
             if (args[0] === "-d" && args[1] === "--entitlements") {
@@ -536,8 +537,8 @@ describe("desktop packaging", () => {
       });
       expect(sipDisabledLogs.some((line) => line.includes("host SIP is disabled"))).toBe(true);
 
-      // When allowUnsigned is enabled (ad-hoc signed builds), the smoke still verifies Hardened
-      // Runtime flags, per-bundle entitlements, and Helper (Plugin) dlopen even with SIP enabled.
+      // When allowUnsigned is enabled (ad-hoc signed builds), Hardened Runtime must be absent
+      // so SIP-enabled Macs do not abort on Library Validation ("different Team IDs").
       const unsignedLogs: string[] = [];
       smoke.assertDarwinSigningAndLibraryValidation(appPath, {
         platform: "darwin",
@@ -547,9 +548,25 @@ describe("desktop packaging", () => {
         spawnSync: createFakeSpawn({
           genericHelperResult: addonLoadedResult,
           sipEnabled: true,
+          defaultCodeSignFlags: "flags=0x2(adhoc)",
         }),
       });
       expect(unsignedLogs.some((line) => line.includes("app bundle is ad-hoc signed"))).toBe(true);
+
+      // Ad-hoc bundles carrying Hardened Runtime must fail smoke even on SIP-disabled CI runners.
+      expect(() =>
+        smoke.assertDarwinSigningAndLibraryValidation(appPath, {
+          platform: "darwin",
+          arch: "arm64",
+          allowUnsigned: true,
+          log: () => {},
+          spawnSync: createFakeSpawn({
+            genericHelperResult: addonLoadedResult,
+            sipEnabled: false,
+            defaultCodeSignFlags: "flags=0x10002(adhoc,runtime)",
+          }),
+        }),
+      ).toThrow(/Unexpected Hardened Runtime flag on ad-hoc Concurrent\.app/);
 
       // Even when SIP is disabled, an unrelated non-zero generic Helper failure must still fail smoke.
       expect(() =>
@@ -754,7 +771,7 @@ function createAdhocSignFixture(): {
   };
 }
 
-it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
+it("ad-hoc signs every nested macOS binary bottom-up without --deep or Hardened Runtime", () => {
   const { adhocSignMacApp } = requireAfterPack();
   const {
     root,
@@ -775,23 +792,29 @@ it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
       capture: (command, args) => {
         expect(command).toBe("codesign");
         inspections.push(args[args.length - 1]!);
-        return { status: 0, output: "Executable=/fake\nSignature=adhoc\n" };
+        return {
+          status: 0,
+          output:
+            "Executable=/fake\nCodeDirectory v=20400 size=100 flags=0x2(adhoc)\nSignature=adhoc\n",
+        };
       },
     });
 
-    // Regression guard: `codesign --deep` silently leaves nested frameworks on a
-    // foreign Team ID, and dyld aborts the launch with "different Team IDs".
+    // Regression guards:
+    // - `codesign --deep` silently leaves nested frameworks on a foreign Team ID.
+    // - `--options runtime` on an ad-hoc signature enables Library Validation without a Team ID,
+    //   causing SIP-enabled Macs to abort at launch with "different Team IDs".
     for (const call of calls) {
       expect(call.args).not.toContain("--deep");
+      expect(call.args).not.toContain("--options");
+      expect(call.args).not.toContain("runtime");
     }
 
     for (const file of machOFiles) {
       const matches = calls.filter(
         (call) => call.command === "codesign" && call.args[call.args.length - 1] === file,
       );
-      expect(matches).toEqual([
-        { command: "codesign", args: ["--force", "--sign", "-", "--options", "runtime", file] },
-      ]);
+      expect(matches).toEqual([{ command: "codesign", args: ["--force", "--sign", "-", file] }]);
     }
     for (const file of plainFiles) {
       expect(calls.map((call) => call.args[call.args.length - 1])).not.toContain(file);
@@ -801,20 +824,11 @@ it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
       calls.find(
         (call) => call.command === "codesign" && call.args[call.args.length - 1] === bundle,
       );
-    expect(bundleCall(frameworkBundle)?.args).toEqual([
-      "--force",
-      "--sign",
-      "-",
-      "--options",
-      "runtime",
-      frameworkBundle,
-    ]);
+    expect(bundleCall(frameworkBundle)?.args).toEqual(["--force", "--sign", "-", frameworkBundle]);
     expect(bundleCall(genericHelperBundle)?.args).toEqual([
       "--force",
       "--sign",
       "-",
-      "--options",
-      "runtime",
       "--entitlements",
       join(packageRoot, "build", "entitlements.mac.inherit.plist"),
       genericHelperBundle,
@@ -823,8 +837,6 @@ it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
       "--force",
       "--sign",
       "-",
-      "--options",
-      "runtime",
       "--entitlements",
       join(packageRoot, "build", "entitlements.mac.plugin.plist"),
       pluginHelperBundle,
@@ -837,8 +849,6 @@ it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
         "--force",
         "--sign",
         "-",
-        "--options",
-        "runtime",
         "--entitlements",
         join(packageRoot, "build", "entitlements.mac.plist"),
         appPath,
@@ -857,8 +867,27 @@ it("ad-hoc signs every nested macOS binary bottom-up without --deep", () => {
       }
     }
 
-    // Post-sign verification inspects every signed binary for a foreign Team ID.
+    // Post-sign verification inspects every signed binary for a foreign Team ID or runtime flag.
     expect([...inspections].sort()).toEqual([...machOFiles].sort());
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("fails the ad-hoc build when a signed binary carries the Hardened Runtime flag", () => {
+  const { adhocSignMacApp } = requireAfterPack();
+  const { root, appPath } = createAdhocSignFixture();
+  try {
+    expect(() =>
+      adhocSignMacApp(appPath, {
+        run: () => {},
+        capture: () => ({
+          status: 0,
+          output:
+            "Executable=/fake\nCodeDirectory v=20500 size=100 flags=0x10002(adhoc,runtime)\nSignature=adhoc\n",
+        }),
+      }),
+    ).toThrow(/unexpected Hardened Runtime flag/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
