@@ -138,7 +138,7 @@ function shellQuoteCliArg(value) {
 function getTerminalHookSmokeCommand(marker) {
   if (process.platform === "win32") {
     const script = [
-      "paseo hooks codex Stop",
+      "concurrent hooks codex Stop",
       "if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
       `Write-Output '${marker}'`,
     ].join("; ");
@@ -146,7 +146,7 @@ function getTerminalHookSmokeCommand(marker) {
     return `powershell.exe -NoProfile -NonInteractive -EncodedCommand ${encodedScript}`;
   }
 
-  return `paseo hooks codex Stop && echo ${marker}`;
+  return `concurrent hooks codex Stop && echo ${marker}`;
 }
 
 function getShellCommand(script) {
