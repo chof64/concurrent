@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import pino from "pino";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { createDaemonTestContext } from "../test-utils/daemon-test-context.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createMessageCollector } from "../test-utils/message-collector.js";

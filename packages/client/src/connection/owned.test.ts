@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { OwnedSubscriptions } from "./owned.js";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 interface Snapshot {
   subscriptionId: string;

@@ -1,4 +1,5 @@
-import type { AgentAttentionReason } from "@getpaseo/protocol/agent-attention-notification";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAttentionReason } from "@chof64/concurrent-protocol/agent-attention-notification";
 
 export const PRESENCE_THRESHOLD_MS = 180_000;
 

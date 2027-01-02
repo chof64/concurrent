@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Undo2 from "lucide-react-native/icons/undo-2";
-import type { AgentCapabilityFlags } from "@getpaseo/protocol/agent-types";
+import type { AgentCapabilityFlags } from "@chof64/concurrent-protocol/agent-types";
 import type { CommandCenterContribution } from "@/command-center/contributions";
 import { getCommandCenterIcon } from "@/command-center/icon";
 import { useCommandCenterActions } from "@/command-center/provider";

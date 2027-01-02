@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, vi } from "vitest";
-import type { ExternalProtocolStorage } from "@getpaseo/protocol/external-protocol-policy";
+import type { ExternalProtocolStorage } from "@chof64/concurrent-protocol/external-protocol-policy";
 import { createMobileExternalProtocolRuntime } from "./internal/mobile-policy";
 
 function createFakeStorage(initial: string[] = []): ExternalProtocolStorage & { data: string[] } {

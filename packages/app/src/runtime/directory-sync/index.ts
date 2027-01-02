@@ -1,10 +1,14 @@
-import type { OwnedSubscription } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { OwnedSubscription } from "@chof64/concurrent-client";
 import type {
   DaemonClient,
   FetchAgentsEntry,
   FetchAgentsOptions,
-} from "@getpaseo/client/internal/daemon-client";
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  AgentSnapshotPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import {
   fetchAgentTimelineOnce,
   type TimelineReadOptions,

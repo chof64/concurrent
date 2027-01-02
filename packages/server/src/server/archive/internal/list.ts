@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { matchArchivedWorkspace } from "@getpaseo/protocol/search/archived-workspace-match";
+import { matchArchivedWorkspace } from "@chof64/concurrent-protocol/search/archived-workspace-match";
 import type { ArchivedWorkspacePayload, WorkspaceArchiveListRequest } from "../../messages.js";
 import type { AgentStorage } from "../../agent/agent-storage.js";
 import {

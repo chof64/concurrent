@@ -1,4 +1,5 @@
-import type { ProviderEvent, ProviderPrompt } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderEvent, ProviderPrompt } from "@chof64/concurrent-plugin/server/provider";
 import type { TurnStartParams } from "./msp.js";
 import { MspConnection } from "./connection.js";
 import { ackSchema, skillsSchema } from "./wire.js";

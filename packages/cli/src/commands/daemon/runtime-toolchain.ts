@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { platform } from "node:os";
-import { execCommand } from "@getpaseo/server/process";
+import { execCommand } from "@chof64/concurrent-server/process";
 
 export interface NodePathFromPidResult {
   nodePath: string | null;

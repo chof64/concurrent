@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import appPackage from "../../../package.json";
 import { describe, expect, it, vi } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { pluginExecutionApprovals } from "../execution-approval";
 import { pluginRegistry } from "../registry";
 import { panelTargetSupportsHost, resolvePluginPanelOpenLocation } from "./locations";

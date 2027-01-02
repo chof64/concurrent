@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import { createHash, randomUUID } from "node:crypto";
 import type {
   AgentSnapshotPayload,
   CreationSnapshot,
   WorkspaceDescriptorPayload,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonDatabase } from "../database/index.js";
 import type { LegacyAgentCreation } from "../message-receipts/index.js";
 import { ReceiptLifecycle } from "../receipt-lifecycle.js";

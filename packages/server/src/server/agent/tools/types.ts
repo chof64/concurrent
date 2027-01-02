@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { z } from "zod";
-import type { BuiltInToolGroup, DaemonPermission } from "@getpaseo/protocol/messages";
-import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
+import type { BuiltInToolGroup, DaemonPermission } from "@chof64/concurrent-protocol/messages";
+import type { ProviderPaseoToolsPolicy } from "@chof64/concurrent-protocol/provider-config";
 
 export type PaseoToolGroup = BuiltInToolGroup | "voice" | "plugin";
 export type PaseoToolScope = "agent" | "top-level" | "both";

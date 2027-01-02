@@ -1,6 +1,7 @@
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
-import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
+import type { AgentPermissionRequest } from "@chof64/concurrent-protocol/agent-types";
+import { getParentAddressFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 import {
   TURN_LIVENESS_IDLE,
   type ActiveTurnIdentity,

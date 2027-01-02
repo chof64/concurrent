@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { expect, test, onTestFinished } from "vitest";
-import { MutableDaemonConfigSchema } from "@getpaseo/protocol/messages";
+import { MutableDaemonConfigSchema } from "@chof64/concurrent-protocol/messages";
 import { DaemonConfigStore } from "./daemon-config-store.js";
 import { loadPersistedConfig } from "./persisted-config.js";
 import {

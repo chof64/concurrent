@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   DaemonPermission,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 import { McpServerError, type PaseoMcpServer } from "./index.js";
 

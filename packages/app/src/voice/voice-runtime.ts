@@ -1,5 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Buffer } from "buffer";
-import type { AgentStreamEventPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type {
+  AgentStreamEventPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import { resolveVoiceUnavailableMessage } from "@/utils/server-info-capabilities";
 import type { DaemonServerInfo } from "@/stores/session-store";
 import type { AudioEngine } from "@/audio";

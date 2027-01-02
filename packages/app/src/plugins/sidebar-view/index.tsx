@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useTranslation } from "react-i18next";
 import { SidebarViewFrame } from "./frame";
-import type { PluginSidebarViewProps } from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import type { PluginSidebarViewProps } from "@chof64/concurrent-plugin/client";
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import { router } from "expo-router";
 import { useMemo, useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { Text, View } from "react-native";

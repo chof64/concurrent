@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TerminalExitInfo, ServerMessage, ClientMessage } from "./terminal.js";
 import type { TerminalReplayEvent, TerminalReplayOptions } from "./terminal-replay.js";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
 export interface WorkerTerminalState {
   createdAt?: string;
   rows: number;
@@ -10,7 +10,10 @@ export interface WorkerTerminalState {
   title?: string;
   defaultColors?: TerminalDefaultColors;
 }
-import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
+import type {
+  TerminalActivity,
+  TerminalActivityState,
+} from "@chof64/concurrent-protocol/terminal-activity";
 import type { CaptureTerminalLinesResult } from "./terminal-capture.js";
 
 export interface WorkerTerminalInfo {

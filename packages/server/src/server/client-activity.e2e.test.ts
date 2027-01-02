@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import pino from "pino";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { DEFAULT_NOTIFICATION_PREFERENCES } from "@getpaseo/protocol/notification-preferences";
+import { DEFAULT_NOTIFICATION_PREFERENCES } from "@chof64/concurrent-protocol/notification-preferences";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import { DaemonClient } from "./test-utils/daemon-client.js";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
 import type { AgentSnapshotPayload } from "./messages.js";
 import { createPushNotifications, type PushPayload } from "./push/index.js";
 import { RecordingPushNotifications } from "./test-utils/recording-push-notifications.js";

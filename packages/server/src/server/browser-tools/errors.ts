@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import {
   BrowserAutomationErrorCodeSchema,
@@ -7,7 +8,7 @@ import {
   BrowserAutomationTabInfoSchema,
   type BrowserAutomationErrorCode,
   type BrowserAutomationExecuteResponse,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 
 export const BrowserHostTargetSchema = z.object({
   browserHostId: z.string(),

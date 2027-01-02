@@ -1,4 +1,5 @@
-import type { FrameCodec } from "@getpaseo/protocol/frame-transport";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FrameCodec } from "@chof64/concurrent-protocol/frame-transport";
 import { createNativeDeflateRawCodec } from "../../modules/paseo-compression";
 
 let cached: readonly FrameCodec[] | null = null;

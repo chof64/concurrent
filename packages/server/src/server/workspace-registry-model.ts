@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomBytes } from "node:crypto";
 import { isRealpathInsideRoot } from "../utils/path.js";
 
 import type {
   ProjectCheckoutLitePayload,
   ProjectPlacementPayload,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { PersistedWorkspaceRecord } from "./workspace-registry.js";
 
 export type PersistedProjectKind = "git" | "non_git";

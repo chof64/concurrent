@@ -1,4 +1,5 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { UserComposerAttachment } from "@/attachments/types";
 import type { DraftAgentControlsProps } from "@/composer/agent-controls";
 import type { UseAgentFormStateResult } from "@/hooks/use-agent-form-state";

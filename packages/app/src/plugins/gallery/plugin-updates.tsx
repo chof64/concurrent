@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import type { TFunction } from "i18next";
 import { useCallback } from "react";
@@ -13,7 +14,7 @@ import {
   type PluginListing,
   type PluginListingDetail,
   type PluginRevision,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { SettingsCard } from "@/components/settings";
 import { createCardRowGeometry } from "@/components/ui/control-geometry";
 import { ExternalLink } from "@/components/ui/external-link";

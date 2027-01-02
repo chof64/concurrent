@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DictationStreamCancelMessageSchema,
   DictationStreamChunkMessageSchema,
   DictationStreamFinishMessageSchema,
   DictationStreamStartMessageSchema,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { expect } from "../fixtures";
 import type { DaemonWebSocketGate } from "./daemon-websocket-gate";
 

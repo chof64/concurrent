@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { PluginFilePanelProps } from "@getpaseo/plugin/client";
+import type { PluginFilePanelProps } from "@chof64/concurrent-plugin/client";
 import { useInstalledPlugins } from "@/plugins/registry";
 import { hostFilePanels, type FilePanel } from "./catalog";
 export type { FilePanel, PluginFilePanel } from "./catalog";

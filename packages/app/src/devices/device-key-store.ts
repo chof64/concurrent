@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { startupAsyncStorage } from "@/runtime/startup-storage";
 import {
   generateDeviceKeypair,
@@ -6,7 +7,7 @@ import {
   type DeviceKeypair,
   type DeviceKeyStore,
   type PerDaemonDeviceKeys,
-} from "@getpaseo/client";
+} from "@chof64/concurrent-client";
 import { z } from "zod";
 import { isPlaceholderServerId } from "@/types/host-connection";
 

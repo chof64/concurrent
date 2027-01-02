@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PluginClientBundle,
   PluginClientBundleStore,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 
 /** Each adapter is scoped to one host. Writes publish a complete file/record atomically. */
 export interface PluginBundleFiles {

@@ -1,4 +1,5 @@
-import { DaemonRpcError } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonRpcError } from "@chof64/concurrent-client";
 import { describe, expect, test } from "vitest";
 import {
   buildWorkspaceLabelPickerRows,

@@ -1,4 +1,5 @@
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import {
   applyRelaySettingsChange,
   assertRelayChangeUnlocked,
@@ -7,7 +8,7 @@ import {
   RelaySettingsError,
   type RelayLocks,
   type RelaySettingsChange,
-} from "@getpaseo/server/configuration";
+} from "@chof64/concurrent-server/configuration";
 import { connectToDaemon } from "../../utils/client.js";
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 

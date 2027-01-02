@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import { stripCwdPrefix } from "@getpaseo/protocol/path-utils";
+import { stripCwdPrefix } from "@chof64/concurrent-protocol/path-utils";
 
 const SHELL_WRAPPER_PREFIX_PATTERN = /^\/bin\/(?:zsh|bash|sh)\s+(?:-[a-zA-Z]+\s+)?/;
 const CD_AND_PATTERN = /^cd\s+(?:"[^"]+"|'[^']+'|\S+)\s+&&\s+/;

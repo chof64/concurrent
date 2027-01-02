@@ -1,4 +1,8 @@
-import { FRAME_CODEC_DEFLATE_RAW, type FrameCodec } from "@getpaseo/protocol/frame-transport";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  FRAME_CODEC_DEFLATE_RAW,
+  type FrameCodec,
+} from "@chof64/concurrent-protocol/frame-transport";
 import { requireOptionalNativeModule } from "expo-modules-core";
 
 interface PaseoCompressionNativeModule {

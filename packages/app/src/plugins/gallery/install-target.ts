@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   pluginReviewNoteCount,
   type PluginListing,
   type PluginListingDetail,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { pluginDisplayName } from "@/plugins/plugin-list";
 import { listingAuthor, listingSource, listingText, listingVersion } from "./listing";
 import type { PluginInstall } from "./operations";

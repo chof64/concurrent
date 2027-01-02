@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { z } from "zod";
-import type { SubscribeTerminalRequest } from "@getpaseo/protocol/messages";
+import type { SubscribeTerminalRequest } from "@chof64/concurrent-protocol/messages";
 import {
   TerminalStreamOpcode,
   type TerminalReplayMetadataSchema,
   encodeTerminalStreamFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type { TerminalReplaySink, TerminalReplayOptions } from "./terminal-replay.js";
 
 export const MAX_TERMINAL_OUTPUT_FRAME_BYTES = 256 * 1024;

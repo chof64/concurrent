@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
@@ -8,8 +9,8 @@ import {
   resolveSidebarGroupVisibility,
   type SidebarGroupVisibilityPolicy,
 } from "@/components/sidebar/sidebar-group-visibility";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRoot, type Root } from "react-dom/client";
 import React from "react";

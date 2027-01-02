@@ -1,5 +1,6 @@
-import type { PluginIconProps } from "@getpaseo/plugin";
-import type { SidebarRowProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginIconProps } from "@chof64/concurrent-plugin";
+import type { SidebarRowProps } from "@chof64/concurrent-plugin/client/ui";
 import {
   useCallback,
   useEffect,

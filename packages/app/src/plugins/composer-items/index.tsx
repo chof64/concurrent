@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo, useSyncExternalStore } from "react";
-import type { PluginHostProps } from "@getpaseo/plugin/client";
-import { PluginComposerProvider } from "@getpaseo/plugin/client/host";
+import type { PluginHostProps } from "@chof64/concurrent-plugin/client";
+import { PluginComposerProvider } from "@chof64/concurrent-plugin/client/host";
 import { withUnistyles } from "react-native-unistyles";
 import {
   ComposerControlSurfaceProvider,

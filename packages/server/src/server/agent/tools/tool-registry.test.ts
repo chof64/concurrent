@@ -1,4 +1,5 @@
-import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DAEMON_PERMISSIONS } from "@chof64/concurrent-protocol/messages";
 import pino from "pino";
 import { describe, expect, test } from "vitest";
 import { createAgentMcpServer } from "../mcp-server.js";

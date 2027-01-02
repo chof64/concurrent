@@ -80,3 +80,10 @@ in 2026-2027 for Concurrent (@chof64/concurrent):
   background.json, foreground.json, background-child-session.jsonl,
   foreground-child-session.jsonl (test fixtures; env renamed PASEO_* to CONCURRENT_*)
 - paseo.json (re-added in 2027 for Paseo workspace tooling; kept until the first Concurrent release)
+- packages/website/e2e/registry.fixture.json
+- packages/workflows/package.json
+- plugin-examples/agent-chat/package.json
+- plugin-examples/markdown-panel/package-lock.json
+- plugin-examples/markdown-panel/package.json
+- plugin-examples/modal-ui/package.json
+- plugin-examples/translations/package.json

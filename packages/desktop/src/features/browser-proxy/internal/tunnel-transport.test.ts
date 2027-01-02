@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { once } from "node:events";
 import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer as createHttpServer } from "node:http";
@@ -7,16 +7,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { WebSocket, WebSocketServer, type RawData } from "ws";
-import { createHostChannelTransport, createHostClient } from "@getpaseo/client/node";
-import { createPaseoApi } from "@getpaseo/client";
-import { serializeRelayConnectionUri } from "@getpaseo/protocol/daemon-endpoints";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { createHostChannelTransport, createHostClient } from "@chof64/concurrent-client/node";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { serializeRelayConnectionUri } from "@chof64/concurrent-protocol/daemon-endpoints";
+import type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   decodeNetworkTunnelFrame,
   encodeNetworkTunnelFrame,
   type DecodedNetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 // Real isolated daemons; the same fixture the server's e2e suites use.
 import {
   createTestPaseoDaemon,

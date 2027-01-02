@@ -1,5 +1,6 @@
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ArchivedWorkspacePayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ArchivedWorkspacePayload } from "@chof64/concurrent-protocol/messages";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, render, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";

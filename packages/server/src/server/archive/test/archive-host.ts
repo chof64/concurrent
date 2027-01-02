@@ -1,14 +1,17 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { ArchivedAgentHead, ArchivedWorkspaceHead } from "@getpaseo/protocol/sync/resources";
+import {
+  ArchivedAgentHead,
+  ArchivedWorkspaceHead,
+} from "@chof64/concurrent-protocol/sync/resources";
 import type {
   SyncCollectionDelta,
   SyncCollectionSnapshot,
   SyncResponsePayload,
   SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@chof64/concurrent-protocol/sync/descriptor";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,

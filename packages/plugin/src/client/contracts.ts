@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PluginActionContribution, PluginKeybindingContribution } from "./actions.js";
 import type { WorkspaceRef, AgentRef, ProjectRef, TerminalRef } from "../refs.js";
 import type { PluginText } from "../text.js";
 import type { ComponentType, ReactElement } from "react";
 import type { PluginPaseoApi } from "./reference-api.js";
-import type { AgentTimelineItem, JsonValue } from "@getpaseo/protocol/agent-types";
+import type { AgentTimelineItem, JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
 import type { PluginFile } from "./file.js";
 import type { PluginPanelTargetParams, PluginWorkspaceLayout } from "./workspace-layout.js";
@@ -121,7 +122,7 @@ export interface PluginComposerPillItemProps extends PluginSurfaceProps {
 
 /**
  * A pill above an agent's composer, mounted for visible agent tabs on the plugin's host.
- * Render `ComposerPill` from `@getpaseo/plugin/client/ui`, or `null` when there is nothing to show.
+ * Render `ComposerPill` from `@chof64/concurrent-plugin/client/ui`, or `null` when there is nothing to show.
  */
 export interface PluginComposerPillItemContribution<Text extends PluginText = string> {
   id: string;

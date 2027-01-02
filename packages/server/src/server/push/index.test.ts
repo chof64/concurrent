@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -7,7 +7,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@chof64/concurrent-protocol/notification-preferences";
 
 import { OWNER_PUSH_AUTH } from "../test-utils/recording-push-notifications.js";
 import type { PushPayload, PushRegistration, PushSubscriptionAuth } from "./index.js";

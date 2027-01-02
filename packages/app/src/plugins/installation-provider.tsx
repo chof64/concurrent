@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getPluginClientApi } from "./client-state/api";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -8,7 +9,7 @@ import {
   PluginTranslationProvider,
   PluginWorkspaceLayoutProvider,
   type PluginClientStateSource,
-} from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client/host";
 import React, { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import {
   MarkdownOccurrenceContext,

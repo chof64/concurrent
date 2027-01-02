@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { RpcInput } from "@getpaseo/plugin";
-import { execCommand } from "@getpaseo/plugin/server";
+import type { RpcInput } from "@chof64/concurrent-plugin";
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import type { Finding, findingsRpc, Heading, outlineRpc } from "../shared/files";
 
 const MAX_FINDINGS = 50;

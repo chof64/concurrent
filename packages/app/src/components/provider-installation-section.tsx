@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, Text, View } from "react-native";
@@ -6,7 +7,7 @@ import type {
   ProviderInstallation,
   ProviderInstallationUpdate,
   ProviderInstallationUpdateCheck,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/ui/external-link";

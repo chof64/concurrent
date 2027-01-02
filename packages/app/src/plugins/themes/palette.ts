@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
-import type { PluginThemeContribution } from "@getpaseo/plugin";
-import type { PluginMessage, PluginText } from "@getpaseo/plugin/client";
-import { isPluginMessage } from "@getpaseo/plugin/client/host";
-import { HexColorSchema } from "@getpaseo/protocol/messages";
+import type { PluginThemeContribution } from "@chof64/concurrent-plugin";
+import type { PluginMessage, PluginText } from "@chof64/concurrent-plugin/client";
+import { isPluginMessage } from "@chof64/concurrent-plugin/client/host";
+import { HexColorSchema } from "@chof64/concurrent-protocol/messages";
 import {
   buildDarkSemanticColors,
   buildDarkTheme,

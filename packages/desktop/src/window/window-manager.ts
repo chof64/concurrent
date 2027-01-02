@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   app,
   BrowserWindow,
@@ -9,7 +9,7 @@ import {
   ipcMain,
   nativeTheme,
 } from "electron";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import { classifyLink } from "@chof64/concurrent-protocol/link-classification";
 
 import type { WindowState, WindowStateStore } from "../settings/window-state.js";
 import type { DesktopWindowChromeMode } from "./chrome.js";

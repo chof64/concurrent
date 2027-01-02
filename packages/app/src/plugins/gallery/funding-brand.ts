@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import type {
   KnownPluginFundingPlatform,
   ResolvedPluginFundingLink,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 
 export interface FundingBrandPalette {
   icon: string;

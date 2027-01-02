@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { setProcessSpawnBackend } from "@getpaseo/plugin/internal/process-backend";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { setProcessSpawnBackend } from "@chof64/concurrent-plugin/internal/process-backend";
 import { ChildProcess } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";

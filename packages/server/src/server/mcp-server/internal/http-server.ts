@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { IncomingMessage, ServerResponse } from "node:http";
 import express from "express";
 import type { Logger } from "pino";
 import type { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import type { DaemonPermission, McpServerAuthKind } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerAuthKind } from "@chof64/concurrent-protocol/messages";
 import { ApprovalLimitError, type Approvals } from "./approvals.js";
 import { CredentialLimitError, type CredentialStore } from "./credential-store.js";
 import {

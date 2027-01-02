@@ -1,7 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useTranslation } from "react-i18next";
-import { supportsUsageReports, type DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import {
+  supportsUsageReports,
+  type DaemonClient,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { useCallback, useEffect, useMemo } from "react";
-import { UsageReportChangedStatusPayloadSchema } from "@getpaseo/protocol/messages";
+import { UsageReportChangedStatusPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import {
   useMutation,
   useQueryClient,

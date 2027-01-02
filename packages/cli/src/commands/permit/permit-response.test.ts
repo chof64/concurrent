@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { setImmediate as waitForCommandContinuations } from "node:timers/promises";
 import { Command } from "commander";
 import type {
   AgentPermissionRequest,
   AgentPermissionResponse,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import { describe, expect, it } from "vitest";
 import { createAllowCommand, type PermitClient } from "./allow.js";
 import { createDenyCommand } from "./deny.js";

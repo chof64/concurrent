@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   createExternalProtocolPolicy,
@@ -6,7 +7,7 @@ import {
   type ExternalProtocolPolicy,
   type ExternalProtocolPromptResult,
   type ExternalProtocolStorage,
-} from "@getpaseo/protocol/external-protocol-policy";
+} from "@chof64/concurrent-protocol/external-protocol-policy";
 
 export const MOBILE_EXTERNAL_PROTOCOLS_STORAGE_KEY = "@paseo:external-protocols";
 

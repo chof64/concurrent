@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { LiveHeartbeatCollection, type CollectionState } from "@getpaseo/client";
-import type { SessionScope } from "@getpaseo/protocol/access";
-import { DAEMON_PERMISSIONS, type DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import type { SyncCollectionDelta } from "@getpaseo/protocol/sync/descriptor";
+import { LiveHeartbeatCollection, type CollectionState } from "@chof64/concurrent-client";
+import type { SessionScope } from "@chof64/concurrent-protocol/access";
+import {
+  DAEMON_PERMISSIONS,
+  type DaemonPermission,
+} from "@chof64/concurrent-protocol/daemon-permissions";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
+import type { SyncCollectionDelta } from "@chof64/concurrent-protocol/sync/descriptor";
 import { createTempDirSync, removeTempDirSync } from "../../test-utils/temp-dir.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";
 import { ProjectIconStore } from "../../utils/project-custom-icon.js";

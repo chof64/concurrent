@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Duplex } from "node:stream";
 import {
   decodeNetworkTunnelFrame,
@@ -6,7 +7,7 @@ import {
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 import type { TunnelWireConnection } from "./tunnel-transport.js";
 
 export type OpenTunnelStreamResult =

@@ -1,7 +1,8 @@
-import type { UserMessageAuthor } from "@getpaseo/protocol/agent-types";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-import type { AgentAttachment, QueuedProviderSwitch } from "@getpaseo/protocol/messages";
-import type { PluginAccount, PluginCallOrigin } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { UserMessageAuthor } from "@chof64/concurrent-protocol/agent-types";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
+import type { AgentAttachment, QueuedProviderSwitch } from "@chof64/concurrent-protocol/messages";
+import type { PluginAccount, PluginCallOrigin } from "@chof64/concurrent-plugin/server";
 import type { AgentPromptSource } from "./envelope.js";
 
 /** Maximum number of persisted queued/dispatching messages allowed per recipient. */

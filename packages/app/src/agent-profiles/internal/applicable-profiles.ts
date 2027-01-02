@@ -1,4 +1,5 @@
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 
 /**
  * The profiles a composer can offer: those naming a provider it can run, one

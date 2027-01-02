@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { compare, hash, hashSync } from "bcryptjs";
 import type { RequestHandler } from "express";
 import type { IncomingHttpHeaders } from "node:http";
-import type { HelloRejectedAction, SessionScope } from "@getpaseo/protocol/access";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+import type { HelloRejectedAction, SessionScope } from "@chof64/concurrent-protocol/access";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import type { AccessService } from "./access/index.js";
 import type {
   DaemonPasswordStore,

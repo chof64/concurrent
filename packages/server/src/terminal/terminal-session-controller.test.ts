@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TerminalReplayOptions } from "./terminal-replay.js";
 import type { TerminalRestoreOptions } from "./terminal-restore.js";
 import type { TerminalReplayMetadata } from "./terminal-replay.js";
@@ -10,7 +10,7 @@ import {
   TerminalStreamOpcode,
   decodeTerminalStreamFrame,
   type TerminalStreamFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type { ServerMessage, TerminalSession } from "./terminal.js";
 import {
   TerminalSessionController,

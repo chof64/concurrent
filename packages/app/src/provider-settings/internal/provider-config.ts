@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import type {
   GetProvidersSnapshotResponseMessage,
   MutableDaemonConfigPatch,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { isNative } from "@/constants/platform";
 import { useToast } from "@/contexts/toast-api-context";
 import { readDaemonConfig } from "@/data/daemon-config";

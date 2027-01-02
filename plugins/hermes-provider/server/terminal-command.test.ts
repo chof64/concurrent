@@ -1,4 +1,5 @@
-import type { AcpToolCallSnapshot } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AcpToolCallSnapshot } from "@chof64/concurrent-plugin/server/acp";
 import { describe, expect, it } from "vitest";
 import { terminalCommand } from "./terminal-command.js";
 

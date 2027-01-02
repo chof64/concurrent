@@ -1,11 +1,11 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import path from "node:path";
 import { expect, test } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { createPaseoApi } from "@getpaseo/client";
+import { createPaseoApi } from "@chof64/concurrent-client";
 import { WebSocket } from "ws";
 
 import { createTempDirSync } from "../../test-utils/temp-dir.js";

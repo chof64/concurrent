@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import appPackage from "../../package.json";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useLayoutEffect, type ReactNode } from "react";
@@ -5,8 +6,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { UnistylesRuntime } from "react-native-unistyles";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { PluginThemeContribution } from "@getpaseo/plugin";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { PluginThemeContribution } from "@chof64/concurrent-plugin";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { APP_SETTINGS_KEY, DEFAULT_CLIENT_SETTINGS, useAppSettings } from "@/hooks/use-settings";
 import { APP_SETTINGS_QUERY_KEY } from "@/hooks/use-settings/storage";
 import { pluginExecutionApprovals } from "@/plugins/execution-approval";

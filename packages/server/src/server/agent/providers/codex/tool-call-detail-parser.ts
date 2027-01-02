@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 
 import type { ToolCallDetail } from "../../agent-sdk-types.js";
-import { stripCwdPrefix } from "@getpaseo/protocol/path-utils";
+import { stripCwdPrefix } from "@chof64/concurrent-protocol/path-utils";
 import {
   ToolEditInputSchema,
   ToolEditOutputSchema,

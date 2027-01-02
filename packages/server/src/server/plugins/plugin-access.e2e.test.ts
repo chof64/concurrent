@@ -1,15 +1,16 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   createMemoryDeviceKeyStore,
   createPaseoApi,
   createPaseoClient,
   generateDeviceKeypair,
-} from "@getpaseo/client";
-import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/daemon-permissions";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+} from "@chof64/concurrent-client";
+import { DAEMON_PERMISSIONS } from "@chof64/concurrent-protocol/daemon-permissions";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { expect, test } from "vitest";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { resolveDaemonVersion } from "../daemon-version.js";
@@ -68,8 +69,8 @@ test("enforces caller-scoped ctx.paseo, per-RPC permissions, service server.pase
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { defineRpc, defineSubscription } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc, defineSubscription } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const sendAsCaller = defineRpc({
@@ -612,8 +613,8 @@ test("agent handle control and timeline reads stay within the permissions and sc
   const pluginDirectory = await writeTestPlugin(
     "control-guard",
     version,
-    `import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import { probeAgentControl } from "./server/probe";
 
@@ -884,8 +885,8 @@ test("agent attention needs workspace.read in every plugin context", async () =>
   const pluginDirectory = await writeTestPlugin(
     "attention-guard",
     version,
-    `import { defineRpc, defineSubscription } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc, defineSubscription } from "@chof64/concurrent-plugin";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 import { createAttentionLog } from "./server/attention-log";
 

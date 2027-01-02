@@ -1,4 +1,5 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 
 // Binds the branch switcher's git operations to a single workspace directory, so a
 // workspace id can never be passed where a cwd is expected. `cwd` is set once here;

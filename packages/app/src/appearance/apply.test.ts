@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { darkHighlightColors, resolveSyntaxColors } from "@getpaseo/highlight/themes";
+import { darkHighlightColors, resolveSyntaxColors } from "@chof64/concurrent-highlight/themes";
 import { DEFAULT_UI_FONT_STACK, REGISTERED_THEMES, type Theme } from "@/styles/theme";
 import { applyAppearance, type AppearanceInput } from "./apply";
 

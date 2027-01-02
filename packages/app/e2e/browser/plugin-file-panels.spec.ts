@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "../support/fixtures";
@@ -28,9 +28,9 @@ import {
   useFileUrl,
   usePaseo,
   useWorkspace,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useQueryClient } from "@tanstack/react-query";
-import { DocumentFrame, Loading } from "@getpaseo/plugin/client/ui";
+import { DocumentFrame, Loading } from "@chof64/concurrent-plugin/client/ui";
 function FileDetailsScreen({ params }) {
   return <View><Text>File screen: {params.file}</Text></View>;
 }

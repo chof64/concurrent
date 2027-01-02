@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import {
   ProjectAddError,
   ProjectRemoveBlockedError,
-} from "@getpaseo/client/internal/daemon-client-core";
+} from "@chof64/concurrent-client/internal/daemon-client-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveProjectPath, runCreateCommand } from "./create.js";
 import { formatProjectRemoveBlockedMessage, runDeleteCommand } from "./delete.js";

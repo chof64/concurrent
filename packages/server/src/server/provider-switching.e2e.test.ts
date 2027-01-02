@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import {
   AgentProviderSwitchError,
   DaemonClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { WebSocket } from "ws";
 import { createTempDirSync } from "../test-utils/temp-dir.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";

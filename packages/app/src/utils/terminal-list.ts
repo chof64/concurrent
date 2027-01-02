@@ -1,4 +1,8 @@
-import type { CreateTerminalResponse, ListTerminalsResponse } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  CreateTerminalResponse,
+  ListTerminalsResponse,
+} from "@chof64/concurrent-protocol/messages";
 
 type TerminalListEntry = ListTerminalsResponse["payload"]["terminals"][number];
 type CreatedTerminal = NonNullable<CreateTerminalResponse["payload"]["terminal"]>;

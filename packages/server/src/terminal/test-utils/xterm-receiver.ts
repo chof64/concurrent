@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Test support: an xterm.js terminal standing in for a Paseo client that replays what a
 // terminal engine serializes, and the one reader that turns what it shows into cells.
-import type { TerminalState } from "@getpaseo/protocol/messages";
+import type { TerminalState } from "@chof64/concurrent-protocol/messages";
 import { UnicodeGraphemesAddon } from "@xterm/addon-unicode-graphemes";
 import xterm from "@xterm/headless";
 

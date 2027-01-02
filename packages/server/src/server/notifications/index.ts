@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
-import { BUILT_IN_OWNER_ACCOUNT_ID } from "@getpaseo/protocol/access";
-import type { NotificationPreferencesInput } from "@getpaseo/protocol/notification-preferences";
-import type { SessionScope } from "@getpaseo/protocol/session-scope";
+import { BUILT_IN_OWNER_ACCOUNT_ID } from "@chof64/concurrent-protocol/access";
+import type { NotificationPreferencesInput } from "@chof64/concurrent-protocol/notification-preferences";
+import type { SessionScope } from "@chof64/concurrent-protocol/session-scope";
 
 import { AccessError } from "../access/index.js";
 import { computeNotificationPlan, type ClientPresenceState } from "../agent-attention-policy.js";

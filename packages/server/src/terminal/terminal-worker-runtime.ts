@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomUUID } from "node:crypto";
 import {
   chmodSync,
@@ -82,7 +82,7 @@ export function resolveTerminalWorkerEntry(input: {
   const bundleDirectory = fileURLToPath(new URL("../terminal-worker/", import.meta.url));
   if (!existsSync(path.join(bundleDirectory, TERMINAL_WORKER_BUNDLE_NAME))) {
     throw new TerminalWorkerRuntimeError(
-      `The terminal worker bundle is missing from ${bundleDirectory}; rebuild @getpaseo/server (npm run build).`,
+      `The terminal worker bundle is missing from ${bundleDirectory}; rebuild @chof64/concurrent-server (npm run build).`,
     );
   }
   const require = createRequire(import.meta.url);

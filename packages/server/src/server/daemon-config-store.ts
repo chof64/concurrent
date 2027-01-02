@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { createDaemonListeners } from "./listeners.js";
 import {
   loadPersistedConfig,
@@ -14,13 +15,13 @@ import {
   resolveAdapter,
   withLegacyProfileFeatureValues,
 } from "./agent/option-controls.js";
-import type { AgentProfile } from "@getpaseo/protocol/agent-profile";
+import type { AgentProfile } from "@chof64/concurrent-protocol/agent-profile";
 import {
   MutableDaemonConfigSchema,
   MutableDaemonConfigPatchSchema,
-} from "@getpaseo/protocol/messages";
-import type { AgentSkillSelection } from "@getpaseo/protocol/messages";
-import type { SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
+} from "@chof64/concurrent-protocol/messages";
+import type { AgentSkillSelection } from "@chof64/concurrent-protocol/messages";
+import type { SpeechSettingsPatch } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 import { mergeSpeechSettingsPatch, type SpeechSettingsOwner } from "./speech/speech-settings.js";
 import {
   applyRelaySettingsChange,
@@ -31,10 +32,14 @@ import {
 } from "./relay-settings.js";
 import { resolveDaemonToolsFromMutableConfig } from "./tools-config.js";
 
-export type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+export type {
+  MutableDaemonConfig,
+  MutableDaemonConfigPatch,
+} from "@chof64/concurrent-protocol/messages";
 
-type MutableDaemonConfig = import("@getpaseo/protocol/messages").MutableDaemonConfig;
-type MutableDaemonConfigPatch = import("@getpaseo/protocol/messages").MutableDaemonConfigPatch;
+type MutableDaemonConfig = import("@chof64/concurrent-protocol/messages").MutableDaemonConfig;
+type MutableDaemonConfigPatch =
+  import("@chof64/concurrent-protocol/messages").MutableDaemonConfigPatch;
 type ProviderOverride = import("./agent/provider-launch-config.js").ProviderOverride;
 
 interface SupportedMutableConfigPatch {

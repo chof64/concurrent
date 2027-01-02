@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
-import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListing } from "@chof64/concurrent-protocol/plugin-registry";
 import { MenuHeader } from "@/components/headers/menu-header";
 import { preloadMarkdownParser } from "@/components/markdown/parser-ready";
 import { SearchField } from "@/components/ui/search-field";

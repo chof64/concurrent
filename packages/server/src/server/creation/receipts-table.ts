@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { CreationSnapshotSchema } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { CreationSnapshotSchema } from "@chof64/concurrent-protocol/messages";
 import { z } from "zod";
 
 import type { DaemonDatabase, SchemaModule, WriteSql } from "../database/index.js";

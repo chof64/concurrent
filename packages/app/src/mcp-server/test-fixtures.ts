@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   McpServerApproval,
   McpServerCredential,
   McpServerStatus,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 export function fakeStatus(overrides: Partial<McpServerStatus> = {}): McpServerStatus {
   return {

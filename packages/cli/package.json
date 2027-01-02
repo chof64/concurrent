@@ -1,6 +1,6 @@
 {
-  "name": "@getpaseo/cli",
-  "version": "0.1.1",
+  "name": "@chof64/concurrent-cli",
+  "version": "0.1.2",
   "description": "Concurrent CLI - control your AI coding agents from the command line",
   "license": "Apache-2.0",
   "repository": {
@@ -33,10 +33,10 @@
     "test:e2e:lifecycle": "npx tsx tests/e2e/agent-lifecycle.test.ts"
   },
   "dependencies": {
+    "@chof64/concurrent-client": "0.1.2",
+    "@chof64/concurrent-protocol": "0.1.2",
+    "@chof64/concurrent-server": "0.1.2",
     "@clack/prompts": "1.1.0",
-    "@getpaseo/client": "0.1.1",
-    "@getpaseo/protocol": "0.1.1",
-    "@getpaseo/server": "0.1.1",
     "chalk": "5.6.2",
     "commander": "12.1.0",
     "mime-types": "2.1.35",

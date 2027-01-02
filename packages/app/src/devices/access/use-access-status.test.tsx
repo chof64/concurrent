@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { connectReconnectingHost, createHeldRead } from "@/test/reconnecting-host";

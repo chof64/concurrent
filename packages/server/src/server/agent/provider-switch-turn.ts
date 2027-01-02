@@ -1,4 +1,5 @@
-import type { QueuedProviderSwitch } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { QueuedProviderSwitch } from "@chof64/concurrent-protocol/messages";
 import { AgentAlreadyOnProviderError, type AgentManager } from "./agent-manager.js";
 import {
   AgentTurnBusyError,

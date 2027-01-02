@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
@@ -11,8 +11,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 import { clearWorkspaceArchivePending } from "@/contexts/session-workspace-upserts";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { ToastProvider } from "@/contexts/toast-context";

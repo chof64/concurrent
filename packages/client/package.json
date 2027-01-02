@@ -1,7 +1,7 @@
 {
-  "name": "@getpaseo/client",
-  "version": "0.1.1",
-  "description": "Paseo client SDK package",
+  "name": "@chof64/concurrent-client",
+  "version": "0.1.2",
+  "description": "Concurrent client SDK package",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -57,7 +57,7 @@
   },
   "scripts": {
     "clean": "node ../../scripts/clean-package-dist.mjs",
-    "build": "npm run build --workspace=@getpaseo/protocol && npm run build --workspace=@getpaseo/relay && npm run build:only",
+    "build": "npm run build --workspace=@chof64/concurrent-protocol && npm run build --workspace=@chof64/concurrent-relay && npm run build:only",
     "build:only": "tsc -p tsconfig.json --incremental false",
     "build:clean": "npm run clean && npm run build",
     "prepack": "npm run build:clean",
@@ -67,8 +67,8 @@
     "measure:diff-materialization": "tsx scripts/measure-diff-materialization.ts"
   },
   "dependencies": {
-    "@getpaseo/protocol": "0.1.1",
-    "@getpaseo/relay": "0.1.1",
+    "@chof64/concurrent-protocol": "0.1.2",
+    "@chof64/concurrent-relay": "0.1.2",
     "@noble/curves": "2.4.0",
     "ws": "8.23.2",
     "zod": "4.6.7"

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -68,7 +69,9 @@ function loadAppVersion(): string {
   return packageJson.version;
 }
 
-export async function loadProtocolSchemas(): Promise<typeof import("@getpaseo/protocol/messages")> {
+export async function loadProtocolSchemas(): Promise<
+  typeof import("@chof64/concurrent-protocol/messages")
+> {
   const moduleUrl = pathToFileURL(
     path.resolve(__dirname, "../../../../../packages/protocol/dist/messages.js"),
   ).href;

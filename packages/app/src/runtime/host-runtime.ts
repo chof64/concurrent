@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHostPluginClientBundleStore } from "@/plugins/client-bundles";
 import { pluginExecutionApprovals } from "@/plugins/execution-approval";
 import { watchdog } from "@/watchdog";
@@ -11,9 +11,9 @@ import {
   type SetAgentArchiveDesiredBatchItem,
   type SetAgentArchiveDesiredOptions,
 } from "./agent-archive-reconciler";
-import { createHostChannelTransport } from "@getpaseo/client/internal/hosts";
-import type { OwnedSubscription, SyncPersistence } from "@getpaseo/client";
-import type { HostDirectory } from "@getpaseo/protocol/hosts";
+import { createHostChannelTransport } from "@chof64/concurrent-client/internal/hosts";
+import type { OwnedSubscription, SyncPersistence } from "@chof64/concurrent-client";
+import type { HostDirectory } from "@chof64/concurrent-protocol/hosts";
 import {
   createContext,
   createElement,
@@ -34,7 +34,7 @@ import {
   type ConnectionState,
   type FetchAgentsEntry,
   type FetchAgentsOptions,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import {
   connectionFromListen,
   createRemoteSshHostConnection,
@@ -73,7 +73,7 @@ import {
   assertConcurrentOfferProduct,
   ConnectionOfferSchema,
   type ConnectionOffer,
-} from "@getpaseo/protocol/connection-offer";
+} from "@chof64/concurrent-protocol/connection-offer";
 import {
   HostConfirmations,
   type HostConfirmationRequest,
@@ -106,7 +106,7 @@ import {
   buildDesktopDaemonTransportUrl,
   createDesktopDaemonTransportFactory,
 } from "@/desktop/daemon/desktop-daemon-transport";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import {
   archiveProviderSubagentsOptimistic,
   type ArchiveProviderSubagentsOptimisticResult,

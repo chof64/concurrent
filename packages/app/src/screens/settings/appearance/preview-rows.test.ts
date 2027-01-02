@@ -1,4 +1,5 @@
-import { highlightCode } from "@getpaseo/highlight";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { highlightCode } from "@chof64/concurrent-highlight";
 import { describe, expect, it } from "vitest";
 import { buildPreviewRows } from "./preview-rows";
 import { PREVIEW_LINES, type PreviewLine } from "./preview-snippet";

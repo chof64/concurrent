@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isIP } from "node:net";
 import type {
   DaemonClientsSnapshot,
@@ -8,7 +9,7 @@ import type {
   HelloClientInfo,
   HelloClientPlatform,
   WSClientType,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 export interface ConnectedClientIdentity {
   transport: "direct" | "relay" | "hub";

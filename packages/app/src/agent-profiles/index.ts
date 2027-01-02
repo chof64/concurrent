@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Agent profiles: named bundles of composer settings (provider, model, mode,
  * thinking option, feature values, notes) stored host-wide in daemon config.
@@ -14,7 +15,7 @@
  * a profile contains, and how it reaches a live agent versus a draft, stays in
  * here.
  */
-export type { AgentProfile } from "@getpaseo/protocol/messages";
+export type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 export type { MaterializedAgentProfile } from "./internal/materialize-profile";
 export type { AgentProfileSeed } from "./internal/profile-form-model";
 export { useAgentProfileEditor, type AgentProfileEditorControls } from "./agent-profile-editor";

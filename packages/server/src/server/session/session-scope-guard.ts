@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import nodePath from "node:path";
-import type { AgentPersistenceHandle } from "@getpaseo/protocol/agent-types";
-import type { PluginNotificationOpenTarget } from "@getpaseo/protocol/messages";
+import type { AgentPersistenceHandle } from "@chof64/concurrent-protocol/agent-types";
+import type { PluginNotificationOpenTarget } from "@chof64/concurrent-protocol/messages";
 import type { SessionInboundMessage, SessionOutboundMessage } from "../messages.js";
 import {
   normalizeScopePath,

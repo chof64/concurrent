@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
 import type {
   ScriptStatusUpdateMessage,
   SessionOutboundMessage,
   WorkspaceScriptPayload,
-} from "@getpaseo/protocol/messages";
-import type { PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
+} from "@chof64/concurrent-protocol/messages";
+import type { PaseoConfig } from "@chof64/concurrent-protocol/paseo-config-schema";
 import type { ProjectConfigStore } from "../utils/paseo-config-file.js";
 import { getScriptConfigs, isServiceScript } from "../utils/worktree.js";
 import type { ScriptHealthEntry, ScriptHealthState } from "./script-health-monitor.js";

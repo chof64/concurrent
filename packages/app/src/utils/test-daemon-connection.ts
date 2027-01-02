@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DaemonClient,
   createHelloRejectedError,
@@ -6,8 +7,11 @@ import {
   normalizeHelloRejection,
   type DaemonAuthFailureReason,
   type DaemonHelloRejection,
-} from "@getpaseo/client/internal/daemon-client";
-import type { DaemonClientConfig, DeviceKeyStore } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  DaemonClientConfig,
+  DeviceKeyStore,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import type { HostConnection } from "@/types/host-connection";
 import { createAppFrameCodecs } from "@/runtime/frame-codecs";
 import { createAppWebSocketFactory } from "@/runtime/websocket-factory";

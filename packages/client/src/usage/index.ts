@@ -1,4 +1,5 @@
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { UsageReportEntry } from "@chof64/concurrent-protocol/messages";
 import {
   assertOneUsageSelector,
   HostFeatureUnsupportedError,

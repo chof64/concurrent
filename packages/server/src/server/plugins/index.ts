@@ -1,10 +1,13 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { PluginSessionsRuntime } from "./agent-tools.js";
 import type { PluginLifecycle } from "./lifecycle/index.js";
 import path from "node:path";
 import { stat, rm } from "node:fs/promises";
 import type pino from "pino";
-import type { ProviderInstallation, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+import type {
+  ProviderInstallation,
+  ProviderRegistration,
+} from "@chof64/concurrent-plugin/server/provider";
 import type { HostedProviderRegistration } from "../agent/plugin-provider.js";
 import {
   PluginIdSchema,
@@ -17,10 +20,10 @@ import {
   type PluginUpdateProposal,
   type PluginUpdatePreview,
   type PluginUpdateResult,
-} from "@getpaseo/protocol/messages";
-import { parsePluginSourceReference } from "@getpaseo/protocol/plugin-source-reference";
-import { assertPluginCompatibility } from "@getpaseo/protocol/plugin-requirements";
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
+} from "@chof64/concurrent-protocol/messages";
+import { parsePluginSourceReference } from "@chof64/concurrent-protocol/plugin-source-reference";
+import { assertPluginCompatibility } from "@chof64/concurrent-protocol/plugin-requirements";
+import { BUILTIN_PROVIDER_IDS } from "@chof64/concurrent-protocol/provider-manifest";
 import type { DaemonConfigStore } from "../daemon-config-store.js";
 import { type ManagedPluginCandidate, ManagedPluginSources } from "./managed-source.js";
 import { readPluginManifest } from "./manifest.js";
@@ -51,7 +54,7 @@ import {
   UsageSourceRegistry,
   withoutLaunch,
 } from "./usage-sources/index.js";
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
+import type { UsageReportEntry } from "@chof64/concurrent-protocol/messages";
 
 const BUILTIN_PROVIDER_ID_SET: ReadonlySet<string> = new Set(BUILTIN_PROVIDER_IDS);
 

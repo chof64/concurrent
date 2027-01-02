@@ -1,4 +1,5 @@
-import type { ProviderEvent } from "@getpaseo/plugin/server/provider";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderEvent } from "@chof64/concurrent-plugin/server/provider";
 import { MspConnection, type Notification } from "./connection.js";
 import { Timeline, subagentOutcome } from "./timeline.js";
 import {

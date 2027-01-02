@@ -1,4 +1,5 @@
-import type { AgentLifecycleStatus } from "@getpaseo/protocol/agent-lifecycle";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentLifecycleStatus } from "@chof64/concurrent-protocol/agent-lifecycle";
 import type { Agent } from "@/stores/session-store";
 
 export function reconcilePreviousAgentStatuses(

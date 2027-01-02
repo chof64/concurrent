@@ -1,13 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   createHostTransportFactory,
   parseHostTarget,
   type DaemonTransport,
   type HostTransportSpec,
-} from "@getpaseo/client/node/lean";
+} from "@chof64/concurrent-client/node/lean";
 import {
   WSTunnelHandshakeResponseSchema,
   type WSTunnelHandshakeResponse,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { resolveLocalTransportSocketPath } from "../../../daemon/local-transport.js";
 import { resolveSshSpawnEnv } from "../../../daemon/ssh-proxy.js";
 

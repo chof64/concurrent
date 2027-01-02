@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // New session subsystems live under `session/<domain>/`, not in this file.
 import {
   findCheckoutWorkspace,
@@ -35,19 +35,19 @@ import {
   createWorkspaceBaseBranchService,
   type WorkspaceBaseBranchService,
 } from "./session/workspace-base-branch/service.js";
-import type { WorkspaceBaseBranchSetRequest } from "@getpaseo/protocol/messages";
+import type { WorkspaceBaseBranchSetRequest } from "@chof64/concurrent-protocol/messages";
 import {
   AuthenticationSession,
   createAuthenticationSession,
   isAuthenticationRequest,
 } from "./authentication/index.js";
 import type { BrowserToolsBroker } from "./browser-tools/broker.js";
-import { BrowserAutomationHostCapabilitySchema } from "@getpaseo/protocol/browser-automation/capabilities";
+import { BrowserAutomationHostCapabilitySchema } from "@chof64/concurrent-protocol/browser-automation/capabilities";
 import type {
   SessionEventSubscription,
   UsageReportEntry,
   ProviderUsage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { relative } from "node:path";
 import { isAbsolute } from "node:path";
 import { CreationService, type CreatedAgent } from "./creation/index.js";
@@ -55,7 +55,7 @@ import type {
   AgentActiveTurnBehavior,
   CreationSnapshot,
   AgentCreateRequest,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { fingerprintRequest, type MessageReceipts } from "./message-receipts/index.js";
 import { switchProviderAndSend } from "./agent/provider-switch-turn.js";
 import {
@@ -76,8 +76,11 @@ import { v4 as uuidv4 } from "uuid";
 import { lstat, mkdtemp, rename, rm, stat } from "node:fs/promises";
 import { basename, join, resolve, sep } from "path";
 import { homedir } from "node:os";
-import { CLIENT_CAPS, type ClientCapability } from "@getpaseo/protocol/client-capabilities";
-import { formatPluginSourceReference } from "@getpaseo/protocol/plugin-source-reference";
+import {
+  CLIENT_CAPS,
+  type ClientCapability,
+} from "@chof64/concurrent-protocol/client-capabilities";
+import { formatPluginSourceReference } from "@chof64/concurrent-protocol/plugin-source-reference";
 import {
   AgentQueueCollection,
   ArchivedAgentHead,
@@ -109,12 +112,12 @@ import type {
 } from "../terminal/terminal-manager.js";
 import type { TerminalSession } from "../terminal/terminal.js";
 import { TerminalSessionController } from "../terminal/terminal-session-controller.js";
-import type { TerminalActivity } from "@getpaseo/protocol/terminal-activity";
+import type { TerminalActivity } from "@chof64/concurrent-protocol/terminal-activity";
 import {
   type BinaryFrame,
   encodePluginEventFrame,
   encodePluginOutputFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import { CursorError } from "./pagination/cursor.js";
 import type { SpeechToTextProvider, TextToSpeechProvider } from "./speech/speech-provider.js";
 import type { TurnDetectionProvider } from "./speech/turn-detection-provider.js";
@@ -153,14 +156,14 @@ import {
 } from "./session/workspace-scripts/workspace-scripts-service.js";
 import { toWireDaemonConfig, type DaemonConfigStore } from "./daemon-config-store.js";
 import { releaseWorkspaceServicePortPlan } from "./workspace-service-port-registry.js";
-import { getErrorMessage, getErrorMessageOr } from "@getpaseo/protocol/error-utils";
+import { getErrorMessage, getErrorMessageOr } from "@chof64/concurrent-protocol/error-utils";
 import { workspaceStatusForClient } from "./workspace-waiting-status-compat.js";
 import { workspaceProjectlessForClient } from "./workspace-projectless-compat.js";
 import {
   resolveManagedWorkspaceScope,
   resolveManagedWorkspaceScopeAsync,
 } from "../utils/managed-workspace.js";
-import { getParentAgentIdFromLabels } from "@getpaseo/protocol/agent-labels";
+import { getParentAgentIdFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 import { applyRecordPatch } from "./record-patch.js";
 import type {
   WorkspaceGitRuntimeSnapshot,
@@ -298,7 +301,7 @@ import type { HubRelationshipManagement } from "./hub/relationship-controller.js
 import { HubExecutionController } from "./hub/execution-controller.js";
 import type { HubExecutionAgents } from "./hub/daemon-executions.js";
 import { DownloadTokenStore } from "./file-download/token-store.js";
-import type { NotificationPreferencesInput } from "@getpaseo/protocol/notification-preferences";
+import type { NotificationPreferencesInput } from "@chof64/concurrent-protocol/notification-preferences";
 import type { PushRegistrar } from "./notifications/index.js";
 import {
   archivePersistedWorkspaceRecord,
@@ -312,8 +315,8 @@ import {
   type WorkspaceArchive,
   type WorkspaceArchiveFactory,
 } from "./workspace-archive/index.js";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
-import type { SyncCollectionDelta } from "@getpaseo/protocol/sync/descriptor";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
+import type { SyncCollectionDelta } from "@chof64/concurrent-protocol/sync/descriptor";
 import { createArchiveHeads, listArchivedWorkspaces, type ArchiveHeads } from "./archive/index.js";
 import type { LiveHeartbeatsBackend } from "./schedule/live-heartbeats.js";
 import { renameCurrentBranch as renameCurrentBranchDefault } from "../utils/checkout-git.js";
@@ -399,8 +402,8 @@ import {
   type SessionScopeResolver,
 } from "./session/session-scope-guard.js";
 import type { PermissionRequirement } from "./authorization/operation-permissions.js";
-import type { UserMessageAuthor } from "@getpaseo/protocol/agent-types";
-import type { PluginAccessRequirement, PluginCallOrigin } from "@getpaseo/plugin/server";
+import type { UserMessageAuthor } from "@chof64/concurrent-protocol/agent-types";
+import type { PluginAccessRequirement, PluginCallOrigin } from "@chof64/concurrent-plugin/server";
 import { PluginAccessDeniedError } from "./plugins/runtime.js";
 import type { PluginRpcCaller } from "./plugins/index.js";
 import { resolvePluginActorAccount } from "./plugins/access-audit.js";
@@ -429,7 +432,7 @@ function resolveWorkspaceArchiveFactory(
 }
 import { WorktreeRequestError } from "./worktree-errors.js";
 import { toWireError } from "./wire-error.js";
-import { parseGitRemoteLocation } from "@getpaseo/protocol/git-remote";
+import { parseGitRemoteLocation } from "@chof64/concurrent-protocol/git-remote";
 import {
   createProjectDirectory,
   ProjectDirectoryRequestError,
@@ -681,47 +684,55 @@ export interface SessionOptions {
     createWorktree: import("./plugins/runtime.js").PluginWorktreeManagerRuntime["createWorktree"];
     removeWorktree: import("./plugins/runtime.js").PluginWorktreeManagerRuntime["removeWorktree"];
     restoreWorktree: import("./plugins/runtime.js").PluginWorktreeManagerRuntime["restoreWorktree"];
-    listPlugins(): Promise<import("@getpaseo/protocol/messages").PluginListItem[]>;
-    getLogs(pluginId: string): import("@getpaseo/protocol/messages").PluginLogEntry[];
+    listPlugins(): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem[]>;
+    getLogs(pluginId: string): import("@chof64/concurrent-protocol/messages").PluginLogEntry[];
     installDirectory(input: {
       path: string;
       id?: string;
-    }): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
+    }): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
     inspectDirectory(path: string): Promise<{ id: string }>;
     installSource(input: {
       source: string;
       id?: string;
       ref?: string;
-    }): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
+    }): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
     statusSources(
       pluginId?: string,
-    ): Promise<import("@getpaseo/protocol/messages").PluginSourceStatusItem[]>;
-    listRegistry(): Promise<import("@getpaseo/protocol/plugin-registry").PluginRegistryIndex>;
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginSourceStatusItem[]>;
+    listRegistry(): Promise<
+      import("@chof64/concurrent-protocol/plugin-registry").PluginRegistryIndex
+    >;
     getRegistryPlugin(
       id: string,
-    ): Promise<import("@getpaseo/protocol/plugin-registry").PublishedPluginDetail>;
+    ): Promise<import("@chof64/concurrent-protocol/plugin-registry").PublishedPluginDetail>;
     previewUpdates(input: {
       pluginId?: string;
-      target?: import("@getpaseo/protocol/messages").PluginUpdateSelection;
-    }): Promise<import("@getpaseo/protocol/messages").PluginUpdatePreview[]>;
+      target?: import("@chof64/concurrent-protocol/messages").PluginUpdateSelection;
+    }): Promise<import("@chof64/concurrent-protocol/messages").PluginUpdatePreview[]>;
     applyUpdates(
-      proposals: import("@getpaseo/protocol/messages").PluginUpdateProposal[],
-    ): Promise<import("@getpaseo/protocol/messages").PluginUpdateResult[]>;
+      proposals: import("@chof64/concurrent-protocol/messages").PluginUpdateProposal[],
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginUpdateResult[]>;
     updateSources(
       pluginId?: string,
-    ): Promise<import("@getpaseo/protocol/messages").PluginSourceUpdateItem[]>;
-    reloadPlugin(pluginId: string): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
-    enablePlugin(pluginId: string): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
-    disablePlugin(pluginId: string): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginSourceUpdateItem[]>;
+    reloadPlugin(
+      pluginId: string,
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
+    enablePlugin(
+      pluginId: string,
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
+    disablePlugin(
+      pluginId: string,
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
     setPluginRequired?(
       pluginId: string,
       required: boolean,
-    ): Promise<import("@getpaseo/protocol/messages").PluginListItem>;
+    ): Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>;
     removePlugin(pluginId: string): Promise<void>;
     subscribe(listener: (pluginId: string) => void): () => void;
     subscribeSettings?(listener: (pluginId: string, settingsId: string) => void): () => void;
     subscribeUsageReports?(
-      listener: (report: import("@getpaseo/protocol/messages").UsageReportEntry) => void,
+      listener: (report: import("@chof64/concurrent-protocol/messages").UsageReportEntry) => void,
     ): () => void;
     catalog(): Array<{ id: string; clientBundle: string; clientBundleHash?: string }>;
     invokePluginRpc: import("./plugins/index.js").PluginService["invokePluginRpc"];
@@ -783,7 +794,7 @@ export interface SessionOptions {
   getWebSocketRuntimeMetrics?: () => DaemonWebSocketRuntimeDiagnosticSnapshot | null;
   listConnectedClients?: (options?: {
     includeInternal?: boolean;
-  }) => import("@getpaseo/protocol/messages").DaemonClientsSnapshot;
+  }) => import("@chof64/concurrent-protocol/messages").DaemonClientsSnapshot;
   observeConnectedClients?: (listener: () => void) => () => void;
   getPasswordStatus?: () => { configured: boolean; managedByEnv: boolean };
   setDaemonPassword?: (input: {
@@ -3678,7 +3689,7 @@ export class Session {
       | "plugin.disable.response"
       | "plugin.set_required.response",
     requestId: string,
-    action: Promise<import("@getpaseo/protocol/messages").PluginListItem>,
+    action: Promise<import("@chof64/concurrent-protocol/messages").PluginListItem>,
   ): Promise<void> {
     return action.then((plugin) => {
       this.emit({ type, payload: { requestId, plugin } });

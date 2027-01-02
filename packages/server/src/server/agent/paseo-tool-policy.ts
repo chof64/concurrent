@@ -1,5 +1,6 @@
-import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
-import type { BuiltInToolGroup } from "@getpaseo/protocol/tool-groups";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderPaseoToolsPolicy } from "@chof64/concurrent-protocol/provider-config";
+import type { BuiltInToolGroup } from "@chof64/concurrent-protocol/tool-groups";
 
 import type { ResolvedDaemonToolsConfig } from "../tools-config.js";
 import {

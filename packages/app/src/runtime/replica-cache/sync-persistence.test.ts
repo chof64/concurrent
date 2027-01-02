@@ -1,10 +1,11 @@
-import { formatSyncPartitionKey } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { formatSyncPartitionKey } from "@chof64/concurrent-client";
 import {
   AgentQueueCollection,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
   LiveHeartbeatCollection,
-} from "@getpaseo/protocol/sync/resources";
+} from "@chof64/concurrent-protocol/sync/resources";
 import { IDBKeyRange as FakeIDBKeyRange, indexedDB as fakeIndexedDb } from "fake-indexeddb";
 import { afterEach, describe, expect, it } from "vitest";
 import {

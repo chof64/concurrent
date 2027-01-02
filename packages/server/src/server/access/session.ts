@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { Logger } from "pino";
-import type { UserMessageAuthor } from "@getpaseo/protocol/agent-types";
+import type { UserMessageAuthor } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AccessCredentialSummary,
   AccessInvitationRequest,
@@ -8,7 +9,7 @@ import type {
   SessionInboundMessage,
   SessionOutboundMessage,
   SessionScope,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 import {
   type AccessCallerContext,

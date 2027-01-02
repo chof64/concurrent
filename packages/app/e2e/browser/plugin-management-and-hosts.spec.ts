@@ -557,8 +557,8 @@ const TINY_PNG = Buffer.from(
   "base64",
 );
 
-const HOST_UI_PLUGIN_SOURCE = `import { usePaseo } from "@getpaseo/plugin/client";
-import { Icon, Modal, ProviderIcon, useToast, Markdown } from "@getpaseo/plugin/client/ui";
+const HOST_UI_PLUGIN_SOURCE = `import { usePaseo } from "@chof64/concurrent-plugin/client";
+import { Icon, Modal, ProviderIcon, useToast, Markdown } from "@chof64/concurrent-plugin/client/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";

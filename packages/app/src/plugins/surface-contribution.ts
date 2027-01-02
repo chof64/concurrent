@@ -1,4 +1,5 @@
-import type { PluginScreenLocation, PluginScreenParams } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginScreenLocation, PluginScreenParams } from "@chof64/concurrent-plugin/client";
 import {
   parsePluginScreenParams,
   parsePluginSurfaceRoute,
@@ -62,7 +63,7 @@ export function resolvePluginScreenTitle(
   screen: InstalledPlugin["surfaces"][number],
   legacySidebarItem: InstalledPlugin["legacySidebarItems"][number] | null,
   params: PluginScreenParams,
-  resolve: (text: import("@getpaseo/plugin/client").PluginText) => string,
+  resolve: (text: import("@chof64/concurrent-plugin/client").PluginText) => string,
 ): string {
   if (legacySidebarItem) return resolve(legacySidebarItem.title);
   if (typeof screen.title !== "function") return resolve(screen.title);

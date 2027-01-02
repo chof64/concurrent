@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import type { AttachmentMetadata } from "@/attachments/types";
-import type { UploadedFileAttachment } from "@getpaseo/protocol/messages";
+import type { UploadedFileAttachment } from "@chof64/concurrent-protocol/messages";
 import { splitComposerAttachmentsForSubmit } from "@/composer/attachments/submit";
 import { composeRewoundAttachments } from "./composer-restore";
 import { shouldRestoreComposerForRewindMode } from "./rewind-mode";

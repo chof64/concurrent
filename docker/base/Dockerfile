@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 
 ARG NODE_IMAGE=node:22-trixie-slim@sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298
 # Build the workspace packages once, on the build host. The output is plain JS and is
@@ -36,8 +36,8 @@ COPY . .
 
 RUN set -eux; \
     npm ci --ignore-scripts --include-workspace-root \
-      --workspace=@getpaseo/server \
-      --workspace=@getpaseo/cli; \
+      --workspace=@chof64/concurrent-server \
+      --workspace=@chof64/concurrent-cli; \
     PATH="$PWD/node_modules/.bin:$PATH" node scripts/postinstall-patches.mjs
 
 COPY --from=build /tmp/concurrent-src/packages/highlight/dist packages/highlight/dist

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -5,8 +6,8 @@ import { StyleSheet } from "react-native-unistyles";
 import { ComposerTrackPill, ComposerTrackRow } from "@/composer/tracks";
 import { LiveElapsed } from "@/components/message";
 import { Button } from "@/components/ui/button";
-import type { PaseoAgentBackgroundWorkItem } from "@getpaseo/client";
-import type { AgentBackgroundWorkSummary } from "@getpaseo/protocol/messages";
+import type { PaseoAgentBackgroundWorkItem } from "@chof64/concurrent-client";
+import type { AgentBackgroundWorkSummary } from "@chof64/concurrent-protocol/messages";
 import { createHostBackgroundWorkModel } from "./host";
 import { backgroundWorkCount, backgroundWorkText, listedBackgroundWork } from "./presentation";
 export { createHostBackgroundWorkModel } from "./host";

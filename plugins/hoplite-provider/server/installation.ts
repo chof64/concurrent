@@ -1,9 +1,10 @@
-import { execCommand } from "@getpaseo/plugin/server";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import type {
   ProviderInstallation,
   ProviderInstallationLaunch,
   ProviderUpdateCheck,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 /** The file Hoplite's installer and its own update check read for the current release. */
 const LATEST_RELEASE_URL = "https://hoplite.sh/downloads/latest.json";

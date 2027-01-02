@@ -1,8 +1,9 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   DaemonPermissionSchema,
   type DaemonPermission,
-} from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/daemon-permissions";
 import type {
   PluginAccessConnection,
   PluginAccount,
@@ -12,15 +13,15 @@ import type {
   TunnelEvent,
   TunnelProviderStatus,
   TunnelTarget,
-} from "@getpaseo/plugin/server";
-import { UsageScopeSchema, type UsageScope } from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server";
+import { UsageScopeSchema, type UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import {
   WORKER_INSTANCE_OPERATIONS,
   WorkerInstanceRequestSchema,
   type WorkerInstanceMetadata,
   type WorkerInstanceRequest,
 } from "../agent/provider-instances/worker.js";
-import { ProviderConfigFieldSchema } from "@getpaseo/protocol/provider-config";
+import { ProviderConfigFieldSchema } from "@chof64/concurrent-protocol/provider-config";
 import type {
   ProviderCatalogOptions,
   ProviderCatalogRefreshMode,
@@ -30,7 +31,7 @@ import type {
   ProviderInstallationLaunch,
   ProviderStatusRequest,
   ProviderUpdateReport,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import {
   ProviderCatalogRefreshModeSchema,
   ProviderClientInfoSchema,
@@ -38,13 +39,13 @@ import {
   ProviderEventSchema,
   ProviderInputSchema,
   ProviderLaunchSchema,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 import {
   AuthSourceSchema,
   AuthenticationLinkSchema,
   type AuthSource,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 /** Internal default permission for plugin RPCs and subscriptions that omit `permissions`. */
 export const DEFAULT_PLUGIN_RPC_PERMISSIONS: readonly DaemonPermission[] = ["daemon.manage"];

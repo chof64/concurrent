@@ -1,4 +1,5 @@
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { addAsideCommand } from "./client/aside";
 import { OutlinePanel } from "./client/outline";
 import { arrangeReviewLayout, FindingsPanel, ReviewPanel } from "./client/review";

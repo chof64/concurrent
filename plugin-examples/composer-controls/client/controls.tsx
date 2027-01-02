@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback } from "react";
-import { useComposer } from "@getpaseo/plugin/client";
-import { Action, Select, Toggle } from "@getpaseo/plugin/client/ui";
+import { useComposer } from "@chof64/concurrent-plugin/client";
+import { Action, Select, Toggle } from "@chof64/concurrent-plugin/client/ui";
 
 type ContextLength = "short" | "long";
 

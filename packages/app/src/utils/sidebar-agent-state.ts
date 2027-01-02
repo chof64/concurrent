@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   deriveAgentStateBucket,
   type AgentAttentionReason,
   type AgentStateBucketInput,
-} from "@getpaseo/protocol/agent-state-bucket";
+} from "@chof64/concurrent-protocol/agent-state-bucket";
 
 export type SidebarStateBucket =
   | "needs_input"

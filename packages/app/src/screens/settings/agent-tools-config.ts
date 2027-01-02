@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   BUILTIN_TOOL_GROUPS,
   DEFAULT_DAEMON_TOOL_GROUPS,
   type BuiltInToolGroup,
   type MutableDaemonConfig,
   type MutableDaemonConfigPatch,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 export type AgentToolGroupId = BuiltInToolGroup;
 export type AgentToolGroupsState = Record<AgentToolGroupId, boolean>;

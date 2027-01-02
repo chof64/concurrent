@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
 import { createTempDir } from "../test-utils/temp-dir.js";
 import { generateLocalPairingOffer } from "./pairing-offer.js";
 

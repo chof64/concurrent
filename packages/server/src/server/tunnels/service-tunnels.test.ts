@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import net from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
-import type { TunnelTarget } from "@getpaseo/plugin/server";
+import type { TunnelTarget } from "@chof64/concurrent-plugin/server";
 import { TunnelManager } from "./manager.js";
 import {
   buildServiceTunnelExposureId,

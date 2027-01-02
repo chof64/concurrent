@@ -1,4 +1,5 @@
-import { TerminalStreamOpcode } from "@getpaseo/protocol/binary-frames/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { TerminalStreamOpcode } from "@chof64/concurrent-protocol/binary-frames/index";
 import { describe, expect, test } from "vitest";
 
 import { TerminalStreamRouter, type TerminalStreamEvent } from "./terminal-stream-router.js";

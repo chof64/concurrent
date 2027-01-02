@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { createHostClient } from "@getpaseo/client/node";
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createHostClient } from "@chof64/concurrent-client/node";
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
 import { expect, type Page } from "@playwright/test";
 import { buildNewWorkspaceRoute } from "@/utils/host-routes";
 import { openSettings } from "./app";

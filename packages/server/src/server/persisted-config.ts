@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile } from "node:fs/promises";
-import { PluginRegistriesSchema } from "@getpaseo/protocol/plugin-registry";
+import { PluginRegistriesSchema } from "@chof64/concurrent-protocol/plugin-registry";
 import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
 import {
@@ -22,12 +22,18 @@ import {
   writePrivateFileAtomic,
   writePrivateFileAtomicSync,
 } from "./private-files.js";
-import { AgentProfileSchema, AgentSkillSelectionSchema } from "@getpaseo/protocol/agent-profile";
-import { DirectoryPluginSourceSchema, PluginIdSchema } from "@getpaseo/protocol/plugin-config";
-import { TerminalProfileSchema } from "@getpaseo/protocol/terminal-profile";
-import { parseRelayEndpointInput } from "@getpaseo/protocol/relay-endpoints";
-import { DaemonPermissionSchema } from "@getpaseo/protocol/daemon-permissions";
-import { PaseoServicePortAllocationSchema } from "@getpaseo/protocol/paseo-config-schema";
+import {
+  AgentProfileSchema,
+  AgentSkillSelectionSchema,
+} from "@chof64/concurrent-protocol/agent-profile";
+import {
+  DirectoryPluginSourceSchema,
+  PluginIdSchema,
+} from "@chof64/concurrent-protocol/plugin-config";
+import { TerminalProfileSchema } from "@chof64/concurrent-protocol/terminal-profile";
+import { parseRelayEndpointInput } from "@chof64/concurrent-protocol/relay-endpoints";
+import { DaemonPermissionSchema } from "@chof64/concurrent-protocol/daemon-permissions";
+import { PaseoServicePortAllocationSchema } from "@chof64/concurrent-protocol/paseo-config-schema";
 
 const RelayEndpointSchema = z.string().superRefine((value, context) => {
   const parsed = parseRelayEndpointInput(value);

@@ -1,4 +1,5 @@
-import type { PluginTimelineTransformerContribution } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTimelineTransformerContribution } from "@chof64/concurrent-plugin/client";
 import { z } from "zod";
 import { piTaskListSchema } from "../shared/pi-tasks";
 

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useRef, ReactNode, useCallback, useEffect } from "react";
 import { Buffer } from "buffer";
 import { AppState } from "react-native";
@@ -12,9 +13,9 @@ import { rejectInitDeferredsForServer } from "@/utils/agent-initialization";
 import { planTimelineTailFetch } from "@/timeline/timeline-sync-plan";
 import { requestTimelineReplacement } from "@/timeline/timeline-replacement";
 import { type ViewedTimelineOwner } from "@/timeline/viewed-timeline-sync";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { parseServerInfoStatusPayload } from "@getpaseo/protocol/messages";
-import type { AgentAttentionNotificationPayload } from "@getpaseo/protocol/agent-attention-notification";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import { parseServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
+import type { AgentAttentionNotificationPayload } from "@chof64/concurrent-protocol/agent-attention-notification";
 import {
   deliverAgentAttentionOsNotification,
   deliverPluginOsNotification,
@@ -22,8 +23,8 @@ import {
   getCurrentNotificationPreferences,
 } from "./session-notifications";
 
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentPermissionResponse } from "@getpaseo/protocol/agent-types";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentPermissionResponse } from "@chof64/concurrent-protocol/agent-types";
 import { useHostFeature } from "@/runtime/host-features";
 import { getHostRuntimeStore, useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import { useVoiceAudioEngineOptional, useVoiceRuntimeOptional } from "@/contexts/voice-context";

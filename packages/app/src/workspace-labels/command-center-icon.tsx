@@ -1,4 +1,5 @@
-import type { WorkspaceLabelColor } from "@getpaseo/protocol/workspace-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceLabelColor } from "@chof64/concurrent-protocol/workspace-labels";
 import type { CommandCenterIcon } from "@/command-center/contributions";
 import { WorkspaceLabelDot } from "./swatch";
 

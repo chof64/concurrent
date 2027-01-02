@@ -1,4 +1,5 @@
-import { formatShortTerminalId } from "@getpaseo/protocol/terminal-id";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { formatShortTerminalId } from "@chof64/concurrent-protocol/terminal-id";
 import type { WorkspaceTabDescriptor } from "@/screens/workspace/workspace-tabs-types";
 import { i18n } from "@/i18n/i18next";
 import { encodeFilePathForPathSegment, encodeWorkspaceIdForPathSegment } from "@/utils/host-routes";

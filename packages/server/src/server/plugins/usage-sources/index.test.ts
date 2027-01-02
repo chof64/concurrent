@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test, vi } from "vitest";
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
-import type { UsageScope } from "@getpaseo/plugin/server/usage";
+import type { UsageReportEntry } from "@chof64/concurrent-protocol/messages";
+import type { UsageScope } from "@chof64/concurrent-plugin/server/usage";
 import type { HostUsageProvider, ProviderUsageEnvironment } from "../../agent/agent-sdk-types.js";
 import { UsageSourceRegistry } from "./index.js";
 import { selectProviderUsageEnv } from "./provider-env.js";

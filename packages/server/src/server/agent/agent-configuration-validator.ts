@@ -1,5 +1,6 @@
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
-import type { HubExecutionAgentValidationIssue } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
+import type { HubExecutionAgentValidationIssue } from "@chof64/concurrent-protocol/messages";
 
 import type { ProviderSnapshotEntry } from "./agent-sdk-types.js";
 import { filterSelectableAgentModels } from "./agent-sdk-types.js";

@@ -1,4 +1,5 @@
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 // The core module, not `daemon-client.js`: that one carries the strict codec, which lean entry
 // points must not load.
 import { HostFeatureUnsupportedError, type DaemonClientCore } from "../daemon-client-core.js";

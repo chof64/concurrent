@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it, onTestFinished } from "vitest";
-import type { AccessAccountsSnapshot } from "@getpaseo/client";
+import type { AccessAccountsSnapshot } from "@chof64/concurrent-client";
 import type {
   AccessAccountEntry,
   AccessAccountSummary,
   AccessCredentialSummary,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 import { createAccountsReplica } from "@/accounts/replica";
 import { useSessionStore } from "@/stores/session-store";
 import {

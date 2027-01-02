@@ -1,5 +1,9 @@
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
+import type {
+  AgentSnapshotPayload,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
 import type { TestTimelineProjection } from "../../../../server/src/server/test-utils/timeline-projection-contract";
 import { answerTimelineRead, createTestTimelineProjection } from "@/test/timeline-page";
 import {

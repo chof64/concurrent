@@ -1,18 +1,19 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { createHostClient } from "@getpaseo/client/node";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import { createPaseoApi, type PaseoApi } from "@chof64/concurrent-client";
+import { createHostClient } from "@chof64/concurrent-client/node";
 import { hashSync } from "bcryptjs";
 import { once } from "node:events";
 import {
   decodeTerminalStreamFrame,
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import {
   getDaemonAuthFailureReason,
   DaemonClient as HostClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { describe, expect, test } from "vitest";
 import { withTimeout } from "../../utils/promise-timeout.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
@@ -35,7 +36,7 @@ import {
   openClientSecureChannel,
   type SecureChannel,
   type Transport,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 import {
   deriveSharedKey,
   decrypt,
@@ -43,10 +44,10 @@ import {
   exportPublicKey,
   generateKeyPair,
   importPublicKey,
-} from "@getpaseo/relay";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
-import { ConnectionOfferSchema } from "@getpaseo/protocol/connection-offer";
-import { WSOutboundMessageSchema } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-relay";
+import { buildRelayWebSocketUrl } from "@chof64/concurrent-protocol/daemon-endpoints";
+import { ConnectionOfferSchema } from "@chof64/concurrent-protocol/connection-offer";
+import { WSOutboundMessageSchema } from "@chof64/concurrent-protocol/messages";
 
 const nodeMajor = Number((process.versions.node ?? "0").split(".")[0] ?? "0");
 const shouldRunRelayE2e = process.env.FORCE_RELAY_E2E === "1" || nodeMajor < 25;
@@ -206,7 +207,8 @@ async function openUpdatedRelayClient(args: {
       type: "hello",
       clientId: args.clientId,
       clientType: "cli",
-      protocolVersion: 1,
+      protocolVersion: WS_PROTOCOL_VERSION,
+      product: CONCURRENT_PRODUCT_ID,
     }),
   );
   const serverInfoMessage = (await waitFor(isServerInfo)) as {
@@ -958,7 +960,8 @@ async function waitForCapturedLog(
                 type: "hello",
                 clientId: stableClientId,
                 clientType: "cli",
-                protocolVersion: 1,
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
               }),
             );
           } catch (err) {
@@ -1406,7 +1409,8 @@ async function waitForCapturedLog(
                 type: "hello",
                 clientId: stableClientId,
                 clientType: "cli",
-                protocolVersion: 1,
+                protocolVersion: WS_PROTOCOL_VERSION,
+                product: CONCURRENT_PRODUCT_ID,
               }),
             );
           } catch (err) {
@@ -1499,7 +1503,8 @@ async function waitForCapturedLog(
                   type: "hello",
                   clientId: "cid_relay_pipelined_hello",
                   clientType: "cli",
-                  protocolVersion: 1,
+                  protocolVersion: WS_PROTOCOL_VERSION,
+                  product: CONCURRENT_PRODUCT_ID,
                 }),
               ),
             ),
@@ -1661,7 +1666,8 @@ async function openConnectedHostTerminal(origin: HostClient, serverId: string, t
         type: "hello",
         clientId: "relay-binary",
         clientType: "cli",
-        protocolVersion: 1,
+        protocolVersion: WS_PROTOCOL_VERSION,
+        product: CONCURRENT_PRODUCT_ID,
       }),
     );
     await expect

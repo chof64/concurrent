@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -30,8 +31,8 @@ export const COMPACT = { width: 390, height: 844 };
  */
 const SHOWCASE_SOURCE = `import React from "react";
 import { Pressable, Text, View } from "react-native";
-import { useWorkspaces } from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { useWorkspaces } from "@chof64/concurrent-plugin/client";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 
 function WorkspacesScreen({ theme }) {
   const workspaces = useWorkspaces();
@@ -110,8 +111,8 @@ export default function contribute(client) {
  */
 const BOTS_SOURCE = `import React from "react";
 import { Pressable, Text, View } from "react-native";
-import { usePaseo } from "@getpaseo/plugin/client";
-import { SidebarRow, SidebarSeparator } from "@getpaseo/plugin/client/ui";
+import { usePaseo } from "@chof64/concurrent-plugin/client";
+import { SidebarRow, SidebarSeparator } from "@chof64/concurrent-plugin/client/ui";
 
 const BOTS = [
   { id: "bot-0", name: "Bot 0" },
@@ -262,7 +263,7 @@ export async function installExtraHeaderPlugin(id = "extra-sidebar-nav") {
   const client = await connectNewWorkspaceDaemonClient({ ownProjects: false });
   const directory = await mkdtemp(path.join(tmpdir(), `paseo-${id}-`));
   const source = `import React from "react";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { SidebarRow } from "@chof64/concurrent-plugin/client/ui";
 const EXTRA_ROWS = ["Extra 1", "Extra 2", "Extra 3", "Extra 4"];
 function ExtraItems() {
   return (

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { runGitCommand } from "./run-git-command.js";
 import { describe, it, expect, beforeEach, afterEach, afterAll } from "vitest";
 import { execFileSync, execSync, spawnSync } from "child_process";
@@ -16,7 +16,10 @@ import {
 import { join } from "path";
 import { win32 } from "node:path";
 import pino from "pino";
-import { base64EncryptedWireByteLength, maxSecuredPlaintextByteLength } from "@getpaseo/relay";
+import {
+  base64EncryptedWireByteLength,
+  maxSecuredPlaintextByteLength,
+} from "@chof64/concurrent-relay";
 import {
   __resetCheckoutShortstatCacheForTests,
   __resetPullRequestStatusCacheForTests,

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Buffer } from "buffer";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ProjectIconSource } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ProjectIconSource } from "@chof64/concurrent-protocol/messages";
 import { getUploadMaxBytes } from "@/attachments/upload-limit";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { ProjectIconView } from "@/components/project-icon-view";

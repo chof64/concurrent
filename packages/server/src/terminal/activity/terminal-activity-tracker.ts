@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   TerminalActivityAttentionReason,
   TerminalActivityState,
-} from "@getpaseo/protocol/terminal-activity";
+} from "@chof64/concurrent-protocol/terminal-activity";
 import type { TerminalProgramStatus, TerminalProgramStatusState } from "../headless-terminal.js";
 
 export interface TerminalActivitySnapshot {

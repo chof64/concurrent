@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { projectTestStoredAgent } from "./agent/test-utils/agent-projector.js";
 import type { ManagedAgent } from "./agent/agent-manager.js";
 import { Session as InspectorSession } from "node:inspector/promises";
@@ -13,12 +13,12 @@ import { join } from "node:path";
 import { TestAgentStorage as AgentStorage } from "./test-utils/agent-storage.js";
 import { AgentDirectory } from "./agent/directory.js";
 import { describe, expect, test } from "vitest";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import { PARENT_AGENT_ID_LABEL } from "@chof64/concurrent-protocol/agent-labels";
 import { createTestLogger } from "../test-utils/test-logger.js";
 import type { AgentSnapshotPayload, WorkspaceDescriptorPayload } from "./messages.js";
 import { createWorkspaceRootResolver, WorkspaceDirectory } from "./workspace-directory.js";
 import type { PersistedProjectRecord, PersistedWorkspaceRecord } from "./workspace-registry.js";
-import type { TerminalActivity } from "@getpaseo/protocol/terminal-activity";
+import type { TerminalActivity } from "@chof64/concurrent-protocol/terminal-activity";
 import type { ProviderSubagentWorkspaceActivity } from "./workspace-directory.js";
 import { createTestWorkspaceRegistry } from "./test-utils/workspace-registry.js";
 

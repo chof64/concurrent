@@ -1,10 +1,11 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import {
   PARENT_AGENT_ID_LABEL,
   PARENT_SERVER_ID_LABEL,
   getParentAddressFromLabels,
-} from "@getpaseo/protocol/agent-labels";
+} from "@chof64/concurrent-protocol/agent-labels";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import { selectSubagentsForParent } from "@/subagents/select";

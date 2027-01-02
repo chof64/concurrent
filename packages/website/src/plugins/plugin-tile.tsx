@@ -1,4 +1,5 @@
-import { pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { pluginOverviewUrl } from "@chof64/concurrent-protocol/plugin-overview";
 import { useLocale } from "~/i18n";
 import { type Plugin, pluginListing } from "./registry";
 

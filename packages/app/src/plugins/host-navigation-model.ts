@@ -1,4 +1,5 @@
-import type { PluginSurfaceProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginSurfaceProps } from "@chof64/concurrent-plugin/client";
 import type { NavigateToWorkspaceInput } from "@/stores/navigation-active-workspace-store";
 import { parseServerIdFromPathname } from "@/utils/host-routes";
 import { isHttpUrl } from "@/utils/http-url";

@@ -1,4 +1,5 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { promises as fs } from "node:fs";
 
 import type { Logger } from "pino";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { basename } from "node:path";
 
@@ -24,7 +25,7 @@ import {
 } from "../../../utils/worktree.js";
 import type { PluginWorktreeManagerRuntime } from "../../plugins/runtime.js";
 import type { DaemonCaller } from "../../authorization/index.js";
-import type { PluginWorktreeRestoreTarget } from "@getpaseo/plugin/server";
+import type { PluginWorktreeRestoreTarget } from "@chof64/concurrent-plugin/server";
 import { WorktreeRequestError, toWorktreeRequestError } from "../../worktree-errors.js";
 import {
   resolveWorkspaceDisplayName,

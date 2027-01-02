@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { InstalledPlugin } from "../types";
 import type { ReactNode } from "react";
 import { withUnistyles } from "react-native-unistyles";
 import type { AttachmentPillContent } from "@/attachments/attachment-pill-content";
 import { ICON_SIZE, type Theme } from "@/styles/theme";
-import type { PluginSerializableIcon } from "@getpaseo/plugin";
+import type { PluginSerializableIcon } from "@chof64/concurrent-plugin";
 import { PluginIconView } from "../icons";
 import type { PluginResourceComposerAttachment } from "./model";
 

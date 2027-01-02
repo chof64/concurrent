@@ -1,4 +1,6 @@
-# @getpaseo/protocol
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
+# @chof64/concurrent-protocol
 
 Shared Paseo protocol schemas, codecs, and wire types.
 

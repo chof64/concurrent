@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { TerminalActivityState } from "@chof64/concurrent-protocol/terminal-activity";
 import { withTimeout } from "../utils/promise-timeout.js";
 import type { CaptureTerminalLinesResult } from "./terminal-capture.js";
 import type {

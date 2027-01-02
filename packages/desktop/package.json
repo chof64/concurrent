@@ -1,9 +1,9 @@
 {
-  "name": "@getpaseo/desktop",
-  "version": "0.1.1",
+  "name": "@chof64/concurrent-desktop",
+  "version": "0.1.2",
   "private": true,
   "description": "Concurrent desktop app (Electron wrapper)",
-  "homepage": "https://paseo.sh",
+  "homepage": "https://github.com/chof64/concurrent#readme",
   "license": "Apache-2.0",
   "author": {
     "name": "Mohamed Boudra",
@@ -30,9 +30,9 @@
     "test:e2e:window-startup": "npm run build:main && node ./e2e/window-startup.e2e.mjs"
   },
   "dependencies": {
-    "@getpaseo/cli": "*",
-    "@getpaseo/client": "*",
-    "@getpaseo/server": "*",
+    "@chof64/concurrent-cli": "*",
+    "@chof64/concurrent-client": "*",
+    "@chof64/concurrent-server": "*",
     "electron-log": "5.4.3",
     "electron-updater": "6.8.3",
     "ws": "8.23.2",

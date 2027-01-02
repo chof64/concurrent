@@ -1,13 +1,13 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AgentStreamEvent, AgentSessionConfig } from "./agent/agent-sdk-types.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createTempDir } from "../test-utils/temp-dir.js";
 import { createPersistedWorkspaceRecord } from "./workspace-registry.js";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { DaemonClient, type WebSocketLike } from "@getpaseo/client/internal/daemon-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import { DaemonClient, type WebSocketLike } from "@chof64/concurrent-client/internal/daemon-client";
 import { WebSocket } from "ws";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import {

@@ -1,4 +1,5 @@
-import type { ScheduleCadence } from "@getpaseo/protocol/schedule/types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ScheduleCadence } from "@chof64/concurrent-protocol/schedule/types";
 import { everyMsToParts } from "@/utils/schedule-format";
 
 type CronCadence = Extract<ScheduleCadence, { type: "cron" }>;

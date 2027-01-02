@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DEFAULT_PLUGIN_REGISTRY_URL,
   PluginRegistryArtifactSchema,
@@ -8,8 +9,8 @@ import {
   type PluginRegistries,
   type PluginRegistryIndex,
   type PluginRegistryIdentity,
-} from "@getpaseo/protocol/plugin-registry";
-import type { PluginUpdateTarget } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/plugin-registry";
+import type { PluginUpdateTarget } from "@chof64/concurrent-protocol/messages";
 import { z } from "zod";
 
 // Install reads only these fields; the rest of a published plugin is the directory's display data.

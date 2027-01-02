@@ -1,15 +1,16 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DEFAULT_CUSTOM_STT_MODEL,
   DEFAULT_OPENAI_STT_MODEL,
   classifyOpenAiBaseUrl,
   getDefaultOpenAiSttModel,
   hasOpenAiBaseUrlOriginChanged,
-} from "@getpaseo/protocol/speech/openai-endpoint";
+} from "@chof64/concurrent-protocol/speech/openai-endpoint";
 import type {
   LocalSpeechModel,
   SpeechSettings,
   SpeechSettingsPatch,
-} from "@getpaseo/protocol/speech/rpc-schemas";
+} from "@chof64/concurrent-protocol/speech/rpc-schemas";
 
 // What the Voice page needs to know about speech providers and models, kept free of React
 // so the option lists and model states are testable on their own.

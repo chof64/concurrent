@@ -1,4 +1,5 @@
-import type { PluginText } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginText } from "@chof64/concurrent-plugin/client";
 import type { ActionHandler, ActionRegistry } from "@/actions";
 import type { KeybindingRegistry } from "@/keyboard";
 import type { PluginActionEntry, PluginKeybindingEntry } from "../types";

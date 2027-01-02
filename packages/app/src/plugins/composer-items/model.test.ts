@@ -1,7 +1,8 @@
-import { defineRpc } from "@getpaseo/plugin";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineRpc } from "@chof64/concurrent-plugin";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { z } from "zod";
 import { describe, expect, it } from "vitest";
 import type { UserComposerAttachment } from "@/attachments/types";

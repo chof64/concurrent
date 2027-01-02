@@ -1,4 +1,5 @@
-import { hashAccountKey } from "@getpaseo/plugin/server/usage";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { hashAccountKey } from "@chof64/concurrent-plugin/server/usage";
 
 const VALID_ACCOUNT_KEY = /^[A-Za-z0-9._-]{1,128}$/;
 

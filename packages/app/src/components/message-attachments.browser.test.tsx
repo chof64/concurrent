@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, Profiler } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Dimensions, View } from "react-native";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
-import type { AgentCapabilityFlags } from "@getpaseo/protocol/agent-types";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
+import type { AgentCapabilityFlags } from "@chof64/concurrent-protocol/agent-types";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { ToastApiProvider } from "@/contexts/toast-api-context";

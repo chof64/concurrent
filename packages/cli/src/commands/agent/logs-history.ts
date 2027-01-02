@@ -1,14 +1,15 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   DEFAULT_TIMELINE_PAGE_LIMIT,
   type DaemonClient,
   type FetchAgentTimelinePayload,
   type PaseoAgentTimelinePagesOptions,
-} from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import {
   createSettledActivityCounter,
   projectAgentActivityItems,
-} from "@getpaseo/server/agent-activity";
+} from "@chof64/concurrent-server/agent-activity";
 
 /** What `--tail` counts: raw timeline items (`--json`) or curated transcript entries. */
 export type LogView = "items" | "transcript";

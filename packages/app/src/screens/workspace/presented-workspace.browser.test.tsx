@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, {
   useCallback,
   useLayoutEffect,
@@ -23,7 +23,7 @@ import {
 } from "scheduler";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 import { EndPinnedScrollView } from "@/agent-stream/native-end-pin";
 import { UserMessage } from "@/components/message";
 import { createUserMessageExpansion } from "@/components/user-message/expansion";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -20,7 +21,7 @@ import {
   type PluginMeterTone,
   type PluginReview,
   type PluginReviewItem,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import { useLocale } from "~/i18n";
 import { PluginContentLink } from "./overview";
 import { formatPluginDate, type PluginDetail, pluginSafeHttpsUrl, pluginVersion } from "./registry";

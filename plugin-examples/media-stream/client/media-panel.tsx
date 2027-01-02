@@ -1,5 +1,10 @@
-import { useRpc, useSubscription, type PluginWorkspacePanelProps } from "@getpaseo/plugin/client";
-import type { RpcOutput } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  useRpc,
+  useSubscription,
+  type PluginWorkspacePanelProps,
+} from "@chof64/concurrent-plugin/client";
+import type { RpcOutput } from "@chof64/concurrent-plugin";
 import { type UseMutationResult, useMutation } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";

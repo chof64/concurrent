@@ -1,4 +1,5 @@
-import type { ProjectPlacementPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProjectPlacementPayload } from "@chof64/concurrent-protocol/messages";
 import { deriveProjectKey, deriveProjectName } from "@/utils/agent-grouping";
 
 function normalizeWorkingDirectory(cwd: string): string {

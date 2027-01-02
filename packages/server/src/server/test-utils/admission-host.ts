@@ -1,10 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { cp, mkdir } from "node:fs/promises";
 import { request } from "node:http";
 import { connect } from "node:net";
 import path from "node:path";
 import { compare, hashSync } from "bcryptjs";
-import { ACCESS_PERMISSION_PRESETS, type AccessPolicy } from "@getpaseo/protocol/access";
+import { ACCESS_PERMISSION_PRESETS, type AccessPolicy } from "@chof64/concurrent-protocol/access";
 import { createTempDir, removeTempDir } from "../../test-utils/temp-dir.js";
 import type { DaemonAuthConfig } from "../auth.js";
 import { DaemonPasswordStore } from "../auth/daemon-password-store.js";

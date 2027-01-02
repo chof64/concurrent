@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { WorkspaceScriptPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceScriptPayload } from "@chof64/concurrent-protocol/messages";
 import type { DaemonClient } from "../daemon-client.js";
 import { requireHostFeature } from "../host-features/index.js";
 import { toRequestOptions, type PaseoRequestOptions } from "../request-options/index.js";

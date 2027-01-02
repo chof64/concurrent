@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * @vitest-environment jsdom
  */
-import { formatSyncPartitionKey, LiveHeartbeatCollection } from "@getpaseo/client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+import { formatSyncPartitionKey, LiveHeartbeatCollection } from "@chof64/concurrent-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, render, renderHook, waitFor } from "@testing-library/react";
 import { IDBKeyRange as FakeIDBKeyRange, indexedDB as fakeIndexedDb } from "fake-indexeddb";

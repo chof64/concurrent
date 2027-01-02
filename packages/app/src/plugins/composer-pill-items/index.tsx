@@ -1,10 +1,11 @@
-import type { PluginTheme } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import type {
   PluginComposerPillItemProps,
   PluginHostProps,
   PluginOpenScreenInput,
   PluginComposerPillPopoverProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import {
   useCallback,
   useMemo,

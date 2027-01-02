@@ -1,4 +1,5 @@
-import type { AgentChatProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentChatProps } from "@chof64/concurrent-plugin/client/ui";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useMemo } from "react";
 import type { EmbeddedComposer } from "@/agent-embed";

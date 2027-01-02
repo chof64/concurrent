@@ -1,11 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, expect, test } from "vitest";
 
-import { ProjectRemoveBlockedError } from "@getpaseo/client/internal/daemon-client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { ProjectRemoveBlockedError } from "@chof64/concurrent-client/internal/daemon-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "../test-utils/paseo-daemon.js";
@@ -296,7 +296,7 @@ test("a plugin archives through the SDK with structured warnings and force", asy
     writePlugin({
       id: "archiver",
       source: `
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 const archive = defineRpc({
   name: "archive",

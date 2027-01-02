@@ -1,13 +1,13 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AgentToolDefinition } from "./agent-tools.js";
 import type {
   AgentPermissionRequest,
   AgentPermissionResponse,
   AgentSessionConfig,
   JsonValue,
-} from "@getpaseo/protocol/agent-types";
-import type { PaseoApi } from "@getpaseo/client";
-import type { WorkspaceCreateRequest } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/agent-types";
+import type { PaseoApi } from "@chof64/concurrent-client";
+import type { WorkspaceCreateRequest } from "@chof64/concurrent-protocol/messages";
 import type {
   PluginAccessAdmitDecision,
   PluginAccessAdmitRequest,

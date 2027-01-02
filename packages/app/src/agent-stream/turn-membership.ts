@@ -1,4 +1,8 @@
-import { continuesTimelineTurn, isTimelineTurnTrigger } from "@getpaseo/protocol/timeline-turn";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  continuesTimelineTurn,
+  isTimelineTurnTrigger,
+} from "@chof64/concurrent-protocol/timeline-turn";
 import { getIncomingAgentMessage, isAgentToolCallItem, type StreamItem } from "@/types/stream";
 
 /**

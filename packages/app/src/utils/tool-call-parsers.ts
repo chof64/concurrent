@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { diffArrays } from "diff";
 import { z } from "zod";
-import type { HighlightToken } from "@getpaseo/highlight/themes";
+import type { HighlightToken } from "@chof64/concurrent-highlight/themes";
 
 export interface DiffSegment {
   text: string;

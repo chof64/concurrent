@@ -1,5 +1,6 @@
-import type { CreatePaseoWorktreeInput } from "@getpaseo/client/internal/daemon-client";
-import type { ForgeSearchItem } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { CreatePaseoWorktreeInput } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ForgeSearchItem } from "@chof64/concurrent-protocol/messages";
 import type { ComboboxOptionModel } from "@/components/ui/combobox-options";
 import { getForgePresentation } from "@/git/forge";
 

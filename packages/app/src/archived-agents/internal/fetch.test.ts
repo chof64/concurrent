@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import type {
   FetchAgentHistoryEntry,
   FetchAgentHistoryOptions,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { fetchArchivedAgentsPage, type ArchivedAgentsClient } from "./fetch";
 
 function entry(id: string, archivedAt: string, title: string | null): FetchAgentHistoryEntry {

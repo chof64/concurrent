@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -252,7 +252,7 @@ export const SAMPLE_COMMAND = "grep -E '^(" + "sample_event_".repeat(18) + "|exa
 
 const COMMAND_PLUGIN_ID = "timeline-command-e2e";
 const COMMAND_CLIENT_SOURCE = `import React from "react";
-import { Icon } from "@getpaseo/plugin/client/ui";
+import { Icon } from "@chof64/concurrent-plugin/client/ui";
 import { ScrollView, Text, View } from "react-native";
 import { z } from "zod";
 
@@ -382,7 +382,7 @@ export async function attachPromptTimelineEvidence(page: Page, info: TestInfo): 
 
 const WORKSPACE_PLUGIN_ID = "timeline-workspace-e2e";
 const WORKSPACE_CLIENT_SOURCE = `import React from "react";
-import { AgentChat, Markdown } from "@getpaseo/plugin/client/ui";
+import { AgentChat, Markdown } from "@chof64/concurrent-plugin/client/ui";
 import { Pressable, Text, View } from "react-native";
 import { z } from "zod";
 

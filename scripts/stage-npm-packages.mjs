@@ -1,14 +1,6 @@
 #!/usr/bin/env node
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,66 +9,53 @@ import { isMainModule } from "./is-main-module.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-export const PUBLISH_SCOPE_PREFIX = "@chof64/concurrent-";
-
 export const STAGED_PACKAGES = [
   {
     slug: "highlight",
     dir: "packages/highlight",
-    internal: "@getpaseo/highlight",
-    published: "@chof64/concurrent-highlight",
+    name: "@chof64/concurrent-highlight",
     copyEntries: ["dist"],
   },
   {
     slug: "relay",
     dir: "packages/relay",
-    internal: "@getpaseo/relay",
-    published: "@chof64/concurrent-relay",
+    name: "@chof64/concurrent-relay",
     copyEntries: ["dist"],
   },
   {
     slug: "protocol",
     dir: "packages/protocol",
-    internal: "@getpaseo/protocol",
-    published: "@chof64/concurrent-protocol",
+    name: "@chof64/concurrent-protocol",
     copyEntries: ["dist", "README.md"],
   },
   {
     slug: "client",
     dir: "packages/client",
-    internal: "@getpaseo/client",
-    published: "@chof64/concurrent-client",
+    name: "@chof64/concurrent-client",
     copyEntries: ["dist", "README.md"],
   },
   {
     slug: "plugin",
     dir: "packages/plugin",
-    internal: "@getpaseo/plugin",
-    published: "@chof64/concurrent-plugin",
+    name: "@chof64/concurrent-plugin",
     copyEntries: ["dist"],
   },
   {
     slug: "server",
     dir: "packages/server",
-    internal: "@getpaseo/server",
-    published: "@chof64/concurrent-server",
+    name: "@chof64/concurrent-server",
     copyEntries: ["dist/server", "dist/src", "dist/scripts", "README.md", ".env.example"],
   },
   {
     slug: "cli",
     dir: "packages/cli",
-    internal: "@getpaseo/cli",
-    published: "@chof64/concurrent-cli",
+    name: "@chof64/concurrent-cli",
     copyEntries: ["bin", "dist"],
   },
 ];
 
-const INTERNAL_TO_PUBLISHED = new Map(STAGED_PACKAGES.map((pkg) => [pkg.internal, pkg.published]));
+const STAGED_PACKAGE_NAMES = new Set(STAGED_PACKAGES.map((pkg) => pkg.name));
 
-const INTERNAL_SPECIFIER_PATTERN =
-  /@getpaseo\/(highlight|relay|protocol|client|plugin|server|cli)(?=$|[^A-Za-z0-9_-])/g;
-
-const REWRITABLE_EXTENSIONS = new Set([".js", ".mjs", ".cjs", ".ts", ".json"]);
 const DEPENDENCY_SECTIONS = [
   "dependencies",
   "devDependencies",
@@ -84,16 +63,12 @@ const DEPENDENCY_SECTIONS = [
   "optionalDependencies",
 ];
 
-export function rewriteInternalPackageNames(text) {
-  return text.replace(INTERNAL_SPECIFIER_PATTERN, (_, name) => `${PUBLISH_SCOPE_PREFIX}${name}`);
-}
-
-export function rewriteStagedManifest(
+export function prepareStagedManifest(
   manifest,
-  { dir, published, version, repoUrl, includeNotice = false },
+  { dir, name, version, repoUrl, includeNotice = false },
 ) {
   const next = structuredClone(manifest);
-  next.name = published;
+  next.name = name;
   next.version = version;
   next.publishConfig = { ...next.publishConfig, access: "public" };
   next.repository = {
@@ -111,19 +86,14 @@ export function rewriteStagedManifest(
   for (const section of DEPENDENCY_SECTIONS) {
     const deps = next[section];
     if (!deps || typeof deps !== "object") continue;
-    const rewritten = {};
+    const pinned = {};
     for (const [depName, depRange] of Object.entries(deps)) {
-      const mapped = INTERNAL_TO_PUBLISHED.get(depName);
-      if (mapped) {
-        rewritten[mapped] = version;
-      } else {
-        rewritten[depName] = depRange;
-      }
+      pinned[depName] = STAGED_PACKAGE_NAMES.has(depName) ? version : depRange;
     }
-    next[section] = rewritten;
+    next[section] = pinned;
   }
 
-  if (published === "@chof64/concurrent-cli") {
+  if (name === "@chof64/concurrent-cli") {
     next.bin = { concurrent: "bin/concurrent" };
   }
 
@@ -132,37 +102,6 @@ export function rewriteStagedManifest(
   }
 
   return next;
-}
-
-function shouldRewriteFile(relativePath) {
-  const normalized = relativePath.split(path.sep).join("/");
-  if (
-    normalized.startsWith("dist/server/web-ui/") ||
-    normalized.startsWith("dist/server/skills/")
-  ) {
-    return false;
-  }
-  if (normalized.endsWith(".d.ts")) return true;
-  return REWRITABLE_EXTENSIONS.has(path.extname(normalized));
-}
-
-function rewriteTree(rootDir, currentDir = rootDir) {
-  for (const entry of readdirSync(currentDir, { withFileTypes: true })) {
-    const fullPath = path.join(currentDir, entry.name);
-    const relativePath = path.relative(rootDir, fullPath);
-    if (entry.isDirectory()) {
-      rewriteTree(rootDir, fullPath);
-      continue;
-    }
-    if (!entry.isFile() || !shouldRewriteFile(relativePath)) {
-      continue;
-    }
-    const before = readFileSync(fullPath, "utf8");
-    const after = rewriteInternalPackageNames(before);
-    if (after !== before) {
-      writeFileSync(fullPath, after);
-    }
-  }
 }
 
 function assertSafeOutDir(outDir, repoRoot) {
@@ -177,14 +116,6 @@ function assertSafeOutDir(outDir, repoRoot) {
   ) {
     throw new Error(`Refusing to wipe staging directory ${resolvedOut} containing repo root`);
   }
-}
-
-/** Drops staged files the published manifest does not expose. */
-function removeDevOnlyPackageFiles(pkg, destRoot) {
-  if (pkg.slug !== "cli") return;
-  // The staged manifest exposes only the `concurrent` bin; drop the dev-only
-  // `paseo` shim so the tarball never carries a second, unlinked entry point.
-  rmSync(path.join(destRoot, "bin", "paseo"), { force: true });
 }
 
 export function stageNpmPackages({
@@ -240,8 +171,6 @@ export function stageNpmPackages({
       });
     }
 
-    removeDevOnlyPackageFiles(pkg, destRoot);
-
     const pkgLicense = path.join(srcRoot, "LICENSE");
     if (existsSync(pkgLicense)) {
       cpSync(pkgLicense, path.join(destRoot, "LICENSE"));
@@ -254,9 +183,9 @@ export function stageNpmPackages({
     }
 
     const rawManifest = JSON.parse(readFileSync(path.join(srcRoot, "package.json"), "utf8"));
-    const stagedManifest = rewriteStagedManifest(rawManifest, {
+    const stagedManifest = prepareStagedManifest(rawManifest, {
       dir: pkg.dir,
-      published: pkg.published,
+      name: pkg.name,
       version: resolvedVersion,
       repoUrl,
       includeNotice: hasRootNotice,
@@ -266,11 +195,8 @@ export function stageNpmPackages({
       `${JSON.stringify(stagedManifest, null, 2)}\n`,
     );
 
-    rewriteTree(destRoot);
-
     manifestEntries.push({
-      name: pkg.published,
-      internal: pkg.internal,
+      name: pkg.name,
       dir: pkg.slug,
       version: resolvedVersion,
     });

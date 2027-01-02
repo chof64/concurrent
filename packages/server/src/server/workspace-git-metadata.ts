@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { basename } from "path";
 import { createHash } from "node:crypto";
-import { parseGitHubRemoteUrl } from "@getpaseo/protocol/git-remote";
+import { parseGitHubRemoteUrl } from "@chof64/concurrent-protocol/git-remote";
 import { slugify } from "../utils/worktree.js";
 
 export function parseGitHubRepoFromRemote(remoteUrl: string): string | null {

@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   getPaseoToolLeafName,
   normalizeToolName,
-} from "@getpaseo/protocol/tool-name-normalization";
+} from "@chof64/concurrent-protocol/tool-name-normalization";
 import type { ToolCallTimelineItem } from "../../agent-sdk-types.js";
 
 export type SubscriptionActivityEvent =

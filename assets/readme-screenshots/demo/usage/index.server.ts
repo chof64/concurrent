@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // Fixed usage figures for the sidebar, the same ones the homepage shows.
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const HOUR = 3_600_000;

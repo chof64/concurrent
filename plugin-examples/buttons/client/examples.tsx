@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   type PluginButton,
   type PluginButtonContentProps,
   type PluginButtonIconProps,
   type PluginClientContext,
   useWorkspace,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
 

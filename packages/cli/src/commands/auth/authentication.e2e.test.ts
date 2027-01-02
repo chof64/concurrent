@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test, vi } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { spawn } from "node:child_process";
@@ -9,9 +9,9 @@ import { join } from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import * as pty from "node-pty";
 import pino from "pino";
-import { DaemonClient, type WebSocketLike } from "@getpaseo/client/internal/daemon-client";
-import type { AuthAttempt } from "@getpaseo/protocol/messages";
-import { createPaseoDaemon } from "@getpaseo/server";
+import { DaemonClient, type WebSocketLike } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AuthAttempt } from "@chof64/concurrent-protocol/messages";
+import { createPaseoDaemon } from "@chof64/concurrent-server";
 
 const cli = fileURLToPath(new URL("../../../dist/index.js", import.meta.url));
 const fixture = fileURLToPath(

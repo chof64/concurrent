@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { UnistylesRuntime } from "react-native-unistyles";
@@ -6,7 +7,7 @@ import { ToolCallDetailsContent } from "@/components/tool-call-details";
 import { i18n as testI18n } from "@/i18n/i18next";
 import { findLeafTokenElements, toCssColor } from "@/test/highlight-dom";
 import { MAX_HIGHLIGHT_CHARS } from "@/utils/highlight-cache";
-import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
+import type { ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
 
 void testI18n;
 

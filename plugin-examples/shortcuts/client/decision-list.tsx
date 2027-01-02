@@ -1,5 +1,6 @@
-import type { PluginTheme } from "@getpaseo/plugin";
-import { useActionHandler, useActionScope } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
+import { useActionHandler, useActionScope } from "@chof64/concurrent-plugin/client";
 import { useCallback, useMemo, useState } from "react";
 import {
   Pressable,

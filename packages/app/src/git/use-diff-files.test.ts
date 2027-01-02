@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { CheckoutCommitFile, ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { CheckoutCommitFile, ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import { resolveCommitDiffFiles } from "./use-diff-files";
 
 function createCommitFile(

@@ -1,5 +1,6 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { PluginComposer } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { PluginComposer } from "@chof64/concurrent-plugin/client";
 import type { UserComposerAttachment } from "@/attachments/types";
 import type { ComposerModel, ComposerState } from "@/composer/model";
 import type { InstalledPlugin } from "../types";

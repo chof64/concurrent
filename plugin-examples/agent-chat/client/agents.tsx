@@ -1,6 +1,7 @@
-import type { PluginTheme } from "@getpaseo/plugin";
-import { type PluginScreenProps, usePaseo } from "@getpaseo/plugin/client";
-import { AgentChat, type AgentChatComposer } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
+import { type PluginScreenProps, usePaseo } from "@chof64/concurrent-plugin/client";
+import { AgentChat, type AgentChatComposer } from "@chof64/concurrent-plugin/client/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";

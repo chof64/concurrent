@@ -1,4 +1,8 @@
-import { DaemonConnectionError, type DaemonClient } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  DaemonConnectionError,
+  type DaemonClient,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import type { Agent } from "@/stores/session-store";
 import {
   createDesiredStateReconciler,

@@ -1,4 +1,5 @@
-import { pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { pluginOverviewUrl } from "@chof64/concurrent-protocol/plugin-overview";
 import { classifyAssistantFileLink } from "@/assistant-file-links";
 import { ASSISTANT_FILE_EXTENSIONS } from "@/assistant-file-links/extensions";
 import { combineMarkdownPatterns, type MarkdownMatcherPattern } from "@/markdown-matchers/pattern";

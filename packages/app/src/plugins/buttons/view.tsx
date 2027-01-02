@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   buttonPageId,
   type ResolvedPluginButtonBehavior as PluginButtonBehavior,
   type ResolvedPluginButtonMenuEntry as PluginButtonMenuEntry,
 } from "./validation";
-import type { PluginButtonIcon, PluginHostProps } from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import type { PluginButtonIcon, PluginHostProps } from "@chof64/concurrent-plugin/client";
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import {
   useCallback,
   useId,

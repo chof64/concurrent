@@ -1,13 +1,14 @@
-import { defineRpc } from "@getpaseo/plugin";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineRpc } from "@chof64/concurrent-plugin";
+import { createPaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { providersSnapshotQueryRoot } from "@/data/providers-snapshot";
 import { queryClient } from "@/data/query-client";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import { useDraftStore } from "@/stores/draft-store";
 import { useSessionStore, type Agent, type WorkspaceDescriptor } from "@/stores/session-store";
 import { createPluginClientStateSource } from "../client-state/source";

@@ -1,12 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { View } from "react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PortalProvider } from "@gorhom/portal";
 import { page } from "vitest/browser";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AccessAccountsSnapshot } from "@getpaseo/client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AccessAccountsSnapshot } from "@chof64/concurrent-client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { i18n as testI18n } from "@/i18n/i18next";
 import { AgentStreamView, type AgentStreamViewProps } from "@/agent-stream/view";

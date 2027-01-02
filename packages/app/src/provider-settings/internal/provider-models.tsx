@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import Plus from "lucide-react-native/icons/plus";
 import Trash2 from "lucide-react-native/icons/trash";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { AgentModelDefinition } from "@getpaseo/protocol/agent-types";
-import type { ProviderProfileModel } from "@getpaseo/protocol/provider-config";
-import { compareMatchScores, scoreTextFields } from "@getpaseo/protocol/search/text-match";
+import type { AgentModelDefinition } from "@chof64/concurrent-protocol/agent-types";
+import type { ProviderProfileModel } from "@chof64/concurrent-protocol/provider-config";
+import { compareMatchScores, scoreTextFields } from "@chof64/concurrent-protocol/search/text-match";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import {
   SettingsIconButton,

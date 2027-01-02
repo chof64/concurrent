@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { sidebarMetrics } from "@/components/sidebar/sidebar-metrics";
-import type { WorkspaceRowBadgeTone } from "@getpaseo/plugin/client/ui";
+import type { WorkspaceRowBadgeTone } from "@chof64/concurrent-plugin/client/ui";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";

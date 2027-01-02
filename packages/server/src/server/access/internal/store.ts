@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AccessAccountEntry,
   AccessAccountSummary,
@@ -10,8 +11,8 @@ import type {
   AccessPolicy,
   DaemonPermission,
   KnownHelloRejectedReason,
-} from "@getpaseo/protocol/messages";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/messages";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { isDaemonPermission, OWNER_PERMISSIONS } from "../../authorization/index.js";
 import type { DaemonDatabase, ReadSql, WriteSql } from "../../database/index.js";
 import { applyRecordPatch } from "../../record-patch.js";

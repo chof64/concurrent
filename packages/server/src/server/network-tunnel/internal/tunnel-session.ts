@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Socket } from "node:net";
 import type pino from "pino";
 import {
@@ -11,8 +12,8 @@ import {
   NetworkTunnelCodecError,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
-import type { WSTunnelReadyMessage } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/network-tunnel";
+import type { WSTunnelReadyMessage } from "@chof64/concurrent-protocol/messages";
 import type { TunnelAdmission, TunnelAdmissionTransition } from "./ticket-store.js";
 import { sendBoundedPhysicalFrame } from "../../websocket/physical-socket.js";
 import {

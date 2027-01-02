@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useState, useCallback, useEffect, useMemo, type ReactElement } from "react";
 import Info from "lucide-react-native/icons/info";
 import { withUnistyles } from "react-native-unistyles";
@@ -27,7 +28,7 @@ import {
   type SyncRemotes,
 } from "@/git/policy";
 import { deriveMergeCapability } from "@/git/merge-capability";
-import type { CheckoutPrMergeMethod } from "@getpaseo/protocol/messages";
+import type { CheckoutPrMergeMethod } from "@chof64/concurrent-protocol/messages";
 import { openForgeUrl } from "@/git/open-forge-url";
 import { useToast } from "@/contexts/toast-context";
 import { useSessionStore } from "@/stores/session-store";

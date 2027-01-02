@@ -1,7 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { closeCommandCenter } from "./command-center";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
 import { expect, type Page } from "@playwright/test";
-import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
+import type {
+  TerminalActivity,
+  TerminalActivityState,
+} from "@chof64/concurrent-protocol/terminal-activity";
 import { createTempGitRepo } from "./workspace";
 import {
   getTerminalBufferText,

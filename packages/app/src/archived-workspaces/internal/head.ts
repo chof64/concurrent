@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect } from "react";
-import { ArchivedWorkspaceHead, type CollectionState } from "@getpaseo/client";
-import type { ArchivedWorkspaceHeadItem, ArchiveHeadMeta } from "@getpaseo/protocol/messages";
+import { ArchivedWorkspaceHead, type CollectionState } from "@chof64/concurrent-client";
+import type {
+  ArchivedWorkspaceHeadItem,
+  ArchiveHeadMeta,
+} from "@chof64/concurrent-protocol/messages";
 import { useAppVisible } from "@/hooks/use-app-visible";
 import { useHosts } from "@/runtime/host-runtime";
 import {

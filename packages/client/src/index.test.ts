@@ -12,9 +12,9 @@ import {
 import {
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/terminal-wire";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+} from "@chof64/concurrent-protocol/binary-frames/terminal-wire";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { DaemonClient } from "./daemon-client.js";
 import type {
   PaseoAgent,

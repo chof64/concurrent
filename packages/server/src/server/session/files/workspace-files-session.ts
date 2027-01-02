@@ -1,13 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import type pino from "pino";
 import type { SessionDelivery } from "../owned-subscriptions/index.js";
-import type { FileVersion } from "@getpaseo/protocol/messages";
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
 import {
   encodeFileTransferFrame,
   FileTransferOpcode,
   type FileTransferFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type {
   FileDownloadTokenRequest,
   FileEntryCreateRequest,

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Component, useCallback, useMemo, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ import {
   usePaseo,
   type TerminalRef,
   type PluginSidebarViewProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { Heading } from "./rows";
 
 class TerminalError extends Component<{ children: ReactNode }, { error: Error | null }> {

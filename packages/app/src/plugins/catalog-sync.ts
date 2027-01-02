@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AudioEngine } from "@/audio";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { hostSupportsFeature } from "@/runtime/host-features";
 import { isHostRuntimeConnected, type HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { DaemonServerInfo } from "@/stores/session-store";

@@ -1,4 +1,5 @@
-import type { PluginTheme } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTheme } from "@chof64/concurrent-plugin";
 import type { Theme } from "@/styles/theme";
 
 export function toPluginTheme(theme: Theme): PluginTheme {

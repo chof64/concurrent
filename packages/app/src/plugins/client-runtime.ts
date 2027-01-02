@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createPlayAudio, type AudioEngine } from "@/audio";
 import { getPluginClientApi } from "./client-state/api";
-import type { PluginClientOpenPanelOptions } from "@getpaseo/plugin/client";
-import { subscribePluginRpc } from "@getpaseo/plugin/client/host";
+import type { PluginClientOpenPanelOptions } from "@chof64/concurrent-plugin/client";
+import { subscribePluginRpc } from "@chof64/concurrent-plugin/client/host";
 import {
   createPluginAgentActionContext,
   createPluginCapabilities,

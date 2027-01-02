@@ -1,6 +1,6 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, type Locator, type Page } from "@playwright/test";
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
 
 export interface LinkedHost {
   serverId: string;

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createStore } from "zustand/vanilla";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import { panelResourceKey } from "@/panels/panel-manifest";
 import type { Agent } from "@/stores/session-store";
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";

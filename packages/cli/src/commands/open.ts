@@ -1,9 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { spawnProcess } from "@getpaseo/server/process";
-import { buildAgentDeepLink, type AgentDeepLinkTarget } from "@getpaseo/protocol/agent-deep-link";
+import { spawnProcess } from "@chof64/concurrent-server/process";
+import {
+  buildAgentDeepLink,
+  type AgentDeepLinkTarget,
+} from "@chof64/concurrent-protocol/agent-deep-link";
 
 function getWindowsDesktopAppCandidates(env: NodeJS.ProcessEnv = process.env): string[] {
   const candidates: string[] = [];

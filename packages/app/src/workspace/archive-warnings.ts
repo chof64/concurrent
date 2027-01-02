@@ -1,4 +1,8 @@
-import type { SessionOutboundMessage, WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  SessionOutboundMessage,
+  WorkspaceArchiveWarning,
+} from "@chof64/concurrent-protocol/messages";
 import { i18n } from "@/i18n/i18next";
 import { useSessionStore } from "@/stores/session-store";
 import { confirmDialog, type ConfirmDialogInput } from "@/utils/confirm-dialog";

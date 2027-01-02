@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Alert } from "@/components/ui/alert";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useState, useCallback, useMemo, useRef, type RefObject } from "react";
@@ -16,7 +17,7 @@ import Check from "lucide-react-native/icons/check";
 import X from "lucide-react-native/icons/x";
 import { useTranslation } from "react-i18next";
 import type { PendingPermission } from "@/types/shared";
-import type { AgentPermissionResponse } from "@getpaseo/protocol/agent-types";
+import type { AgentPermissionResponse } from "@chof64/concurrent-protocol/agent-types";
 import { isWeb } from "@/constants/platform";
 import { FormTextInput } from "@/components/ui/form-field";
 import { CONTROL_FOCUS_RING_EXTENT } from "@/components/ui/control-geometry";

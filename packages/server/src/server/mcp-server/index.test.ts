@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { createServer, request as httpRequest, type Server } from "node:http";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -10,7 +10,7 @@ import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontex
 import pino from "pino";
 import { z } from "zod";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import type { DaemonPermission, McpServerStatus } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerStatus } from "@chof64/concurrent-protocol/messages";
 import { OWNER_PERMISSIONS } from "../authorization/index.js";
 import { openDaemonDatabase, type DaemonDatabase } from "../database/index.js";
 import type { DaemonMcpServerConfig } from "../persisted-config.js";

@@ -1,4 +1,5 @@
-import type { PluginAttachmentSearchPayload, RpcInput } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginAttachmentSearchPayload, RpcInput } from "@chof64/concurrent-plugin";
 import { searchIssuesRpc } from "../shared/issues";
 import { createLinearIssueSearch } from "./linear";
 

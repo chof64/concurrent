@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
-import { DEFAULT_NOTIFICATION_PREFERENCES } from "@getpaseo/protocol/notification-preferences";
+import { DEFAULT_NOTIFICATION_PREFERENCES } from "@chof64/concurrent-protocol/notification-preferences";
 import {
   APP_SETTINGS_KEY,
   APP_SETTINGS_QUERY_KEY,

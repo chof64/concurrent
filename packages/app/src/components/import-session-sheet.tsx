@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, type PressableStateCallbackType, Text, View } from "react-native";
 import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
@@ -6,8 +7,8 @@ import { useTranslation } from "react-i18next";
 import type {
   DaemonClient,
   FetchRecentProviderSessionEntry,
-} from "@getpaseo/client/internal/daemon-client";
-import type { AgentProvider } from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentProvider } from "@chof64/concurrent-protocol/agent-types";
 import ChevronDown from "lucide-react-native/icons/chevron-down";
 import Inbox from "lucide-react-native/icons/inbox";
 import Layers from "lucide-react-native/icons/layers";

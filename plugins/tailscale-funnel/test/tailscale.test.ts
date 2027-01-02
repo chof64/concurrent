@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { TunnelEvent } from "@getpaseo/plugin/server";
+import type { TunnelEvent } from "@chof64/concurrent-plugin/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTailscaleFunnelProvider } from "../server/tailscale.js";
 

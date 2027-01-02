@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { createPluginHosts, type PluginHostsSource } from "./index";
 
 function registry() {

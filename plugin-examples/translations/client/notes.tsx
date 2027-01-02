@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Modal, TextInput, ScrollView } from "@getpaseo/plugin/client/ui";
-import { useTranslation, type PluginSurfaceProps } from "@getpaseo/plugin/client";
+import { Modal, TextInput, ScrollView } from "@chof64/concurrent-plugin/client/ui";
+import { useTranslation, type PluginSurfaceProps } from "@chof64/concurrent-plugin/client";
 import { messages } from "./messages";
 
 function useStyles(theme: PluginSurfaceProps["theme"], compact: boolean) {

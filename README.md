@@ -4,6 +4,32 @@
 
 An opinionated fork of [Paseo](https://github.com/getpaseo/paseo) for running and orchestrating local and remote AI coding agents, focused on simpler workflows and a leaner codebase.
 
+## Installation
+
+### Desktop app (macOS, Homebrew)
+
+```bash
+brew tap chof64/concurrent
+brew trust chof64/concurrent
+brew install --cask concurrent
+```
+
+The cask installs the desktop app (Apple Silicon, macOS Ventura or later) plus the `concurrent` CLI. The `trust` step is required once: Homebrew only loads casks from explicitly trusted third-party taps. The app bundles its own daemon and starts it automatically, so no separate daemon setup is needed. Linux, Windows, and Intel Mac builds are on the [releases page](https://github.com/chof64/concurrent/releases).
+
+### Headless daemon (servers and remote boxes)
+
+On machines without the desktop UI, install the CLI and run the daemon in managed background mode:
+
+```bash
+npm install -g @chof64/concurrent-cli
+concurrent daemon start
+concurrent daemon status
+```
+
+This needs Node.js `>= 22.16.0` and at least one installed and authenticated coding agent CLI (e.g. Claude Code, Codex). The daemon listens on `127.0.0.1:6777` and keeps state in `~/.concurrent`.
+
+For production servers, run the daemon in the foreground under systemd (`concurrent daemon run`) or use the Docker image — see [Installation](public-docs/installation.md) and [Running the daemon](public-docs/server/running-the-daemon.md) for the systemd unit, Docker, remote access, and configuration.
+
 ## Direction
 
 Concurrent builds on Paseo's core daemon, worktree isolation, and multi-provider agent runtime while steering the product toward a tighter set of opinionated workflows:
@@ -27,12 +53,12 @@ Concurrent selectively cherry-picks bug fixes and core improvements from [`getpa
 To keep selective upstream merges low-friction:
 
 - User-facing branding, desktop app identifiers (`com.madebydev.concurrent`), and the `concurrent` CLI live in a thin branding layer.
-- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, and `CONCURRENT_*` environment variables (with `CONCURRENT_*` spellings kept as legacy fallbacks).
-- Internal workspace package names (`@getpaseo/*`), protocol internals, and repository project files (`concurrent.json`, `.paseo/`) are kept aligned with upstream.
+- Runtime identity is deliberately independent from upstream so both can run side-by-side: `~/.concurrent`, port `6777`, `CONCURRENT_*` environment variables, and `@chof64/concurrent-*` packages.
+- Protocol internals and repository project files (`concurrent.json`) stay clean and self-contained.
 
 ## CLI
 
-Run, monitor, and steer coding agents from the terminal (the published package ships only the `concurrent` command, so it installs alongside Paseo's `paseo` without conflict; this source tree also builds a `paseo` alias for development):
+Run, monitor, and steer coding agents from the terminal (ships the `concurrent` command so it installs alongside Paseo's `paseo` without conflict):
 
 ```bash
 concurrent run --provider claude "implement user authentication"
@@ -57,7 +83,7 @@ concurrent send <agent-id> "add tests"  # send a follow-up prompt
 - `packages/server` — Daemon (agent orchestration, WebSocket API, MCP server, terminal workers)
 - `packages/app` — Client app (web and desktop renderer)
 - `packages/desktop` — Electron desktop wrapper
-- `packages/cli` — `concurrent` CLI (`@getpaseo/cli`)
+- `packages/cli` — `concurrent` CLI (`@chof64/concurrent-cli`)
 - `packages/client` & `packages/protocol` — Shared TypeScript SDK and wire protocol
 - `packages/relay` — End-to-end encrypted relay transport
 - `packages/website` — Site and docs

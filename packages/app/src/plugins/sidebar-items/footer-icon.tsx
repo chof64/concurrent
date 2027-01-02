@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   SidebarFooterIconBadgeTone,
   SidebarFooterIconProps,
-} from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";

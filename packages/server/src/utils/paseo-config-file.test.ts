@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHook } from "node:async_hooks";
 import {
   chmodSync,
@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { build } from "esbuild";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { FileVersion } from "@chof64/concurrent-protocol/messages";
 import { isPlatform } from "../test-utils/platform.js";
 import { createTestProjectConfigStore } from "../test-utils/project-config-store.js";
 import { FileObserver } from "../server/file-explorer/observer.js";

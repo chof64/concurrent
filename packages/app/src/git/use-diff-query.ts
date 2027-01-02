@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { shareCheckoutDiff } from "./diff-sharing";
 import { useSessionStore } from "@/stores/session-store";
 import { useMemo } from "react";
@@ -12,7 +13,7 @@ import {
   type CheckoutDiffSnapshot,
 } from "./diff-snapshot";
 export { deriveCheckoutDiffResult } from "./diff-snapshot";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import { checkoutDiffQueryKey } from "@/git/query-keys";
 
 interface UseCheckoutDiffQueryOptions {

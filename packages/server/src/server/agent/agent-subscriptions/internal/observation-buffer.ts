@@ -1,4 +1,5 @@
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 
 export type SubscriptionObservationEvent =
   | { kind: "out_of_band_completed"; snapshot: AgentSnapshotPayload; commandId: string }

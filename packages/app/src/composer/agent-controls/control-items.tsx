@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { DensityIcon } from "@/components/ui/density-icon";
-import type { AgentOptionControl, ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { AgentOptionControl, ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import { getAgentFeatureIcon, ThinkingIcon } from "@/agent-controls/icons";
 import {
   getControlTooltip,

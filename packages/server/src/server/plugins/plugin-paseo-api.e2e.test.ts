@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { measureMainThreadWork } from "../../test-utils/main-thread-work.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -17,7 +17,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { createPaseoClient, type PaseoProviderSubagentEvent } from "@getpaseo/client";
+import { createPaseoClient, type PaseoProviderSubagentEvent } from "@chof64/concurrent-client";
 import type { AgentStreamEvent } from "../agent/agent-sdk-types.js";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
@@ -42,7 +42,7 @@ test.each(["React Native", "native"])(
     });
     // A separate runtime starts with React Native's real abort implementation.
     // Node's globals and the daemon's runtime remain unchanged.
-    const sdk: typeof import("@getpaseo/client") = runInNewContext(
+    const sdk: typeof import("@chof64/concurrent-client") = runInNewContext(
       `${bundle.outputFiles[0]!.text}\npaseoSdk`,
       {
         AbortController: runtime === "React Native" ? ReactNativeAbortController : AbortController,
@@ -89,8 +89,8 @@ test("plugin handlers create workspaces and agents through their Paseo API", asy
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { defineRpc } from "@getpaseo/plugin";
-import { type PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import { type PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const create = defineRpc({
@@ -291,7 +291,7 @@ async function installServerPlugin({ id, source }: { id: string; source: string 
 test("a server plugin reads its host and keeps its data directory across its lifecycle", async () => {
   const source = `import { appendFile, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const remember = defineRpc({ name: "remember", input: z.object({ note: z.string() }), output: z.object({}) });
@@ -355,7 +355,7 @@ export default async function contribute(server) {
 }, 60_000);
 
 test("a call-scoped context.paseo kept after its handler returns says so", async () => {
-  const source = `import { defineRpc } from "@getpaseo/plugin";
+  const source = `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const retain = defineRpc({ name: "retain", input: z.object({}), output: z.object({}) });
@@ -604,8 +604,8 @@ test("plugin host APIs and observations recover after repeated daemon-side socke
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
     `
-import { defineRpc } from "@getpaseo/plugin";
-import { type PluginServerContext } from "@getpaseo/plugin/server";
+import { defineRpc } from "@chof64/concurrent-plugin";
+import { type PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 export default function contribute(server: PluginServerContext) {
@@ -760,8 +760,8 @@ test("server.paseo, ctx.paseo and the client SDK see the same provider subagent 
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { defineRpc } from "@getpaseo/plugin";
-import { type PluginServerContext } from "@getpaseo/plugin/server";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
+import { type PluginServerContext } from "@chof64/concurrent-plugin/server";
 import { z } from "zod";
 
 const input = z.object({ agentId: z.string() });
@@ -891,7 +891,7 @@ async function within(arrival, name) {
 }`;
 
 test("a server plugin manages scripts, labels, attention and recovery of a workspace", async () => {
-  const source = `import { defineRpc } from "@getpaseo/plugin";
+  const source = `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const run = defineRpc({
@@ -1014,7 +1014,7 @@ test("a server plugin renames a terminal and streams its output until it exits",
   // Answers one line of input, then stays alive until it is killed.
   const program = `process.stdin.once("data", (line) => process.stdout.write("echo:" + String(line).trim()));
 setInterval(() => {}, 1000);`;
-  const source = `import { defineRpc } from "@getpaseo/plugin";
+  const source = `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const run = defineRpc({

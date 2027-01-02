@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
-import type { AuthAttempt, AuthSource } from "@getpaseo/protocol/authentication";
+import type { AuthAttempt, AuthSource } from "@chof64/concurrent-protocol/authentication";
 import { openAuthentication, type AuthenticationClient, type AuthenticationPorts } from "./model";
 import { openRecoveryStore } from "./recovery";
 import { releasable } from "@/test/releasable";

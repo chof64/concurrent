@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -18,7 +19,7 @@ import RotateCw from "lucide-react-native/icons/rotate-cw";
 import Sparkles from "lucide-react-native/icons/sparkles";
 import SquarePen from "lucide-react-native/icons/square-pen";
 import SquareSlash from "lucide-react-native/icons/square-slash";
-import type { MatchRange } from "@getpaseo/protocol/search/text-match";
+import type { MatchRange } from "@chof64/concurrent-protocol/search/text-match";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import type { Theme } from "@/styles/theme";
 import { Button } from "./button";

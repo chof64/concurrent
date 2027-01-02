@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import type { Logger } from "pino";
 import type {
@@ -7,14 +8,14 @@ import type {
   ProviderInstallationUpdateCheck,
   ProviderInstallationUpdateCleared,
   ProviderInstallationUpdateProgress,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   ProviderInspectionSchema,
   ProviderUpdateCheckSchema,
   ProviderUpdateReportSchema,
   ProviderUpdateResultSchema,
   type ProviderUpdateResult,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import type {
   AgentClient,
   AgentClientInstallationContext,

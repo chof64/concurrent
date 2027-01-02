@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createRequire } from "node:module";
 import { QueryClient, CancelledError, QueryObserver, onlineManager } from "@tanstack/react-query";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { GetProvidersSnapshotResponseMessage } from "@getpaseo/protocol/messages";
-import { compactProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-codec";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
+import type { GetProvidersSnapshotResponseMessage } from "@chof64/concurrent-protocol/messages";
+import { compactProviderSnapshot } from "@chof64/concurrent-protocol/provider-snapshot-codec";
 import { applyProvidersSnapshotUpdate } from "./push-router";
 import { withFreshness } from "@/data/query";
 import { createProviderSnapshotCache } from "./provider-snapshot-cache";

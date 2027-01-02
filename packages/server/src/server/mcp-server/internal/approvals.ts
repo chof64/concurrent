@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes, randomInt } from "node:crypto";
-import type { DaemonPermission, McpServerApproval } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerApproval } from "@chof64/concurrent-protocol/messages";
 import type { AuthorizationRequest } from "./oauth.js";
 
 const APPROVAL_TTL_MS = 3 * 60_000;

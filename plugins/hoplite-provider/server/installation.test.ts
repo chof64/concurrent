@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { ProviderInstallationLaunch } from "@getpaseo/plugin/server/provider";
+import type { ProviderInstallationLaunch } from "@chof64/concurrent-plugin/server/provider";
 import { createHopliteInstallation } from "./installation.js";
 
 const temporary: string[] = [];

@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import { useSyncExternalStoreWithSelector } from "use-sync-external-store/shim/with-selector";
-import type { MatchRange } from "@getpaseo/protocol/search/text-match";
+import type { MatchRange } from "@chof64/concurrent-protocol/search/text-match";
 import { findHighlightRanges } from "@/components/ui/highlighted-text-segments";
 import { createCommandCenterInteraction, type CommandCenterInteraction } from "./interaction";
 

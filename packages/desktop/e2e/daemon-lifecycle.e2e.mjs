@@ -8,12 +8,12 @@ import path from "node:path";
 import net from "node:net";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { _electron as electron, expect } from "playwright/test";
-import { savePersistedConfig } from "@getpaseo/server/configuration";
+import { savePersistedConfig } from "@chof64/concurrent-server/configuration";
 import {
   startDaemonInstance,
   stopDaemonInstance,
   readDaemonInstance,
-} from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-server/daemon-control";
 import { createIsolatedTestDaemonEnv } from "../../server/src/test-utils/isolated-daemon-env.mjs";
 
 const repo = fileURLToPath(new URL("../../..", import.meta.url));

@@ -1,4 +1,5 @@
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import {
   usePaseo,
   useRpc,
@@ -6,17 +7,17 @@ import {
   useWorkspaceLayout,
   useWorkspaces,
   type PluginWorkspaceLayout,
-} from "@getpaseo/plugin/client";
-import { defineRpc } from "@getpaseo/plugin";
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-plugin/client";
+import { defineRpc } from "@chof64/concurrent-plugin";
+import { createPaseoApi, type PaseoApi } from "@chof64/concurrent-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { QueryClient } from "@tanstack/react-query";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { z } from "zod";
-import type { PluginWorkspaceSnapshot } from "@getpaseo/plugin";
-import type { PluginClientStateSource } from "@getpaseo/plugin/client/host";
+import type { PluginWorkspaceSnapshot } from "@chof64/concurrent-plugin";
+import type { PluginClientStateSource } from "@chof64/concurrent-plugin/client/host";
 import type { ToastApi } from "@/components/toast-host";
 import { useSessionStore, type WorkspaceDescriptor } from "@/stores/session-store";
 import { useWorkspaceLayoutStore } from "@/stores/workspace-layout-store";

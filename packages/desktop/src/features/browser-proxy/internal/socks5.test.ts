@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Duplex, PassThrough } from "node:stream";
 import { describe, expect, test } from "vitest";
-import { NetworkTunnelCloseReason } from "@getpaseo/protocol/network-tunnel";
+import { NetworkTunnelCloseReason } from "@chof64/concurrent-protocol/network-tunnel";
 import {
   performSocks5Handshake,
   Socks5Error,

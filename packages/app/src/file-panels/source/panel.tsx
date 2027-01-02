@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   useCallback,
   useEffect,
@@ -8,7 +9,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { useFileText, type PluginFilePanelParams } from "@getpaseo/plugin/client";
+import { useFileText, type PluginFilePanelParams } from "@chof64/concurrent-plugin/client";
 import type { BuiltinFilePanelProps } from "../panels";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

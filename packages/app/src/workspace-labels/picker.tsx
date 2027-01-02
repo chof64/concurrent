@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   memo,
   useCallback,
@@ -16,7 +17,7 @@ import {
   WORKSPACE_LABEL_COLORS,
   type WorkspaceLabelColor,
   type WorkspaceLabelDefinition,
-} from "@getpaseo/protocol/workspace-labels";
+} from "@chof64/concurrent-protocol/workspace-labels";
 import {
   MenuHint,
   MenuItem,

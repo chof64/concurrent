@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -7,7 +7,7 @@ import { expect, test } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { z } from "zod";
-import { AgentSnapshotPayloadSchema } from "@getpaseo/protocol/messages";
+import { AgentSnapshotPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import { AgentDiscoveryItemSchema } from "./discovery-projections.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 import { ownerRequest } from "../test-utils/owner-request.js";

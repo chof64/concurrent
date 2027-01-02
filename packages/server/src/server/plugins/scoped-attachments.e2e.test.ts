@@ -1,8 +1,11 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
 import { access, mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { DaemonRpcError, type DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import {
+  DaemonRpcError,
+  type DaemonClient,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { createTempDir } from "../../test-utils/temp-dir.js";
 import { materializeProviderImage } from "../agent/providers/provider-image-output.js";
@@ -42,7 +45,7 @@ beforeEach(async () => {
   const authDir = await writeTestPlugin(
     "scoped-attachments-auth",
     VERSION,
-    `import type { PluginServerContext } from "@getpaseo/plugin/server";
+    `import type { PluginServerContext } from "@chof64/concurrent-plugin/server";
 const read = ["daemon.read", "workspace.read"] as const;
 export default function contribute(server: PluginServerContext) {
   server.registerAccessAuthenticator({

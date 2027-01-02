@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { BrowserKeyboardPolicy } from "./features/browser-keyboard/index.js";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+import type { HostTransportSpec } from "@chof64/concurrent-protocol/host-target";
+import type { PaseoInternalLinkTarget } from "@chof64/concurrent-protocol/internal-link";
 import type { BrowserProxyStatusSnapshot } from "./features/browser-proxy/index.js";
 import type { DesktopWindowChromeMode } from "./window/chrome.js";
 

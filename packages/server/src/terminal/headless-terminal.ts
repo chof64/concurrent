@@ -1,4 +1,5 @@
-import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { TerminalInputModeTracker } from "@chof64/concurrent-protocol/terminal-input-mode";
 import { loadGhosttyVtModule, type GhosttyVtModule } from "./ghostty-vt/index.js";
 import {
   captureTerminalLines,

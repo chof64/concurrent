@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { QueryClient } from "@tanstack/react-query";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import { providersSnapshotQuery } from "@/data/providers-snapshot";
 import { observeQuery, withFreshness } from "@/data/query";
 import { queryClient as singletonQueryClient } from "@/data/query-client";

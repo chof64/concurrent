@@ -1,5 +1,6 @@
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { DaemonClientCore } from "@getpaseo/client/internal/daemon-client-core";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { DaemonClientCore } from "@chof64/concurrent-client/internal/daemon-client-core";
 import type { SyncTestHost } from "../../../server/src/server/sync/test-utils/host";
 
 // The daemon side of app sync tests is the server's own sync code: `handleSyncRequest` and its

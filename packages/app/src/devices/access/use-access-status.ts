@@ -1,4 +1,5 @@
-import type { AccessStatusGetResponse } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessStatusGetResponse } from "@chof64/concurrent-client";
 import type { QueryClient } from "@tanstack/react-query";
 import { accessStatusQueryKey } from "@/data/access-status";
 import { useHostQuery } from "@/data/host-query";

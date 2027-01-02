@@ -1,9 +1,13 @@
-import { encodeHostRouteFrame, type HostRouteFrame } from "@getpaseo/protocol/binary-frames/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  encodeHostRouteFrame,
+  type HostRouteFrame,
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import type {
   SessionInboundMessage,
   SessionOutboundMessage,
   DaemonPermission,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { ConnectedHosts, HostError, type HostActor } from "./index.js";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 

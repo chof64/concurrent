@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
 import type { SubscribeCheckoutDiffRequest, SessionOutboundMessage } from "./messages.js";
 import type { WorkspaceGitService } from "./workspace-git-service.js";
@@ -9,8 +10,8 @@ import {
   type DiffFrame,
   type DiffBegin,
   type DiffBody,
-} from "@getpaseo/protocol/binary-frames/index";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/binary-frames/index";
+import type { ParsedDiffFile } from "@chof64/concurrent-protocol/messages";
 import {
   CHECKOUT_DIFF_MAX_STRUCTURED_BYTES,
   resolveCheckoutDiffBase,

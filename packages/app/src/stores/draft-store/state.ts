@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   NEW_WORKSPACE_PICKER_ATTACHMENT_OWNER,
   type AttachmentMetadata,
   type UserComposerAttachment,
 } from "@/attachments/types";
 import { PluginResourceComposerAttachmentSchema } from "@/plugins/attachments";
-import { AgentAttachmentSchema } from "@getpaseo/protocol/messages";
+import { AgentAttachmentSchema } from "@chof64/concurrent-protocol/messages";
 import { z } from "zod";
 
 export const DRAFT_STORE_VERSION = 5;

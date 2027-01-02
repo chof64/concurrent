@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { describe, expect, it, vi } from "vitest";
 import { runExternalCliJsonCommand, runExternalCliTextCommand } from "./external";
@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   spawnProcess: vi.fn(),
 }));
 
-vi.mock("@getpaseo/server/process", () => ({
+vi.mock("@chof64/concurrent-server/process", () => ({
   spawnProcess: mocks.spawnProcess,
 }));
 

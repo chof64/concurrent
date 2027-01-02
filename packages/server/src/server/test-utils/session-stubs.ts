@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   createAgentMessageDelivery,
   createMemoryAgentMessageQueueStore,
@@ -19,7 +20,7 @@ import {
   AGENT_PROVIDER_DEFINITIONS,
   DEV_AGENT_PROVIDER_DEFINITIONS,
   getAgentProviderDefinition,
-} from "@getpaseo/protocol/provider-manifest";
+} from "@chof64/concurrent-protocol/provider-manifest";
 import {
   classifyModePrivilege,
   isDefaultAgentCreateConfigUnattended,
@@ -43,7 +44,7 @@ import {
 import { AgentStorageTable } from "../agent/agent-storage-table.js";
 import { openDaemonDatabase } from "../database/index.js";
 import type { SessionOptions } from "../session.js";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { asInternals, createStub } from "./class-mocks.js";
 
 // ---------------------------------------------------------------------------

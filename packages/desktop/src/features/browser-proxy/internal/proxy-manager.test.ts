@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import net from "node:net";
 import { afterEach, describe, expect, test } from "vitest";
 import {
@@ -5,7 +6,7 @@ import {
   encodeNetworkTunnelFrame,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 import { getBrowserPartition } from "../../browser-partition.js";
 import {
   createBrowserProxyManager,

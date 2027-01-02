@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
 import type {
   AgentSnapshotPayload,
   HubExecutionAgentCreateRequest,
   HubExecutionAgentValidateRequest,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 import type {
   HubExecutionAgents,

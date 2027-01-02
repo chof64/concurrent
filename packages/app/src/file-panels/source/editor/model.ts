@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   PluginFileConflictError,
   PluginFileDeletedError,
   type PluginFile,
   type PluginFileEvent,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 
 export type FileEditorStatus =
   | "loading"

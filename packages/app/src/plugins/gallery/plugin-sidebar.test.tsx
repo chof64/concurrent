@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createInstance } from "i18next";
 import { renderToStaticMarkup } from "react-dom/server";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { describe, expect, it } from "vitest";
-import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListing } from "@chof64/concurrent-protocol/plugin-registry";
 import { en } from "@/i18n/resources/en";
 import { DetailsCard } from "./plugin-sidebar";
 

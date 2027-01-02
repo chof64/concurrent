@@ -1,4 +1,5 @@
-import { createPaseoClient, type PaseoClient } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createPaseoClient, type PaseoClient } from "@chof64/concurrent-client";
 
 interface Issue {
   id: string;

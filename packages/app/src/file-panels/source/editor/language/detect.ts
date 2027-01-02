@@ -1,4 +1,5 @@
-import { createLanguageRegistry, FILENAME_ALIAS_NAMES } from "@getpaseo/highlight/rules";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createLanguageRegistry, FILENAME_ALIAS_NAMES } from "@chof64/concurrent-highlight/rules";
 
 /** Markdown is prose, so its paragraphs wrap; code keeps its lines. */
 export const WRAPPED_EXTENSIONS = new Set(["md", "markdown"]);

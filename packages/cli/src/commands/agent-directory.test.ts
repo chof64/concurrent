@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Command } from "commander";
 import { expect, it } from "vitest";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import type { AgentLookupClient } from "../utils/agent-directory.js";
 import { runDeleteCommand } from "./agent/delete.js";
 import { stopAgents } from "./agent/stop.js";

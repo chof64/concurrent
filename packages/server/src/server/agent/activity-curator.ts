@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { AgentTimelineItem, ToolCallTimelineItem } from "./agent-sdk-types.js";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
-import { isLikelyExternalToolName } from "@getpaseo/protocol/tool-name-normalization";
-import { legacyAgentNotificationToolCall } from "@getpaseo/protocol/paseo-tool-presentation/index";
-import { isTimelineTurnTrigger } from "@getpaseo/protocol/timeline-turn";
-import { buildToolCallDisplayModel } from "@getpaseo/protocol/tool-call-display";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
+import { isLikelyExternalToolName } from "@chof64/concurrent-protocol/tool-name-normalization";
+import { legacyAgentNotificationToolCall } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
+import { isTimelineTurnTrigger } from "@chof64/concurrent-protocol/timeline-turn";
+import { buildToolCallDisplayModel } from "@chof64/concurrent-protocol/tool-call-display";
 import {
   isAssistantStreamInterruption,
   projectTimelineRows,

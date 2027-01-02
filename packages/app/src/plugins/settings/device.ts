@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   settingsRpc,
   type SettingsDefinition,
   type RpcOutput,
   type RpcInput,
-} from "@getpaseo/plugin";
+} from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 interface DeviceStorage {

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { LocalSpeechModel } from "@getpaseo/protocol/speech/rpc-schemas";
+import type { LocalSpeechModel } from "@chof64/concurrent-protocol/speech/rpc-schemas";
 import {
   buildOpenAiModelOptions,
   getSpeechSite,

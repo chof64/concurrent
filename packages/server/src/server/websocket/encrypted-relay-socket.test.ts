@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { EventEmitter } from "node:events";
 import { expect, test } from "vitest";
 import { MAX_PHYSICAL_SOCKET_BUFFERED_BYTES } from "./physical-socket.js";
@@ -142,13 +143,14 @@ test("encrypted sockets do not double-count bytes already buffered by the transp
 });
 
 test("50 MiB logical text and routed binary cross encrypted relay frames in both directions", async () => {
-  const { ChunkedTransport } = await import("@getpaseo/protocol/chunked-transport");
-  const { openClientSecureChannel, openDaemonSecureChannel } = await import("@getpaseo/relay/e2ee");
+  const { ChunkedTransport } = await import("@chof64/concurrent-protocol/chunked-transport");
+  const { openClientSecureChannel, openDaemonSecureChannel } =
+    await import("@chof64/concurrent-relay/e2ee");
   const { generateKeyPair, exportPublicKey, maxSecuredPlaintextByteLength } =
-    await import("@getpaseo/relay");
+    await import("@chof64/concurrent-relay");
   const { encodeHostRouteFrame, decodeHostRouteFrame } =
-    await import("@getpaseo/protocol/binary-frames/index");
-  type Transport = import("@getpaseo/relay/e2ee").Transport;
+    await import("@chof64/concurrent-protocol/binary-frames/index");
+  type Transport = import("@chof64/concurrent-relay/e2ee").Transport;
   const limit = 32 * 1024 * 1024;
   const wireSizes: number[] = [];
   const endpoint = (): Transport => ({

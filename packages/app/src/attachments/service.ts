@@ -1,4 +1,5 @@
-import type { UploadedFileAttachment } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { UploadedFileAttachment } from "@chof64/concurrent-protocol/messages";
 import {
   collectPinnedUploadAttachmentIds,
   collectRetainedAttachmentIds,

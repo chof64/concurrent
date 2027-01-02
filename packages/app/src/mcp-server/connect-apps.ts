@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { McpServerStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { McpServerStatus } from "@chof64/concurrent-protocol/messages";
 import { localMcpUrl, mcpUrlKind } from "./presentation";
 
 export type ConnectAppId =

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { HighlightToken } from "@getpaseo/highlight/themes";
+import type { HighlightToken } from "@chof64/concurrent-highlight/themes";
 import {
   MAX_HIGHLIGHT_CHARS,
   tokenizeToLines,

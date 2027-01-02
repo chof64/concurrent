@@ -1,11 +1,14 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { DirectoryFieldValueSchema } from "@getpaseo/plugin/server/provider";
-import type { ProviderInstanceHooks, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+import { DirectoryFieldValueSchema } from "@chof64/concurrent-plugin/server/provider";
+import type {
+  ProviderInstanceHooks,
+  ProviderRegistration,
+} from "@chof64/concurrent-plugin/server/provider";
 
 import { isPlatform } from "../../test-utils/platform.js";
 import { createTempDir } from "../../test-utils/temp-dir.js";

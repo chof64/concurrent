@@ -1,3 +1,5 @@
+<!-- Modified in 2027 for Concurrent (@chof64/concurrent) -->
+
 # Header buttons and composer pills
 
 Install this directory as a plugin, open an agent, and choose **Button examples: action** in the
@@ -28,15 +30,15 @@ descriptors, updates, and React content. Return `.remove()` cleanup when the exa
 See the [button reference](../../public-docs/reference/plugins.md#button-descriptor) and
 [composer pills](../../public-docs/reference/plugins.md#composer-pills).
 
-From the repository root, `npm run typecheck --workspace=@getpaseo/plugin` checks this example
-against the SDK. Existing plugin projects must update `@getpaseo/plugin` before running their own
+From the repository root, `npm run typecheck --workspace=@chof64/concurrent-plugin` checks this example
+against the SDK. Existing plugin projects must update `@chof64/concurrent-plugin` before running their own
 `npm run typecheck` to detect the old `Component`/`onPress` pill shape and callable cleanup handle.
 
 The browser regression installs this exact directory in an isolated daemon and exercises both
 layouts, updates, and cleanup:
 
 ```sh
-npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/plugin-composer-and-chat.spec.ts -g "button author example"
+npm run test:e2e --workspace=@chof64/concurrent-app -- e2e/browser/plugin-composer-and-chat.spec.ts -g "button author example"
 ```
 
 The captures use Chromium at desktop and phone widths; native iOS and Android were not exercised.

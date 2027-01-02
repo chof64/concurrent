@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, writeFile, rm, rename } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -165,7 +166,7 @@ export default function contribute(server) {
       );
       await writeFile(
         path.join(directory, "index.client.tsx"),
-        `import { useComposer } from "@getpaseo/plugin/client";
+        `import { useComposer } from "@chof64/concurrent-plugin/client";
 
 function Holder() {
   globalThis.metadataComposer = useComposer();

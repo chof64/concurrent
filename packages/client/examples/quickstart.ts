@@ -1,4 +1,5 @@
-import { createPaseoClient } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { createPaseoClient } from "@chof64/concurrent-client";
 
 const client = createPaseoClient({ url: "ws://127.0.0.1:6767/ws" });
 

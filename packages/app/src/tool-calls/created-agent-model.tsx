@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { McpToolIdentity, ToolCallDetail } from "@getpaseo/protocol/agent-types";
-import { getPaseoToolCreatedAgentModel } from "@getpaseo/protocol/paseo-tool-presentation/index";
-import type { ProviderModelReference } from "@getpaseo/protocol/provider-model";
+import type { McpToolIdentity, ToolCallDetail } from "@chof64/concurrent-protocol/agent-types";
+import { getPaseoToolCreatedAgentModel } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
+import type { ProviderModelReference } from "@chof64/concurrent-protocol/provider-model";
 import { useProviderIcon } from "@/components/provider-icons";
 import type { QualifierPaint, RenderQualifier } from "@/components/row-qualifier";
 import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";

@@ -1,9 +1,10 @@
-import type { AccessAccountsSnapshot } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AccessAccountsSnapshot } from "@chof64/concurrent-client";
 import type {
   AccessAccountEntry,
   AccessCredentialSummary,
   AccessInvitationSummary,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 
 /**
  * What became of one shared invite, read from the accounts directory. The host only lists the

@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import { DaemonRpcError } from "@getpaseo/client";
-import { describeDaemonRpcError } from "@getpaseo/client/internal/daemon-client";
-import { RELAY_ROUTE_ID_PATTERN } from "@getpaseo/protocol/connection-offer";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DaemonRpcError } from "@chof64/concurrent-client";
+import { describeDaemonRpcError } from "@chof64/concurrent-client/internal/daemon-client";
+import { RELAY_ROUTE_ID_PATTERN } from "@chof64/concurrent-protocol/connection-offer";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
 import type { HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { HostConnection, HostProfile } from "@/types/host-connection";
 import { toErrorMessage } from "@/utils/error-messages";

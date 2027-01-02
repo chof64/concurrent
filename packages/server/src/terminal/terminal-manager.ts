@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   replayTerminal,
   type TerminalReplaySink,
@@ -11,14 +11,17 @@ import {
   type TerminalActivityTransition,
   type TerminalSession,
 } from "./terminal.js";
-import { createTerminalId } from "@getpaseo/protocol/terminal-id";
+import { createTerminalId } from "@chof64/concurrent-protocol/terminal-id";
 import { TerminalIdInUseError } from "./terminal-id-in-use-error.js";
 import { type CaptureTerminalLinesResult } from "./terminal-capture.js";
 import { resolve, sep } from "node:path";
 import { assertAbsolutePath, isSameOrDescendantPath } from "../server/path-utils.js";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
-import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
-import { deriveTerminalActivityStatusBucket } from "@getpaseo/protocol/terminal-activity";
+import type { TerminalDefaultColors } from "@chof64/concurrent-protocol/messages";
+import type {
+  TerminalActivity,
+  TerminalActivityState,
+} from "@chof64/concurrent-protocol/terminal-activity";
+import { deriveTerminalActivityStatusBucket } from "@chof64/concurrent-protocol/terminal-activity";
 import type { DaemonCaller } from "../server/authorization/index.js";
 
 export interface TerminalListItem {

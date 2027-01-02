@@ -1,5 +1,6 @@
-import type { PluginScreenProps } from "@getpaseo/plugin/client";
-import { Markdown } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginScreenProps } from "@chof64/concurrent-plugin/client";
+import { Markdown } from "@chof64/concurrent-plugin/client/ui";
 import { useMemo } from "react";
 import { View } from "react-native";
 

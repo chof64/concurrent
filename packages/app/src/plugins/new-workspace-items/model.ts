@@ -1,5 +1,6 @@
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import type { PluginHostProps, PluginNewWorkspace } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
+import type { PluginHostProps, PluginNewWorkspace } from "@chof64/concurrent-plugin/client";
 import type { PickerItem } from "@/screens/new-workspace-picker-item";
 import type { SetupCommands } from "@/screens/new-workspace/setup-model";
 import { cloneAndFreeze, ownCopy } from "../freeze";

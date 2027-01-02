@@ -1,4 +1,5 @@
-import type { NotificationKind } from "@getpaseo/protocol/notification-preferences";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { NotificationKind } from "@chof64/concurrent-protocol/notification-preferences";
 import {
   isPushEligibleAttentionReason,
   type AttentionFocusTarget,

@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect } from "vitest";
-import type { TerminalState } from "@getpaseo/protocol/messages";
+import type { TerminalState } from "@chof64/concurrent-protocol/messages";
 import type { LocalTerminalSession } from "../terminal.js";
 import { readXtermScreen, replayIntoXterm } from "./xterm-receiver.js";
 

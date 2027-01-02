@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { LucideIcon } from "lucide-react-native";
 import Lock from "lucide-react-native/icons/lock";
 import LockOpen from "lucide-react-native/icons/lock-open";
 import { useTranslation } from "react-i18next";
 import { Alert } from "@/components/ui/alert";
-import type { SignInStatus } from "@getpaseo/protocol/sign-in-status";
+import type { SignInStatus } from "@chof64/concurrent-protocol/sign-in-status";
 
 const STATUS_VIEW: Record<SignInStatus, { icon: LucideIcon; title: string; description: string }> =
   {

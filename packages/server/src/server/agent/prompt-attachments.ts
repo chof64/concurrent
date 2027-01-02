@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentAttachment,
   FirstAgentContext,
   UploadedFileAttachment,
   UploadedImage,
-} from "@getpaseo/protocol/messages";
-import { renderPromptAttachmentAsText } from "@getpaseo/protocol/prompt-attachment-text";
+} from "@chof64/concurrent-protocol/messages";
+import { renderPromptAttachmentAsText } from "@chof64/concurrent-protocol/prompt-attachment-text";
 import type { Logger } from "pino";
 import { readUploadedImageFile, writeUploadedImage } from "../file-upload/index.js";
 import type { AgentPromptContentBlock, AgentPromptInput } from "./agent-sdk-types.js";

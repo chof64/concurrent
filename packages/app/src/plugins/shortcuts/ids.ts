@@ -1,4 +1,5 @@
-import { PluginIdSchema } from "@getpaseo/protocol/plugin-config";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PluginIdSchema } from "@chof64/concurrent-protocol/plugin-config";
 
 /**
  * A plugin's action, keybinding and scope ids are bare (`"decision.next"`). In

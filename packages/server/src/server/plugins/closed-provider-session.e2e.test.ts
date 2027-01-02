@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -34,7 +35,7 @@ async function createClosingProviderPlugin(root: string, mode: CloseMode): Promi
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "session.persistence"];
 const MODE = ${JSON.stringify(mode)};
@@ -212,7 +213,7 @@ import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "session.persistence"];
 const CALLS = ${JSON.stringify(path.join(root, "calls.log"))};

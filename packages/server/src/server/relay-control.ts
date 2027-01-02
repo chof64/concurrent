@@ -1,5 +1,9 @@
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
-import type { DaemonRelaySetRequest, DaemonRelayStatus } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DEFAULT_RELAY_ENDPOINT } from "@chof64/concurrent-protocol/relay-endpoints";
+import type {
+  DaemonRelaySetRequest,
+  DaemonRelayStatus,
+} from "@chof64/concurrent-protocol/messages";
 import type { DaemonConfigStore } from "./daemon-config-store.js";
 import type { RelayRuntime, RelayRuntimeConfig } from "./relay-runtime.js";
 import { resolveRelayRuntimeConfig, type RelayLocks } from "./relay-settings.js";

@@ -4,13 +4,13 @@ import type {
   PaseoProviderSubagentEvent,
   PaseoTerminalStreamEvent,
   PaseoWorkspaceLabelUpdate,
-} from "@getpaseo/client";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import {
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/terminal";
+} from "@chof64/concurrent-protocol/binary-frames/terminal";
 import { afterEach, expect, it, vi } from "vitest";
 import { createMutableServerChannel, createServerPaseoApi } from "./server-channel";
 

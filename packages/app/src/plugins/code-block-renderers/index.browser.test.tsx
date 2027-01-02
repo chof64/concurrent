@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, {
   act,
   useCallback,
@@ -18,13 +18,13 @@ import { I18nextProvider } from "react-i18next";
 import { preloadMarkdownParser } from "react-native-enriched-markdown";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
-import type { PluginCleanup } from "@getpaseo/plugin";
+import type { PluginCleanup } from "@chof64/concurrent-plugin";
 import {
   usePaseo,
   type PluginClientContext,
   type PluginCodeBlockRendererContribution,
   type PluginCodeBlockRenderInput,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { AgentStreamView, type AgentStreamViewProps } from "@/agent-stream/view";
 import { createElementClipboardContent } from "@/assistant-selection-copy/content.web";
 import { CodeFenceRegistryContext, type CodeFenceRegistry } from "@/components/markdown/fence";

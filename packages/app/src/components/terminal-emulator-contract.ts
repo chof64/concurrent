@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * What every terminal emulator implements: raw terminal bytes in, user intent out.
  * Keep this free of any emulator library's types so a new target can implement it alone.
  */
 import type { Ref } from "react";
-import type { TerminalInputModeState } from "@getpaseo/protocol/terminal-input-mode";
+import type { TerminalInputModeState } from "@chof64/concurrent-protocol/terminal-input-mode";
 import type { InlinePathTarget } from "@/assistant-file-links";
 import type { TerminalFile } from "../terminal/file-paste";
 import type { TerminalCharacterWidths } from "../terminal/character-widths";
@@ -90,7 +91,7 @@ export interface TerminalEmulatorHandle {
    * `undefined` when the renderer ref is not mounted.
    */
   replay: (
-    event: import("@getpaseo/client").TerminalReplayEvent,
+    event: import("@chof64/concurrent-client").TerminalReplayEvent,
   ) => Promise<TerminalReplayCommitResult> | void;
   paste: (text: string) => void;
   copySelection: (clipboard: TerminalClipboardWriter) => Promise<string>;

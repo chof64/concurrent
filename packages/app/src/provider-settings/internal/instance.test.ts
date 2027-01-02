@@ -1,4 +1,5 @@
-import { PROVIDER_ID_PATTERN } from "@getpaseo/protocol/provider-config";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { PROVIDER_ID_PATTERN } from "@chof64/concurrent-protocol/provider-config";
 import { describe, expect, it } from "vitest";
 import {
   createInstanceId,

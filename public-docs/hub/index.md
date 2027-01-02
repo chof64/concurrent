@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Hub
 description: Automate coding agents on your Concurrent daemons from GitHub, Linear, Slack, Discord, schedules, and webhooks.
 nav: Overview
@@ -59,4 +59,4 @@ Before giving a trigger access to a working directory, GitHub permissions, or ch
 
 [Hosted Hub](/docs/hub/hosted) manages the server and provider apps for you. Create a free account at [hub.concurrent.invalid](https://hub.concurrent.invalid) with no card and no expiry.
 
-To run Hub on your own machine or server, start with `npx @getpaseo/hub` and an embedded database, then add PostgreSQL or a public HTTPS deployment when you need them. See [Self-hosting](/docs/hub/self-hosting).
+To run Hub on your own machine or server, start with `npx @chof64/concurrent-hub` and an embedded database, then add PostgreSQL or a public HTTPS deployment when you need them. See [Self-hosting](/docs/hub/self-hosting).

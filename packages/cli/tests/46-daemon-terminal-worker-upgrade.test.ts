@@ -1,9 +1,9 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 /**
  * A terminal worker survives an upgrade of the installation that started it. Two disposable
- * installations A and B (built dist, real copies of @getpaseo/server, @getpaseo/cli and
+ * installations A and B (built dist, real copies of @chof64/concurrent-server, @chof64/concurrent-cli and
  * node-pty, every other dependency a symlink into this repo) each get their own CLI shim, so
  * each daemon's CONCURRENT_CLI is a distinct path:
  *
@@ -89,11 +89,11 @@ function linkEntries(source: string, target: string, taken: Set<string>): void {
 function createInstallation(name: string, version: string): Installation {
   const dir = join(root, `install-${name}`);
   const modules = join(dir, "node_modules");
-  mkdirSync(join(modules, "@getpaseo"), { recursive: true });
+  mkdirSync(join(modules, "@chof64"), { recursive: true });
 
   // Real copies: the server (its version marks the installation), the CLI (so it resolves this
   // installation's server), and node-pty (so moving it away breaks only this installation).
-  const serverDir = join(modules, "@getpaseo", "server");
+  const serverDir = join(modules, "@chof64", "concurrent-server");
   const serverPackage = JSON.parse(
     readFileSync(join(repoRoot, "packages/server/package.json"), "utf8"),
   ) as Record<string, unknown>;
@@ -107,7 +107,7 @@ function createInstallation(name: string, version: string): Installation {
       recursive: true,
     });
   }
-  const cliDir = join(modules, "@getpaseo", "cli");
+  const cliDir = join(modules, "@chof64", "concurrent-cli");
   mkdirSync(cliDir, { recursive: true });
   cpSync(join(repoRoot, "packages/cli/package.json"), join(cliDir, "package.json"));
   cpSync(join(repoRoot, "packages/cli/dist"), join(cliDir, "dist"), { recursive: true });
@@ -116,7 +116,7 @@ function createInstallation(name: string, version: string): Installation {
     recursive: true,
   });
 
-  const taken = new Set(["@getpaseo/server", "@getpaseo/cli", "node-pty"]);
+  const taken = new Set(["@chof64/concurrent-server", "@chof64/concurrent-cli", "node-pty"]);
   for (const source of [
     "packages/server/node_modules",
     "packages/cli/node_modules",

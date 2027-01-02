@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   AgentModeUnavailableError,
   AgentTurnBusyError,
@@ -9,7 +10,7 @@ import {
   type PromptDispatchDisposition,
   type PromptDispatchResult,
 } from "../agent-prompt.js";
-import type { PluginAccount } from "@getpaseo/plugin/server";
+import type { PluginAccount } from "@chof64/concurrent-plugin/server";
 import {
   EMPTY_PLUGIN_ORIGIN,
   intersectDaemonCallers,
@@ -18,8 +19,8 @@ import {
   type DaemonCaller,
 } from "../../authorization/index.js";
 import { randomUUID } from "node:crypto";
-import type { UploadedImage, UserMessageAuthor } from "@getpaseo/protocol/agent-types";
-import type { AgentAttachment, QueuedProviderSwitch } from "@getpaseo/protocol/messages";
+import type { UploadedImage, UserMessageAuthor } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentAttachment, QueuedProviderSwitch } from "@chof64/concurrent-protocol/messages";
 import type { AgentPromptContentBlock, AgentPromptInput } from "../agent-sdk-types.js";
 import type { DeliveryEvidence, DeliveryKeys } from "../timeline/index.js";
 import { resolveAgentPrompt, type ResolvedAgentPrompt } from "../prompt-attachments.js";

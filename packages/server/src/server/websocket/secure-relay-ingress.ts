@@ -1,4 +1,5 @@
 /// <reference lib="dom" />
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Endpoint security boundary for relay-carried daemon sessions.
  *
@@ -16,7 +17,7 @@ import {
   type KeyPair,
   type SecurityMode,
   type Transport as RelayTransport,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 import { createEncryptedRelaySocket, type EncryptedRelaySocket } from "./encrypted-relay-socket.js";
 
 const HANDSHAKE_TIMEOUT_MS = 15_000;

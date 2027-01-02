@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TimelineDelivery } from "./timeline-delivery.js";
 export type { TimelineDelivery } from "./timeline-delivery.js";
 import {
@@ -39,15 +40,15 @@ import {
   type ToolCallDetail,
   type ToolCallIconName,
   type ToolCallTimelineItem,
-} from "@getpaseo/protocol/agent-types";
-import type { ProviderInstallationInspection } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/agent-types";
+import type { ProviderInstallationInspection } from "@chof64/concurrent-protocol/messages";
 import type {
   ProviderCatalogRefreshMode,
   ProviderInspection,
   ProviderUpdateCheck,
   ProviderUpdateReport,
   ProviderUpdateResult,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import type { PaseoToolCatalog } from "./tools/types.js";
 
 export { AGENT_MODE_PERMISSION_TIERS, normalizeAgentModelDefinition };
@@ -272,8 +273,8 @@ export type AgentStreamEvent =
       provider: AgentProvider;
       /** The usage source whose report the windows belong to. */
       sourceId: string;
-      windows: import("@getpaseo/plugin/server/usage").UsageWindow[];
-      balances?: import("@getpaseo/plugin/server/usage").UsageBalance[];
+      windows: import("@chof64/concurrent-plugin/server/usage").UsageWindow[];
+      balances?: import("@chof64/concurrent-plugin/server/usage").UsageBalance[];
       planLabel?: string;
     };
 
@@ -532,7 +533,7 @@ export interface AgentPermissionResult {
 }
 
 export interface AgentUsageSession {
-  launch?: import("@getpaseo/plugin/server/provider").ProviderLaunch;
+  launch?: import("@chof64/concurrent-plugin/server/provider").ProviderLaunch;
   provider: string;
   model?: string;
   env: Record<string, string>;
@@ -570,7 +571,10 @@ export interface ProviderUsageEnvironment {
   /** Keys explicitly configured in the provider's own `env` override, when known. */
   configuredEnvKeys?: readonly string[];
   /** Resolved command/args for the provider, used daemon-side to suppress wrapper disk fallback. */
-  launch?: Pick<import("@getpaseo/plugin/server/provider").ProviderLaunch, "command" | "args">;
+  launch?: Pick<
+    import("@chof64/concurrent-plugin/server/provider").ProviderLaunch,
+    "command" | "args"
+  >;
 }
 
 export interface AgentSession {
@@ -778,7 +782,7 @@ export async function checkClientAvailability(
 
 /** A provider instance that has a directory of its own. */
 export interface NativeSessionStoreInstance {
-  directories: import("@getpaseo/plugin/server/provider").ProviderInstanceContext["directories"];
+  directories: import("@chof64/concurrent-plugin/server/provider").ProviderInstanceContext["directories"];
   /** What the user set in the instance's own `env`. */
   env: Readonly<Record<string, string>>;
 }
@@ -791,7 +795,7 @@ export interface AgentClient {
   nativeSessionStoreKey?(instance?: NativeSessionStoreInstance): string;
 
   resolveUsageLaunch?(): Promise<
-    import("@getpaseo/plugin/server/provider").ProviderLaunch | undefined
+    import("@chof64/concurrent-plugin/server/provider").ProviderLaunch | undefined
   >;
   readonly provider: AgentProvider;
   readonly capabilities: AgentCapabilityFlags;

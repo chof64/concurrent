@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { QueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  MutableDaemonConfig,
+  MutableDaemonConfigPatch,
+} from "@chof64/concurrent-protocol/messages";
 
 export function daemonConfigQueryKey(serverId: string | null) {
   return ["daemon-config", serverId] as const;

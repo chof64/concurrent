@@ -1,8 +1,9 @@
-import type { PluginSubscriptionContract } from "@getpaseo/plugin";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
-import type { PluginSubscriptionContext } from "@getpaseo/plugin/server";
-import type { PaseoApi } from "@getpaseo/client";
-import { assertPluginWireValue } from "@getpaseo/protocol/binary-frames/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginSubscriptionContract } from "@chof64/concurrent-plugin";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
+import type { PluginSubscriptionContext } from "@chof64/concurrent-plugin/server";
+import type { PaseoApi } from "@chof64/concurrent-client";
+import { assertPluginWireValue } from "@chof64/concurrent-protocol/binary-frames/index";
 import { EMPTY_PLUGIN_ORIGIN, SYSTEM_PLUGIN_ACCOUNT } from "../authorization/index.js";
 import {
   buildContractPermissionsCatalog,

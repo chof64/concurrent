@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Duplex, PassThrough } from "node:stream";
 import { describe, expect, test, vi } from "vitest";
 import {
@@ -6,7 +7,7 @@ import {
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@chof64/concurrent-protocol/network-tunnel";
 import { TunnelMuxClient } from "./tunnel-mux.js";
 import type { TunnelWireConnection } from "./tunnel-transport.js";
 

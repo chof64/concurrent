@@ -1,9 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   classifyOpenAiBaseUrl,
   hasOpenAiBaseUrlOriginChanged,
-} from "@getpaseo/protocol/speech/openai-endpoint";
-import type { SpeechSettings, SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
+} from "@chof64/concurrent-protocol/speech/openai-endpoint";
+import type {
+  SpeechSettings,
+  SpeechSettingsPatch,
+} from "@chof64/concurrent-protocol/speech/rpc-schemas";
 
 import {
   PersistedConfigSchema,

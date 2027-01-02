@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentSnapshotPayload } from "@chof64/concurrent-protocol/messages";
 import type { CommandError } from "../output/index.js";
 import { matchAgents, type connectToDaemon } from "./client.js";
 

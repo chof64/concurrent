@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { stripVTControlCharacters } from "node:util";
-import type { ProviderUpdateCheck } from "@getpaseo/plugin/server/provider";
+import type { ProviderUpdateCheck } from "@chof64/concurrent-plugin/server/provider";
 import { execCommand } from "../../../../utils/spawn.js";
 import type { AgentClientInstallation } from "../../agent-sdk-types.js";
 import {

@@ -1,7 +1,10 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AgentModelDefinition, ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import type {
+  AgentModelDefinition,
+  ProviderSnapshotEntry,
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 import {
   buildProviderQualifiedDescription,
   buildProviderSelectorProviders,

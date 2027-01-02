@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createStreamPresentation } from "@/agent-stream/presentation";
 import { afterPaintScheduler, type AfterPaintScheduler } from "@/utils/after-paint-scheduler";
 import { createManualAfterPaintScheduler } from "@/test/after-paint";
@@ -12,13 +13,13 @@ import {
   type SqliteValue,
 } from "@/runtime/replica-cache/row-store-sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentSnapshotPayload,
   AgentStreamEventPayload,
   WorkspaceDescriptorPayload,
-} from "@getpaseo/protocol/messages";
-import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/messages";
+import type { FetchAgentsEntry } from "@chof64/concurrent-client/internal/daemon-client";
 import { AgentDirectoryReplica } from "@/runtime/directory-sync/agent-replica";
 import { WorkspaceDirectoryReplica } from "@/runtime/directory-sync/workspace-replica";
 import type { CachedTimeline } from "@/runtime/replica-cache";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Which key this device presents to which host, against a real daemon: its own SQLite, its relay
  * admission, and the app's real host runtime and storage.
@@ -8,9 +9,12 @@ import {
   createMemoryDeviceKeyStore,
   generateDeviceKeypair,
   serializeDeviceKeypairJson,
-} from "@getpaseo/client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { DaemonClient, type DaemonClientConfig } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import {
+  DaemonClient,
+  type DaemonClientConfig,
+} from "@chof64/concurrent-client/internal/daemon-client";
 import { startDaemonBridge } from "../../../server/src/server/test-utils/daemon-bridge";
 import type { DaemonProcessOptions } from "../../../server/src/server/test-utils/daemon-process-contract";
 import {

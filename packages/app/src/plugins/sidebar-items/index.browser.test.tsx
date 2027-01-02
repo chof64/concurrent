@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import React, { createRef } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
@@ -26,7 +27,7 @@ const CLIENT_BUNDLE = `(function(require) {
       React.createElement(Text, null, label),
     );
   }
-  const { Markdown } = require("@getpaseo/plugin/client/ui");
+  const { Markdown } = require("@chof64/concurrent-plugin/client/ui");
   function fileLink(label) {
     return React.createElement(Markdown, { workspace: "ws-a" }, "[" + label + "](src/index.ts)");
   }

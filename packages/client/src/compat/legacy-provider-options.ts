@@ -1,5 +1,9 @@
-import { controlsFromFeatures, optionsFromFeatures } from "@getpaseo/protocol/option-controls";
-import type { AgentOptionControl } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  controlsFromFeatures,
+  optionsFromFeatures,
+} from "@chof64/concurrent-protocol/option-controls";
+import type { AgentOptionControl } from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentConfigApply,
   AgentProfile,
@@ -10,7 +14,7 @@ import type {
   ServerInfoStatusPayload,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 
 /**
  * COMPAT(providerOptionControls): added in v0.15.0, remove after 2027-05-01 once daemon floor >=

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   deriveAgentStateBucket,
@@ -179,7 +180,7 @@ describe("agent busy predicates", () => {
   });
 });
 
-// Published in @getpaseo/protocol 0.20.x; outside importers keep that answer.
+// Published in @chof64/concurrent-protocol 0.20.x; outside importers keep that answer.
 describe("isAgentRunning", () => {
   it.each([
     [{ status: "running" }, true],

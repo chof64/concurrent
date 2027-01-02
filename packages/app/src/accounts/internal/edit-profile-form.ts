@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { Buffer } from "buffer";
 import {
   AccessAccountUpdateRequestSchema,
   AccessAvatarSourceSchema,
   type AccessAvatarSource,
-} from "@getpaseo/protocol/access";
+} from "@chof64/concurrent-protocol/access";
 import { isDaemonConnectionLostError } from "@/utils/daemon-connection-error";
 import { toErrorMessage } from "@/utils/error-messages";
 

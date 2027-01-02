@@ -155,6 +155,6 @@ jobs:
             echo ""
             echo "- **Version:** \`${{ steps.version.outputs.current }}\` → \`${{ steps.version.outputs.next }}\`"
             echo "- **Dispatched workflows:**"
-            echo "  - Desktop Release (macOS arm64 DMG/ZIP + GitHub Release + \`chof64/homebrew-tap\`)"
+            echo "  - Desktop Release (macOS arm64 DMG/ZIP + GitHub Release + \`chof64/homebrew-concurrent\`)"
             echo "  - NPM Release (\`@chof64/concurrent-{highlight,relay,protocol,client,plugin,server,cli}\`)"
           } >> "$GITHUB_STEP_SUMMARY"

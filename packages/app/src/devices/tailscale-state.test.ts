@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+import type { TailscaleStatus } from "@chof64/concurrent-protocol/messages";
 import { resolveTailscaleControlState, type TailscaleControlStateInput } from "./tailscale-state";
 
 const baseInput: TailscaleControlStateInput = {

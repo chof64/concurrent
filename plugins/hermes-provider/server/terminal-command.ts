@@ -1,4 +1,5 @@
-import type { AcpToolCallSnapshot, AcpTransformer } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AcpToolCallSnapshot, AcpTransformer } from "@chof64/concurrent-plugin/server/acp";
 import { z } from "zod";
 
 const commandInput = z.object({ command: z.string() });

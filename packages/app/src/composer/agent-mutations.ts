@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import equal from "fast-deep-equal";
 import type {
   AgentProvider,
   AgentProviderNotice,
   ProviderOptions,
-} from "@getpaseo/protocol/agent-types";
-import type { AgentConfigApply } from "@getpaseo/protocol/messages";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentConfigApply } from "@chof64/concurrent-protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import { createEntityMutationQueue, type EntitySlotPatch } from "@/runtime/entity-mutation-queue";
 import { getSessionAgentBase, useSessionStore, type Agent } from "@/stores/session-store";
 

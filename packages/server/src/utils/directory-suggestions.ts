@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import { LRUCache } from "lru-cache";
-import { scorePathMatch, type MatchScore } from "@getpaseo/protocol/search/text-match";
+import { scorePathMatch, type MatchScore } from "@chof64/concurrent-protocol/search/text-match";
 import { isPathInsideRoot } from "./path.js";
 import { runGitCommand } from "./run-git-command.js";
 import {

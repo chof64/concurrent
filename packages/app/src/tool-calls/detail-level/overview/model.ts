@@ -1,4 +1,5 @@
-import { getPaseoToolActionLabel } from "@getpaseo/protocol/paseo-tool-presentation/index";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getPaseoToolActionLabel } from "@chof64/concurrent-protocol/paseo-tool-presentation/index";
 import { isTurnTrigger } from "@/agent-stream/turn-membership";
 
 import { describeToolCall, type GroupableItem, type ToolCallRun } from "../grouping";

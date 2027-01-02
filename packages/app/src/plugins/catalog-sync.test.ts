@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import appPackage from "../../package.json";
 import { afterEach, expect, it } from "vitest";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
 import type { HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { DaemonServerInfo } from "@/stores/session-store";
 import { createPluginAudioOutput } from "./audio-output";

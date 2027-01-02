@@ -1,4 +1,5 @@
-import { DictationStreamError } from "@getpaseo/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { DictationStreamError } from "@chof64/concurrent-client";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { SafeAreaProvider } from "react-native-safe-area-context";

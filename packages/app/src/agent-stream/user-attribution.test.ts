@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { AccessAccountSummary } from "@getpaseo/protocol/access";
+import type { AccessAccountSummary } from "@chof64/concurrent-protocol/access";
 import { createUserMessage, type UserMessageItem } from "@/types/stream";
 import {
   createThreadAttribution,

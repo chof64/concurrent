@@ -1,4 +1,5 @@
-import { ensurePrivateDirectory } from "@getpaseo/server/daemon-files";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { ensurePrivateDirectory } from "@chof64/concurrent-server/daemon-files";
 import { readFile, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";

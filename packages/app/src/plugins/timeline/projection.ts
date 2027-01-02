@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   AgentTimelineItem,
   ToolCallTimelineItem,
   UploadedImage,
-} from "@getpaseo/protocol/agent-types";
+} from "@chof64/concurrent-protocol/agent-types";
 import type {
   AgentToolCallData,
   PluginTimelineStreamItem,

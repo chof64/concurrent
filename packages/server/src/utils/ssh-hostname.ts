@@ -1,4 +1,5 @@
-import { normalizeHost } from "@getpaseo/protocol/git-remote";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { normalizeHost } from "@chof64/concurrent-protocol/git-remote";
 import { findExecutable } from "../executable-resolution/executable-resolution.js";
 import { execCommand } from "./spawn.js";
 

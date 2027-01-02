@@ -1,6 +1,6 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type pino from "pino";
-import { isDelegatedAgent } from "@getpaseo/protocol/agent-labels";
+import { isDelegatedAgent } from "@chof64/concurrent-protocol/agent-labels";
 import type {
   AgentSnapshotPayload,
   ProjectPlacementPayload,

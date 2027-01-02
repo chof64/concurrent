@@ -5,9 +5,9 @@ import {
   formatSyncPartitionKey,
   type SyncSnapshot,
   type SyncStore,
-} from "@getpaseo/client";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+} from "@chof64/concurrent-client";
+import type { ServerInfoStatusPayload } from "@chof64/concurrent-protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { IDBKeyRange as FakeIDBKeyRange, indexedDB as fakeIndexedDb } from "fake-indexeddb";
 import { afterEach, describe, expect, it } from "vitest";
 import { type WebSocket, WebSocketServer } from "ws";

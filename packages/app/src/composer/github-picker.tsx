@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, type RefObject } from "react";
 import { View } from "react-native";
 import CircleDot from "lucide-react-native/icons/circle-dot";
 import GitPullRequest from "lucide-react-native/icons/git-pull-request";
 import { useTranslation } from "react-i18next";
 import { withUnistyles } from "react-native-unistyles";
-import type { ForgeSearchItem } from "@getpaseo/protocol/messages";
+import type { ForgeSearchItem } from "@chof64/concurrent-protocol/messages";
 import type { ComposerAttachment } from "@/attachments/types";
 import { Combobox, ComboboxItem, type ComboboxOption } from "@/components/ui/combobox";
 import { AfterWorkspaceSwitch } from "@/mobile-panels/switch-cover";

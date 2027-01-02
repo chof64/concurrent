@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { homedir } from "node:os";
 import {
   existsSync,
@@ -16,12 +16,12 @@ import { execSync } from "node:child_process";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { build } from "esbuild";
 import { z } from "zod";
-import { DirectoryFieldValueSchema } from "@getpaseo/plugin/server/provider";
+import { DirectoryFieldValueSchema } from "@chof64/concurrent-plugin/server/provider";
 import { createTempDirSync, removeTempDirSync } from "../../../test-utils/temp-dir.js";
 import type {
   ProviderInstanceContext,
   ProviderInstanceHooks,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import {
   createInProcessInstancePort,
   createInstancePort,

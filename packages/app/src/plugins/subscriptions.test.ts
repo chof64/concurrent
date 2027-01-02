@@ -1,9 +1,10 @@
-import { defineSubscription } from "@getpaseo/plugin";
-import type { PluginSubscriptionClosed } from "@getpaseo/plugin/client";
-import { subscribePluginRpc } from "@getpaseo/plugin/client/host";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { SubscriptionObserver } from "@getpaseo/client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineSubscription } from "@chof64/concurrent-plugin";
+import type { PluginSubscriptionClosed } from "@chof64/concurrent-plugin/client";
+import { subscribePluginRpc } from "@chof64/concurrent-plugin/client/host";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { SubscriptionObserver } from "@chof64/concurrent-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 import { expect, it } from "vitest";
 import { z } from "zod";
 import { createMutableServerChannel } from "./server-channel";

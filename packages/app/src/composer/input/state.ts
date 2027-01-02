@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { appendTranscript } from "@/utils/append-transcript";
 import type { SendShortcut } from "@/hooks/use-settings";
-import type { ActiveTurnBehavior } from "@getpaseo/protocol/messages";
+import type { ActiveTurnBehavior } from "@chof64/concurrent-protocol/messages";
 import type { MessagePayload, TextReplacement } from "@/composer/types";
 
 export type SendBehavior = ActiveTurnBehavior | "queue";

@@ -1,5 +1,9 @@
-import { pluginOverviewPolicy, pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
-import { pluginMediaKind } from "@getpaseo/protocol/plugin-registry";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  pluginOverviewPolicy,
+  pluginOverviewUrl,
+} from "@chof64/concurrent-protocol/plugin-overview";
+import { pluginMediaKind } from "@chof64/concurrent-protocol/plugin-registry";
 import type { TFunction } from "i18next";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import {

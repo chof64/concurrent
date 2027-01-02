@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { usePromptLanguage } from "@/agent-commands";
 import { AppearanceText } from "@/appearance/text";
 import { useDisclosureHold } from "@/agent-stream/disclosure";
@@ -44,8 +45,8 @@ import { getDefaultMarkdownClipboardEnvironment } from "@/utils/rich-clipboard-d
 import { formatDuration, formatMessageTimestamp } from "@/utils/time";
 import { useToolCallExpanded } from "@/tool-calls/expansion-context";
 import { useToolCallPresentation } from "@/tool-calls/use-tool-call-presentation";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentMessage } from "@getpaseo/protocol/agent-message";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { AgentMessage } from "@chof64/concurrent-protocol/agent-message";
 import type {
   AgentCapabilityFlags,
   AgentMetric,
@@ -53,8 +54,8 @@ import type {
   ProviderSwitchContextSummary,
   ToolCallDetail,
   McpToolIdentity,
-} from "@getpaseo/protocol/agent-types";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 import ArrowRightLeft from "lucide-react-native/icons/arrow-right-left";
 import Check from "lucide-react-native/icons/check";
 import CheckSquare from "lucide-react-native/icons/square-check-big";

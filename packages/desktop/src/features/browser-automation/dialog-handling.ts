@@ -1,5 +1,5 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
-import type { BrowserAutomationDialogEvent } from "@getpaseo/protocol/browser-automation/rpc-schemas";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { BrowserAutomationDialogEvent } from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 
 export const MAX_DIALOGS_PER_COMMAND = 20;
 

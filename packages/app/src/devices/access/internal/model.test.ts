@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import {
   ACCESS_PERMISSION_PRESETS,
   type AccessAccountEntry,
   type AccessInvitationSummary,
-} from "@getpaseo/protocol/access";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
-import type { DaemonPermission } from "@getpaseo/protocol/daemon-permissions";
+} from "@chof64/concurrent-protocol/access";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
+import type { DaemonPermission } from "@chof64/concurrent-protocol/daemon-permissions";
 import {
   buildDevicesScreenModel,
   describeInviteExpiry,

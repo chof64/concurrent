@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+import type { MutableDaemonConfigPatch } from "@chof64/concurrent-protocol/messages";
 import {
   areSkillsInstalled,
   hasSelectedSkills,

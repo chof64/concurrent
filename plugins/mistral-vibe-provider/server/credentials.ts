@@ -1,15 +1,16 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { OidcUsageInput, UsageInput } from "../shared/input.js";
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { z } from "zod";
-import { execCommand } from "@getpaseo/plugin/server";
+import { execCommand } from "@chof64/concurrent-plugin/server";
 import {
   hashAccountKey,
   isWrapperLaunch,
   type UsageAccount,
   type UsageScope,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 
 const API_KEY_ENV = "MISTRAL_API_KEY";
 // Vibe stores its API key under this service (never read the legacy `vibe` service on macOS:

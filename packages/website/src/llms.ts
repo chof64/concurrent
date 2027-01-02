@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getAlternativePages } from "~/data/alternative-pages";
 import { AGENT_PAGES, getAgentPage } from "~/data/agent-pages";
 import { type Doc, getDocsInSidebarOrder } from "~/docs";
@@ -65,7 +65,7 @@ Distribution: native apps for Mac, Windows, Linux, iOS, and Android; web app; Ho
         description: "Terms for the official relay and hosted Hub.",
       },
       {
-        path: "https://github.com/getpaseo/paseo",
+        path: "https://github.com/chof64/concurrent",
         title: "GitHub",
         description: "Source code, issues, and releases.",
       },

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
@@ -6,13 +7,13 @@ import { CheckoutDiffCache } from "./checkout-diff-cache.js";
 import { readWorktreeAdminStamp, worktreeListCacheKey } from "./worktree-admin-stamp.js";
 import pLimit from "p-limit";
 import type pino from "pino";
-import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import { getErrorMessage } from "@chof64/concurrent-protocol/error-utils";
 import type {
   CheckoutFetchState,
   ForgeWeb,
   ProjectCheckoutLitePayload,
-} from "@getpaseo/protocol/messages";
-import { parseGitRemoteLocation } from "@getpaseo/protocol/git-remote";
+} from "@chof64/concurrent-protocol/messages";
+import { parseGitRemoteLocation } from "@chof64/concurrent-protocol/git-remote";
 import {
   createGitMetadataReader,
   isReftableRepository,

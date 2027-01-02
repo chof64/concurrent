@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { isDeepStrictEqual } from "node:util";
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 
 // COMPAT(claudeUltracodeThinkingOption): added in v0.17.0, remove after 2027-05-18
 // once schedules stop writing the legacy effort and existing records have migrated.

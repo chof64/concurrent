@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -12,7 +12,7 @@ import { OmpAgentClient } from "./omp/agent.js";
 import { OpenCodeRuntimeClient } from "./opencode/runtime-client.js";
 import { PiRpcAgentClient } from "./pi/agent.js";
 import type { LatestReleaseLookup } from "./release-check.js";
-import type { ProviderUpdateReport } from "@getpaseo/plugin/server/provider";
+import type { ProviderUpdateReport } from "@chof64/concurrent-plugin/server/provider";
 
 const roots: string[] = [];
 afterEach(async () => {

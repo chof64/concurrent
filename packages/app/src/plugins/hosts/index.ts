@@ -1,6 +1,7 @@
-import type { PaseoApi } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginHostSummary } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoApi } from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { PluginHostSummary } from "@chof64/concurrent-plugin/client";
 import { createHostServerChannel, createServerPaseoApi } from "../server-channel";
 
 export interface PluginHostsSource {

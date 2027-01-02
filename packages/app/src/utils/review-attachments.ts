@@ -1,4 +1,5 @@
-import type { AgentAttachment, ForgeSearchItem } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAttachment, ForgeSearchItem } from "@chof64/concurrent-protocol/messages";
 
 export function buildForgeAttachmentFromSearchItem(
   item: ForgeSearchItem | null,

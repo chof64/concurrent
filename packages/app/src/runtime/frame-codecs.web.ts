@@ -1,5 +1,6 @@
-import type { FrameCodec } from "@getpaseo/protocol/frame-transport";
-import { createWebDeflateRawCodec } from "@getpaseo/protocol/web-frame-codec";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { FrameCodec } from "@chof64/concurrent-protocol/frame-transport";
+import { createWebDeflateRawCodec } from "@chof64/concurrent-protocol/web-frame-codec";
 
 let cached: readonly FrameCodec[] | null = null;
 

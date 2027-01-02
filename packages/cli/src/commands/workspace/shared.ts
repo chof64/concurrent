@@ -1,5 +1,6 @@
-import type { WorkspaceDescriptorPayload } from "@getpaseo/protocol/messages";
-import { resolveWorkspaceIsolation } from "@getpaseo/protocol/workspace-isolation";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { WorkspaceDescriptorPayload } from "@chof64/concurrent-protocol/messages";
+import { resolveWorkspaceIsolation } from "@chof64/concurrent-protocol/workspace-isolation";
 import type { OutputSchema } from "../../output/index.js";
 
 export interface WorkspaceRow {

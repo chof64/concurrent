@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import type { ProviderInstallationState } from "@/components/provider-installation-section";
 import { readProviderStatus } from "./provider-status";
 

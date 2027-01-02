@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
-import type { CheckoutWorktree } from "@getpaseo/protocol/messages";
+import type { CheckoutWorktree } from "@chof64/concurrent-protocol/messages";
 import type { PickerItem } from "../new-workspace-picker-item";
 import {
   BranchInWorktreeError,

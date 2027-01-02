@@ -1,7 +1,10 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
-import type { SyncRequest, SyncResource } from "@getpaseo/protocol/sync/descriptor";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@getpaseo/protocol/product";
+import type { SyncRequest, SyncResource } from "@chof64/concurrent-protocol/sync/descriptor";
+import type {
+  SessionInboundMessage,
+  SessionOutboundMessage,
+} from "@chof64/concurrent-protocol/messages";
+import { CONCURRENT_PRODUCT_ID, WS_PROTOCOL_VERSION } from "@chof64/concurrent-protocol/product";
 import { SessionDelivery } from "../../session/owned-subscriptions/index.js";
 import { handleSyncRequest, type SyncBackend, type SyncReadResult } from "../handler.js";
 
@@ -48,7 +51,7 @@ export function syncRoute<TSession, TArgs, TSnapshot, TDelta, TLive, TPage>(opti
   };
 }
 
-/** The transport contract of `@getpaseo/client`, restated so the server never imports it. */
+/** The transport contract of `@chof64/concurrent-client`, restated so the server never imports it. */
 export interface InMemoryTransport {
   send(data: string | Uint8Array | ArrayBuffer): void;
   close(code?: number, reason?: string): void;

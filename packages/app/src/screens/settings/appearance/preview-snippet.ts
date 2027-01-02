@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 // A small, syntax-rich TypeScript change rendered as a unified diff in the appearance preview.
 // The lines are pre-tokenized, so the preview paints highlighted on its first frame without
 // loading a highlighter. A line that stays the same is written once; a line that changes holds its
 // before and after together. A test holds the result to the output of `highlightCode`, so a change
 // to the highlighter shows up there.
 
-import type { HighlightStyle, HighlightToken } from "@getpaseo/highlight/themes";
+import type { HighlightStyle, HighlightToken } from "@chof64/concurrent-highlight/themes";
 
 export type PreviewLine =
   | { kind: "context"; tokens: HighlightToken[] }

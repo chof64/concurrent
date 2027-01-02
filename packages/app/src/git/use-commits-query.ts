@@ -1,4 +1,5 @@
-import type { CheckoutCommit } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { CheckoutCommit } from "@chof64/concurrent-protocol/messages";
 import invariant from "tiny-invariant";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { useHostQuery } from "@/data/host-query";

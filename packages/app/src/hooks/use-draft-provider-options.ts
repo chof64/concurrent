@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { AgentProvider, ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { AgentProvider, ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import {
   type DraftOptionsModel,
   draftControlsRequest,

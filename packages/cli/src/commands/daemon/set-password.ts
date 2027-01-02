@@ -1,16 +1,16 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import path from "node:path";
 import type { Command } from "commander";
 import { isCancel, password as passwordPrompt } from "@clack/prompts";
-import { DaemonRpcError } from "@getpaseo/client/internal/daemon-client-core";
-import type { AccessPolicy } from "@getpaseo/protocol/access";
-import { DAEMON_PASSWORD_MAX_UTF8_BYTES, hashDaemonPassword } from "@getpaseo/server/auth";
+import { DaemonRpcError } from "@chof64/concurrent-client/internal/daemon-client-core";
+import type { AccessPolicy } from "@chof64/concurrent-protocol/access";
+import { DAEMON_PASSWORD_MAX_UTF8_BYTES, hashDaemonPassword } from "@chof64/concurrent-server/auth";
 import {
   readPersistedConfig,
   savePersistedConfig,
   type PersistedConfig,
-} from "@getpaseo/server/configuration";
-import { readDaemonInstance, resolvePaseoHome } from "@getpaseo/server/daemon-control";
+} from "@chof64/concurrent-server/configuration";
+import { readDaemonInstance, resolvePaseoHome } from "@chof64/concurrent-server/daemon-control";
 import { connectToDaemon, resolveDaemonPassword } from "../../utils/client.js";
 import { describeWhoCanConnect } from "../access/sign-in-text.js";
 import type {
@@ -212,7 +212,7 @@ async function readRunningHostRemovalNote(client: LivePasswordClient): Promise<s
 /** Null when the stored access control cannot be read. */
 async function readStoppedHostRemovalNote(paseoHome: string): Promise<string | null> {
   try {
-    const { readOfflinePolicy } = await import("@getpaseo/server/access-offline");
+    const { readOfflinePolicy } = await import("@chof64/concurrent-server/access-offline");
     return toRemovalNote(await readOfflinePolicy({ paseoHome }));
   } catch {
     return null;

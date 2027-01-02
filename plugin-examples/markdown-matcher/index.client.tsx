@@ -1,4 +1,5 @@
-import { openExternalUrl, type PluginClientContext } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { openExternalUrl, type PluginClientContext } from "@chof64/concurrent-plugin/client";
 import { IncidentScreen } from "./client/incident";
 
 export default function contribute(client: PluginClientContext) {

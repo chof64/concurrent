@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { CheckoutStatusUpdate } from "@getpaseo/protocol/messages";
+import type { CheckoutStatusUpdate } from "@chof64/concurrent-protocol/messages";
 import {
   checkoutCommitsQueryKey,
   checkoutPrStatusQueryKey,

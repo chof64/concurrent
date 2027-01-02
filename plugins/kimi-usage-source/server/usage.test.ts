@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { discover, discoverSession, fetchUsage } from "./usage.js";
-import type { UsageReport } from "@getpaseo/plugin/server/usage";
+import type { UsageReport } from "@chof64/concurrent-plugin/server/usage";
 
 // The slot the Kimi CLI writes for a login to the global (.ai) deployment.
 const GLOBAL_SLOT = "kimi-code-env-0e4f99c69cc27850";
@@ -24,7 +25,8 @@ function writeKimiCredentials(
     JSON.stringify({
       access_token: accessToken,
       refresh_token: "rt_kimi",
-      expires_at: 1_798_812_800,
+      // Relative to now: a fixed timestamp rots once wall-clock passes it.
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
       expires_in: 900,
       scope: "kimi-code",
       token_type: "Bearer",

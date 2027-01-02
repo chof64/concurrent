@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
@@ -61,8 +62,8 @@ import type {
   AgentMode,
   AgentModelDefinition,
   AgentProvider,
-} from "@getpaseo/protocol/agent-types";
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 import {
   getAgentControlHintKey,
   resolveAgentModelSelection,

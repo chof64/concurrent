@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import type { PluginExecutionDecision } from "../execution-approval";
-import type { PluginPanelParamsSchema, PluginPanelTargetParams } from "@getpaseo/plugin/client";
+import type {
+  PluginPanelParamsSchema,
+  PluginPanelTargetParams,
+} from "@chof64/concurrent-plugin/client";
 import { z } from "zod";
 import type { EvaluatedPluginWorkspacePanelContribution, InstalledPlugin } from "../types";
 import type { PluginWorkspaceTabTarget } from "@/workspace-tabs/model";

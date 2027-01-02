@@ -1,7 +1,7 @@
 {
-  "name": "@getpaseo/relay",
-  "version": "0.1.1",
-  "description": "Paseo relay for bridging daemon and client connections",
+  "name": "@chof64/concurrent-relay",
+  "version": "0.1.2",
+  "description": "Concurrent relay for bridging daemon and client connections",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

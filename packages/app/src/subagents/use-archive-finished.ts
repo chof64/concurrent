@@ -1,4 +1,5 @@
-import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { getParentAddressFromLabels } from "@chof64/concurrent-protocol/agent-labels";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useToast } from "@/contexts/toast-context";
 import { useHostRuntimeStore } from "@/runtime/host-runtime";

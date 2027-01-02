@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@getpaseo/client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import { createMemoryDeviceKeyStore, generateDeviceKeypair } from "@chof64/concurrent-client";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { expect, test } from "vitest";
@@ -120,7 +120,7 @@ test("propagates caller identity across launchWrap, queues, service callers, mix
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { defineRpc } from "@getpaseo/plugin";
+    `import { defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const queueAsService = defineRpc({

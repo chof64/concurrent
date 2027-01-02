@@ -1,4 +1,5 @@
-import type { AcpTransformer } from "@getpaseo/plugin/server/acp";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AcpTransformer } from "@chof64/concurrent-plugin/server/acp";
 
 // Hermes offers each edit mode twice: as an ACP session mode and as a value of its
 // `edit_approval_policy` config option (`acp_adapter/modes.py`). Agents created before Hermes was

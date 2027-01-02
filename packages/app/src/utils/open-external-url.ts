@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import * as Linking from "expo-linking";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import type { PaseoInternalLinkTarget } from "@chof64/concurrent-protocol/internal-link";
+import { classifyLink } from "@chof64/concurrent-protocol/link-classification";
 import { isWeb } from "@/constants/platform";
 import { getDesktopHost } from "@/desktop/host";
 import { authorizeMobileExternalProtocol } from "@/external-protocol";

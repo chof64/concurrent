@@ -1,4 +1,5 @@
-import { defineSubscription } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineSubscription } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 /** The first byte of every frame says which stream it belongs to. */

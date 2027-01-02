@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { findSvgIconProblem } from "@getpaseo/plugin";
+import { findSvgIconProblem } from "@chof64/concurrent-plugin";
 
 export async function readPluginProviderIcon(
   pluginDirectory: string,

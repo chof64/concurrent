@@ -1,4 +1,5 @@
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { BUILTIN_PROVIDER_IDS } from "@chof64/concurrent-protocol/provider-manifest";
 import pino from "pino";
 import { describe, expect, test } from "vitest";
 

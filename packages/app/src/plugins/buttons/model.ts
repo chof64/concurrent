@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PluginText,
   PluginButtonBehavior,
@@ -6,7 +7,7 @@ import type {
   PluginButtonRegistration,
   PluginHeaderButtonContribution,
   PluginComposerPillContribution,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import type { InstalledPlugin } from "../types";
 import {
   requireButtonId,

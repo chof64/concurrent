@@ -1,5 +1,6 @@
-import { ProjectRemoveBlockedError } from "@getpaseo/client/internal/daemon-client-core";
-import type { ProjectRemoveBlockedWorkspace } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { ProjectRemoveBlockedError } from "@chof64/concurrent-client/internal/daemon-client-core";
+import type { ProjectRemoveBlockedWorkspace } from "@chof64/concurrent-protocol/messages";
 import type { Command } from "commander";
 import type { CommandError, CommandOptions, SingleResult } from "../../output/index.js";
 import { buildDaemonConnectionCommandError, connectToDaemon } from "../../utils/client.js";

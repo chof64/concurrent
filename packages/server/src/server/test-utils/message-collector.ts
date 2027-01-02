@@ -1,5 +1,6 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
 
 export interface MessageCollector {
   messages: SessionOutboundMessage[];

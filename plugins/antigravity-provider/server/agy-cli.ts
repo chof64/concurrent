@@ -1,6 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { stat } from "node:fs/promises";
-import { execCommand } from "@getpaseo/plugin/server";
-import type { ProviderInstallationLaunch, ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import { execCommand } from "@chof64/concurrent-plugin/server";
+import type {
+  ProviderInstallationLaunch,
+  ProviderLaunch,
+} from "@chof64/concurrent-plugin/server/provider";
 
 const VERSION_CACHE_LIMIT = 32;
 const VERSION_PROBE_TIMEOUT_MS = 5000;

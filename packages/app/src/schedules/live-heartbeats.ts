@@ -1,10 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   LiveHeartbeatCollection,
   type CollectionState,
   type SyncOptimisticHandle,
-} from "@getpaseo/client";
-import { countedBackgroundWork, isAgentTurnRunning } from "@getpaseo/protocol/agent-state-bucket";
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+} from "@chof64/concurrent-client";
+import {
+  countedBackgroundWork,
+  isAgentTurnRunning,
+} from "@chof64/concurrent-protocol/agent-state-bucket";
+import type { ScheduleSummary } from "@chof64/concurrent-protocol/schedule/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useAppVisible } from "@/hooks/use-app-visible";

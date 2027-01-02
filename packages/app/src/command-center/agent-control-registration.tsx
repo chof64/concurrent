@@ -1,9 +1,14 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Bot from "lucide-react-native/icons/bot";
 import Sparkles from "lucide-react-native/icons/sparkles";
-import type { AgentMode, AgentProvider, AgentSelectOption } from "@getpaseo/protocol/agent-types";
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import type {
+  AgentMode,
+  AgentProvider,
+  AgentSelectOption,
+} from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 import {
   getAgentFeatureIcon,
   getAgentModeIcon,

@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, expectTypeOf, test, vi, onTestFinished } from "vitest";
@@ -27,19 +27,19 @@ import {
   type SetRelayConfigInput,
 } from "./daemon-client";
 import { createHostChannelTransport } from "./hosts/index.js";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import { ChunkedTransport } from "@getpaseo/protocol/chunked-transport";
-import { BROWSER_AUTOMATION_COMMAND_NAMES } from "@getpaseo/protocol/browser-automation/rpc-schemas";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
+import { ChunkedTransport } from "@chof64/concurrent-protocol/chunked-transport";
+import { BROWSER_AUTOMATION_COMMAND_NAMES } from "@chof64/concurrent-protocol/browser-automation/rpc-schemas";
 import {
   decodeFileTransferFrame,
   encodeFileTransferFrame,
   FileTransferOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@chof64/concurrent-protocol/binary-frames/index";
 import {
   encodeTerminalSnapshotPayload,
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/terminal-stream-protocol";
+} from "@chof64/concurrent-protocol/terminal-stream-protocol";
 
 expectTypeOf<"getGitDiff" extends keyof DaemonClient ? true : false>().toEqualTypeOf<false>();
 expectTypeOf<
@@ -11678,7 +11678,7 @@ import {
   openDaemonSecureChannel,
   type SecureChannel,
   type Transport as RelayWire,
-} from "@getpaseo/relay/e2ee";
+} from "@chof64/concurrent-relay/e2ee";
 
 /**
  * An in-memory socket pair: the client side is a DaemonTransport, the daemon
@@ -12279,7 +12279,8 @@ test("malformed chunk metadata still closes the client transport", async () => {
 });
 
 test("advertises host-supplied frameCodecs in hello and omits frame_codecs on explicit opt-out", async () => {
-  const { createNodeDeflateRawCodec } = await import("@getpaseo/protocol/node-frame-codec");
+  const { createNodeDeflateRawCodec } =
+    await import("@chof64/concurrent-protocol/node-frame-codec");
   const mockWithCodec = createMockTransport();
   const clientWithCodec = new DaemonClient({
     url: "ws://test",
@@ -12347,7 +12348,8 @@ test("advertises host-supplied frameCodecs in hello and omits frame_codecs on ex
 });
 
 test("a local transport advertises no frame codecs unless the caller lists them explicitly", async () => {
-  const { createNodeDeflateRawCodec } = await import("@getpaseo/protocol/node-frame-codec");
+  const { createNodeDeflateRawCodec } =
+    await import("@chof64/concurrent-protocol/node-frame-codec");
   const codec = createNodeDeflateRawCodec();
   const connectLocal = async (capabilities?: Record<string, unknown>) => {
     const mock = createMockTransport();

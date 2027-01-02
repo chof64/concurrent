@@ -1,4 +1,5 @@
-import type { PluginTab } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginTab } from "@chof64/concurrent-plugin/client";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import { usePaneContext, usePaneTabState } from "@/panels/pane-context";

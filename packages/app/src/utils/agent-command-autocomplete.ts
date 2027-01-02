@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   compareMatchScores,
   type MatchScore,
   scoreTextFields,
-} from "@getpaseo/protocol/search/text-match";
+} from "@chof64/concurrent-protocol/search/text-match";
 
 type CommandAutocompleteSource = "provider" | "plugin" | "client";
 

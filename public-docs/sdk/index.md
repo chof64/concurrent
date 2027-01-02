@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: TypeScript SDK
 description: Connect to a Concurrent daemon from TypeScript, run coding agents, and read their replies.
 nav: TypeScript SDK
@@ -9,7 +9,7 @@ category: Automate
 
 # TypeScript SDK
 
-`@getpaseo/client` drives a Concurrent daemon from your own TypeScript program. You pick a provider and model, give an agent a prompt and a directory, and wait for the reply.
+`@chof64/concurrent-client` drives a Concurrent daemon from your own TypeScript program. You pick a provider and model, give an agent a prompt and a directory, and wait for the reply.
 
 The daemon launches the provider CLI, keeps the session alive, and streams it to the Concurrent app. Agents created through the SDK appear in Concurrent beside sessions you started by hand and stay there after your program exits.
 
@@ -26,7 +26,7 @@ Use the SDK to:
 - A running Concurrent daemon. Start one locally with:
 
 ```bash
-npx @getpaseo/cli
+npx @chof64/concurrent-cli
 ```
 
 By default, the local daemon listens on `ws://127.0.0.1:6777/ws`.
@@ -34,13 +34,13 @@ By default, the local daemon listens on `ws://127.0.0.1:6777/ws`.
 ## Install
 
 ```bash
-npm install @getpaseo/client
+npm install @chof64/concurrent-client
 ```
 
 ## Connect
 
 ```ts
-import { createPaseoClient } from "@getpaseo/client";
+import { createPaseoClient } from "@chof64/concurrent-client";
 
 const client = createPaseoClient({ url: "ws://127.0.0.1:6777/ws" });
 await client.connect();

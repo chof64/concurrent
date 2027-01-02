@@ -1,4 +1,5 @@
-import type { PluginListItem, PluginUpdatePreview } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginListItem, PluginUpdatePreview } from "@chof64/concurrent-protocol/messages";
 import {
   pluginFirstMediaImage,
   pluginLocalizedMedia,
@@ -7,7 +8,7 @@ import {
   pluginMediaKind,
   type PluginListingDetail,
   type PluginListing,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@chof64/concurrent-protocol/plugin-registry";
 import type { PluginDirectory } from "./directory";
 
 export type DirectorySort = "popular" | "recent" | "name";

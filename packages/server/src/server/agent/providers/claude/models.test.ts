@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { ChildProcess } from "node:child_process";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
@@ -6,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { invalidateExecutableCache } from "../../../../executable-resolution/executable-resolution.js";
 import { createTestLogger } from "../../../../test-utils/test-logger.js";
-import type { ProviderProfileModel } from "@getpaseo/protocol/provider-config";
+import type { ProviderProfileModel } from "@chof64/concurrent-protocol/provider-config";
 import { buildProviderRegistry } from "../../provider-registry.js";
 import { ClaudeAgentClient } from "./agent.js";
 import {

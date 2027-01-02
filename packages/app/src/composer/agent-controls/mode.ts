@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { DraftAgentControlsProps } from "@/composer/agent-controls";
-import type { AgentMode } from "@getpaseo/protocol/agent-types";
-import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import type { AgentMode } from "@chof64/concurrent-protocol/agent-types";
+import type { AgentProviderDefinition } from "@chof64/concurrent-protocol/provider-manifest";
 
 export function resolveNextAgentModeId({
   modeOptions,

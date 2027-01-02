@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, test } from "vitest";
-import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
+import type { ProviderPaseoToolsPolicy } from "@chof64/concurrent-protocol/provider-config";
 
 import { isPaseoToolEnabled, resolvePaseoToolPolicy } from "./paseo-tool-policy.js";
 

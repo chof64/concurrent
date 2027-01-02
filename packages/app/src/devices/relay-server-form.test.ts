@@ -1,6 +1,6 @@
 // Modified in 2027 for Concurrent (@chof64/concurrent)
-import type { DaemonRelayStatus } from "@getpaseo/protocol/messages";
-import { DEFAULT_RELAY_ENDPOINT } from "@getpaseo/protocol/relay-endpoints";
+import type { DaemonRelayStatus } from "@chof64/concurrent-protocol/messages";
+import { DEFAULT_RELAY_ENDPOINT } from "@chof64/concurrent-protocol/relay-endpoints";
 import { describe, expect, it } from "vitest";
 import {
   describeRelayServerForm,

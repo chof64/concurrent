@@ -1,12 +1,12 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { DaemonSessionSummary } from "@chof64/concurrent-protocol/daemon-clients";
 import type {
   DaemonRelayStatus,
   ServerInfoStatusPayload,
   TailscaleStatus,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import { SettingsCard } from "@/components/settings";

@@ -1,4 +1,5 @@
-import { ProjectAddError } from "@getpaseo/client/internal/daemon-client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { ProjectAddError } from "@chof64/concurrent-client/internal/daemon-client";
 import { describe, expect, it } from "vitest";
 import {
   cloneGithubProjectDirectly,

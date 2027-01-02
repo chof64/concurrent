@@ -1,4 +1,5 @@
-import type { PluginFilePanelProps } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PluginFilePanelProps } from "@chof64/concurrent-plugin/client";
 import type { EditorView, EditorViewConfig } from "@codemirror/view";
 import { Platform } from "react-native";
 

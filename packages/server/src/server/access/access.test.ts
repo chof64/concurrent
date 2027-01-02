@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createHash, randomBytes } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { mkdir, readdir, rm, stat } from "node:fs/promises";
@@ -7,7 +7,7 @@ import path from "node:path";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import pino from "pino";
 import { afterEach, describe, expect, test } from "vitest";
-import { ACCESS_PERMISSION_PRESETS } from "@getpaseo/protocol/messages";
+import { ACCESS_PERMISSION_PRESETS } from "@chof64/concurrent-protocol/messages";
 import { hashDaemonPasswordAsync } from "../auth.js";
 import { DaemonPasswordStore } from "../auth/daemon-password-store.js";
 import { OWNER_PERMISSIONS, type DaemonPermission } from "../authorization/index.js";

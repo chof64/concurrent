@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -63,7 +63,7 @@ describe("cli-install-path", () => {
 
 describe("CLI executable selection", () => {
   const resolveWorkspaceCli = () =>
-    createRequire(import.meta.url).resolve("@getpaseo/cli/bin/concurrent");
+    createRequire(import.meta.url).resolve("@chof64/concurrent-cli/bin/concurrent");
 
   it("uses the workspace CLI for an unpackaged Electron launcher", () => {
     expect(

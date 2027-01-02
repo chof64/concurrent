@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   parseMcpToolName,
   type AcpToolCallSnapshot,
   type AcpTransformer,
-} from "@getpaseo/plugin/server/acp";
+} from "@chof64/concurrent-plugin/server/acp";
 import type {
   ProviderTimelineItem,
   ProviderToolCallDetail,
-} from "@getpaseo/plugin/server/provider";
+} from "@chof64/concurrent-plugin/server/provider";
 import { z } from "zod";
 
 export type JsonValue = AcpToolCallSnapshot["input"];

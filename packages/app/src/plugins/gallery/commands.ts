@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { PluginListItem } from "@getpaseo/protocol/messages";
+import type { PluginListItem } from "@chof64/concurrent-protocol/messages";
 import { useToast } from "@/contexts/toast-api-context";
 import { pluginExecutionApprovals } from "@/plugins/execution-approval";
 import { pluginDisplayName } from "@/plugins/plugin-list";

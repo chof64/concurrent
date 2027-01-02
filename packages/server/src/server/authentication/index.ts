@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
-import type { AuthenticationSource } from "@getpaseo/plugin/server/authentication";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { AuthenticationSource } from "@chof64/concurrent-plugin/server/authentication";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 import {
   AuthProblemSchema,
   AuthStatusSchema,
@@ -8,8 +9,8 @@ import {
   type AuthAttempt,
   type AuthSource,
   type AuthStatus,
-} from "@getpaseo/protocol/messages";
-import type { AuthAttemptState, AuthStep } from "@getpaseo/protocol/authentication";
+} from "@chof64/concurrent-protocol/messages";
+import type { AuthAttemptState, AuthStep } from "@chof64/concurrent-protocol/authentication";
 import { z } from "zod";
 import type { Logger } from "pino";
 import {

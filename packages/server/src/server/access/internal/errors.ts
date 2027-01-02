@@ -1,4 +1,5 @@
-import type { DaemonPermission } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonPermission } from "@chof64/concurrent-protocol/messages";
 
 export type AccessDenialRequirement =
   | { readonly kind: "any_permission"; readonly permissions: readonly DaemonPermission[] }

@@ -1,4 +1,5 @@
-import type { AgentConfigApply, AgentProfile } from "@getpaseo/protocol/messages";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentConfigApply, AgentProfile } from "@chof64/concurrent-protocol/messages";
 
 /**
  * A profile with its blank fields resolved away. Storage keeps every field

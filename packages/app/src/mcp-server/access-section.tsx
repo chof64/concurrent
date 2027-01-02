@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useCallback, useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
@@ -10,7 +11,7 @@ import {
   type McpServerConfigureAuthPatch,
   type McpServerCredential,
   type McpServerStatus,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import {
   SettingsAction,
   SettingsCard,

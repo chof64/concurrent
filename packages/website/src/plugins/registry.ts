@@ -1,7 +1,7 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import type { z } from "zod";
-import { pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
+import { pluginOverviewUrl } from "@chof64/concurrent-protocol/plugin-overview";
 import {
   pluginAuthorCount,
   pluginFirstMediaImage,
@@ -18,8 +18,8 @@ import {
   selectRelatedPlugins,
   type PublishedPluginDetailSchema,
   type PublishedPluginSchema,
-} from "@getpaseo/protocol/plugin-registry";
-import { scoreTextFields } from "@getpaseo/protocol/search/text-match";
+} from "@chof64/concurrent-protocol/plugin-registry";
+import { scoreTextFields } from "@chof64/concurrent-protocol/search/text-match";
 import { DEFAULT_LOCALE, type Locale } from "~/i18n";
 import type { LocalizedMarkdown } from "~/markdown-content";
 import {

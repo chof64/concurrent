@@ -1,5 +1,6 @@
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
-import { parseHelloRejectedAction } from "@getpaseo/protocol/access";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { DaemonHelloRejection } from "@chof64/concurrent-client/internal/daemon-client";
+import { parseHelloRejectedAction } from "@chof64/concurrent-protocol/access";
 import type { TFunction } from "i18next";
 
 export const SUPPORTED_CREDENTIAL_KINDS = ["password", "device_auth", "invite"] as const;

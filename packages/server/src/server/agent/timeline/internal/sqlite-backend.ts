@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { randomUUID } from "node:crypto";
-import { timelineItemIdentity } from "@getpaseo/protocol/timeline-identity";
+import { timelineItemIdentity } from "@chof64/concurrent-protocol/timeline-identity";
 import {
   findTimelineTurnFooter,
   continuesMetricTurn,
   isTimelineTurnTrigger,
-} from "@getpaseo/protocol/timeline-turn";
+} from "@chof64/concurrent-protocol/timeline-turn";
 import type { AgentMetric, AgentTimelineItem } from "../../agent-sdk-types.js";
 import {
   STREAMED_TEXT_TRUNCATED,

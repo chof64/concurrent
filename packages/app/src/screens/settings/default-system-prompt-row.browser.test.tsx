@@ -1,7 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { MutableDaemonConfig, ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type {
+  MutableDaemonConfig,
+  ServerInfoStatusPayload,
+} from "@chof64/concurrent-protocol/messages";
 import { byTestId, isDisabled, mountWithHost, queryTestId } from "@/test/mount-with-host";
 import { createDeferred } from "@/test-utils/deferred";
 import { HostToolsPage } from "./host-page";

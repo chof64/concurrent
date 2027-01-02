@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Sidebar views
 description: Replace Concurrent's sidebar content with your own React Native view.
 nav: Sidebar views
@@ -21,8 +21,8 @@ import type {
   PluginClientContext,
   PluginSidebarViewProps,
   WorkspaceRef,
-} from "@getpaseo/plugin/client";
-import { useWorkspaces, useWorkspace } from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
+import { useWorkspaces, useWorkspace } from "@chof64/concurrent-plugin/client";
 import { Pressable, ScrollView, Text } from "react-native";
 
 function WorkspaceRow({

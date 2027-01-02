@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * A Codex login kept outside `auth.json`, such as in the OS keyring. Only Codex can read it, so its
  * account and limits come from a short-lived `codex app-server`.
  */
 import { createInterface } from "node:readline";
-import { spawnProcess, terminateProcess } from "@getpaseo/plugin/server";
-import { hashAccountKey } from "@getpaseo/plugin/server/usage";
+import { spawnProcess, terminateProcess } from "@chof64/concurrent-plugin/server";
+import { hashAccountKey } from "@chof64/concurrent-plugin/server/usage";
 import { z } from "zod";
 import { codexAccountKey, nonEmptyId } from "./account-key.js";
 import type { CodexUsageResponse } from "./usage.js";

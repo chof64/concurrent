@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { requestTerminalAutofocus } from "./terminal-autofocus";
 import { getUploadMaxBytes } from "@/attachments/upload-limit";
 import { TerminalFind, type TerminalPaneFindHandle } from "@/terminal/find";
@@ -27,11 +28,11 @@ import Animated, { runOnJS, useAnimatedReaction } from "react-native-reanimated"
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import KeyboardIcon from "lucide-react-native/icons/keyboard";
 import KeyboardOffIcon from "lucide-react-native/icons/keyboard-off";
-import type { TerminalKeyInput } from "@getpaseo/protocol/terminal-key-input";
+import type { TerminalKeyInput } from "@chof64/concurrent-protocol/terminal-key-input";
 import {
   DEFAULT_TERMINAL_INPUT_MODE_STATE,
   type TerminalInputModeState,
-} from "@getpaseo/protocol/terminal-input-mode";
+} from "@chof64/concurrent-protocol/terminal-input-mode";
 import { useTranslation } from "react-i18next";
 import {
   useHostRuntimeClient,

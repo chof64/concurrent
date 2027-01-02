@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { failedToolDetail } from "../tool-call-mapper-utils.js";
 import {
   formatResumeModelId as modelToId,
@@ -5,7 +6,7 @@ import {
   reconcileResumedModel,
 } from "../resume-model.js";
 import { TimelineDeliveryHistory } from "../../timeline-delivery.js";
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { ProviderOptions } from "@chof64/concurrent-protocol/agent-types";
 import { mapCustomMessageToToolCall } from "../custom-message.js";
 import {
   MessageContentStream,

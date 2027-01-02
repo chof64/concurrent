@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@chof64/concurrent-protocol/client-capabilities";
 import { parseHostWorkspaceRouteFromPathname } from "@/utils/host-routes";
 import { createMockIdleAgent, type IdleAgentSeedClient } from "./archive-tab";
 import { connectDaemonClient } from "./daemon-client-loader";

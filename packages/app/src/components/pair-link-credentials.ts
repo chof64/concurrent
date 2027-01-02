@@ -1,4 +1,5 @@
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
 import {
   directEndpoint,
   parseRelayConnectionUri,

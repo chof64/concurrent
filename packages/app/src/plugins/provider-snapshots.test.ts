@@ -1,8 +1,9 @@
-import type { SubscriptionObserver } from "@getpaseo/client";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import { compactProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-codec";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { SubscriptionObserver } from "@chof64/concurrent-client";
+import type { DaemonClient } from "@chof64/concurrent-client/internal/daemon-client";
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
+import type { SessionOutboundMessage } from "@chof64/concurrent-protocol/messages";
+import { compactProviderSnapshot } from "@chof64/concurrent-protocol/provider-snapshot-codec";
 import { providerSnapshotCache } from "@/data/provider-snapshot-cache";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHostServerChannel, createServerPaseoApi } from "./server-channel";

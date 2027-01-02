@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   buildDirectConnectionUri,
   defaultPortForDirectScheme,
@@ -9,7 +9,7 @@ import {
   resolveDirectSchemeTls,
   type DirectConnectionHostLabels,
 } from "@/components/direct-connection-host";
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+import { parseConnectionOfferFromUrl } from "@chof64/concurrent-protocol/connection-offer";
 import {
   connectionLinkTarget,
   leavesTarget,

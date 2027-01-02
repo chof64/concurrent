@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useQuery } from "@tanstack/react-query";
 import {
   type PluginLayoutTab,
@@ -6,8 +7,8 @@ import {
   useRpc,
   useWorkspace,
   useWorkspaceLayout,
-} from "@getpaseo/plugin/client";
-import { ScrollView } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { ScrollView } from "@chof64/concurrent-plugin/client/ui";
 import { useCallback, useMemo } from "react";
 import { Pressable, Text } from "react-native";
 import { outlineRpc, type Heading } from "../shared/files";

@@ -1,4 +1,5 @@
-import type { ProjectIconProps } from "@getpaseo/plugin/client/ui";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProjectIconProps } from "@chof64/concurrent-plugin/client/ui";
 import { useMemo, type ReactElement } from "react";
 import { useShallow } from "zustand/shallow";
 import { projectIconInitial, ProjectIconView } from "@/components/project-icon-view";

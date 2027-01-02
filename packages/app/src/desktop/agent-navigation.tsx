@@ -1,8 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useEffect } from "react";
 import {
   isPaseoInternalLinkTarget,
   type PaseoInternalLinkTarget,
-} from "@getpaseo/protocol/internal-link";
+} from "@chof64/concurrent-protocol/internal-link";
 import { listenToDesktopEvent } from "@/desktop/electron/events";
 import { getDesktopHost } from "@/desktop/host";
 import { useStableEvent } from "@/hooks/use-stable-event";

@@ -11,7 +11,7 @@ import { copyFileSync, existsSync } from "node:fs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
+import { parentAddressLabels } from "@chof64/concurrent-protocol/agent-labels";
 import { startDemoHost } from "./demo-host.mjs";
 import type { ScriptStep } from "./scripted-agents.mjs";
 

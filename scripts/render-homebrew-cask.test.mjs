@@ -35,14 +35,20 @@ test("renders an unsigned arm64 Homebrew Cask with quarantine removal and concur
     /url "https:\/\/github\.com\/chof64\/concurrent\/releases\/download\/v#\{version\}\/Concurrent-#\{version\}-arm64\.dmg"/,
   );
   assert.match(cask, /depends_on arch: :arm64/);
-  assert.match(cask, /depends_on macos: ">= :ventura"/);
+  assert.match(cask, /depends_on macos: :ventura/);
   assert.match(cask, /binary "#\{appdir\}\/Concurrent\.app\/Contents\/Resources\/bin\/concurrent"/);
-  assert.match(cask, /com\.apple\.quarantine/);
+  assert.match(cask, /^\s{2}postflight_steps do$/m);
+  assert.doesNotMatch(cask, /^\s{2}postflight do$/m);
+  assert.match(cask, /run "\/usr\/bin\/xattr",/);
+  assert.match(
+    cask,
+    /args:\s+\["-dr", "com\.apple\.quarantine", "\{\{appdir\}\}\/Concurrent\.app"\]/,
+  );
   assert.match(cask, /must_succeed: false/);
   assert.match(cask, /print_stderr: false/);
 });
 
-test("omits quarantine postflight when the macOS build is signed and notarized", () => {
+test("omits quarantine postflight_steps when the macOS build is signed and notarized", () => {
   const cask = renderHomebrewCask({
     version: "0.23.2",
     sha256: SAMPLE_SHA,

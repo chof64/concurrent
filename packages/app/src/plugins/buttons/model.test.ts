@@ -1,8 +1,9 @@
-import { defineTranslations } from "@getpaseo/plugin/client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineTranslations } from "@chof64/concurrent-plugin/client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
-import type { PluginButton } from "@getpaseo/plugin/client";
+import type { PluginButton } from "@chof64/concurrent-plugin/client";
 import type { InstalledPlugin } from "../types";
 import { PluginButtonStore, buttonMatches } from "./model";
 import { buttonPageId } from "./validation";

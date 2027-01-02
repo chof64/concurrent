@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -7,7 +8,7 @@ import {
   useWorkspaces,
   type WorkspaceRef,
   type PluginSidebarViewProps,
-} from "@getpaseo/plugin/client";
+} from "@chof64/concurrent-plugin/client";
 import { folders } from "../shared/preferences";
 import { Heading, WorkspaceRow } from "./rows";
 interface Move {

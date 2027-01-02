@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { z } from "zod";
 import type { Logger } from "pino";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@chof64/concurrent-protocol/agent-types";
 
 import { DatabaseClosedError, type DaemonDatabase } from "../database/index.js";
 import { moveToBackup } from "../file-backup.js";
@@ -35,7 +36,7 @@ import {
 } from "./agent-sdk-types.js";
 import { AGENT_MODE_OBJECT_SCHEMA } from "./provider-catalog-cache.js";
 import { AgentOwnerSchema, type DaemonAgentOwner } from "./agent-owner.js";
-import { controlsFromFeatures } from "@getpaseo/protocol/option-controls";
+import { controlsFromFeatures } from "@chof64/concurrent-protocol/option-controls";
 import { foldFeatureValues } from "./option-controls.js";
 
 const SERIALIZABLE_CONFIG_SCHEMA = z

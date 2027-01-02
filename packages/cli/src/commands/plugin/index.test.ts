@@ -1,9 +1,9 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { readPersistedConfig } from "@getpaseo/server/configuration";
+import { readPersistedConfig } from "@chof64/concurrent-server/configuration";
 
 const daemonTarget = { kind: "endpoint" as const, host: "example.test:12345" };
 
@@ -319,7 +319,7 @@ import type {
   PluginUpdatePreview,
   PluginUpdateProposal,
   PluginUpdateResult,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 function reviewFixture(answer = true, outcome: "update" | "installed-newer" = "update") {
   const proposal: PluginUpdateProposal = {
     id: "review",

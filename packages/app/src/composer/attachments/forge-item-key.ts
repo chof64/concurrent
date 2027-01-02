@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { ComposerAttachment } from "@/attachments/types";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@chof64/concurrent-protocol/messages";
 
 /** `issue:101` or `change_request:202` for an attachment that points at a forge item. */
 export function forgeItemKey(attachment: ComposerAttachment | undefined): string | null {

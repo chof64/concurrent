@@ -1,4 +1,5 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentAddress } from "@chof64/concurrent-protocol/addresses";
 import { useCallback } from "react";
 import { useToast } from "@/contexts/toast-context";
 import { useArchiveAgent } from "@/hooks/use-archive-agent";

@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { DiffRows, type LineReview, REVIEW_DIFF_ROWS, ScopeRow } from "./diff";
 import { AddCommentAction, ReviewFeedback, ReviewThread } from "./review-thread";
 import { useTranslation } from "react-i18next";
@@ -59,7 +60,7 @@ export function RemoteTerminalPane() {
         npm run dev
       </div>
       <div> </div>
-      <div className="text-mock-fg-muted">&gt; @getpaseo/website dev</div>
+      <div className="text-mock-fg-muted">&gt; @chof64/concurrent-website dev</div>
       <div className="text-mock-fg-muted">&gt; vite</div>
       <div> </div>
       <div>

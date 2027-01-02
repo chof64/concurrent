@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { sourceLoaderExecArgv } from "@getpaseo/server/source-loader";
+import { sourceLoaderExecArgv } from "@chof64/concurrent-server/source-loader";
 import { app } from "electron";
 import {
   createNodeEntrypointInvocation as createSharedNodeEntrypointInvocation,
@@ -16,7 +17,7 @@ import {
   type PackageInfo,
 } from "./package-paths.js";
 
-const SERVER_PACKAGE_NAME = "@getpaseo/server";
+const SERVER_PACKAGE_NAME = "@chof64/concurrent-server";
 
 const esmRequire = createRequire(__filename);
 
@@ -46,8 +47,8 @@ export function resolveDaemonRunnerEntrypoint(): NodeEntrypointSpec {
         filePath: path.join(
           resolvePackagedAsarPath(),
           "node_modules",
-          "@getpaseo",
-          "server",
+          "@chof64",
+          "concurrent-server",
           "dist",
           "scripts",
           "supervisor-entrypoint.js",

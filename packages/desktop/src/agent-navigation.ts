@@ -1,4 +1,8 @@
-import { parseInternalLink, type PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import {
+  parseInternalLink,
+  type PaseoInternalLinkTarget,
+} from "@chof64/concurrent-protocol/internal-link";
 
 export function parseInternalLinkFromArgv(argv: string[]): PaseoInternalLinkTarget | null {
   for (const arg of argv) {

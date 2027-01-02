@@ -1,8 +1,8 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { HubCredentialStore } from "./credentials.js";
 import { HubCommandError } from "./error.js";
 import { normalizeHubOrigin } from "./origin.js";
-import { readProductEnv } from "@getpaseo/server/daemon-files";
+import { readProductEnv } from "@chof64/concurrent-server/daemon-files";
 
 export interface HubAuthorityOptions {
   origin?: string;

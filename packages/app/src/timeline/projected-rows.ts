@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import equal from "fast-deep-equal";
-import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
+import type { AgentStreamEventPayload } from "@chof64/concurrent-protocol/messages";
 import {
   finalizeActiveThoughts,
   findProviderSwitchInsertionIndex,

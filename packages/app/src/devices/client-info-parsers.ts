@@ -1,4 +1,8 @@
-import type { HelloClientInfo, HelloClientPlatform } from "@getpaseo/protocol/daemon-clients";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type {
+  HelloClientInfo,
+  HelloClientPlatform,
+} from "@chof64/concurrent-protocol/daemon-clients";
 
 export interface AppClientIdentity {
   clientType: "mobile" | "browser";

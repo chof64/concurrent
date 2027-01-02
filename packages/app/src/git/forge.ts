@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 /**
  * Forge-neutral presentation layer for the git-hosting UI, derived from the
  * shared forge manifest.
@@ -11,9 +12,12 @@
  * still maps to GitHub so old daemons (which never send a forge) render exactly
  * as before.
  */
-import { FORGE_DEFINITIONS, getForgeDefinitionOrNeutral } from "@getpaseo/protocol/forge-manifest";
-import { normalizeHost, parseGitRemoteLocation } from "@getpaseo/protocol/git-remote";
-import type { ForgeAuthState } from "@getpaseo/protocol/messages";
+import {
+  FORGE_DEFINITIONS,
+  getForgeDefinitionOrNeutral,
+} from "@chof64/concurrent-protocol/forge-manifest";
+import { normalizeHost, parseGitRemoteLocation } from "@chof64/concurrent-protocol/git-remote";
+import type { ForgeAuthState } from "@chof64/concurrent-protocol/messages";
 import {
   buildForgeBlobUrl,
   buildForgeBranchTreeUrl,

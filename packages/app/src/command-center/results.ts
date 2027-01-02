@@ -1,9 +1,10 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import {
   type MatchClass,
   scoreMatch,
   textFieldsMatchClass,
   tokenizeQuery,
-} from "@getpaseo/protocol/search/text-match";
+} from "@chof64/concurrent-protocol/search/text-match";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import type { CommandCenterContribution, CommandCenterIcon } from "./contributions";
 import type { CommandCenterListMetrics } from "./list-metrics";

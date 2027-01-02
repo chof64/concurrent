@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { AgentTimelineItem } from "@chof64/concurrent-protocol/agent-types";
 import type {
   ConnectionState,
   DaemonClient,
@@ -7,11 +8,11 @@ import type {
   FetchAgentTimelinePayload,
   PaseoAgentTimelinePagesOptions,
   TimelineSubscription,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@chof64/concurrent-client/internal/daemon-client";
 import {
   DaemonConnectionError,
   iterateAgentTimelinePages,
-} from "@getpaseo/client/internal/daemon-client-core";
+} from "@chof64/concurrent-client/internal/daemon-client-core";
 import { toCommandError } from "../../output/index.js";
 import { runAttachSession } from "./attach.js";
 import {

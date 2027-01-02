@@ -1,5 +1,5 @@
 ---
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 title: Hub quickstart
 description: Run Hub locally and answer a Slack mention with an agent on your machine.
 nav: Quickstart
@@ -18,7 +18,7 @@ You need [Concurrent installed and running](/docs), Node.js, and a Slack workspa
 Run Hub locally:
 
 ```sh
-npx @getpaseo/hub
+npx @chof64/concurrent-hub
 ```
 
 Open the printed address, normally <http://localhost:3000>, and create the operator account. The first run needs no external database, Docker, or environment variables. Hub creates an embedded database and your organization automatically.

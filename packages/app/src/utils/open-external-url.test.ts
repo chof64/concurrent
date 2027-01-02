@@ -1,4 +1,5 @@
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { PaseoInternalLinkTarget } from "@chof64/concurrent-protocol/internal-link";
 import { describe, expect, it, vi } from "vitest";
 import { createLinkOpener, openExternalUrl } from "./open-external-url";
 

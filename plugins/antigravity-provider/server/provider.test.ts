@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { appendFileSync } from "node:fs";
 import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { type AcpSessionObserverEvent, runAcpProvider } from "@getpaseo/plugin/server/acp";
-import type { ProviderEvent } from "@getpaseo/plugin/server/provider";
+import { type AcpSessionObserverEvent, runAcpProvider } from "@chof64/concurrent-plugin/server/acp";
+import type { ProviderEvent } from "@chof64/concurrent-plugin/server/provider";
 import { afterEach, describe, expect, it } from "vitest";
 import { antigravityLoadReplayEndsAtResponse, createAntigravityProvider } from "./provider.js";
 import { createAntigravitySubagentObserver, resolveAntigravityAppDataDir } from "./subagents.js";

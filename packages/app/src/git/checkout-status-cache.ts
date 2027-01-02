@@ -1,5 +1,9 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { QueryClient } from "@tanstack/react-query";
-import type { CheckoutStatusResponse, CheckoutStatusUpdate } from "@getpaseo/protocol/messages";
+import type {
+  CheckoutStatusResponse,
+  CheckoutStatusUpdate,
+} from "@chof64/concurrent-protocol/messages";
 import equal from "fast-deep-equal/es6";
 import {
   checkoutCommitsQueryKey,

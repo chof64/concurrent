@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { dirname } from "node:path";
 import { z } from "zod";
 import {
@@ -8,7 +9,7 @@ import {
   toneFromUsedPct,
   windowFromUsedPct,
   type UsageReport,
-} from "@getpaseo/plugin/server/usage";
+} from "@chof64/concurrent-plugin/server/usage";
 import type { Input } from "../shared/input.js";
 import { NO_SUBSCRIPTION, readConsoleGo } from "./console.js";
 import {

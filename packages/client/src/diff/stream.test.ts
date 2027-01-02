@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { expect, test } from "vitest";
 import { DiffStream } from "./stream.js";
-import { DiffOpcode, type DiffBegin } from "@getpaseo/protocol/binary-frames/index";
+import { DiffOpcode, type DiffBegin } from "@chof64/concurrent-protocol/binary-frames/index";
 import type { DiffState } from "./index.js";
 const entry = {
   path: "a.ts",

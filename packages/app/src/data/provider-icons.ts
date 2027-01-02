@@ -1,4 +1,5 @@
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import { createStore } from "zustand/vanilla";
 
 export type SnapshotProviderIcon = string | { extends: string };

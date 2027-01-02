@@ -1,4 +1,5 @@
-import { defineAttachmentSource, defineRpc } from "@getpaseo/plugin";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { defineAttachmentSource, defineRpc } from "@chof64/concurrent-plugin";
 import { z } from "zod";
 
 const SearchPayloadSchema = z.object({

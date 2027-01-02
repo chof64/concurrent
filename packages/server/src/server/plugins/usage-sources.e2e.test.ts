@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { afterEach, expect, test, vi } from "vitest";
-import { UsageReportChangedStatusPayloadSchema } from "@getpaseo/protocol/messages";
+import { UsageReportChangedStatusPayloadSchema } from "@chof64/concurrent-protocol/messages";
 import type {
   AgentClient,
   AgentSession,
@@ -190,7 +190,7 @@ test("lists built-in and subprocess usage; validates input and isolates fetch er
 
 test("a packaged daemon serves usage from external built-in resources", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "paseo-builtin-asar-"));
-  const packagePath = path.join("node_modules", "@getpaseo", "server", "dist", "server");
+  const packagePath = path.join("node_modules", "@chof64", "concurrent-server", "dist", "server");
   const resourceRoot = path.join(root, "builtin-plugins");
   // An archive is a file, so the external compiler cannot traverse paths beneath it.
   // Actual Electron archive packaging is covered by the packaged-app smoke check.

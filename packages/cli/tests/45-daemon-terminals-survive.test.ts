@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 
 /**
  * Terminals survive `concurrent daemon restart` and `stop --keep-terminals`; `restart
@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
+import { readDaemonInstance } from "@chof64/concurrent-server/daemon-control";
 import { runLocalPaseo } from "./helpers/local-cli.ts";
 
 if (process.platform === "win32") {

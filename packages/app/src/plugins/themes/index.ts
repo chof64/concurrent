@@ -1,5 +1,6 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
-import type { PluginThemeContribution } from "@getpaseo/plugin";
+import type { PluginThemeContribution } from "@chof64/concurrent-plugin";
 import { useHostFeatureMap } from "@/runtime/host-features";
 import type { Theme } from "@/styles/theme";
 import {

@@ -1,11 +1,12 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   PluginAgentPanelProps,
   PluginFilePanelProps,
   PluginOpenScreenInput,
   PluginScreenProps,
   PluginWorkspacePanelProps,
-} from "@getpaseo/plugin/client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+} from "@chof64/concurrent-plugin/client";
+import { PluginTranslationRuntime } from "@chof64/concurrent-plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BuiltinFilePanelProps } from "@/file-panels/panels";

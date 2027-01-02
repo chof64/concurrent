@@ -1,6 +1,7 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { AgentCapabilityFlags } from "@getpaseo/protocol/agent-types";
+import type { AgentCapabilityFlags } from "@chof64/concurrent-protocol/agent-types";
 
 export type RewindMode = "conversation" | "files" | "both";
 

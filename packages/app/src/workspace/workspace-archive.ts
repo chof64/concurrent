@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 import {
   getWorkspaceArchiveUndoArchivedAgentIds,
@@ -13,7 +14,7 @@ import {
   resolveWorkspaceMapKeyByIdentity,
 } from "@/utils/workspace-identity";
 import { i18n } from "@/i18n/i18next";
-import type { WorkspaceArchiveWarning } from "@getpaseo/protocol/messages";
+import type { WorkspaceArchiveWarning } from "@chof64/concurrent-protocol/messages";
 
 export interface WorkspaceArchiveTarget {
   serverId: string;

@@ -1,9 +1,10 @@
-import { useWorkspace } from "@getpaseo/plugin/client";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { useWorkspace } from "@chof64/concurrent-plugin/client";
 import type {
   PluginClientContext,
   PluginWorkspaceRowBadgeItemProps,
-} from "@getpaseo/plugin/client";
-import { WorkspaceRowBadge } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin/client";
+import { WorkspaceRowBadge } from "@chof64/concurrent-plugin/client/ui";
 
 function WorkspaceAttention({ workspaceId }: PluginWorkspaceRowBadgeItemProps) {
   const status = useWorkspace(workspaceId, (workspace) => workspace.status);

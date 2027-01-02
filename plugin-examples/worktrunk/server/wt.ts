@@ -1,3 +1,4 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { lstatSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { delimiter, join } from "node:path";
@@ -6,7 +7,7 @@ import {
   type PluginWorktreeCreateInput,
   type PluginWorktreeRemoveRequest,
   type PluginWorktreeRestoreRequest,
-} from "@getpaseo/plugin/server";
+} from "@chof64/concurrent-plugin/server";
 
 const MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
 const CREATED_BRANCH_FILE = "paseo-worktrunk-created-branch";

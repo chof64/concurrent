@@ -1,10 +1,11 @@
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { ProviderSnapshotEntry } from "@chof64/concurrent-protocol/agent-types";
 import {
   MutableDaemonConfigSchema,
   type GetProvidersSnapshotResponseMessage,
   type MutableDaemonConfig,
   type MutableDaemonConfigPatch,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import { QueryClient } from "@tanstack/react-query";
 
 import { daemonConfigQueryKey } from "@/data/daemon-config";

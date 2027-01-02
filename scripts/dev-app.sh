@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modified in 2026 for Concurrent (@chof64/concurrent)
+# Modified in 2027 for Concurrent (@chof64/concurrent)
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,4 +28,4 @@ exec cross-env \
   APP_VARIANT=development \
   EXPO_PUBLIC_CONCURRENT_DEV_BUILD_LABEL="$DEV_BUILD_LABEL" \
   EXPO_PUBLIC_LOCAL_DAEMON="$DAEMON_ENDPOINT" \
-  npm run start:expo --workspace=@getpaseo/app -- --port "$EXPO_PORT"
+  npm run start:expo --workspace=@chof64/concurrent-app -- --port "$EXPO_PORT"

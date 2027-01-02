@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { promisify } from "util";
 import { constants as fsConstants, type Dirent, realpath } from "fs";
 import { copyFile, mkdir, readdir, readFile, rm, rmdir, stat } from "fs/promises";
@@ -21,8 +21,8 @@ export {
   PaseoConfigSchema,
   type PaseoConfig,
   type PaseoConfigRaw,
-} from "@getpaseo/protocol/paseo-config-schema";
-import { type PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
+} from "@chof64/concurrent-protocol/paseo-config-schema";
+import { type PaseoConfig } from "@chof64/concurrent-protocol/paseo-config-schema";
 import {
   createPaseoWorktreeChangeRequestHint,
   hasPaseoWorktreeMetadata,
@@ -72,7 +72,7 @@ import { validateWorktreePath } from "./worktree-path.js";
 import type { PluginWorktreeManagerRuntime } from "../server/plugins/runtime.js";
 import type { DaemonCaller } from "../server/authorization/index.js";
 
-export { slugify, validateBranchSlug } from "@getpaseo/protocol/branch-slug";
+export { slugify, validateBranchSlug } from "@chof64/concurrent-protocol/branch-slug";
 
 const READ_ONLY_GIT_ENV = {
   GIT_OPTIONAL_LOCKS: "0",

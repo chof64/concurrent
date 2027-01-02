@@ -1,4 +1,4 @@
-// Modified in 2026 for Concurrent (@chof64/concurrent)
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { BuiltinPluginLoader } from "../plugins/builtin/index.js";
 import path from "node:path";
 import { access, mkdir, writeFile } from "node:fs/promises";
@@ -16,7 +16,7 @@ import { loadConfig } from "../config.js";
 import type { AgentClient, AgentProvider } from "../agent/agent-sdk-types.js";
 import { createTestAgentClients } from "./fake-agent-client.js";
 import type { PushNotifications } from "../push/index.js";
-import type { AgentProfile } from "@getpaseo/protocol/messages";
+import type { AgentProfile } from "@chof64/concurrent-protocol/messages";
 import type { TailscaleNetwork } from "../listeners.js";
 
 interface TestPaseoDaemonOptions {

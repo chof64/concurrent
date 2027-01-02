@@ -1,4 +1,5 @@
-import { continuesTimelineTurn } from "@getpaseo/protocol/timeline-turn";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { continuesTimelineTurn } from "@chof64/concurrent-protocol/timeline-turn";
 import {
   coalesceTimelineRetirements,
   type ProjectedTimelineRow,

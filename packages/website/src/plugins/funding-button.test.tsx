@@ -1,7 +1,8 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type { TFunction } from "i18next";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { ResolvedPluginFundingLink } from "@getpaseo/protocol/plugin-registry";
+import type { ResolvedPluginFundingLink } from "@chof64/concurrent-protocol/plugin-registry";
 import en from "~/i18n/resources/en.json";
 import { FundingButton } from "./funding-button";
 

@@ -1,12 +1,13 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import { createElement, type ComponentType, type ReactElement } from "react";
 import {
   findSvgIconProblem,
   type PluginIconProps,
   type PluginSerializableIcon,
   type PluginSvgIcon,
-} from "@getpaseo/plugin";
-import type { PluginIcon } from "@getpaseo/plugin/client";
-import type { IconProps, PluginProviderIconProps } from "@getpaseo/plugin/client/ui";
+} from "@chof64/concurrent-plugin";
+import type { PluginIcon } from "@chof64/concurrent-plugin/client";
+import type { IconProps, PluginProviderIconProps } from "@chof64/concurrent-plugin/client/ui";
 import { SvgIcon, useProviderIcon } from "@/components/provider-icons";
 import { usePluginInstallationServerId } from "./installation-provider";
 import { isLucideIconName, useLucideIcon } from "./lucide-catalog";

@@ -1,10 +1,11 @@
+// Modified in 2027 for Concurrent (@chof64/concurrent)
 import type {
   UsageReportEntry,
   UsageReport,
   UsageProblem,
   ProviderUsageWindow,
   ProviderUsageBalance,
-} from "@getpaseo/protocol/messages";
+} from "@chof64/concurrent-protocol/messages";
 import type { OutputSchema } from "../../output/index.js";
 import { renderTable } from "../../output/table.js";
 

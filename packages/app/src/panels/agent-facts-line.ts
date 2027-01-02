@@ -1,4 +1,5 @@
-import type { AgentMode, AgentModelDefinition } from "@getpaseo/protocol/agent-types";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import type { AgentMode, AgentModelDefinition } from "@chof64/concurrent-protocol/agent-types";
 import { useShallow } from "zustand/shallow";
 import { formatAgentModeLabel } from "@/agent-controls/labels";
 import { formatTokenCount } from "@/components/context-window-meter.utils";

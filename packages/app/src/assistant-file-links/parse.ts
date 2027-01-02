@@ -1,4 +1,5 @@
-import { isHardBlockedExternalProtocol } from "@getpaseo/protocol/link-classification";
+// Modified in 2027 for Concurrent (@chof64/concurrent)
+import { isHardBlockedExternalProtocol } from "@chof64/concurrent-protocol/link-classification";
 import { ASSISTANT_FILE_EXTENSIONS } from "./extensions";
 import { isAbsolutePath } from "@/utils/path";
 
