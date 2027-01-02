@@ -62,12 +62,11 @@ export function renderHomebrewCask({
   if (!signed) {
     lines.push(
       "",
-      "  postflight do",
-      '    system_command "/usr/bin/xattr",',
-      '                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Concurrent.app"],',
-      "                   sudo: false,",
-      "                   must_succeed: false,",
-      "                   print_stderr: false",
+      "  postflight_steps do",
+      '    run "/usr/bin/xattr",',
+      '        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Concurrent.app"],',
+      "        must_succeed: false,",
+      "        print_stderr: false",
       "  end",
     );
   }
